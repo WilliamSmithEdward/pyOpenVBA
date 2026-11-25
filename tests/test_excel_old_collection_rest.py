@@ -157,3 +157,45 @@ def test_the_look_ran_at_96_dpi() -> None:
     """Every case read StandardHeight 15, the model's own display."""
     for section in ('controls', 'texts', 'pastes'):
         assert all(one['excel'].startswith('SH 15|') for one in RECORD[section]), section
+
+
+_rounds_spec = importlib.util.spec_from_file_location('measure_old_collection_rest_rounds', Path(__file__).parents[1] / 'scripts/measure_old_collection_rest_rounds.py')
+assert _rounds_spec is not None and _rounds_spec.loader is not None
+_rounds = importlib.util.module_from_spec(_rounds_spec)
+_rounds_spec.loader.exec_module(_rounds)
+ROUND_CASES = [(path.stem.rsplit('_', 1)[1], at, case) for path in sorted(FIXTURES.glob('old_collection_rest_?.json'))
+               for at, case in enumerate(json.loads(path.read_text(encoding='utf-8'))['cases'])]
+#: Held-out cases the model reports unsupported since they were measured, each with why.
+ROUND_REFUSED = {('b', 5): "over a first text box whose file links its text, Excel's 1004 still leaves an empty pPr, by a rule one case does not pin"}
+
+
+@pytest.mark.parametrize('name, at, case', ROUND_CASES, ids=[f'{name} {at}' for name, at, _ in ROUND_CASES])
+def test_each_held_out_case_as_excel_answered(name: str, at: int, case: dict[str, Any], tmp_path: Path) -> None:
+    """The held-out rounds (scripts/measure_old_collection_rest_rounds.py): each answer Excel's, and each save's drawing and VML changes."""
+    assert case['excel'].startswith('SH 15|')
+
+    def run(source: str, arguments: tuple[Any, ...]) -> str:
+        return str(_app(source).run('Probe.Row', *arguments))
+
+    book = tmp_path / 'in.xlsx'
+    book.write_bytes((FIXTURES / 'old_collections.xlsx').read_bytes())
+    section, arguments = case['section'], tuple(case['arguments'])
+    out = tmp_path / 'out.xlsx'
+    if (name, at) in ROUND_REFUSED:
+        with pytest.raises(VBAUnsupportedError):
+            run(getattr(_rounds, 'LINKS'), (str(book), str(out), *arguments))
+        return
+    if section == 'defaults':
+        assert run(getattr(_rounds, '_defaults_source')(arguments[0]), (str(book), *arguments)) == case['excel']
+        return
+    if section == 'pastes':
+        assert run(getattr(_rounds, 'PASTE'), (str(book), *arguments)) == case['excel']
+        return
+    assert run(getattr(_rounds, 'LINKS'), (str(book), str(out), *arguments)) == case['excel']
+    if arguments[2]:
+        base = Path(f'{out}.linked.xlsx')
+    else:
+        base = tmp_path / 'base.xlsx'
+        book.write_bytes((FIXTURES / 'old_collections.xlsx').read_bytes())
+        run(getattr(_rounds, 'LINKS'), (str(book), str(base), arguments[0], arguments[1], '', '-', False, '', ''))
+    assert comparable(diffed(base, out), arguments[1]) == comparable(case['parts'], arguments[1])

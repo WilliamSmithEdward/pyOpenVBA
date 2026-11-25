@@ -756,6 +756,15 @@ class TextBoxes(_BoxAdded):
     item = TextBox
     missing = 449
 
+    def vba_set(self, name: str, value: object, args: Sequence[object] = (), named: dict[str, object] | None = None, *, by_ref: bool = False) -> None:
+        items = self.vba_items()
+        loaded = shape_as_loaded(getattr(items[0], 'shape')) if items and name.lower() == 'formula' else None
+        if loaded is not None and loaded.text_link:
+            # Over a first text box whose file links its text, Excel's 1004 still leaves an empty pPr in its paragraph, by a rule one case
+            # does not pin (tests/fixtures/old_collection_rest_b.json).
+            raise VBAUnsupportedError('TextBoxes.Formula set over a text box whose file links its text is not implemented')
+        super().vba_set(name, value, args, named, by_ref=by_ref)
+
     @method
     def Add(self, Left: object = MISSING, Top: object = MISSING, Width: object = MISSING, Height: object = MISSING) -> object:  # noqa: N803 - native named arguments
         if MISSING in (Left, Top, Width, Height):

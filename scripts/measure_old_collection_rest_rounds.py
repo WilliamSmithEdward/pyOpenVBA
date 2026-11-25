@@ -147,6 +147,30 @@ ROUNDS: dict[str, list[tuple[str, tuple[Any, ...]]]] = {
         ('defaults', ('CheckBoxes', False, '_Default', 2)),
         ('pastes', ('A30', True)),
     ],
+    'c': [
+        ('links', ('Buttons', False, '', '=$E$5', False, 'E5', 'third')),
+        ('links', ('Buttons', True, '', '=C3', False, 'C3', 'new c')),
+        ('links', ('Buttons', False, '', '=$B$2', True, '', '')),
+        ('links', ('TextBoxes', False, '=$D$4', '=$B$2', False, 'B2', 'moved')),
+        ('links', ('TextBoxes', False, '=E5', '', False, '', '')),
+        ('links', ('TextBoxes', False, '', '=$D$4', True, '', '')),
+        ('defaults', ('OptionButtons', False, '_Default', 1)),
+        ('defaults', ('CheckBoxes', True, 'Let', 1)),
+        ('defaults', ('OptionButtons', True, 'Let', 0)),
+        ('pastes', ('H8', False)),
+    ],
+    'd': [
+        ('links', ('Buttons', True, '', '=$C$3', False, '', '')),
+        ('links', ('Buttons', False, '', '=B2', False, 'B2', 'bee')),
+        ('links', ('Buttons', True, '', '=$E$5', True, '', '')),
+        ('links', ('TextBoxes', False, '=$E$5', '=C3', False, 'C3', 'sea')),
+        ('links', ('TextBoxes', False, '=$D$4', '', False, 'D4', '9')),
+        ('links', ('TextBoxes', False, '', '=$B$2', True, 'B2', 'x')),
+        ('defaults', ('CheckBoxes', False, '_Default', 0)),
+        ('defaults', ('OptionButtons', False, '_Default', -4146)),
+        ('defaults', ('CheckBoxes', True, '_Default', 1)),
+        ('pastes', ('B40:C41', True)),
+    ],
 }
 
 

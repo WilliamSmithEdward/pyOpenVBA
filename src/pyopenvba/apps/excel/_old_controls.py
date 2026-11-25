@@ -359,8 +359,19 @@ class Button(_Captioned):
         super()._set_caption(value)
 
     def vba_get(self, name: str, args: Sequence[object] = (), named: dict[str, object] | None = None) -> object:
-        follow_caption(self)
+        self.follow_cell()
         return super().vba_get(name, args, named)
+
+    def follow_cell(self) -> None:
+        """Linked this session, the caption shows its cell's text as it is now."""
+        control = self.shape.control
+        if control is None or not control.text_link or not control.text_link_made:
+            return
+        text = to_text(_object(self.sheet.vba_get('Range', [control.text_link])).vba_get('Text', []))
+        if text == '':
+            raise VBAUnsupportedError("A button linked to an empty cell is not implemented")
+        if text != self._caption():
+            self._text_of().vba_set('Text', text)
 
 
 #: A link to one cell on the sheet, as typed (tests/fixtures/old_collection_rest.json).
@@ -380,7 +391,7 @@ def link_caption(button: Button, formula: str) -> None:
     if formula == '':
         if not control.text_link:
             raise VBAUnsupportedError("Taking off a link a button does not have is not implemented")
-        follow_caption(button)
+        button.follow_cell()
         control.text_link = ''
         button.sheet.drawing_changed()
         return
@@ -389,27 +400,15 @@ def link_caption(button: Button, formula: str) -> None:
         raise VBAUnsupportedError("Linking a button's caption to anything but one cell on its sheet is not implemented")
     control.text_link = found.group(1)
     control.text_link_made = True
-    follow_caption(button)
+    button.follow_cell()
     button.sheet.drawing_changed()
-
-
-def follow_caption(button: Button) -> None:
-    """A button linked this session shows its cell's text as it is now."""
-    control = button.shape.control
-    if control is None or not control.text_link or not control.text_link_made:
-        return
-    text = to_text(_object(button.sheet.vba_get('Range', [control.text_link])).vba_get('Text', []))
-    if text == '':
-        raise VBAUnsupportedError("A button linked to an empty cell is not implemented")
-    if text != button._caption():
-        button._text_of().vba_set('Text', text)
 
 
 def follow_captions(sheet: Worksheet) -> None:
     """Before a save: each button linked this session shows its cell as it is now."""
     for shape in sheet.shapes_:
         if _of_kind(shape, 'Button') and shape.control is not None and shape.control.text_link_made and shape.control.text_link:
-            follow_caption(Button(sheet, shape))
+            Button(sheet, shape).follow_cell()
 
 
 #: A button's flags and the VML element each is written as.

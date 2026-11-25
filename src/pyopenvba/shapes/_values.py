@@ -180,6 +180,10 @@ class ControlInfo:
     #: A loaded button's HorizontalAlignment, VerticalAlignment or Orientation set this session, and its value: one, from the layout
     #: measured (tests/fixtures/button_text.json).
     text_frame: tuple[str, int] | None = None
+    #: A button's caption linked to a cell (Formula), as the VML's FmlaTxbx holds it, and whether this session set or took off the link
+    #: (tests/fixtures/old_collection_rest.json).
+    text_link: str = ""
+    text_link_made: bool = False
 
 
 @dataclass(frozen=True)

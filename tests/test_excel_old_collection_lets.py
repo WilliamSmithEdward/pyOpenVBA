@@ -24,9 +24,8 @@ row_source: Any = getattr(_script, 'row_source')
 #: Sets the model does not yet answer as Excel did, each with why.
 NOT_YET: dict[str, str] = {
     'Buttons.AutoSize': "the item setter needs the caption's text width",
-    'Buttons.Formula': 'Excel answers 1004 and changes nothing; the item setter is not measured',
-    **{f'{kind}.Formula': 'Excel links no item, answering 1004 on Arcs, Ovals and TextBoxes and nothing on Rectangles, by no rule found yet'
-       for kind in ('Arcs', 'Ovals', 'Rectangles', 'TextBoxes')},
+    **{f'{kind}.Formula': 'Excel links no item, answering 1004 on Arcs and Ovals and nothing on Rectangles, by no rule found yet'
+       for kind in ('Arcs', 'Ovals', 'Rectangles')},
     'Ovals.AutoSize': "the drawing's item setter reports itself",
     'Pictures.Formula': "the picture's item setter reports itself",
     'Rectangles.AutoSize': "the drawing's item setter reports itself",

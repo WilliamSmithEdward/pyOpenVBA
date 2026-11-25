@@ -141,7 +141,7 @@ ROUNDS: dict[str, list[tuple[str, tuple[Any, ...]]]] = {
         ('links', ('Buttons', True, '', '=$D$4', True, '', '')),
         ('links', ('TextBoxes', False, '=$B$2', '=D4', False, '', '')),
         ('links', ('TextBoxes', False, '=$C$3', '', False, 'C3', 'after')),
-        ('links', ('TextBoxes', True, '', '=$C$3', True, '', '')),
+        ('links', ('TextBoxes', False, '=$B$2', '=$C$3', True, '', '')),
         ('defaults', ('CheckBoxes', True, '_Default', -4146)),
         ('defaults', ('OptionButtons', False, 'Let', -4146)),
         ('defaults', ('CheckBoxes', False, '_Default', 2)),

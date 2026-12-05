@@ -120,6 +120,11 @@ _PRECEDENCE: Final[dict[str, int]] = {
 _RIGHT_ASSOCIATIVE: Final[frozenset[str]] = frozenset()
 
 
+_BUILT_IN_TYPES = {name.lower(): name for name in (
+    "Boolean", "Byte", "Currency", "Date", "Decimal", "Double", "Integer", "Long", "LongLong", "LongPtr", "Object", "Single", "String",
+    "Variant",
+)}
+
 class Parser:
     """A recursive-descent parser over one module's tokens."""
 
@@ -132,6 +137,7 @@ class Parser:
         self._pending_next: list[str] = []
         self.default_types: dict[str, str] = {}
         self._declarations_started = False
+        self._friend = False
         #: Greater than zero while parsing the statements a single-line
         #: If carries, where the line's end closes the If rather than
         #: the statement.
@@ -236,12 +242,14 @@ class Parser:
         start = self.at
         scope = "public"
         static = False
+        self._friend = False
         while self.at_word("public", "private", "global", "friend", "static"):
             word = self.advance().lower
             if word == "static":
                 static = True
             elif word == "friend":
                 scope = "public"
+                self._friend = True
             elif word == "global":
                 scope = "public"
             else:
@@ -385,6 +393,8 @@ class Parser:
         if self.token.kind != "ident":
             self.fail(f"expected a type name but found {self.token.text!r}")
         name = self.advance().text
+        # VBA reads AS LONG as Long, and the type's own spelling is what the rest of the interpreter looks for.
+        name = _BUILT_IN_TYPES.get(name.lower(), name)
         while self.accept_op("."):
             name += "." + self.expect_name()
         if self.at_op("*"):
@@ -544,6 +554,7 @@ class Parser:
         if name_token.kind != "ident":
             self.fail(f"expected a procedure name but found {name_token.text!r}")
         procedure = A.Procedure(
+            friend=self._friend,
             kind=kind,
             name=strip_suffix(name_token.text),
             scope=scope,
@@ -943,6 +954,10 @@ class Parser:
         condition = self._parse_expression()
         if not self.accept_word("then"):
             self.fail("If has to be followed by Then")
+        if self.token.kind == "eos" and self.token.text == ":":
+            # Then and a colon begin no block: the rest of the line belongs to the If, and an End If there has nothing to end.
+            self.advance()
+            return self._single_line_if(line, condition)
         if not self.at_eos():
             return self._single_line_if(line, condition)
         self.end_statement()
@@ -1465,7 +1480,7 @@ class Parser:
                 continue
             if self.at_op("!"):
                 self.advance()
-                if self.token.kind != "ident":
+                if self.token.kind not in ("ident", "bracket"):
                     self.fail(f"expected a name after '!' but found {self.token.text!r}")
                 target = A.Bang(line=self.token.line, target=target, name=self.advance().text)
                 continue

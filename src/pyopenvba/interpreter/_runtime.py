@@ -149,6 +149,8 @@ class Slot:
     #: The element type of a variable declared as a dynamic array (``Dim b() As Byte``), where
     #: ``declared`` is Variant; empty for every other variable.
     array_of: str = ""
+    #: A Const, which nothing may assign to.
+    constant: bool = False
     #: Declared as an array of a fixed size, as distinct from a Variant that holds a copy of one.
     fixed_array: bool = False
 
@@ -281,6 +283,8 @@ class Frame:
     module: ModuleRuntime
     locals: dict[str, Slot] = field(default_factory=lambda: {})
     me: object = None
+    #: Objects calls answered, kept until the statement using them ends.
+    held: list[object] = field(default_factory=lambda: [])
     with_stack: list[object] = field(default_factory=lambda: [])
     program: F.Program | None = None
     with_values: dict[int, object] = field(default_factory=lambda: {})
@@ -595,6 +599,28 @@ class Collection(VBACollection):
     def __init__(self) -> None:
         self._items: list[object] = []
         self._keys: list[str | None] = []
+        #: The next position of each For Each under way, kept right as items come and go.
+        self._walkers: list[list[int]] = []
+
+    def vba_iterate(self) -> Iterator[object]:
+        """A walk through the items as they stand: taking out the one just visited, or any before it, loses nothing
+        (tests/fixtures/vba_classes.json, collection_remove_in_loop)."""
+        walker = [0]
+        self._walkers.append(walker)
+        try:
+            while walker[0] < len(self._items):
+                item = self._items[walker[0]]
+                walker[0] += 1
+                yield item
+        finally:
+            self._walkers.remove(walker)
+
+    def vba_set(self, name: str, value: object, args: Sequence[object] = (), named: dict[str, object] | None = None,
+                *, by_ref: bool = False) -> None:
+        # c(1) = 2: Item is a method, and its answer takes no value (tests/fixtures/vba_classes.json).
+        if name.lower() == "item":
+            raise error(424)
+        super().vba_set(name, value, args, named, by_ref=by_ref)
 
     def __del__(self) -> None:
         # VBA releases a freed collection's items first to last, so their
@@ -632,6 +658,9 @@ class Collection(VBACollection):
             at = self._position(After)
         self._items.insert(at, Item)
         self._keys.insert(at, key)
+        for walker in self._walkers:
+            if at < walker[0]:
+                walker[0] += 1
         return EMPTY
 
     @method
@@ -639,6 +668,9 @@ class Collection(VBACollection):
         at = self._position(Index)
         self._items.pop(at - 1)
         self._keys.pop(at - 1)
+        for walker in self._walkers:
+            if at - 1 < walker[0]:
+                walker[0] -= 1
         return EMPTY
 
     def _position(self, index: object) -> int:
@@ -888,6 +920,7 @@ class UserClassInstance(VBAObject):
         #: For a document module, the object it is the code of -- a worksheet, the workbook -- which Me is.
         self.host: VBAObject | None = None
         self.variables: dict[str, Slot] = {}
+        self.statics: dict[str, dict[str, Slot]] = {}
         for group in module.parsed.variables:
             for declaration in group.decls:
                 key = declaration.name.lower()
@@ -1562,7 +1595,7 @@ class Interpreter:
         self._declare_locals(frame, frame.procedure.body)
         for declaration in program.arrays:
             key = declaration.name.lower()
-            store = frame.module.statics.setdefault(frame.procedure.name.lower(), {}) if frame.procedure.static else frame.locals
+            store = _statics_of(frame) if frame.procedure.static else frame.locals
             if key not in store:
                 store[key] = self.make_slot(declaration, frame.module)
             frame.locals[key] = store[key]
@@ -1608,6 +1641,8 @@ class Interpreter:
                     raise self._unknown_label(jump.label, frame) from None
                 following = program.labels[F.label_key(jump.label)]
                 scopes = None
+            if frame.held:
+                frame.held.clear()
             pc = following
 
     def _flow_step(self, instruction: F.Instruction, frame: Frame, pc: int) -> int:
@@ -1792,7 +1827,7 @@ class Interpreter:
                 for declaration in statement.decls:
                     key = declaration.name.lower()
                     if statement.static or frame.procedure.static:
-                        store = frame.module.statics.setdefault(frame.procedure.name.lower(), {})
+                        store = _statics_of(frame)
                         if key not in store:
                             store[key] = self.make_slot(declaration, frame.module, frame)
                         frame.locals[key] = store[key]
@@ -1930,6 +1965,10 @@ class Interpreter:
                         if isinstance(slot, Slot) and slot.declared in ("", "Variant") and slot.get() is NOTHING:
                             slot.set(EMPTY)
                     raise
+        if isinstance(statement.target, A.Name) and isinstance(value, VBAArray):
+            held = frame.locals.get(_bare(statement.target.name))
+            if held is not None and held.fixed_array:
+                raise VBACompileError("Can't assign to array")
         target.put(value, statement.kind == "set")
 
     def _let_default(self, held: VBAObject, value: object, found: LibraryClass) -> None:
@@ -1993,7 +2032,7 @@ class Interpreter:
     def _do_const(self, statement: A.ConstDecl, frame: Frame) -> None:
         for name, declared, expression in statement.names:
             frame.locals[name.lower()] = Slot(
-                coerce(self.evaluate(expression, frame), declared), declared
+                coerce(self.evaluate(expression, frame), declared), declared, constant=True
             )
 
     def _do_redim(self, statement: A.ReDim, frame: Frame) -> None:
@@ -2399,7 +2438,8 @@ class Interpreter:
         if isinstance(expression, A.Binary):
             if expression.op == "&":
                 return "string"
-            return "number" if expression.op in ("=", "<>", "<", ">", "<=", ">=", "like", "is") else "variant"
+            # A comparison's answer against text orders as a Variant does, below it (tests/fixtures/vba_syntax.json).
+            return "variant"
         if isinstance(expression, A.Name):
             return self._name_kind(expression.name, frame, called=False)
         if isinstance(expression, A.Index) and isinstance(expression.target, A.Name):
@@ -2596,6 +2636,7 @@ class Interpreter:
 
     def _read_member(self, expression: A.Member, frame: Frame | None) -> object:
         target = self._member_target(expression, frame)
+        _within_reach(target, expression, frame)
         self._note_binding(expression, frame)
         evaluating = self._bracket_class(target, expression)
         if evaluating is not None:
@@ -2634,6 +2675,9 @@ class Interpreter:
         value = self.evaluate(expression.target, frame, want_object=True)
         if value is NOTHING:
             raise error(ERR_OBJECT_VARIABLE_NOT_SET)
+        if frame is not None and isinstance(value, UserClassInstance) and not isinstance(expression.target, A.Name):
+            # An object a call answered lives to the end of the statement (tests/fixtures/vba_classes.json, temporary).
+            frame.held.append(value)
         return value
 
     def _read_bang(self, expression: A.Bang, frame: Frame | None) -> object:
@@ -2661,6 +2705,7 @@ class Interpreter:
             return self._call_name(callee, args, frame, statement_context=statement_context)
         if isinstance(callee, A.Member):
             target = self._member_target(callee, frame)
+            _within_reach(target, callee, frame)
             procedure = target.procedure(strip_suffix(callee.name)) if isinstance(target, StandardModuleNamespace) else target.module.procedure(strip_suffix(callee.name)) if isinstance(target, UserClassInstance) else None
             positional, named = self._arguments(args, frame, procedure=procedure, target=target, name=callee.name)
             if (procedure is not None and isinstance(target, UserClassInstance) and named and frame is not None
@@ -2730,6 +2775,7 @@ class Interpreter:
                 return self._index_or_call(module.constants[key], args, frame)
             procedure = module.procedure(key)
             if procedure is not None:
+                _a_value_from(procedure, statement_context)
                 positional, named = self._arguments(args, frame, procedure=procedure)
                 return self.call_value(procedure, module, positional, named, me=frame.me if module.is_class else None)
             host = _host_of(frame)
@@ -2750,6 +2796,7 @@ class Interpreter:
                 return self._index_or_call(runtime.variables[key].get(), args, frame, callee)
             procedure = runtime.procedure(key)
             if procedure is not None and procedure.scope != "private":
+                _a_value_from(procedure, statement_context)
                 positional, named = self._arguments(args, frame, procedure=procedure)
                 return self.call_value(procedure, runtime, positional, named)
             if key in runtime.declares and runtime.declares[key].name:
@@ -2780,7 +2827,8 @@ class Interpreter:
             # The statements that load and unload a UserForm, which the interpreter does not run (issue #251).
             raise VBAUnsupportedError(f"{callee.name}, which loads or unloads a UserForm, is not implemented: "
                                       "UserForms do not run")
-        raise VBARuntimeError(35, f"Sub or Function not defined: {callee.name}")
+        # A compile error: Excel will not start a procedure that names one (tests/fixtures/vba_syntax.json).
+        raise VBACompileError(f"Sub or Function not defined: {callee.name}")
 
     def _len_of_declared(self, args: list[A.Argument], frame: Frame | None, *,
                          in_bytes: bool = False) -> object | None:
@@ -3012,6 +3060,9 @@ class Interpreter:
 
                     return Assignable(put=put_on_instance, take=lambda: instance.vba_get(key))
             procedure, runtime = self.find_procedure(key)
+            if procedure is not None and runtime is not None and procedure.kind == "get":
+                # A module's own Property Let, whichever order it and its Get come in.
+                procedure = runtime.procedure(key, "let") or runtime.procedure(key, "set") or procedure
             if procedure is not None and procedure.kind in ("let", "set") and runtime is not None:
                 found = procedure
                 owner = runtime
@@ -3032,12 +3083,14 @@ class Interpreter:
                 )
             slot = self._implicit_slot(expression.name, frame)
         target = slot
+        if target.constant:
+            raise VBACompileError("Assignment to constant not permitted")
         return Assignable(put=lambda value, by_ref: target.set(value), take=target.get, declared=target.declared)
 
     def _implicit_slot(self, name: str, frame: Frame) -> Slot:
         key = _bare(name)
         declared = default_type(name, frame.module.parsed.default_types)
-        store = frame.module.statics.setdefault(frame.procedure.name.lower(), {}) if frame.procedure.static else frame.locals
+        store = _statics_of(frame) if frame.procedure.static else frame.locals
         if key not in store:
             store[key] = self.make_slot(A.VarDecl(name=key, declared=declared), frame.module)
         frame.locals[key] = store[key]
@@ -3057,6 +3110,15 @@ class Interpreter:
         positional = [value for argument, value in zip(expression.args, args) if not argument.name]
         if isinstance(inner, A.Name):
             key = _bare(inner.name)
+            if key == frame.procedure.name.lower() and frame.procedure.kind in ("function", "get") and (positional or named):
+                # F("k") = 5 inside F calls F, as reading F("k") does, and sets what that answers.
+                def put_on_call(value: object, by_ref: bool) -> None:
+                    answer = self.call_value(frame.procedure, frame.module, positional, named, me=frame.me)
+                    if not isinstance(answer, VBAObject):
+                        raise error(ERR_MEMBER_NOT_FOUND)
+                    _dispatch_set(answer, "Item", value, [], {}, by_ref)
+
+                return Assignable(put=put_on_call, take=lambda: self.call_value(frame.procedure, frame.module, positional, named, me=frame.me))
             slot = frame.locals.get(key)
             if slot is None and isinstance(frame.me, UserClassInstance):
                 slot = frame.me.variables.get(key)
@@ -3510,6 +3572,38 @@ def _call_value(value: object, args: list[object], named: dict[str, object]) -> 
     if args:
         raise error(ERR_TYPE_MISMATCH)
     return value
+
+
+def _within_reach(target: object, expression: A.Member, frame: Frame | None) -> None:
+    """Whether code outside a class may use this member. What is private is hidden; a Friend procedure is hidden only from a call through
+    Object. Naming a hidden one through a variable of the class does not compile, and late it is error 438 (tests/fixtures/vba_classes.json)."""
+    if not isinstance(target, UserClassInstance) or target.host is not None or frame is None or frame.module is target.module:
+        return
+    module = target.module
+    key = strip_suffix(expression.name).lower()
+    procedure = module.procedure(key)
+    late = frame.program is not None and id(expression) in frame.program.late_bound_members
+    if procedure is not None:
+        hidden = procedure.scope == "private" or (procedure.friend and late)
+    else:
+        hidden = key in module.constants or (key in target.variables and key not in module.public_variables)
+    if not hidden:
+        return
+    if late:
+        raise error(ERR_MEMBER_NOT_FOUND, f"{target.vba_type_name} has no member named {expression.name}")
+    raise VBACompileError("Method or data member not found")
+
+
+def _statics_of(frame: Frame) -> dict[str, Slot]:
+    """Where a procedure's Static variables live: each instance of a class has its own (tests/fixtures/vba_classes.json)."""
+    held = frame.me.statics if isinstance(frame.me, UserClassInstance) else frame.module.statics
+    return held.setdefault(frame.procedure.name.lower(), {})
+
+
+def _a_value_from(procedure: A.Procedure, statement: bool) -> None:
+    """A Sub gives nothing to read: i = P() does not compile (tests/fixtures/vba_syntax.json)."""
+    if procedure.kind == "sub" and not statement:
+        raise VBACompileError("Expected Function or variable")
 
 
 def _iterate(subject: object) -> Iterator[object]:

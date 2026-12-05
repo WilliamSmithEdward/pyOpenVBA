@@ -120,7 +120,11 @@ def restyle(target: Range, change: Callable[[S.Style], S.Style]) -> None:
     On a filtered sheet only the visible cells change, as _visible has it.
     """
     sheet = target.sheet
-    areas = visible_areas(target) or target.areas
+    visible = visible_areas(target)
+    areas = visible or target.areas
+    # One area down to the sheet's last row past half of it: Excel's whole-column rule with the rows above given back.
+    if not visible and len(areas) == 1 and _row_formats.format_down(sheet, areas[0], change):
+        return
     _row_formats.refuse_past_half(areas)
     parts = [area for area in areas if not _row_formats.format_area(sheet, area, change)]
     for row, column in _positions(parts):

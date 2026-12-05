@@ -1,0 +1,1489 @@
+{
+ "about": "Held-out round 66106 for the rows side: the model's answers (digest a477d20a0f5269b7) were written before Excel's.",
+ "digest": "a477d20a0f5269b7",
+ "cases": [
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"F1\").Interior.Color = 65535",
+    "ws.Range(\"B6\").Font.Bold = True"
+   ],
+   "target": "ws.Rows(\"2:1048576\")",
+   "format": "Interior.ThemeColor",
+   "statement": "Interior.ThemeColor = 5",
+   "read": "Interior.ThemeColor",
+   "places": [
+    "ws.Range(\"E1048576\")",
+    "ws.Range(\"G1048576\")",
+    "ws.Range(\"A1\")",
+    "ws.Range(\"F20\")",
+    "ws.Range(\"C3\")",
+    "ws.Range(\"G2\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"F\")"
+   ],
+   "model": {
+    "answer": "0;5|5|-4142|5|5|5|Null|Null|$B$1:$F$6;0;5|5|-4142|5|5|5|Null|Null|$B$1:$F$6;0",
+    "file": "dim B1:F6\ncol 1-16384 fill[patternType=solid;theme=4]\nrow 1 plain F1:fill[patternType=solid;rgb=FFFFFF00]\nrow 6 - B6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] fill[patternType=solid;theme=4]"
+   },
+   "excel": {
+    "answer": "0;5|5|-4142|5|5|5|Null|Null|$B$1:$F$6;0;5|5|-4142|5|5|5|Null|Null|$B$1:$F$6;0",
+    "file": "dim B1:F6\ncol 1-16384 fill[patternType=solid;theme=4]\nrow 1 plain F1:fill[patternType=solid;rgb=FFFFFF00]\nrow 6 - B6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] fill[patternType=solid;theme=4]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"A\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"B7:B1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"E1048576\")",
+    "ws.Range(\"G1048576\")",
+    "ws.Range(\"H7\")",
+    "ws.Range(\"G20\")",
+    "ws.Range(\"F2\")",
+    "ws.Range(\"G7\")",
+    "ws.Rows(6)",
+    "ws.Columns(\"C\")"
+   ],
+   "model": {
+    "answer": "0;-4128|-4128|-4128|-4128|-4128|-4128|-4128|-4128|$A$1:$B$6;0;-4128|-4128|-4128|-4128|-4128|-4128|-4128|-4128|$A$1:$B$6;0",
+    "file": "dim A1:B6\ncol 1-1 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 2-2 alignment[textRotation=90]\nrow 1 plain A1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2 plain A2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 3 plain A3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 4 plain A4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 5 plain A5:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 6 plain A6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4128|-4128|-4128|-4128|-4128|$A$1:$B$6;0;-4128|-4128|-4128|-4128|-4128|-4128|-4128|-4128|$A$1:$B$6;0",
+    "file": "dim A1:B6\ncol 1-1 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 2-2 alignment[textRotation=90]\nrow 1-6 plain A{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Range(\"C5:E1048576\")",
+   "format": "Locked",
+   "statement": "Locked = False",
+   "read": "Locked",
+   "places": [
+    "ws.Range(\"C4\")",
+    "ws.Range(\"D6\")",
+    "ws.Range(\"C5\")",
+    "ws.Range(\"B1048576\")",
+    "ws.Range(\"B5\")",
+    "ws.Range(\"E2\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"G\")"
+   ],
+   "model": {
+    "answer": "0;True|False|False|True|True|True|True|True|$C$1:$E$4;0;True|False|False|True|True|True|True|True|$C$1:$E$4;0",
+    "file": "dim C1:E4\ncol 3-5 protection[locked=0]\nrow 1-4 plain"
+   },
+   "excel": {
+    "answer": "0;True|False|False|True|True|True|True|True|$C$1:$E$4;0;True|False|False|True|True|True|True|True|$C$1:$E$4;0",
+    "file": "dim C1:E4\ncol 3-5 protection[locked=0]\nrow 1-4 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"B1\").Value = 78",
+    "ws.Rows(10).Font.Italic = True",
+    "ws.Rows(2).Font.Italic = True",
+    "ws.Range(\"B8\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"F3:F1048576\")",
+   "format": "ShrinkToFit",
+   "statement": "ShrinkToFit = True",
+   "read": "ShrinkToFit",
+   "places": [
+    "ws.Range(\"C3\")",
+    "ws.Range(\"D4\")",
+    "ws.Range(\"F20\")",
+    "ws.Range(\"H3\")",
+    "ws.Range(\"G4\")",
+    "ws.Range(\"A20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "model": {
+    "answer": "REFUSED formatting more than half the sheet's rows down to its last row, over rows with formats of their own above it, is not implemented",
+    "file": ""
+   },
+   "excel": {
+    "answer": "0;False|False|True|False|False|False|Null|False|$B$1:$F$10;0;False|False|True|False|False|False|Null|False|$B$1:$F$10;0",
+    "file": "dim B1:F10\ncol 6-6 alignment[shrinkToFit=1]\nrow 1 - B1:plain F1:plain\nrow 2 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 8 - B8:fill[patternType=solid;rgb=FFFFFF00]\nrow 10 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] F10:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[shrinkToFit=1]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"XFD4\").Font.Bold = True",
+    "ws.Range(\"F3\").Font.Bold = True",
+    "ws.Columns(\"B\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"F3:F1048576\")",
+   "format": "AddIndent",
+   "statement": "AddIndent = True",
+   "read": "AddIndent",
+   "places": [
+    "ws.Range(\"E4\")",
+    "ws.Range(\"E3\")",
+    "ws.Range(\"E1048576\")",
+    "ws.Range(\"B2\")",
+    "ws.Range(\"D2\")",
+    "ws.Range(\"E2\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"C\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|False|False|False|Null|False|$B$1:$XFD$4;0;False|False|False|False|False|False|Null|False|$B$1:$XFD$4;0",
+    "file": "dim B1:XFD4\ncol 2-2 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 6-6 alignment[justifyLastLine=1]\nrow 1 - F1:plain\nrow 2 - F2:plain\nrow 3 - F3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[justifyLastLine=1]\nrow 4 - XFD4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;False|False|False|False|False|False|Null|False|$B$1:$XFD$4;0;False|False|False|False|False|False|Null|False|$B$1:$XFD$4;0",
+    "file": "dim B1:XFD4\ncol 2-2 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 6-6 alignment[justifyLastLine=1]\nrow 1-2 - F{row}:plain\nrow 3 - F3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[justifyLastLine=1]\nrow 4 - XFD4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Range(\"F10:F1048576\")",
+   "format": "ShrinkToFit",
+   "statement": "ShrinkToFit = True",
+   "read": "ShrinkToFit",
+   "places": [
+    "ws.Range(\"A9\")",
+    "ws.Range(\"F1\")",
+    "ws.Range(\"G10\")",
+    "ws.Range(\"G20\")",
+    "ws.Range(\"A1048576\")",
+    "ws.Range(\"B1048576\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"A\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|False|False|False|False|False|$F$1:$F$9;0;False|False|False|False|False|False|False|False|$F$1:$F$9;0",
+    "file": "dim F1:F9\ncol 6-6 alignment[shrinkToFit=1]\nrow 1-9 plain"
+   },
+   "excel": {
+    "answer": "0;False|False|False|False|False|False|False|False|$F$1:$F$9;0;False|False|False|False|False|False|False|False|$F$1:$F$9;0",
+    "file": "dim F1:F9\ncol 6-6 alignment[shrinkToFit=1]\nrow 1-9 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"G1\").Interior.Color = 65535",
+    "ws.Columns(\"D\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"A11:A1048576\")",
+   "format": "AddIndent",
+   "statement": "AddIndent = True",
+   "read": "AddIndent",
+   "places": [
+    "ws.Range(\"A11\")",
+    "ws.Range(\"A10\")",
+    "ws.Range(\"C20\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"G12\")",
+    "ws.Range(\"G1\")",
+    "ws.Rows(10)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;True|False|False|False|False|False|False|False|$A$1:$G$10;0;True|False|False|False|False|False|False|False|$A$1:$G$10;0",
+    "file": "dim A1:G10\ncol 1-1 alignment[justifyLastLine=1]\ncol 4-4 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 plain D1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2 plain D2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 3 plain D3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 4 plain D4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 5 plain D5:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 6 plain D6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 7 plain D7:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 8 plain D8:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 9 plain D9:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 10 plain D10:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;True|False|False|False|False|False|False|False|$A$1:$G$10;0;True|False|False|False|False|False|False|False|$A$1:$G$10;0",
+    "file": "dim A1:G10\ncol 1-1 alignment[justifyLastLine=1]\ncol 4-4 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 plain D1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2-10 plain D{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"D11\").Font.Bold = True"
+   ],
+   "target": "ws.Rows(\"12:1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"E12\")",
+    "ws.Range(\"D20\")",
+    "ws.Range(\"D11\")",
+    "ws.Range(\"E2\")",
+    "ws.Range(\"G11\")",
+    "ws.Range(\"G12\")",
+    "ws.Rows(6)",
+    "ws.Columns(\"H\")"
+   ],
+   "model": {
+    "answer": "0;-4171|-4171|-4128|-4128|-4128|-4171|-4128|Null|$D$1:$D$11;0;-4171|-4171|-4128|-4128|-4128|-4171|-4128|Null|$D$1:$D$11;0",
+    "file": "dim D1:D11\ncol 1-16384 alignment[textRotation=90]\nrow 1-10 plain\nrow 11 plain D11:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;-4171|-4171|-4128|-4128|-4128|-4171|-4128|Null|$D$1:$D$11;0;-4171|-4171|-4128|-4128|-4128|-4171|-4128|Null|$D$1:$D$11;0",
+    "file": "dim D1:D11\ncol 1-16384 alignment[textRotation=90]\nrow 1-10 plain\nrow 11 plain D11:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"B12\").Value = 95",
+    "ws.Range(\"A14\").Interior.Color = 65535",
+    "ws.Columns(\"G\").Font.Bold = True",
+    "ws.Rows(6).Font.Italic = True"
+   ],
+   "target": "ws.Range(\"F6:F1048576\")",
+   "format": "HorizontalAlignment",
+   "statement": "HorizontalAlignment = xlRight",
+   "read": "HorizontalAlignment",
+   "places": [
+    "ws.Range(\"E20\")",
+    "ws.Range(\"E1048576\")",
+    "ws.Range(\"B6\")",
+    "ws.Range(\"D1048576\")",
+    "ws.Range(\"D5\")",
+    "ws.Range(\"G5\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"F\")"
+   ],
+   "model": {
+    "answer": "0;1|1|1|1|1|1|1|Null|$A$1:$G$14;0;1|1|1|1|1|1|1|Null|$A$1:$G$14;0",
+    "file": "dim A1:G14\ncol 6-6 alignment[horizontal=right]\ncol 7-7 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 - F1:plain\nrow 2 - F2:plain\nrow 3 - F3:plain\nrow 4 - F4:plain\nrow 5 - F5:plain\nrow 6 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] F6:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=right] G6:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 12 - B12:plain\nrow 14 - A14:fill[patternType=solid;rgb=FFFFFF00]"
+   },
+   "excel": {
+    "answer": "0;1|1|1|1|1|1|1|Null|$A$1:$G$14;0;1|1|1|1|1|1|1|Null|$A$1:$G$14;0",
+    "file": "dim A1:G14\ncol 6-6 alignment[horizontal=right]\ncol 7-7 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-5 - F{row}:plain\nrow 6 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] F6:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=right] G6:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 12 - B12:plain\nrow 14 - A14:fill[patternType=solid;rgb=FFFFFF00]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"XFD7\").Value = 90"
+   ],
+   "target": "ws.Range(\"A7:C1048576\")",
+   "format": "HorizontalAlignment",
+   "statement": "HorizontalAlignment = xlRight",
+   "read": "HorizontalAlignment",
+   "places": [
+    "ws.Range(\"H6\")",
+    "ws.Range(\"E1048576\")",
+    "ws.Range(\"D6\")",
+    "ws.Range(\"G1048576\")",
+    "ws.Range(\"H2\")",
+    "ws.Range(\"E6\")",
+    "ws.Rows(5)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;1|1|1|1|1|1|1|1|$1:$7;0;1|1|1|1|1|1|1|1|$1:$7;0",
+    "file": "dim A1:XFD7\ncol 1-3 alignment[horizontal=right]\nrow 1 - A1:plain B1:plain C1:plain\nrow 2 - A2:plain B2:plain C2:plain\nrow 3 - A3:plain B3:plain C3:plain\nrow 4 - A4:plain B4:plain C4:plain\nrow 5 - A5:plain B5:plain C5:plain\nrow 6 - A6:plain B6:plain C6:plain\nrow 7 - XFD7:plain"
+   },
+   "excel": {
+    "answer": "0;1|1|1|1|1|1|1|1|$1:$7;0;1|1|1|1|1|1|1|1|$1:$7;0",
+    "file": "dim A1:XFD7\ncol 1-3 alignment[horizontal=right]\nrow 1-6 - A{row}:plain B{row}:plain C{row}:plain\nrow 7 - XFD7:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"D\").Font.Bold = True",
+    "ws.Range(\"D4\").Value = 31",
+    "ws.Range(\"H1\").Value = 32",
+    "ws.Rows(2).Font.Italic = True"
+   ],
+   "target": "ws.Range(\"E4:G1048576\")",
+   "format": "AddIndent",
+   "statement": "AddIndent = True",
+   "read": "AddIndent",
+   "places": [
+    "ws.Range(\"B1048576\")",
+    "ws.Range(\"B4\")",
+    "ws.Range(\"F4\")",
+    "ws.Range(\"D3\")",
+    "ws.Range(\"E1048576\")",
+    "ws.Range(\"H1048576\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"F\")"
+   ],
+   "model": {
+    "answer": "REFUSED formatting more than half the sheet's rows down to its last row, over rows with formats of their own above it, is not implemented",
+    "file": ""
+   },
+   "excel": {
+    "answer": "0;False|False|True|False|True|False|False|Null|$D$1:$H$4;0;False|False|True|False|True|False|False|Null|$D$1:$H$4;0",
+    "file": "dim D1:H4\ncol 4-4 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 5-7 alignment[justifyLastLine=1]\nrow 1 - E1:plain F1:plain G1:plain H1:plain\nrow 2 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] D2:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 3 - E3:plain F3:plain G3:plain\nrow 4 - D4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Range(\"E6:F1048576\")",
+   "format": "IndentLevel",
+   "statement": "IndentLevel = 2",
+   "read": "IndentLevel",
+   "places": [
+    "ws.Range(\"F1\")",
+    "ws.Range(\"G1\")",
+    "ws.Range(\"D1\")",
+    "ws.Range(\"C20\")",
+    "ws.Range(\"E6\")",
+    "ws.Range(\"H1048576\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"B\")"
+   ],
+   "model": {
+    "answer": "0;0|0|0|0|2|0|0|0|$E$1:$F$5;0;0|0|0|0|2|0|0|0|$E$1:$F$5;0",
+    "file": "dim E1:F5\ncol 5-6 alignment[horizontal=left,indent=2]\nrow 1-5 plain"
+   },
+   "excel": {
+    "answer": "0;0|0|0|0|2|0|0|0|$E$1:$F$5;0;0|0|0|0|2|0|0|0|$E$1:$F$5;0",
+    "file": "dim E1:F5\ncol 5-6 alignment[horizontal=left,indent=2]\nrow 1-5 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"XFD10\").Value = 23",
+    "ws.Range(\"D6\").Font.Bold = True",
+    "ws.Columns(\"H\").Font.Bold = True",
+    "ws.Rows(12).Font.Italic = True"
+   ],
+   "target": "ws.Range(\"F11:H1048576\")",
+   "format": "Font.Italic",
+   "statement": "Font.Italic = True",
+   "read": "Font.Italic",
+   "places": [
+    "ws.Range(\"D10\")",
+    "ws.Range(\"E2\")",
+    "ws.Range(\"A1048576\")",
+    "ws.Range(\"A1\")",
+    "ws.Range(\"C10\")",
+    "ws.Range(\"F1048576\")",
+    "ws.Rows(9)",
+    "ws.Columns(\"E\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|False|False|True|False|Null|$D$1:$XFD$12;0;False|False|False|False|False|True|False|Null|$D$1:$XFD$12;0",
+    "file": "dim D1:XFD12\ncol 6-7 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 8-8 font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 - F1:plain G1:plain H1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2 - F2:plain G2:plain H2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 3 - F3:plain G3:plain H3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 4 - F4:plain G4:plain H4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 5 - F5:plain G5:plain H5:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 6 - D6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] F6:plain G6:plain H6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 7 - F7:plain G7:plain H7:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 8 - F8:plain G8:plain H8:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 9 - F9:plain G9:plain H9:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 10 - F10:plain G10:plain H10:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] XFD10:plain\nrow 12 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] H12:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;False|False|False|False|False|True|False|Null|$D$1:$XFD$12;0;False|False|False|False|False|True|False|Null|$D$1:$XFD$12;0",
+    "file": "dim D1:XFD12\ncol 6-7 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 8-8 font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-5 - F{row}:plain G{row}:plain H{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 6 - D6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] F6:plain G6:plain H6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 7-9 - F{row}:plain G{row}:plain H{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 10 - F10:plain G10:plain H10:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] XFD10:plain\nrow 12 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] H12:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"H\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"B9:D1048576\")",
+   "format": "FormulaHidden",
+   "statement": "FormulaHidden = True",
+   "read": "FormulaHidden",
+   "places": [
+    "ws.Range(\"F1048576\")",
+    "ws.Range(\"C8\")",
+    "ws.Range(\"G8\")",
+    "ws.Range(\"B9\")",
+    "ws.Range(\"B1\")",
+    "ws.Range(\"B2\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"F\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|True|False|False|False|False|$B$1:$H$8;0;False|False|False|True|False|False|False|False|$B$1:$H$8;0",
+    "file": "dim B1:H8\ncol 2-4 protection[hidden=1]\ncol 8-8 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 plain H1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2 plain H2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 3 plain H3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 4 plain H4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 5 plain H5:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 6 plain H6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 7 plain H7:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 8 plain H8:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;False|False|False|True|False|False|False|False|$B$1:$H$8;0;False|False|False|True|False|False|False|False|$B$1:$H$8;0",
+    "file": "dim B1:H8\ncol 2-4 protection[hidden=1]\ncol 8-8 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-8 plain H{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"A\").Font.Bold = True",
+    "ws.Rows(1).Font.Italic = True",
+    "ws.Rows(9).Font.Italic = True",
+    "ws.Range(\"D1\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"F2:F1048576\")",
+   "format": "Interior.Pattern",
+   "statement": "Interior.Pattern = xlGray16",
+   "read": "Interior.Pattern",
+   "places": [
+    "ws.Range(\"G20\")",
+    "ws.Range(\"G1\")",
+    "ws.Range(\"B2\")",
+    "ws.Range(\"A1\")",
+    "ws.Range(\"H2\")",
+    "ws.Range(\"H3\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"C\")"
+   ],
+   "model": {
+    "answer": "REFUSED formatting more than half the sheet's rows down to its last row, over rows with formats of their own above it, is not implemented",
+    "file": ""
+   },
+   "excel": {
+    "answer": "0;-4142|-4142|-4142|-4142|-4142|-4142|-4142|-4142|$A$1:$F$9;0;-4142|-4142|-4142|-4142|-4142|-4142|-4142|-4142|$A$1:$F$9;0",
+    "file": "dim A1:F9\ncol 1-1 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 6-6 fill[patternType=gray125;]\nrow 1 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] A1:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] D1:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 9 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] A9:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] F9:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] fill[patternType=gray125;]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Rows(1).Font.Italic = True",
+    "ws.Range(\"G5\").Value = 72",
+    "ws.Range(\"XFD1048576\").Value = 62"
+   ],
+   "target": "ws.Range(\"E3:F1048576\")",
+   "format": "ShrinkToFit",
+   "statement": "ShrinkToFit = True",
+   "read": "ShrinkToFit",
+   "places": [
+    "ws.Range(\"H1\")",
+    "ws.Range(\"D4\")",
+    "ws.Range(\"B2\")",
+    "ws.Range(\"C2\")",
+    "ws.Range(\"G2\")",
+    "ws.Range(\"B4\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"H\")"
+   ],
+   "model": {
+    "answer": "REFUSED formatting more than half the sheet's rows down to its last row, over rows with formats of their own above it, is not implemented",
+    "file": ""
+   },
+   "excel": {
+    "answer": "0;False|False|False|False|False|False|False|False|$E:$XFD;0;False|False|False|False|False|False|False|False|$E:$XFD;0",
+    "file": "dim E1:XFD1048576\ncol 5-6 alignment[shrinkToFit=1]\nrow 1 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2 - E2:plain F2:plain\nrow 5 - G5:plain\nrow 1048576 - XFD1048576:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"E1048576\").Value = 67"
+   ],
+   "target": "ws.Rows(\"12:1048576\")",
+   "format": "FormulaHidden",
+   "statement": "FormulaHidden = True",
+   "read": "FormulaHidden",
+   "places": [
+    "ws.Range(\"E1\")",
+    "ws.Range(\"B1048576\")",
+    "ws.Range(\"B20\")",
+    "ws.Range(\"H12\")",
+    "ws.Range(\"E11\")",
+    "ws.Range(\"H1048576\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;False|True|True|True|False|True|False|Null|$E:$E;0;False|True|True|True|False|True|False|Null|$E:$E;0",
+    "file": "dim E1:E1048576\ncol 1-16384 protection[hidden=1]\nrow 1-11 plain\nrow 1048576 - E1048576:protection[hidden=1]"
+   },
+   "excel": {
+    "answer": "0;False|True|True|True|False|True|False|Null|$E:$E;0;False|True|True|True|False|True|False|Null|$E:$E;0",
+    "file": "dim E1:E1048576\ncol 1-16384 protection[hidden=1]\nrow 1-11 plain\nrow 1048576 - E1048576:protection[hidden=1]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"D12\").Value = 39"
+   ],
+   "target": "ws.Range(\"F9:F1048576\")",
+   "format": "WrapText",
+   "statement": "WrapText = True",
+   "read": "WrapText",
+   "places": [
+    "ws.Range(\"F1048576\")",
+    "ws.Range(\"F2\")",
+    "ws.Range(\"C9\")",
+    "ws.Range(\"D10\")",
+    "ws.Range(\"B1048576\")",
+    "ws.Range(\"C9\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"E\")"
+   ],
+   "model": {
+    "answer": "0;True|False|False|False|False|False|False|False|$D$1:$F$12;0;True|False|False|False|False|False|False|False|$D$1:$F$12;0",
+    "file": "dim D1:F12\ncol 6-6 alignment[wrapText=1]\nrow 1 - F1:plain\nrow 2 - F2:plain\nrow 3 - F3:plain\nrow 4 - F4:plain\nrow 5 - F5:plain\nrow 6 - F6:plain\nrow 7 - F7:plain\nrow 8 - F8:plain\nrow 12 - D12:plain"
+   },
+   "excel": {
+    "answer": "0;True|False|False|False|False|False|False|False|$D$1:$F$12;0;True|False|False|False|False|False|False|False|$D$1:$F$12;0",
+    "file": "dim D1:F12\ncol 6-6 alignment[wrapText=1]\nrow 1-8 - F{row}:plain\nrow 12 - D12:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"A12\").Interior.Color = 65535",
+    "ws.Columns(\"H\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"C7:G1048576\")",
+   "format": "Interior.Color",
+   "statement": "Interior.Color = 49407",
+   "read": "Interior.Color",
+   "places": [
+    "ws.Range(\"H1\")",
+    "ws.Range(\"D20\")",
+    "ws.Range(\"F8\")",
+    "ws.Range(\"C1\")",
+    "ws.Range(\"C1\")",
+    "ws.Range(\"D1048576\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"E\")"
+   ],
+   "model": {
+    "answer": "0;16777215|49407|49407|16777215|16777215|49407|16777215|0|$A$1:$H$12;0;16777215|49407|49407|16777215|16777215|49407|16777215|0|$A$1:$H$12;0",
+    "file": "dim A1:H12\ncol 3-7 fill[patternType=solid;rgb=FFFFC000]\ncol 8-8 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 - C1:plain D1:plain E1:plain F1:plain G1:plain\nrow 2 - C2:plain D2:plain E2:plain F2:plain G2:plain\nrow 3 - C3:plain D3:plain E3:plain F3:plain G3:plain\nrow 4 - C4:plain D4:plain E4:plain F4:plain G4:plain\nrow 5 - C5:plain D5:plain E5:plain F5:plain G5:plain\nrow 6 - C6:plain D6:plain E6:plain F6:plain G6:plain\nrow 12 - A12:fill[patternType=solid;rgb=FFFFFF00]"
+   },
+   "excel": {
+    "answer": "0;16777215|49407|49407|16777215|16777215|49407|16777215|0|$A$1:$H$12;0;16777215|49407|49407|16777215|16777215|49407|16777215|0|$A$1:$H$12;0",
+    "file": "dim A1:H12\ncol 3-7 fill[patternType=solid;rgb=FFFFC000]\ncol 8-8 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-6 - C{row}:plain D{row}:plain E{row}:plain F{row}:plain G{row}:plain\nrow 12 - A12:fill[patternType=solid;rgb=FFFFFF00]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Rows(\"8:1048576\")",
+   "format": "WrapText",
+   "statement": "WrapText = True",
+   "read": "WrapText",
+   "places": [
+    "ws.Range(\"B8\")",
+    "ws.Range(\"F1\")",
+    "ws.Range(\"H7\")",
+    "ws.Range(\"B20\")",
+    "ws.Range(\"D7\")",
+    "ws.Range(\"B20\")",
+    "ws.Rows(8)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;True|False|False|True|False|True|True|Null|$A$1:$A$7;0;True|False|False|True|False|True|True|Null|$A$1:$A$7;0",
+    "file": "dim A1:A7\ncol 1-16384 alignment[wrapText=1]\nrow 1-7 plain"
+   },
+   "excel": {
+    "answer": "0;True|False|False|True|False|True|True|Null|$A$1:$A$7;0;True|False|False|True|False|True|True|Null|$A$1:$A$7;0",
+    "file": "dim A1:A7\ncol 1-16384 alignment[wrapText=1]\nrow 1-7 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"G\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"D4:H1048576\")",
+   "format": "Interior.ThemeColor",
+   "statement": "Interior.ThemeColor = 5",
+   "read": "Interior.ThemeColor",
+   "places": [
+    "ws.Range(\"G2\")",
+    "ws.Range(\"C2\")",
+    "ws.Range(\"C2\")",
+    "ws.Range(\"B3\")",
+    "ws.Range(\"G1\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;-4142|-4142|-4142|-4142|-4142|5|-4142|Null|$D$1:$H$3;0;-4142|-4142|-4142|-4142|-4142|5|-4142|Null|$D$1:$H$3;0",
+    "file": "dim D1:H3\ncol 4-6 fill[patternType=solid;theme=4]\ncol 7-7 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] fill[patternType=solid;theme=4]\ncol 8-8 fill[patternType=solid;theme=4]\nrow 1 plain G1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2 plain G2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 3 plain G3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;-4142|-4142|-4142|-4142|-4142|5|-4142|Null|$D$1:$H$3;0;-4142|-4142|-4142|-4142|-4142|5|-4142|Null|$D$1:$H$3;0",
+    "file": "dim D1:H3\ncol 4-6 fill[patternType=solid;theme=4]\ncol 7-7 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] fill[patternType=solid;theme=4]\ncol 8-8 fill[patternType=solid;theme=4]\nrow 1-3 plain G{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"E\").Font.Bold = True",
+    "ws.Range(\"A10\").Interior.Color = 65535",
+    "ws.Columns(\"G\").Font.Bold = True",
+    "ws.Rows(1).Font.Italic = True"
+   ],
+   "target": "ws.Rows(\"11:1048576\")",
+   "format": "Locked",
+   "statement": "Locked = False",
+   "read": "Locked",
+   "places": [
+    "ws.Range(\"E1048576\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"F20\")",
+    "ws.Range(\"B10\")",
+    "ws.Range(\"B2\")",
+    "ws.Range(\"B11\")",
+    "ws.Rows(11)",
+    "ws.Columns(\"A\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|True|True|False|False|Null|$A$1:$G$10;0;False|False|False|True|True|False|False|Null|$A$1:$G$10;0",
+    "file": "dim A1:G10\ncol 1-4 protection[locked=0]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] protection[locked=0]\ncol 6-6 protection[locked=0]\ncol 7-7 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] protection[locked=0]\ncol 8-16384 protection[locked=0]\nrow 1 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] E1:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G1:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2 plain E2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 3 plain E3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 4 plain E4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 5 plain E5:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G5:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 6 plain E6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 7 plain E7:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G7:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 8 plain E8:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G8:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 9 plain E9:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G9:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 10 plain A10:fill[patternType=solid;rgb=FFFFFF00] E10:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G10:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;False|False|False|True|True|False|False|Null|$A$1:$G$10;0;False|False|False|True|True|False|False|Null|$A$1:$G$10;0",
+    "file": "dim A1:G10\ncol 1-4 protection[locked=0]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] protection[locked=0]\ncol 6-6 protection[locked=0]\ncol 7-7 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] protection[locked=0]\ncol 8-16384 protection[locked=0]\nrow 1 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] E1:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G1:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2-9 plain E{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 10 plain A10:fill[patternType=solid;rgb=FFFFFF00] E10:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G10:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Range(\"F4:F1048576\")",
+   "format": "Font.Italic",
+   "statement": "Font.Italic = True",
+   "read": "Font.Italic",
+   "places": [
+    "ws.Range(\"A5\")",
+    "ws.Range(\"C1\")",
+    "ws.Range(\"H2\")",
+    "ws.Range(\"F3\")",
+    "ws.Range(\"B1048576\")",
+    "ws.Range(\"A4\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"C\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|False|False|False|False|False|$F$1:$F$3;0;False|False|False|False|False|False|False|False|$F$1:$F$3;0",
+    "file": "dim F1:F3\ncol 6-6 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-3 plain"
+   },
+   "excel": {
+    "answer": "0;False|False|False|False|False|False|False|False|$F$1:$F$3;0;False|False|False|False|False|False|False|False|$F$1:$F$3;0",
+    "file": "dim F1:F3\ncol 6-6 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-3 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"B8\").Interior.Color = 65535",
+    "ws.Range(\"H8\").Value = 56",
+    "ws.Rows(8).Font.Italic = True",
+    "ws.Rows(9).Font.Italic = True"
+   ],
+   "target": "ws.Rows(\"8:1048576\")",
+   "format": "IndentLevel",
+   "statement": "IndentLevel = 2",
+   "read": "IndentLevel",
+   "places": [
+    "ws.Range(\"A2\")",
+    "ws.Range(\"G20\")",
+    "ws.Range(\"G8\")",
+    "ws.Range(\"C9\")",
+    "ws.Range(\"A1048576\")",
+    "ws.Range(\"F1\")",
+    "ws.Rows(4)",
+    "ws.Columns(\"E\")"
+   ],
+   "model": {
+    "answer": "0;0|2|2|2|2|0|0|Null|$B$1:$H$9;0;0|2|2|2|2|0|0|Null|$B$1:$H$9;0",
+    "file": "dim B1:H9\ncol 1-16384 alignment[horizontal=left,indent=2]\nrow 1-7 plain\nrow 8 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=left,indent=2] B8:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] fill[patternType=solid;rgb=FFFFFF00] alignment[horizontal=left,indent=2] H8:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=left,indent=2]\nrow 9 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=left,indent=2]"
+   },
+   "excel": {
+    "answer": "0;0|2|2|2|2|0|0|Null|$B$1:$H$9;0;0|2|2|2|2|0|0|Null|$B$1:$H$9;0",
+    "file": "dim B1:H9\ncol 1-16384 alignment[horizontal=left,indent=2]\nrow 1-7 plain\nrow 8 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=left,indent=2] B8:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] fill[patternType=solid;rgb=FFFFFF00] alignment[horizontal=left,indent=2] H8:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=left,indent=2]\nrow 9 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=left,indent=2]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Rows(1).Font.Italic = True"
+   ],
+   "target": "ws.Range(\"B5:D1048576\")",
+   "format": "WrapText",
+   "statement": "WrapText = True",
+   "read": "WrapText",
+   "places": [
+    "ws.Range(\"G4\")",
+    "ws.Range(\"D6\")",
+    "ws.Range(\"E5\")",
+    "ws.Range(\"F4\")",
+    "ws.Range(\"B6\")",
+    "ws.Range(\"A2\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;False|True|False|False|True|False|False|Null|$B$1:$D$4;0;False|True|False|False|True|False|False|Null|$B$1:$D$4;0",
+    "file": "dim B1:D4\ncol 2-4 alignment[wrapText=1]\nrow 1 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2-4 plain"
+   },
+   "excel": {
+    "answer": "0;False|True|False|False|True|False|False|Null|$B$1:$D$4;0;False|True|False|False|True|False|False|Null|$B$1:$D$4;0",
+    "file": "dim B1:D4\ncol 2-4 alignment[wrapText=1]\nrow 1 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2-4 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Rows(10).Font.Italic = True",
+    "ws.Range(\"B9\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"E10:E1048576\")",
+   "format": "NumberFormat",
+   "statement": "NumberFormat = \"0%\"",
+   "read": "NumberFormat",
+   "places": [
+    "ws.Range(\"G1048576\")",
+    "ws.Range(\"F9\")",
+    "ws.Range(\"E20\")",
+    "ws.Range(\"E10\")",
+    "ws.Range(\"D1\")",
+    "ws.Range(\"B1048576\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"E\")"
+   ],
+   "model": {
+    "answer": "0;General|General|0%|0%|General|General|General|Null|$B$1:$E$10;0;General|General|0%|0%|General|General|General|Null|$B$1:$E$10;0",
+    "file": "dim B1:E10\ncol 5-5 number[9]\nrow 1 - E1:plain\nrow 2 - E2:plain\nrow 3 - E3:plain\nrow 4 - E4:plain\nrow 5 - E5:plain\nrow 6 - E6:plain\nrow 7 - E7:plain\nrow 8 - E8:plain\nrow 9 - B9:fill[patternType=solid;rgb=FFFFFF00] E9:plain\nrow 10 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] E10:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] number[9]"
+   },
+   "excel": {
+    "answer": "0;General|General|0%|0%|General|General|General|Null|$B$1:$E$10;0;General|General|0%|0%|General|General|General|Null|$B$1:$E$10;0",
+    "file": "dim B1:E10\ncol 5-5 number[9]\nrow 1-8 - E{row}:plain\nrow 9 - B9:fill[patternType=solid;rgb=FFFFFF00] E9:plain\nrow 10 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] E10:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] number[9]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Interior.Color",
+   "statement": "Interior.Color = 5287936",
+   "read": "Interior.Color",
+   "places": [
+    "ws.Range(\"E20\")",
+    "ws.Range(\"G7\")",
+    "ws.Range(\"B1\")",
+    "ws.Range(\"A1048576\")",
+    "ws.Range(\"H1\")",
+    "ws.Range(\"A1048576\")",
+    "ws.Rows(6)",
+    "ws.Columns(\"F\")"
+   ],
+   "model": {
+    "answer": "0;5287936|16777215|16777215|16777215|16777215|16777215|16777215|16777215|$C$1:$E$6;0;5287936|16777215|16777215|16777215|16777215|16777215|16777215|16777215|$C$1:$E$6;0",
+    "file": "dim C1:E6\ncol 3-5 fill[patternType=solid;rgb=FF00B050]\nrow 1-6 plain"
+   },
+   "excel": {
+    "answer": "0;5287936|16777215|16777215|16777215|16777215|16777215|16777215|16777215|$C$1:$E$6;0;5287936|16777215|16777215|16777215|16777215|16777215|16777215|16777215|$C$1:$E$6;0",
+    "file": "dim C1:E6\ncol 3-5 fill[patternType=solid;rgb=FF00B050]\nrow 1-6 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"E\").Font.Bold = True",
+    "ws.Range(\"D1\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"A2:Z1048576\")",
+   "format": "IndentLevel",
+   "statement": "IndentLevel = 2",
+   "read": "IndentLevel",
+   "places": [
+    "ws.Range(\"F1\")",
+    "ws.Range(\"E2\")",
+    "ws.Range(\"B1\")",
+    "ws.Range(\"E3\")",
+    "ws.Range(\"F1\")",
+    "ws.Range(\"D2\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"A\")"
+   ],
+   "model": {
+    "answer": "0;0|2|0|2|0|2|0|Null|$A$1:$Z$1;0;0|2|0|2|0|2|0|Null|$A$1:$Z$1;0",
+    "file": "dim A1:Z1\ncol 1-4 alignment[horizontal=left,indent=2]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=left,indent=2]\ncol 6-26 alignment[horizontal=left,indent=2]\nrow 1 plain D1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] E1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;0|2|0|2|0|2|0|Null|$A$1:$Z$1;0;0|2|0|2|0|2|0|Null|$A$1:$Z$1;0",
+    "file": "dim A1:Z1\ncol 1-4 alignment[horizontal=left,indent=2]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=left,indent=2]\ncol 6-26 alignment[horizontal=left,indent=2]\nrow 1 plain D1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] E1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Rows(1048576).Font.Italic = True"
+   ],
+   "target": "ws.Range(\"C8:E1048576\")",
+   "format": "NumberFormat",
+   "statement": "NumberFormat = \"0%\"",
+   "read": "NumberFormat",
+   "places": [
+    "ws.Range(\"B1\")",
+    "ws.Range(\"F8\")",
+    "ws.Range(\"H2\")",
+    "ws.Range(\"D7\")",
+    "ws.Range(\"B9\")",
+    "ws.Range(\"A2\")",
+    "ws.Rows(5)",
+    "ws.Columns(\"C\")"
+   ],
+   "model": {
+    "answer": "0;General|General|General|General|General|General|General|Null|$C:$E;0;General|General|General|General|General|General|General|Null|$C:$E;0",
+    "file": "dim C1:E1048576\ncol 3-5 number[9]\nrow 1-7 plain\nrow 1048576 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C1048576:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] number[9] D1048576:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] number[9] E1048576:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] number[9]"
+   },
+   "excel": {
+    "answer": "0;General|General|General|General|General|General|General|Null|$C:$E;0;General|General|General|General|General|General|General|Null|$C:$E;0",
+    "file": "dim C1:E1048576\ncol 3-5 number[9]\nrow 1-7 plain\nrow 1048576 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C1048576:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] number[9] D1048576:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] number[9] E1048576:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] number[9]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Rows(1048576).Font.Italic = True",
+    "ws.Columns(\"E\").Font.Bold = True",
+    "ws.Rows(1).Font.Italic = True"
+   ],
+   "target": "ws.Range(\"E12:F1048576\")",
+   "format": "VerticalAlignment",
+   "statement": "VerticalAlignment = xlTop",
+   "read": "VerticalAlignment",
+   "places": [
+    "ws.Range(\"H11\")",
+    "ws.Range(\"G13\")",
+    "ws.Range(\"C11\")",
+    "ws.Range(\"C13\")",
+    "ws.Range(\"D20\")",
+    "ws.Range(\"G20\")",
+    "ws.Rows(11)",
+    "ws.Columns(\"G\")"
+   ],
+   "model": {
+    "answer": "REFUSED formatting more than half the sheet's rows down to its last row, over rows with formats of their own above it, is not implemented",
+    "file": ""
+   },
+   "excel": {
+    "answer": "0;-4107|-4107|-4107|-4107|-4107|-4107|-4107|-4107|$E:$F;0;-4107|-4107|-4107|-4107|-4107|-4107|-4107|-4107|$E:$F;0",
+    "file": "dim E1:F1048576\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[vertical=top]\ncol 6-6 alignment[vertical=top]\nrow 1 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] E1:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2-11 - E{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] F{row}:plain\nrow 1048576 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] E1048576:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[vertical=top] F1048576:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[vertical=top]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"D\").Font.Bold = True"
+   ],
+   "target": "ws.Rows(\"6:1048576\")",
+   "format": "HorizontalAlignment",
+   "statement": "HorizontalAlignment = xlRight",
+   "read": "HorizontalAlignment",
+   "places": [
+    "ws.Range(\"B2\")",
+    "ws.Range(\"B7\")",
+    "ws.Range(\"C7\")",
+    "ws.Range(\"F1048576\")",
+    "ws.Range(\"B5\")",
+    "ws.Range(\"E6\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"A\")"
+   ],
+   "model": {
+    "answer": "0;1|-4152|-4152|-4152|1|-4152|1|Null|$D$1:$D$5;0;1|-4152|-4152|-4152|1|-4152|1|Null|$D$1:$D$5;0",
+    "file": "dim D1:D5\ncol 1-3 alignment[horizontal=right]\ncol 4-4 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=right]\ncol 5-16384 alignment[horizontal=right]\nrow 1 plain D1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2 plain D2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 3 plain D3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 4 plain D4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 5 plain D5:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;1|-4152|-4152|-4152|1|-4152|1|Null|$D$1:$D$5;0;1|-4152|-4152|-4152|1|-4152|1|Null|$D$1:$D$5;0",
+    "file": "dim D1:D5\ncol 1-3 alignment[horizontal=right]\ncol 4-4 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=right]\ncol 5-16384 alignment[horizontal=right]\nrow 1-5 plain D{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"D1\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"C4:C1048576\")",
+   "format": "AddIndent",
+   "statement": "AddIndent = True",
+   "read": "AddIndent",
+   "places": [
+    "ws.Range(\"E1\")",
+    "ws.Range(\"F20\")",
+    "ws.Range(\"G1048576\")",
+    "ws.Range(\"A4\")",
+    "ws.Range(\"A1\")",
+    "ws.Range(\"E2\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"H\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|False|False|False|False|False|$C$1:$D$3;0;False|False|False|False|False|False|False|False|$C$1:$D$3;0",
+    "file": "dim C1:D3\ncol 3-3 alignment[justifyLastLine=1]\nrow 1 plain D1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2-3 plain"
+   },
+   "excel": {
+    "answer": "0;False|False|False|False|False|False|False|False|$C$1:$D$3;0;False|False|False|False|False|False|False|False|$C$1:$D$3;0",
+    "file": "dim C1:D3\ncol 3-3 alignment[justifyLastLine=1]\nrow 1 plain D1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2-3 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Rows(10).Font.Italic = True",
+    "ws.Range(\"G7\").Interior.Color = 65535"
+   ],
+   "target": "ws.Rows(\"11:1048576\")",
+   "format": "NumberFormat",
+   "statement": "NumberFormat = \"0%\"",
+   "read": "NumberFormat",
+   "places": [
+    "ws.Range(\"G1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"F2\")",
+    "ws.Range(\"D11\")",
+    "ws.Range(\"D2\")",
+    "ws.Range(\"H1048576\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;General|0%|General|0%|General|0%|General|Null|$G$1:$G$10;0;General|0%|General|0%|General|0%|General|Null|$G$1:$G$10;0",
+    "file": "dim G1:G10\ncol 1-16384 number[9]\nrow 1-6 plain\nrow 7 plain G7:fill[patternType=solid;rgb=FFFFFF00]\nrow 8-9 plain\nrow 10 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;General|0%|General|0%|General|0%|General|Null|$G$1:$G$10;0;General|0%|General|0%|General|0%|General|Null|$G$1:$G$10;0",
+    "file": "dim G1:G10\ncol 1-16384 number[9]\nrow 1-6 plain\nrow 7 plain G7:fill[patternType=solid;rgb=FFFFFF00]\nrow 8-9 plain\nrow 10 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"E1\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"A5:A1048576\")",
+   "format": "ShrinkToFit",
+   "statement": "ShrinkToFit = True",
+   "read": "ShrinkToFit",
+   "places": [
+    "ws.Range(\"D1\")",
+    "ws.Range(\"H20\")",
+    "ws.Range(\"G5\")",
+    "ws.Range(\"B1\")",
+    "ws.Range(\"G1048576\")",
+    "ws.Range(\"B6\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|False|False|False|False|False|$A$1:$E$4;0;False|False|False|False|False|False|False|False|$A$1:$E$4;0",
+    "file": "dim A1:E4\ncol 1-1 alignment[shrinkToFit=1]\nrow 1 plain E1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2-4 plain"
+   },
+   "excel": {
+    "answer": "0;False|False|False|False|False|False|False|False|$A$1:$E$4;0;False|False|False|False|False|False|False|False|$A$1:$E$4;0",
+    "file": "dim A1:E4\ncol 1-1 alignment[shrinkToFit=1]\nrow 1 plain E1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2-4 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Range(\"A5:A1048576\")",
+   "format": "AddIndent",
+   "statement": "AddIndent = True",
+   "read": "AddIndent",
+   "places": [
+    "ws.Range(\"A5\")",
+    "ws.Range(\"H1048576\")",
+    "ws.Range(\"E5\")",
+    "ws.Range(\"B20\")",
+    "ws.Range(\"B1048576\")",
+    "ws.Range(\"H2\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"F\")"
+   ],
+   "model": {
+    "answer": "0;True|False|False|False|False|False|False|False|$A$1:$A$4;0;True|False|False|False|False|False|False|False|$A$1:$A$4;0",
+    "file": "dim A1:A4\ncol 1-1 alignment[justifyLastLine=1]\nrow 1-4 plain"
+   },
+   "excel": {
+    "answer": "0;True|False|False|False|False|False|False|False|$A$1:$A$4;0;True|False|False|False|False|False|False|False|$A$1:$A$4;0",
+    "file": "dim A1:A4\ncol 1-1 alignment[justifyLastLine=1]\nrow 1-4 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"G10\").Interior.Color = 65535",
+    "ws.Range(\"XFD15\").Font.Bold = True",
+    "ws.Range(\"E10\").Value = 37",
+    "ws.Columns(\"E\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"D10:D1048576\")",
+   "format": "NumberFormat",
+   "statement": "NumberFormat = \"0%\"",
+   "read": "NumberFormat",
+   "places": [
+    "ws.Range(\"C10\")",
+    "ws.Range(\"H1\")",
+    "ws.Range(\"C11\")",
+    "ws.Range(\"G11\")",
+    "ws.Range(\"H1048576\")",
+    "ws.Range(\"D11\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"E\")"
+   ],
+   "model": {
+    "answer": "0;General|General|General|General|General|0%|General|General|$D$1:$XFD$15;0;General|General|General|General|General|0%|General|General|$D$1:$XFD$15;0",
+    "file": "dim D1:XFD15\ncol 4-4 number[9]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 - D1:plain\nrow 2 - D2:plain\nrow 3 - D3:plain\nrow 4 - D4:plain\nrow 5 - D5:plain\nrow 6 - D6:plain\nrow 7 - D7:plain\nrow 8 - D8:plain\nrow 9 - D9:plain\nrow 10 - E10:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G10:fill[patternType=solid;rgb=FFFFFF00]\nrow 15 - XFD15:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;General|General|General|General|General|0%|General|General|$D$1:$XFD$15;0;General|General|General|General|General|0%|General|General|$D$1:$XFD$15;0",
+    "file": "dim D1:XFD15\ncol 4-4 number[9]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-9 - D{row}:plain\nrow 10 - E10:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] G10:fill[patternType=solid;rgb=FFFFFF00]\nrow 15 - XFD15:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Range(\"F9:G1048576\")",
+   "format": "IndentLevel",
+   "statement": "IndentLevel = 2",
+   "read": "IndentLevel",
+   "places": [
+    "ws.Range(\"B10\")",
+    "ws.Range(\"G1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"H1\")",
+    "ws.Range(\"C8\")",
+    "ws.Range(\"G20\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"A\")"
+   ],
+   "model": {
+    "answer": "0;0|0|0|0|0|2|0|0|$F$1:$G$8;0;0|0|0|0|0|2|0|0|$F$1:$G$8;0",
+    "file": "dim F1:G8\ncol 6-7 alignment[horizontal=left,indent=2]\nrow 1-8 plain"
+   },
+   "excel": {
+    "answer": "0;0|0|0|0|0|2|0|0|$F$1:$G$8;0;0|0|0|0|0|2|0|0|$F$1:$G$8;0",
+    "file": "dim F1:G8\ncol 6-7 alignment[horizontal=left,indent=2]\nrow 1-8 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"C12\").Font.Bold = True",
+    "ws.Rows(1048576).Font.Italic = True",
+    "ws.Range(\"D9\").Value = 50"
+   ],
+   "target": "ws.Range(\"B9:B1048576\")",
+   "format": "WrapText",
+   "statement": "WrapText = True",
+   "read": "WrapText",
+   "places": [
+    "ws.Range(\"G9\")",
+    "ws.Range(\"H9\")",
+    "ws.Range(\"F1\")",
+    "ws.Range(\"B20\")",
+    "ws.Range(\"B9\")",
+    "ws.Range(\"G2\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"H\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|True|True|False|False|False|$B:$D;0;False|False|False|True|True|False|False|False|$B:$D;0",
+    "file": "dim B1:D1048576\ncol 2-2 alignment[wrapText=1]\nrow 1 - B1:plain\nrow 2 - B2:plain\nrow 3 - B3:plain\nrow 4 - B4:plain\nrow 5 - B5:plain\nrow 6 - B6:plain\nrow 7 - B7:plain\nrow 8 - B8:plain\nrow 9 - D9:plain\nrow 12 - C12:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1048576 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] B1048576:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[wrapText=1]"
+   },
+   "excel": {
+    "answer": "0;False|False|False|True|True|False|False|False|$B:$D;0;False|False|False|True|True|False|False|False|$B:$D;0",
+    "file": "dim B1:D1048576\ncol 2-2 alignment[wrapText=1]\nrow 1-8 - B{row}:plain\nrow 9 - D9:plain\nrow 12 - C12:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1048576 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] B1048576:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[wrapText=1]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Rows(5).Font.Italic = True",
+    "ws.Range(\"F5\").Interior.Color = 65535",
+    "ws.Columns(\"H\").Font.Bold = True",
+    "ws.Range(\"F6\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"A6:E1048576\")",
+   "format": "NumberFormat",
+   "statement": "NumberFormat = \"0%\"",
+   "read": "NumberFormat",
+   "places": [
+    "ws.Range(\"H20\")",
+    "ws.Range(\"H7\")",
+    "ws.Range(\"F7\")",
+    "ws.Range(\"C20\")",
+    "ws.Range(\"C20\")",
+    "ws.Range(\"F2\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"H\")"
+   ],
+   "model": {
+    "answer": "REFUSED formatting more than half the sheet's rows down to its last row, over rows with formats of their own above it, is not implemented",
+    "file": ""
+   },
+   "excel": {
+    "answer": "0;General|General|General|0%|0%|General|General|General|$A$1:$H$6;0;General|General|General|0%|0%|General|General|General|$A$1:$H$6;0",
+    "file": "dim A1:H6\ncol 1-5 number[9]\ncol 8-8 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-4 - A{row}:plain B{row}:plain C{row}:plain D{row}:plain E{row}:plain\nrow 5 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] F5:font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] fill[patternType=solid;rgb=FFFFFF00] H5:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 6 - F6:fill[patternType=solid;rgb=FFFFFF00]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"E\").Font.Bold = True",
+    "ws.Range(\"B7\").Interior.Color = 65535"
+   ],
+   "target": "ws.Rows(\"6:1048576\")",
+   "format": "WrapText",
+   "statement": "WrapText = True",
+   "read": "WrapText",
+   "places": [
+    "ws.Range(\"F5\")",
+    "ws.Range(\"B7\")",
+    "ws.Range(\"G6\")",
+    "ws.Range(\"A7\")",
+    "ws.Range(\"B20\")",
+    "ws.Range(\"E6\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"F\")"
+   ],
+   "model": {
+    "answer": "0;False|True|True|True|True|True|False|Null|$B$1:$E$7;0;False|True|True|True|True|True|False|Null|$B$1:$E$7;0",
+    "file": "dim B1:E7\ncol 1-4 alignment[wrapText=1]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[wrapText=1]\ncol 6-16384 alignment[wrapText=1]\nrow 1 plain E1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 2 plain E2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 3 plain E3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 4 plain E4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 5 plain E5:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 7 - B7:fill[patternType=solid;rgb=FFFFFF00] alignment[wrapText=1]"
+   },
+   "excel": {
+    "answer": "0;False|True|True|True|True|True|False|Null|$B$1:$E$7;0;False|True|True|True|True|True|False|Null|$B$1:$E$7;0",
+    "file": "dim B1:E7\ncol 1-4 alignment[wrapText=1]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[wrapText=1]\ncol 6-16384 alignment[wrapText=1]\nrow 1-5 plain E{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 7 - B7:fill[patternType=solid;rgb=FFFFFF00] alignment[wrapText=1]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Rows(\"3:1048576\")",
+   "format": "VerticalAlignment",
+   "statement": "VerticalAlignment = xlTop",
+   "read": "VerticalAlignment",
+   "places": [
+    "ws.Range(\"A1048576\")",
+    "ws.Range(\"H2\")",
+    "ws.Range(\"A1048576\")",
+    "ws.Range(\"H3\")",
+    "ws.Range(\"A1048576\")",
+    "ws.Range(\"C1048576\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;-4160|-4107|-4160|-4160|-4160|-4160|-4160|Null|$A$1:$A$2;0;-4160|-4107|-4160|-4160|-4160|-4160|-4160|Null|$A$1:$A$2;0",
+    "file": "dim A1:A2\ncol 1-16384 alignment[vertical=top]\nrow 1-2 plain"
+   },
+   "excel": {
+    "answer": "0;-4160|-4107|-4160|-4160|-4160|-4160|-4160|Null|$A$1:$A$2;0;-4160|-4107|-4160|-4160|-4160|-4160|-4160|Null|$A$1:$A$2;0",
+    "file": "dim A1:A2\ncol 1-16384 alignment[vertical=top]\nrow 1-2 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"B1\").Interior.Color = 65535",
+    "ws.Range(\"D1\").Value = 86"
+   ],
+   "target": "ws.Range(\"D5:E1048576\")",
+   "format": "VerticalAlignment",
+   "statement": "VerticalAlignment = xlTop",
+   "read": "VerticalAlignment",
+   "places": [
+    "ws.Range(\"D20\")",
+    "ws.Range(\"D5\")",
+    "ws.Range(\"C4\")",
+    "ws.Range(\"A1048576\")",
+    "ws.Range(\"B2\")",
+    "ws.Range(\"F6\")",
+    "ws.Rows(4)",
+    "ws.Columns(\"B\")"
+   ],
+   "model": {
+    "answer": "0;-4160|-4160|-4107|-4107|-4107|-4107|-4107|-4107|$B$1:$E$4;0;-4160|-4160|-4107|-4107|-4107|-4107|-4107|-4107|$B$1:$E$4;0",
+    "file": "dim B1:E4\ncol 4-5 alignment[vertical=top]\nrow 1 plain B1:fill[patternType=solid;rgb=FFFFFF00] D1:plain\nrow 2-4 plain"
+   },
+   "excel": {
+    "answer": "0;-4160|-4160|-4107|-4107|-4107|-4107|-4107|-4107|$B$1:$E$4;0;-4160|-4160|-4107|-4107|-4107|-4107|-4107|-4107|$B$1:$E$4;0",
+    "file": "dim B1:E4\ncol 4-5 alignment[vertical=top]\nrow 1 plain B1:fill[patternType=solid;rgb=FFFFFF00] D1:plain\nrow 2-4 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"B1048576\").Interior.Color = 65535",
+    "ws.Range(\"D10\").Value = 98",
+    "ws.Range(\"E9\").Interior.Color = 65535"
+   ],
+   "target": "ws.Rows(\"9:1048576\")",
+   "format": "ShrinkToFit",
+   "statement": "ShrinkToFit = True",
+   "read": "ShrinkToFit",
+   "places": [
+    "ws.Range(\"A8\")",
+    "ws.Range(\"G8\")",
+    "ws.Range(\"E20\")",
+    "ws.Range(\"E10\")",
+    "ws.Range(\"A9\")",
+    "ws.Range(\"B20\")",
+    "ws.Rows(6)",
+    "ws.Columns(\"B\")"
+   ],
+   "model": {
+    "answer": "0;False|False|True|True|True|True|False|Null|$B:$E;0;False|False|True|True|True|True|False|Null|$B:$E;0",
+    "file": "dim B1:E1048576\ncol 1-16384 alignment[shrinkToFit=1]\nrow 1-8 plain\nrow 9 - E9:fill[patternType=solid;rgb=FFFFFF00] alignment[shrinkToFit=1]\nrow 10 - D10:alignment[shrinkToFit=1]\nrow 1048576 - B1048576:fill[patternType=solid;rgb=FFFFFF00] alignment[shrinkToFit=1]"
+   },
+   "excel": {
+    "answer": "0;False|False|True|True|True|True|False|Null|$B:$E;0;False|False|True|True|True|True|False|Null|$B:$E;0",
+    "file": "dim B1:E1048576\ncol 1-16384 alignment[shrinkToFit=1]\nrow 1-8 plain\nrow 9 - E9:fill[patternType=solid;rgb=FFFFFF00] alignment[shrinkToFit=1]\nrow 10 - D10:alignment[shrinkToFit=1]\nrow 1048576 - B1048576:fill[patternType=solid;rgb=FFFFFF00] alignment[shrinkToFit=1]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Columns(\"E\").Font.Bold = True",
+    "ws.Range(\"B7\").Value = 23",
+    "ws.Range(\"B11\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"D7:D1048576\")",
+   "format": "Interior.ThemeColor",
+   "statement": "Interior.ThemeColor = 5",
+   "read": "Interior.ThemeColor",
+   "places": [
+    "ws.Range(\"D8\")",
+    "ws.Range(\"F7\")",
+    "ws.Range(\"D6\")",
+    "ws.Range(\"A6\")",
+    "ws.Range(\"A1\")",
+    "ws.Range(\"B20\")",
+    "ws.Rows(7)",
+    "ws.Columns(\"B\")"
+   ],
+   "model": {
+    "answer": "0;5|-4142|-4142|-4142|-4142|-4142|Null|Null|$B$1:$E$11;0;5|-4142|-4142|-4142|-4142|-4142|Null|Null|$B$1:$E$11;0",
+    "file": "dim B1:E11\ncol 4-4 fill[patternType=solid;theme=4]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 - D1:plain\nrow 2 - D2:plain\nrow 3 - D3:plain\nrow 4 - D4:plain\nrow 5 - D5:plain\nrow 6 - D6:plain\nrow 7 - B7:plain\nrow 11 - B11:fill[patternType=solid;rgb=FFFFFF00]"
+   },
+   "excel": {
+    "answer": "0;5|-4142|-4142|-4142|-4142|-4142|Null|Null|$B$1:$E$11;0;5|-4142|-4142|-4142|-4142|-4142|Null|Null|$B$1:$E$11;0",
+    "file": "dim B1:E11\ncol 4-4 fill[patternType=solid;theme=4]\ncol 5-5 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-6 - D{row}:plain\nrow 7 - B7:plain\nrow 11 - B11:fill[patternType=solid;rgb=FFFFFF00]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"A1048576\").Interior.Color = 65535",
+    "ws.Columns(\"D\").Font.Bold = True",
+    "ws.Rows(2).Font.Italic = True"
+   ],
+   "target": "ws.Range(\"A3:A1048576\")",
+   "format": "Locked",
+   "statement": "Locked = False",
+   "read": "Locked",
+   "places": [
+    "ws.Range(\"A20\")",
+    "ws.Range(\"D4\")",
+    "ws.Range(\"F2\")",
+    "ws.Range(\"D20\")",
+    "ws.Range(\"E1048576\")",
+    "ws.Range(\"H20\")",
+    "ws.Rows(2)",
+    "ws.Columns(\"H\")"
+   ],
+   "model": {
+    "answer": "REFUSED formatting more than half the sheet's rows down to its last row, over rows with formats of their own above it, is not implemented",
+    "file": ""
+   },
+   "excel": {
+    "answer": "0;False|True|True|True|True|True|True|True|$A:$D;0;False|True|True|True|True|True|True|True|$A:$D;0",
+    "file": "dim A1:D1048576\ncol 1-1 protection[locked=0]\ncol 4-4 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 - A1:plain\nrow 2 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] D2:font[<font><b<i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1048576 - A1048576:fill[patternType=solid;rgb=FFFFFF00] protection[locked=0]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"D1\").Interior.Color = 65535",
+    "ws.Range(\"F2\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"D3:D1048576\")",
+   "format": "VerticalAlignment",
+   "statement": "VerticalAlignment = xlTop",
+   "read": "VerticalAlignment",
+   "places": [
+    "ws.Range(\"H2\")",
+    "ws.Range(\"C20\")",
+    "ws.Range(\"F3\")",
+    "ws.Range(\"D2\")",
+    "ws.Range(\"A1\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;-4107|-4107|-4107|-4107|-4107|-4160|Null|Null|$D$1:$F$2;0;-4107|-4107|-4107|-4107|-4107|-4160|Null|Null|$D$1:$F$2;0",
+    "file": "dim D1:F2\ncol 4-4 alignment[vertical=top]\nrow 1 - D1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2 - D2:plain F2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;-4107|-4107|-4107|-4107|-4107|-4160|Null|Null|$D$1:$F$2;0;-4107|-4107|-4107|-4107|-4107|-4160|Null|Null|$D$1:$F$2;0",
+    "file": "dim D1:F2\ncol 4-4 alignment[vertical=top]\nrow 1 - D1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2 - D2:plain F2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [],
+   "target": "ws.Range(\"D5:E1048576\")",
+   "format": "Interior.Pattern",
+   "statement": "Interior.Pattern = xlGray16",
+   "read": "Interior.Pattern",
+   "places": [
+    "ws.Range(\"H4\")",
+    "ws.Range(\"E6\")",
+    "ws.Range(\"F1048576\")",
+    "ws.Range(\"G1048576\")",
+    "ws.Range(\"B1048576\")",
+    "ws.Range(\"C2\")",
+    "ws.Rows(1)",
+    "ws.Columns(\"G\")"
+   ],
+   "model": {
+    "answer": "0;-4142|17|-4142|-4142|-4142|-4142|-4142|-4142|$D$1:$E$4;0;-4142|17|-4142|-4142|-4142|-4142|-4142|-4142|$D$1:$E$4;0",
+    "file": "dim D1:E4\ncol 4-5 fill[patternType=gray125;]\nrow 1-4 plain"
+   },
+   "excel": {
+    "answer": "0;-4142|17|-4142|-4142|-4142|-4142|-4142|-4142|$D$1:$E$4;0;-4142|17|-4142|-4142|-4142|-4142|-4142|-4142|$D$1:$E$4;0",
+    "file": "dim D1:E4\ncol 4-5 fill[patternType=gray125;]\nrow 1-4 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"D6\").Value = 73",
+    "ws.Range(\"F1\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"A6:A1048576\")",
+   "format": "Font.Italic",
+   "statement": "Font.Italic = True",
+   "read": "Font.Italic",
+   "places": [
+    "ws.Range(\"F5\")",
+    "ws.Range(\"E1048576\")",
+    "ws.Range(\"D7\")",
+    "ws.Range(\"C7\")",
+    "ws.Range(\"G6\")",
+    "ws.Range(\"G20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"D\")"
+   ],
+   "model": {
+    "answer": "0;False|False|False|False|False|False|False|False|$A$1:$F$6;0;False|False|False|False|False|False|False|False|$A$1:$F$6;0",
+    "file": "dim A1:F6\ncol 1-1 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 - A1:plain F1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2 - A2:plain\nrow 3 - A3:plain\nrow 4 - A4:plain\nrow 5 - A5:plain\nrow 6 - D6:plain"
+   },
+   "excel": {
+    "answer": "0;False|False|False|False|False|False|False|False|$A$1:$F$6;0;False|False|False|False|False|False|False|False|$A$1:$F$6;0",
+    "file": "dim A1:F6\ncol 1-1 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 - A1:plain F1:fill[patternType=solid;rgb=FFFFFF00]\nrow 2-5 - A{row}:plain\nrow 6 - D6:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Rows(5).Font.Italic = True"
+   ],
+   "target": "ws.Range(\"B5:F1048576\")",
+   "format": "Font.Italic",
+   "statement": "Font.Italic = True",
+   "read": "Font.Italic",
+   "places": [
+    "ws.Range(\"A1048576\")",
+    "ws.Range(\"G4\")",
+    "ws.Range(\"F1048576\")",
+    "ws.Range(\"D20\")",
+    "ws.Range(\"A5\")",
+    "ws.Range(\"G4\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "model": {
+    "answer": "0;False|False|True|True|True|False|False|Null|$B$1:$F$5;0;False|False|True|True|True|False|False|Null|$B$1:$F$5;0",
+    "file": "dim B1:F5\ncol 2-6 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1 - B1:plain C1:plain D1:plain E1:plain F1:plain\nrow 2 - B2:plain C2:plain D2:plain E2:plain F2:plain\nrow 3 - B3:plain C3:plain D3:plain E3:plain F3:plain\nrow 4 - B4:plain C4:plain D4:plain E4:plain F4:plain\nrow 5 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "excel": {
+    "answer": "0;False|False|True|True|True|False|False|Null|$B$1:$F$5;0;False|False|True|True|True|False|False|Null|$B$1:$F$5;0",
+    "file": "dim B1:F5\ncol 2-6 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 1-4 plain\nrow 5 font[<font><i<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "round",
+   "setup_lines": [
+    "ws.Range(\"A8\").Value = 70",
+    "ws.Columns(\"B\").Font.Bold = True",
+    "ws.Range(\"H7\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"A8:C1048576\")",
+   "format": "HorizontalAlignment",
+   "statement": "HorizontalAlignment = xlRight",
+   "read": "HorizontalAlignment",
+   "places": [
+    "ws.Range(\"G2\")",
+    "ws.Range(\"G7\")",
+    "ws.Range(\"B20\")",
+    "ws.Range(\"F8\")",
+    "ws.Range(\"H7\")",
+    "ws.Range(\"F1048576\")",
+    "ws.Rows(5)",
+    "ws.Columns(\"G\")"
+   ],
+   "model": {
+    "answer": "0;1|1|-4152|1|1|1|1|1|$A$1:$H$8;0;1|1|-4152|1|1|1|1|1|$A$1:$H$8;0",
+    "file": "dim A1:H8\ncol 1-1 alignment[horizontal=right]\ncol 2-2 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=right]\ncol 3-3 alignment[horizontal=right]\nrow 1 - A1:plain B1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C1:plain\nrow 2 - A2:plain B2:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C2:plain\nrow 3 - A3:plain B3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C3:plain\nrow 4 - A4:plain B4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C4:plain\nrow 5 - A5:plain B5:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C5:plain\nrow 6 - A6:plain B6:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C6:plain\nrow 7 - A7:plain B7:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C7:plain H7:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 8 - A8:alignment[horizontal=right]"
+   },
+   "excel": {
+    "answer": "0;1|1|-4152|1|1|1|1|1|$A$1:$H$8;0;1|1|-4152|1|1|1|1|1|$A$1:$H$8;0",
+    "file": "dim A1:H8\ncol 1-1 alignment[horizontal=right]\ncol 2-2 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] alignment[horizontal=right]\ncol 3-3 alignment[horizontal=right]\nrow 1-6 - A{row}:plain B{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C{row}:plain\nrow 7 - A7:plain B7:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C7:plain H7:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 8 - A8:alignment[horizontal=right]"
+   },
+   "standard_height": "14.5"
+  }
+ ]
+}

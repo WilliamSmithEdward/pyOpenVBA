@@ -20,7 +20,7 @@ import os
 import re
 import weakref
 from itertools import islice
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from pathlib import Path
@@ -3792,6 +3792,9 @@ class Worksheet(ExcelObject):
         # format each had: Excel keeps them until a read of UsedRange, and a union's later area still sees them (probe
         # 28, round 16006 #38). Cells the model makes and drops within one change are not among them.
         self.unread_dropped: dict[tuple[int, int], Style] = {}
+        # Cells a format made equal to what they inherit, which Excel holds the same way; only a format on a block down
+        # to the last row is known to see them (see _row_formats._block_takes_cells), not the edges a border set reads.
+        self.unread_made: set[tuple[int, int]] = set()
         # How deep a format on whole rows, columns or the sheet is running, and the cells that stood before the change a
         # macro is making (see _row_formats.one_statement).
         self.formatting_whole = 0
@@ -4405,6 +4408,7 @@ class Worksheet(ExcelObject):
     @member
     def UsedRange(self) -> object:
         self.unread_dropped.clear()
+        self.unread_made.clear()
         bounds = self.used_bounds()
         if bounds is None:
             return Range(self, [Area(1, 1, 1, 1, self.name)])
@@ -4929,6 +4933,10 @@ class Worksheet(ExcelObject):
         found = self.cells_.get((row, column))
         if found is None:
             if style == self.inherited_style(row, column):
+                # Excel makes the cell all the same, and keeps it until UsedRange is read or the book saved, with
+                # nothing to say (tests/fixtures/rows_side_probes.json #12).
+                if style != self.book.stylesheet.default:
+                    self.unread_made.add((row, column))
                 return
             found = self.cells_[(row, column)] = Cell()
         found.style, found.xf = (None if style == self.book.stylesheet.default else style), -1
@@ -4943,7 +4951,7 @@ class Worksheet(ExcelObject):
     def set_number_format(self, row: int, column: int, code: str) -> None:
         self.restyle(row, column, applying(self.style_at(row, column), "number_format", number_format=code))
 
-    def used_bounds(self) -> tuple[int, int, int, int] | None:
+    def used_bounds(self, kept: Iterable[tuple[int, int]] = ()) -> tuple[int, int, int, int] | None:
         """The sheet's used block, as UsedRange and a file's dimension give it.
 
         A row with a height, a hidden flag or a format of its own counts,
@@ -4955,6 +4963,8 @@ class Worksheet(ExcelObject):
         something reads UsedRange; the model's is always the content's.
         """
         live = [(row, column) for (row, column), cell in self.cells_.items() if self.holds(row, column, cell)]
+        # Other places the caller counts as cells, such as the ones Excel keeps until UsedRange is read.
+        live.extend(kept)
         for area in [*self.merged_areas, *self.array_formulas.values()]:
             live.extend(((area.top, area.left), (area.bottom, area.right)))
         # A note's cell counts, empty or not (tests/fixtures/excel_model/, notes.json).

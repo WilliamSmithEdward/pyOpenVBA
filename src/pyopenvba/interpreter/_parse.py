@@ -890,8 +890,6 @@ class Parser:
         target = self._parse_target()
         self.expect_op("=")
         value = self._parse_expression()
-        if isinstance(value, A.Literal) and value.value is not NOTHING:
-            self.fail("Object required")
         self.end_statement()
         return A.Assign(line=line, target=target, value=value, kind="set")
 

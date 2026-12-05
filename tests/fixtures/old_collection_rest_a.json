@@ -1,0 +1,357 @@
+{
+ "measured_at": "2026-11-25T05:06:31.598293+00:00",
+ "links_source": "Private Function Q(ByVal v As Variant) As String\n    Q = TypeName(v) & \" \" & CStr(v)\nEnd Function\n\nPrivate Function Reopened(wb As Workbook, ByVal saved As String) As Workbook\n    Application.DisplayAlerts = False\n    wb.SaveAs saved, xlOpenXMLWorkbook\n    wb.Close False\n    Set Reopened = Workbooks.Open(saved, 0)\nEnd Function\nPrivate Function Said(o As Object) As String\n    Dim s As String\n    On Error Resume Next\n    Err.Clear: s = \"F[\" & o.Formula & \"]\": If Err.Number Then s = s & \"E\" & Err.Number\n    Err.Clear: s = s & \" T[\" & o.Text & \"]\": If Err.Number Then s = s & \"E\" & Err.Number\n    Said = s\nEnd Function\n\nPrivate Function Items(ws As Object, ByVal kind As String) As String\n    Dim x As Object, s As String\n    For Each x In CallByName(ws, kind, VbGet)\n        s = s & \";\" & x.Name & \" \" & Said(x)\n    Next\n    Items = Mid(s, 2)\nEnd Function\n\nPublic Function Row(ByVal path As String, ByVal saved As String, ByVal kind As String, ByVal fresh As Boolean, ByVal first As String, _\n                    ByVal formula As String, ByVal whole As Boolean, ByVal later As String, ByVal value As String) As String\n    Dim wb As Workbook, ws As Object, o As Object, s As String, e As Long, place As Long\n    Application.DisplayAlerts = False\n    Set wb = Workbooks.Open(path, 0)\n    Set ws = wb.Worksheets(1)\n    ws.Range(\"B2\").Value = \"hello\": ws.Range(\"C3\").Value = \"other\": ws.Range(\"D4\").Value = 7.5: ws.Range(\"E5\").Value = \"fifth\"\n    If first <> \"\" Then\n        ' Linked first and saved, so the link comes from the file.\n        CallByName(ws, kind, VbMethod, 1).Formula = first\n        Set wb = Reopened(wb, saved & \".linked.xlsx\")\n        Set ws = wb.Worksheets(1)\n    End If\n    If Not fresh Then\n        Set o = CallByName(ws, kind, VbMethod, 1)\n    ElseIf kind = \"Buttons\" Then\n        Set o = ws.Buttons.Add(420, 310, 70, 24)\n    Else\n        Set o = ws.TextBoxes.Add(420, 310, 70, 24)\n        o.Text = \"Fresh words\"\n    End If\n    place = CallByName(ws, kind, VbGet).Count\n    If Not fresh Then place = 1\n    s = \"SH \" & ws.StandardHeight & \"|\" & Said(o)\n    On Error Resume Next\n    If formula = \"-\" Then\n    ElseIf whole Then\n        CallByName(ws, kind, VbGet).Formula = formula\n    Else\n        o.Formula = formula\n    End If\n    e = Err.Number: Err.Clear\n    If later <> \"\" Then ws.Range(later).Value = value\n    On Error GoTo 0\n    s = s & \"|E\" & e & \"|\" & Said(o) & \"|\" & Items(ws, kind)\n    Set wb = Reopened(wb, saved)\n    Set ws = wb.Worksheets(1)\n    s = s & \"|\" & Said(CallByName(ws, kind, VbMethod, place)) & \"|\" & Items(ws, kind)\n    wb.Close False\n    Row = s\nEnd Function\n",
+ "defaults_source": "Public Function Row(ByVal path As String, ByVal kind As String, ByVal fresh As Boolean, ByVal how As String, ByVal value As Variant) As String\n    Dim wb As Workbook, ws As Object, o As {declared}, v As Variant, s As String\n    Application.DisplayAlerts = False\n    Set wb = Workbooks.Open(path, 0)\n    Set ws = wb.Worksheets(1)\n    If fresh Then Set o = CallByName(ws, kind, VbGet).Add(400, 400, 90, 18) Else Set o = CallByName(ws, kind, VbMethod, 1)\n    s = \"SH \" & ws.StandardHeight & \"|\"\n    On Error Resume Next\n    If how = \"_Default\" Then o.[_Default] = value Else o = value\n    s = s & \"E\" & Err.Number & \"|\"\n    Err.Clear\n    s = s & TypeName(o.[_Default]) & \" \" & CStr(o.[_Default])\n    If Err.Number Then s = s & \"E\" & Err.Number\n    Err.Clear\n    v = o\n    s = s & \";\" & TypeName(v) & \" \" & CStr(v) & \";\" & TypeName(o.Value) & \" \" & CStr(o.Value)\n    wb.Close False\n    Row = s\nEnd Function\n",
+ "paste_source": "Private Function Q(ByVal v As Variant) As String\n    Q = TypeName(v) & \" \" & CStr(v)\nEnd Function\n\nPrivate Function Reopened(wb As Workbook, ByVal saved As String) As Workbook\n    Application.DisplayAlerts = False\n    wb.SaveAs saved, xlOpenXMLWorkbook\n    wb.Close False\n    Set Reopened = Workbooks.Open(saved, 0)\nEnd Function\nPublic Function Row(ByVal path As String, ByVal copied As String, ByVal link As Boolean) As String\n    Dim wb As Workbook, ws As Object, r As Object, s As String\n    Application.DisplayAlerts = False\n    Set wb = Workbooks.Open(path, 0)\n    Set ws = wb.Worksheets(1)\n    ws.Range(copied).Value = \"x\"\n    ws.Range(copied).Copy\n    Application.CutCopyMode = False\n    s = \"SH \" & ws.StandardHeight & \"|\" & ws.Pictures.Count\n    On Error Resume Next\n    If link Then Set r = ws.Pictures.Paste(Link:=True) Else Set r = ws.Pictures.Paste\n    s = s & \"|E\" & Err.Number & \"|\" & ws.Pictures.Count & \"|\" & TypeName(r)\n    wb.Close False\n    Row = s\nEnd Function\n",
+ "cases": [
+  {
+   "section": "links",
+   "arguments": [
+    "Buttons",
+    false,
+    "",
+    "=$C$3",
+    false,
+    "C3",
+    "again"
+   ],
+   "excel": "SH 15|F[] T[Press]|E0|F[$C$3] T[again]|Button 1 F[$C$3] T[again];Button 6 F[] T[Button 6]|F[$C$3] T[again]|Button 1 F[$C$3] T[again];Button 6 F[] T[Button 6]",
+   "parts": {
+    "xl/worksheets/sheet1.xml": [
+     [
+      "replace",
+      [
+       "4"
+      ],
+      [
+       "5"
+      ]
+     ],
+     [
+      "replace",
+      [
+       "5"
+      ],
+      [
+       "4"
+      ]
+     ]
+    ],
+    "xl/drawings/drawing1.xml": [
+     [
+      "replace",
+      [
+       "Press"
+      ],
+      [
+       "again"
+      ]
+     ]
+    ],
+    "xl/drawings/vmlDrawing1.vml": [
+     [
+      "replace",
+      [
+       "<o:lock v:ext=\"edit\" rotation=\"t\"/>"
+      ],
+      [
+       "<o:lock v:ext=\"edit\" rotation=\"t\" text=\"t\"/>"
+      ]
+     ],
+     [
+      "replace",
+      [
+       "Press"
+      ],
+      [
+       "again"
+      ]
+     ],
+     [
+      "insert",
+      [],
+      [
+       "\r\n   ",
+       "<x:FmlaTxbx>",
+       "$C$3",
+       "</x:FmlaTxbx>"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "section": "links",
+   "arguments": [
+    "Buttons",
+    true,
+    "",
+    "=$E$5",
+    false,
+    "",
+    ""
+   ],
+   "excel": "SH 15|F[] T[Button 11]|E0|F[$E$5] T[fifth]|Button 1 F[] T[Press];Button 6 F[] T[Button 6];Button 11 F[$E$5] T[fifth]|F[$E$5] T[fifth]|Button 1 F[] T[Press];Button 6 F[] T[Button 6];Button 11 F[$E$5] T[fifth]",
+   "parts": {
+    "xl/drawings/drawing1.xml": [
+     [
+      "replace",
+      [
+       "<a16:creationId xmlns:a16=\"http://schemas.microsoft.com/office/drawing/2014/main\" id=\"{B7B9B17F-9012-5FB5-CAA3-03043EB099CE}\"/>"
+      ],
+      [
+       "<a16:creationId xmlns:a16=\"http://schemas.microsoft.com/office/drawing/2014/main\" id=\"{0F049C06-4505-35B5-B345-4665C4415A7E}\"/>"
+      ]
+     ],
+     [
+      "replace",
+      [
+       "Button 11"
+      ],
+      [
+       "fifth"
+      ]
+     ]
+    ],
+    "xl/drawings/vmlDrawing1.vml": [
+     [
+      "replace",
+      [
+       "<o:lock v:ext=\"edit\" rotation=\"t\"/>"
+      ],
+      [
+       "<o:lock v:ext=\"edit\" rotation=\"t\" text=\"t\"/>"
+      ]
+     ],
+     [
+      "replace",
+      [
+       "Button 11"
+      ],
+      [
+       "fifth"
+      ]
+     ],
+     [
+      "insert",
+      [],
+      [
+       "\r\n   ",
+       "<x:FmlaTxbx>",
+       "$E$5",
+       "</x:FmlaTxbx>"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "section": "links",
+   "arguments": [
+    "Buttons",
+    false,
+    "",
+    "=D4",
+    false,
+    "",
+    ""
+   ],
+   "excel": "SH 15|F[] T[Press]|E0|F[D4] T[7.5]|Button 1 F[D4] T[7.5];Button 6 F[] T[Button 6]|F[D4] T[7.5]|Button 1 F[D4] T[7.5];Button 6 F[] T[Button 6]",
+   "parts": {
+    "xl/drawings/drawing1.xml": [
+     [
+      "replace",
+      [
+       "Press"
+      ],
+      [
+       "7.5"
+      ]
+     ]
+    ],
+    "xl/drawings/vmlDrawing1.vml": [
+     [
+      "replace",
+      [
+       "<o:lock v:ext=\"edit\" rotation=\"t\"/>"
+      ],
+      [
+       "<o:lock v:ext=\"edit\" rotation=\"t\" text=\"t\"/>"
+      ]
+     ],
+     [
+      "replace",
+      [
+       "Press"
+      ],
+      [
+       "7.5"
+      ]
+     ],
+     [
+      "insert",
+      [],
+      [
+       "\r\n   ",
+       "<x:FmlaTxbx>",
+       "D4",
+       "</x:FmlaTxbx>"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "section": "links",
+   "arguments": [
+    "Buttons",
+    false,
+    "",
+    "=$C$3",
+    true,
+    "",
+    ""
+   ],
+   "excel": "SH 15|F[] T[Press]|E1004|F[] T[Press]|Button 1 F[] T[Press];Button 6 F[] T[Button 6]|F[] T[Press]|Button 1 F[] T[Press];Button 6 F[] T[Button 6]",
+   "parts": {}
+  },
+  {
+   "section": "links",
+   "arguments": [
+    "TextBoxes",
+    false,
+    "=$C$3",
+    "=$E$5",
+    false,
+    "",
+    ""
+   ],
+   "excel": "SH 15|F[$C$3 ] T[other]|E0|F[$E$5 ] T[fifth]|TextBox 5 F[$E$5 ] T[fifth];TextBox 12 F[$A$20 ] T[one]|F[$E$5 ] T[fifth]|TextBox 5 F[$E$5 ] T[fifth];TextBox 12 F[$A$20 ] T[one]",
+   "parts": {
+    "xl/drawings/drawing1.xml": [
+     [
+      "replace",
+      [
+       "<xdr:sp macro=\"\" textlink=\"$C$3\">"
+      ],
+      [
+       "<xdr:sp macro=\"\" textlink=\"$E$5\">"
+      ]
+     ],
+     [
+      "replace",
+      [
+       "<a:fld id=\"{FE787EE5-B877-4AC6-BADD-9C9DD47F2E46}\" type=\"TxLink\">"
+      ],
+      [
+       "<a:fld id=\"{C92443E3-05E8-4A50-85E9-0CB9471E73E1}\" type=\"TxLink\">"
+      ]
+     ],
+     [
+      "replace",
+      [
+       "other"
+      ],
+      [
+       "fifth"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "section": "links",
+   "arguments": [
+    "TextBoxes",
+    false,
+    "=$E$5",
+    "",
+    false,
+    "",
+    ""
+   ],
+   "excel": "SH 15|F[$E$5 ] T[fifth]|E0|F[] T[fifth]|TextBox 5 F[] T[fifth];TextBox 12 F[$A$20 ] T[one]|F[] T[fifth]|TextBox 5 F[] T[fifth];TextBox 12 F[$A$20 ] T[one]",
+   "parts": {
+    "xl/drawings/drawing1.xml": [
+     [
+      "replace",
+      [
+       "<xdr:sp macro=\"\" textlink=\"$E$5\">"
+      ],
+      [
+       "<xdr:sp macro=\"\" textlink=\"\">"
+      ]
+     ],
+     [
+      "replace",
+      [
+       "<a:fld id=\"{72EA7D9B-FF6D-48B8-A455-00494610C8E4}\" type=\"TxLink\">",
+       "<a:rPr lang=\"en-US\" sz=\"1100\" b=\"0\" i=\"0\" u=\"none\" strike=\"noStrike\">",
+       "<a:solidFill>",
+       "<a:srgbClr val=\"000000\"/>",
+       "</a:solidFill>",
+       "<a:latin typeface=\"Aptos Narrow\"/>",
+       "</a:rPr>"
+      ],
+      [
+       "<a:r>",
+       "<a:rPr lang=\"en-US\" sz=\"1100\"/>"
+      ]
+     ],
+     [
+      "replace",
+      [
+       "</a:fld>",
+       "<a:endParaRPr lang=\"en-US\" sz=\"1100\"/>"
+      ],
+      [
+       "</a:r>"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "section": "links",
+   "arguments": [
+    "TextBoxes",
+    false,
+    "",
+    "=$E$5",
+    true,
+    "",
+    ""
+   ],
+   "excel": "SH 15|F[] T[Boxed]|E1004|F[] T[Boxed]|TextBox 5 F[] T[Boxed];TextBox 12 F[$A$20 ] T[one]|F[] T[Boxed]|TextBox 5 F[] T[Boxed];TextBox 12 F[$A$20 ] T[one]",
+   "parts": {}
+  },
+  {
+   "section": "defaults",
+   "arguments": [
+    "CheckBoxes",
+    false,
+    "Let",
+    0
+   ],
+   "excel": "SH 15|E0|Long -4146;Long -4146;Long -4146"
+  },
+  {
+   "section": "defaults",
+   "arguments": [
+    "OptionButtons",
+    true,
+    "_Default",
+    1
+   ],
+   "excel": "SH 15|E0|Long 1;Double 1;Double 1"
+  },
+  {
+   "section": "pastes",
+   "arguments": [
+    "F6:G7",
+    false
+   ],
+   "excel": "SH 15|2|E1004|2|Nothing"
+  }
+ ]
+}

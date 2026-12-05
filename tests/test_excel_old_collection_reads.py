@@ -25,8 +25,6 @@ SCALAR: dict[tuple[str, str], bool] = {(collection, member): scalar for collecti
 #: Members the model does not yet answer as Excel did in every state and binding, each with why (step (b) of the old collections lane).
 NOT_YET: dict[str, str] = {
     'Buttons.AutoSize': 'an item setter it needs reports itself',
-    'Buttons.Formula': 'an item setter it needs reports itself',
-    'TextBoxes.Formula': "linking again the text box whose file links its text reports itself: what Excel writes is not measured",
     'DrawingObjects.AutoSize': 'an item setter it needs reports itself',
     'Pictures.Formula': 'an item setter it needs reports itself',
     'TextBoxes.AutoSize': 'an item setter it needs reports itself',

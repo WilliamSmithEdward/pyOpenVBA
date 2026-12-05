@@ -863,6 +863,8 @@ def read_control_settings(vml: str, shape: Shape, control: ControlInfo) -> None:
     control.print_object = re.search(r"<x:PrintObject>\s*False", markup) is None
     lines = re.search(r"<x:DropLines>\s*(\d+)", markup)
     control.drop_lines = int(lines.group(1)) if lines else None
+    link = re.search(r"<x:FmlaTxbx>([^<]*)</x:FmlaTxbx>", markup)
+    control.text_link = unescape(link.group(1)) if link else ""
 
 
 def without_control(sheet_xml: str, shape_id: int) -> str:
@@ -931,7 +933,8 @@ _CLIENT_ORDER = ('MoveWithCells', 'SizeWithCells', 'Anchor', 'Locked', 'DefaultS
                  'FmlaMacro', 'TextHAlign', 'TextVAlign', 'LockText', 'JustLastX', 'SecretEdit', 'Default', 'Help', 'Cancel', 'Dismiss', 'Accel',
                  'Accel2', 'Row', 'Column', 'Visible', 'RowHidden', 'ColHidden', 'VTEdit', 'MultiLine', 'VScroll', 'ValidIds', 'FmlaRange', 'WidthMin',
                  'Sel', 'NoThreeD2', 'SelType', 'MultiSel', 'LCT', 'ListItem', 'DropStyle', 'Colored', 'DropLines', 'Checked', 'FmlaLink', 'FmlaPict',
-                 'NoThreeD', 'FirstButton', 'FmlaGroup', 'Val', 'Min', 'Max', 'Inc', 'Page', 'Horiz', 'Dx')
+                 'NoThreeD', 'FirstButton', 'FmlaGroup', 'Val', 'Min', 'Max', 'Inc', 'Page', 'Horiz', 'Dx', 'MapOCX', 'CF', 'Camera', 'RecalcAlways',
+                 'AutoScale', 'DDE', 'UIObj', 'ScriptText', 'ScriptExtended', 'ScriptLanguage', 'ScriptLocation', 'FmlaTxbx')
 _CONTROL_PR_ORDER = ('locked', 'defaultSize', 'print', 'disabled', 'recalcAlways', 'uiObject', 'autoFill', 'autoLine', 'autoPict', 'macro', 'altText',
                      'linkedCell', 'listFillRange', 'cf', 'r:id')
 _ANCHOR_ORDER = ('moveWithCells', 'sizeWithCells', 'z-order')
@@ -1124,6 +1127,7 @@ def with_text_frame(markup: str, control: ControlInfo) -> str:
 def with_vml_text_frame(vml: str, shape: Shape) -> str:
     """A loaded button's VML with the text frame setting it was given this session: TextHAlign or TextVAlign, the div's text-align and the
     textbox's layout flow, each line laid out again as Excel lays it out (tests/fixtures/button_text.json)."""
+    vml = _with_vml_text_link(vml, shape)
     control = shape.control
     span = _vml_shape_span(vml, f"_x0000_s{shape.shape_id}")
     if control is None or control.text_frame is None or span is None:
@@ -1151,6 +1155,19 @@ def with_vml_text_frame(vml: str, shape: Shape) -> str:
             text = (re.sub(r"(<div\b[^>]*\bstyle=')text-align:\w+", rf"\g<1>text-align:{align}", text, count=1) if align else
                     re.sub(r"<div\s+style='text-align:\w+'>", "<div>", text, count=1))
             markup = markup[:division.start()] + _vml_rewrapped(text, "   ", 3) + markup[division.end():]
+    return vml[:span[0]] + markup + vml[span[1]:]
+
+
+def _with_vml_text_link(vml: str, shape: Shape) -> str:
+    """A button whose caption this session linked to a cell: o:lock gets text="t" and x:ClientData an FmlaTxbx last, both gone again
+    once the link is taken off (tests/fixtures/old_collection_rest.json)."""
+    control = shape.control
+    span = _vml_shape_span(vml, f"_x0000_s{shape.shape_id}")
+    if control is None or not control.text_link_made or span is None:
+        return vml
+    markup = vml[span[0]:span[1]]
+    markup = _attribute_on_tag(markup, "o:lock", "text", "t" if control.text_link else None)
+    markup = _ordered_child(markup, "FmlaTxbx", f"<x:FmlaTxbx>{escape(control.text_link)}</x:FmlaTxbx>" if control.text_link else "")
     return vml[:span[0]] + markup + vml[span[1]:]
 
 
@@ -1448,6 +1465,17 @@ def _linked(body: str, shape: Shape) -> str:
 
 def _with_loaded_link(markup: str, shape: Shape, was: Shape) -> str:
     """A loaded shape's markup with its text linked this session, or with the words of the field its file links now showing."""
+    if shape.text_link != was.text_link and not shape.text_link and was.text_link:
+        # A link its file holds, taken off: textlink stays, empty, and the field becomes a plain run in the field's lang and size, its
+        # endParaRPr gone (tests/fixtures/old_collection_rest.json).
+        markup = _attribute_on_tag(markup, "xdr:sp", "textlink", "")
+
+        def plain(found: re.Match[str]) -> str:
+            kept = "".join(f' {name}="{value}"' for name, value in re.findall(r'\b(lang|sz)="([^"]*)"', found.group(1)))
+            return f"<a:r><a:rPr{kept}/><a:t>{escape(shape.text)}</a:t></a:r>"
+
+        return re.sub(r'<a:fld\b[^>]*\btype="TxLink"[^>]*>(<a:rPr\b[^>]*/>|<a:rPr\b.*?</a:rPr>)<a:t>.*?</a:t></a:fld>'
+                      r'(?:<a:endParaRPr\b[^>]*?(?:/>|>.*?</a:endParaRPr>))?', plain, markup, count=1, flags=re.DOTALL)
     if shape.text_link != was.text_link:
         markup = _attribute_on_tag(markup, "xdr:sp", "textlink", shape.text_link)
         span = dml.element_span(markup, "xdr:txBody")

@@ -8,6 +8,7 @@ setting those is refused until what they write is measured.
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
@@ -341,6 +342,74 @@ class Button(_Captioned):
     def Font(self) -> object:
         return self._text_of().vba_get('Font', [])
 
+    @member
+    def Formula(self) -> object:
+        # The cell as it was given, without the "=" (tests/fixtures/old_collection_rest.json, old_collection_odds.json).
+        control = self.shape.control
+        return control.text_link if control is not None else ''
+
+    @setter('Formula')
+    def _formula(self, value: object) -> None:
+        link_caption(self, to_text(value))
+
+    def _set_caption(self, value: object) -> None:
+        control = self.shape.control
+        if control is not None and control.text_link:
+            raise VBAUnsupportedError("Setting the caption of a button linked to a cell is not implemented")
+        super()._set_caption(value)
+
+    def vba_get(self, name: str, args: Sequence[object] = (), named: dict[str, object] | None = None) -> object:
+        self.follow_cell()
+        return super().vba_get(name, args, named)
+
+    def follow_cell(self) -> None:
+        """Linked this session, the caption shows its cell's text as it is now."""
+        control = self.shape.control
+        if control is None or not control.text_link or not control.text_link_made:
+            return
+        text = to_text(_object(self.sheet.vba_get('Range', [control.text_link])).vba_get('Text', []))
+        if text == '':
+            raise VBAUnsupportedError("A button linked to an empty cell is not implemented")
+        if text != self._caption():
+            self._text_of().vba_set('Text', text)
+
+
+#: A link to one cell on the sheet, as typed (tests/fixtures/old_collection_rest.json).
+_LINKED_CELL = re.compile(r'=(\$?[A-Z]{1,3}\$?[0-9]{1,7})')
+
+
+def link_caption(button: Button, formula: str) -> None:
+    """A button's Formula: its caption shows the cell and follows it, the VML holding the link; "" takes the link off and keeps the
+    caption as it shows (tests/fixtures/old_collection_rest.json)."""
+    from pyopenvba.apps.excel._protection import enforced
+
+    control = button.shape.control
+    if control is None or enforced(button.sheet) is not None:
+        raise VBAUnsupportedError('Setting Formula on this button is not implemented')
+    if control.text_link and not control.text_link_made:
+        raise VBAUnsupportedError("Changing the link of a button whose file links its caption is not implemented")
+    if formula == '':
+        if not control.text_link:
+            raise VBAUnsupportedError("Taking off a link a button does not have is not implemented")
+        button.follow_cell()
+        control.text_link = ''
+        button.sheet.drawing_changed()
+        return
+    found = _LINKED_CELL.fullmatch(formula)
+    if found is None:
+        raise VBAUnsupportedError("Linking a button's caption to anything but one cell on its sheet is not implemented")
+    control.text_link = found.group(1)
+    control.text_link_made = True
+    button.follow_cell()
+    button.sheet.drawing_changed()
+
+
+def follow_captions(sheet: Worksheet) -> None:
+    """Before a save: each button linked this session shows its cell as it is now."""
+    for shape in sheet.shapes_:
+        if _of_kind(shape, 'Button') and shape.control is not None and shape.control.text_link_made and shape.control.text_link:
+            Button(sheet, shape).follow_cell()
+
 
 #: A button's flags and the VML element each is written as.
 _BUTTON_FLAGS = {'AddIndent': 'JustLastX', 'DefaultButton': 'Default', 'CancelButton': 'Cancel', 'DismissButton': 'Dismiss', 'HelpButton': 'Help'}
@@ -418,7 +487,7 @@ def _text_frame(name: str) -> MemberSpec:
 
 for _spec in (_new_control('AutoSize', False), _taken_as_flag('AutoScaleFont', False), *(_button_flag(_name) for _name in _BUTTON_FLAGS),
               *(_text_frame(_name) for _name in ('HorizontalAlignment', 'VerticalAlignment', 'Orientation')),
-              _taken_on_loaded('ReadingOrder', VBAInt(27, 'Long'), (-5004, -5003, -5002)), _new_control('Formula', '')):
+              _taken_on_loaded('ReadingOrder', VBAInt(27, 'Long'), (-5004, -5003, -5002))):
     Button.vba_add_member(_spec)
 
 
@@ -464,12 +533,31 @@ for _spec in (_through('control', 'LinkedCell'), _three_d()):
     _Valued.vba_add_member(_spec)
 
 
-class CheckBox(_Valued, _Captioned):
+class _Ticked(_Valued, _Captioned):
+    """A check box or an option button. Its hidden _Default is Value as a Long, typed: 1, 2 for mixed, or xlOff; a set sets Value. Late
+    bound Excel answers 438 for it, as for every hidden member; the model follows the typed answers. Read where a value is wanted, and
+    let to, it is Value (tests/fixtures/old_collection_rest.json)."""
+
+    vba_type_name = ''
+
+    @member(name='_Default')
+    def ticked_default(self) -> object:
+        return VBAInt(int(to_number(self.Value())), 'Long')
+
+    @setter('_Default')
+    def _ticked_default(self, value: object) -> None:
+        self._value(value)
+
+    def vba_value(self) -> object:
+        return self.Value()
+
+
+class CheckBox(_Ticked):
     vba_type_name = 'CheckBox'
     kind = 'CheckBox'
 
 
-class OptionButton(_Valued, _Captioned):
+class OptionButton(_Ticked):
     vba_type_name = 'OptionButton'
     kind = 'Radio'
 
@@ -694,6 +782,9 @@ class OldControls(VBACollection, Created):
     spread_sets: ClassVar[frozenset[str]] = frozenset()
     #: Members a set on the whole collection takes and loses, its items reading as before, in the session and after a save.
     lost_sets: ClassVar[frozenset[str]] = frozenset()
+    #: Members a set on the whole collection fails for with 1004 before any item changes, though each item takes it
+    #: (tests/fixtures/old_collection_lets.json, old_collection_rest.json).
+    refused_sets: ClassVar[frozenset[str]] = frozenset()
 
     def __init_subclass__(cls, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
@@ -881,6 +972,8 @@ class OldControls(VBACollection, Created):
             raise error(*_NOT_THERE)
         if lower in self.lost_sets:
             return
+        if lower in self.refused_sets:
+            raise error(1004, f'Unable to set the {name} property of the {self.vba_type_name} class')
         for item in items:
             if not (lower in ('value', 'listindex') and isinstance(item, _Listed) and not int(to_number(item.control.vba_get('ListCount', [])))):
                 getattr(item, 'vba_set')(name, value, args, named, by_ref=by_ref)
@@ -889,11 +982,12 @@ class OldControls(VBACollection, Created):
 class Buttons(OldControls):
     vba_type_name = 'Buttons'
     kind = 'Button'
-    spread_reads = frozenset({'Accelerator', 'AddIndent', 'AutoScaleFont', 'CancelButton', 'Caption', 'Characters', 'DefaultButton', 'DismissButton', 'Enabled', 'Font', 'Height', 'HelpButton', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'PhoneticAccelerator', 'Placement', 'PrintObject', 'ReadingOrder', 'ShapeRange', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
-    spread_sets = frozenset({'Accelerator', 'AddIndent', 'AutoScaleFont', 'CancelButton', 'Caption', 'DefaultButton', 'DismissButton', 'Enabled', 'Height', 'HelpButton', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'PhoneticAccelerator', 'Placement', 'PrintObject', 'ReadingOrder', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width'})
+    spread_reads = frozenset({'Accelerator', 'AddIndent', 'AutoScaleFont', 'CancelButton', 'Caption', 'Characters', 'DefaultButton', 'DismissButton', 'Enabled', 'Font', 'Formula', 'Height', 'HelpButton', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'PhoneticAccelerator', 'Placement', 'PrintObject', 'ReadingOrder', 'ShapeRange', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
+    spread_sets = frozenset({'Accelerator', 'AddIndent', 'AutoScaleFont', 'CancelButton', 'Caption', 'DefaultButton', 'DismissButton', 'Enabled', 'Formula', 'Height', 'HelpButton', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'PhoneticAccelerator', 'Placement', 'PrintObject', 'ReadingOrder', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width'})
     parts = frozenset({'Characters', 'Font'})
     several = {'visible': True, 'autoscalefont': False, 'readingorder': VBAInt(27, 'Long')}
     lost_sets = frozenset({'autoscalefont'})
+    refused_sets = frozenset({'formula'})
 
 
 class ValueDefault(OldControls):

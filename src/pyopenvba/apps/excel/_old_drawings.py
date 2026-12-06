@@ -395,7 +395,7 @@ class _Texted(_Filled):
         link_text(self.sheet, self.shape, to_text(value))
 
     def vba_get(self, name: str, args: Sequence[object] = (), named: dict[str, object] | None = None) -> object:
-        if self.shape.text_link_made:
+        if self.shape.text_link_made and self.shape.text_link:
             follow_text_link(self.sheet, self.shape)
         return super().vba_get(name, args, named)
 
@@ -408,8 +408,16 @@ _PLAIN_SHEET = re.compile(r'[A-Za-z_][A-Za-z0-9_.]*')
 def link_text(sheet: Worksheet, shape: Shape, formula: str) -> None:
     """A drawing's Formula: its text linked to a cell, which it shows in the cell's font until the link is taken off, keeping the text."""
     loaded = shape_as_loaded(shape)
-    if loaded is not None and loaded.text_link:
+    if loaded is not None and loaded.text_link and shape.kind != 'textBox':
         raise VBAUnsupportedError("Changing the link of a drawing whose file links its text is not implemented")
+    if formula == '' and shape.text_link and loaded is not None and loaded.text_link:
+        # A link its file holds, taken off: the text stays as it shows, written as a plain run (tests/fixtures/old_collection_rest.json).
+        if shape.text_link_made:
+            follow_text_link(sheet, shape)
+        shape.text_link = ''
+        shape.text_link_made = True
+        sheet.drawing_changed()
+        return
     if formula == '' and shape.text_link:
         # Taken off, the text stays as it was shown, in a plain run.
         follow_text_link(sheet, shape)
@@ -468,7 +476,7 @@ def _linked_run(shape: Shape, font: VBAObject) -> str:
 
 def follow_text_links(sheet: Worksheet) -> None:
     """Before a save: each linked drawing shows its cell as it is now."""
-    if any([follow_text_link(sheet, shape) for shape in sheet.shapes_ if shape.text_link_made and shape.kind in ('shape', 'textBox')]):
+    if any([follow_text_link(sheet, shape) for shape in sheet.shapes_ if shape.text_link_made and shape.text_link and shape.kind in ('shape', 'textBox')]):
         sheet.drawing_changed()
 
 
@@ -741,11 +749,21 @@ class _BoxAdded(_Drawings):
 
 
 class TextBoxes(_BoxAdded):
-    spread_reads = frozenset({'AddIndent', 'AutoScaleFont', 'Border', 'Caption', 'Characters', 'Enabled', 'Font', 'Height', 'HorizontalAlignment', 'Interior', 'Left', 'Locked', 'LockedText', 'Orientation', 'Placement', 'PrintObject', 'ReadingOrder', 'RoundedCorners', 'Shadow', 'ShapeRange', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
-    spread_sets = frozenset({'AddIndent', 'AutoScaleFont', 'Caption', 'Enabled', 'Height', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'Placement', 'PrintObject', 'ReadingOrder', 'RoundedCorners', 'Shadow', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width'})
+    spread_reads = frozenset({'AddIndent', 'AutoScaleFont', 'Border', 'Caption', 'Characters', 'Enabled', 'Font', 'Formula', 'Height', 'HorizontalAlignment', 'Interior', 'Left', 'Locked', 'LockedText', 'Orientation', 'Placement', 'PrintObject', 'ReadingOrder', 'RoundedCorners', 'Shadow', 'ShapeRange', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
+    spread_sets = frozenset({'AddIndent', 'AutoScaleFont', 'Caption', 'Enabled', 'Formula', 'Height', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'Placement', 'PrintObject', 'ReadingOrder', 'RoundedCorners', 'Shadow', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width'})
     vba_type_name = 'TextBoxes'
+    refused_sets = frozenset({'formula'})
     item = TextBox
     missing = 449
+
+    def vba_set(self, name: str, value: object, args: Sequence[object] = (), named: dict[str, object] | None = None, *, by_ref: bool = False) -> None:
+        items = self.vba_items()
+        loaded = shape_as_loaded(getattr(items[0], 'shape')) if items and name.lower() == 'formula' else None
+        if loaded is not None and loaded.text_link:
+            # Over a first text box whose file links its text, Excel's 1004 still leaves an empty pPr in its paragraph, by a rule one case
+            # does not pin (tests/fixtures/old_collection_rest_b.json).
+            raise VBAUnsupportedError('TextBoxes.Formula set over a text box whose file links its text is not implemented')
+        super().vba_set(name, value, args, named, by_ref=by_ref)
 
     @method
     def Add(self, Left: object = MISSING, Top: object = MISSING, Width: object = MISSING, Height: object = MISSING) -> object:  # noqa: N803 - native named arguments
@@ -834,6 +852,19 @@ class Pictures(_Drawings):
         self.sheet.drawing_changed()
         return drawing_of(self.sheet, shape)
 
+    @method
+    def Paste(self, Link: object = MISSING) -> object:  # noqa: N803 - native named arguments
+        """With nothing on the clipboard, 1004 and no picture (tests/fixtures/old_collection_rest.json; the message, as Insert's, is not
+        measured). Cells paste as a picture of them, Link:=True as one that follows them, and a copied picture as itself; drawing either
+        is not built."""
+        from pyopenvba.apps.excel._clipboard import NO_FORMATS, clipboard_formats
+
+        if Link is not MISSING:
+            to_bool(Link)
+        if tuple(clipboard_formats(self.sheet.book.application)) == NO_FORMATS:
+            raise error(1004, 'Unable to get the Paste property of the Pictures class')
+        raise VBAUnsupportedError('Pictures.Paste of what the clipboard holds is not implemented')
+
 
 class DrawingObjects(_Drawings, ValueDefault, ListedControls):
     parts = frozenset()
@@ -866,6 +897,12 @@ class DrawingObjects(_Drawings, ValueDefault, ListedControls):
 
     def holds(self, shape: Shape) -> bool:
         return True
+
+    def vba_set(self, name: str, value: object, args: Sequence[object] = (), named: dict[str, object] | None = None, *, by_ref: bool = False) -> None:
+        if name.lower() == 'autosize':
+            # Excel takes it, fitting each button's and text box's text and an arc to a size of its own (tests/fixtures/old_collection_rest.json).
+            raise VBAUnsupportedError('DrawingObjects.AutoSize set is not implemented')
+        super().vba_set(name, value, args, named, by_ref=by_ref)
 
     def item_for(self, shape: Shape) -> object:
         from pyopenvba.apps.excel._old_controls import item_of

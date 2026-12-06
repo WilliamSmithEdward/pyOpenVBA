@@ -1,0 +1,637 @@
+{
+ "about": "Targeted probes for the rows side (issue #661): which cells make Excel give a block's rows above back as cells rather than row formats. Each case names the rival rules' predictions, written before Excel ran.",
+ "cases": [
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"C1\").Value = 1",
+    "ws.Range(\"C4\").Value = 1"
+   ],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "holes": "C",
+    "span": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$C$1:$E$6;0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$C$1:$E$6;0",
+    "file": "dim C1:E6\ncol 3-5 alignment[textRotation=90]\nrow 1 plain C1:plain\nrow 2-3 plain\nrow 4 plain C4:plain\nrow 5-6 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"B1\").Value = 1",
+    "ws.Range(\"G1\").Value = 1"
+   ],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "holes": "C",
+    "span": "C"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$B$1:$G$6;0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$B$1:$G$6;0",
+    "file": "dim B1:G6\ncol 3-5 alignment[textRotation=90]\nrow 1 - B1:plain C1:plain D1:plain E1:plain G1:plain\nrow 2-6 - C{row}:plain D{row}:plain E{row}:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"C1\").Value = 1",
+    "ws.Range(\"D1\").Value = 1",
+    "ws.Range(\"E1\").Value = 1"
+   ],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "holes": "R",
+    "span": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$C$1:$E$6;0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$C$1:$E$6;0",
+    "file": "dim C1:E6\ncol 3-5 alignment[textRotation=90]\nrow 1-6 - C{row}:plain D{row}:plain E{row}:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"A1\").Value = 1",
+    "ws.Range(\"B4\").Value = 1"
+   ],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "holes": "R",
+    "span": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$A$1:$E$6;0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$A$1:$E$6;0",
+    "file": "dim A1:E6\ncol 3-5 alignment[textRotation=90]\nrow 1 plain A1:plain\nrow 2-3 plain\nrow 4 plain B4:plain\nrow 5-6 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"C1\").Value = 1",
+    "ws.Range(\"E1\").Value = 1"
+   ],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "holes": "C",
+    "span": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$C$1:$E$6;0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$C$1:$E$6;0",
+    "file": "dim C1:E6\ncol 3-5 alignment[textRotation=90]\nrow 1-6 - C{row}:plain D{row}:plain E{row}:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"B1\").Value = 1",
+    "ws.Range(\"G4\").Value = 1"
+   ],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "holes": "C",
+    "span": "C"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$B$1:$G$6;0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$B$1:$G$6;0",
+    "file": "dim B1:G6\ncol 3-5 alignment[textRotation=90]\nrow 1 - B1:plain C1:plain D1:plain E1:plain\nrow 2-3 - C{row}:plain D{row}:plain E{row}:plain\nrow 4 - C4:plain D4:plain E4:plain G4:plain\nrow 5-6 - C{row}:plain D{row}:plain E{row}:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"B1\").Font.Bold = True",
+    "ws.Range(\"G4\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "holes": "C",
+    "span": "C"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$B$1:$G$6;0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$B$1:$G$6;0",
+    "file": "dim B1:G6\ncol 3-5 alignment[textRotation=90]\nrow 1 - B1:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] C1:plain D1:plain E1:plain\nrow 2-3 - C{row}:plain D{row}:plain E{row}:plain\nrow 4 - C4:plain D4:plain E4:plain G4:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\nrow 5-6 - C{row}:plain D{row}:plain E{row}:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"C1\").Value = 1",
+    "ws.Range(\"D2\").Value = 1"
+   ],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "holes": "C",
+    "span": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$C$1:$E$6;0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$C$1:$E$6;0",
+    "file": "dim C1:E6\ncol 3-5 alignment[textRotation=90]\nrow 1 plain C1:plain\nrow 2 plain D2:plain\nrow 3-6 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"B1\").Value = 1",
+    "ws.Range(\"XFD4\").Value = 1"
+   ],
+   "target": "ws.Range(\"C7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "holes": "R",
+    "span": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$B$1:$XFD$6;0;-4128|-4128|-4128|-4171|-4171|-4128|Null|$B$1:$XFD$6;0",
+    "file": "dim B1:XFD6\ncol 3-5 alignment[textRotation=90]\nrow 1 plain B1:plain\nrow 2-3 plain\nrow 4 plain XFD4:plain\nrow 5-6 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"A12\").Font.Bold = True",
+    "ws.Columns(\"A\").Font.Bold = True",
+    "x = ws.UsedRange.Address"
+   ],
+   "target": "ws.Range(\"E7:H1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "ghost": "C",
+    "sticky": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$6;0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$6;0",
+    "file": "dim A1:H6\ncol 1-1 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 5-8 alignment[textRotation=90]\nrow 1-6 plain A{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"A12\").Font.Bold = True",
+    "ws.Range(\"A12\").Font.Bold = False"
+   ],
+   "target": "ws.Range(\"E7:H1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "ghost": "C",
+    "sticky": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$12;0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$E$1:$H$6;0",
+    "file": "dim A1:H12\ncol 5-8 alignment[textRotation=90]\nrow 1-6 - E{row}:plain F{row}:plain G{row}:plain H{row}:plain\nrow 12 - A12:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"A12\").Value = 1",
+    "ws.Range(\"A12\").ClearContents"
+   ],
+   "target": "ws.Range(\"E7:H1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "ghost": "C",
+    "sticky": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$E$1:$H$6;0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$E$1:$H$6;0",
+    "file": "dim E1:H6\ncol 5-8 alignment[textRotation=90]\nrow 1-6 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Columns(\"A\").Font.Bold = True",
+    "ws.Range(\"A12\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"E7:H1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {},
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$6;0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$6;0",
+    "file": "dim A1:H6\ncol 1-1 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 5-8 alignment[textRotation=90]\nrow 1-6 - E{row}:plain F{row}:plain G{row}:plain H{row}:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"A12\").Font.Bold = True",
+    "ws.Columns(\"A\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"E13:H1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "ghost": "R",
+    "sticky": "R"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4128|-4128|-4128|Null|$A$1:$H$12;0;-4128|-4128|-4128|-4128|-4128|-4128|Null|$A$1:$H$12;0",
+    "file": "dim A1:H12\ncol 1-1 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 5-8 alignment[textRotation=90]\nrow 1-12 plain A{row}:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"A3\").Font.Bold = True",
+    "ws.Range(\"A12\").Font.Bold = True",
+    "ws.Range(\"A12\").Font.Bold = False"
+   ],
+   "target": "ws.Range(\"E7:H1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "ghost": "C",
+    "sticky": "C"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$12;0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$6;0",
+    "file": "dim A1:H12\ncol 5-8 alignment[textRotation=90]\nrow 1-2 - E{row}:plain F{row}:plain G{row}:plain H{row}:plain\nrow 3 - A3:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>] E3:plain F3:plain G3:plain H3:plain\nrow 4-6 - E{row}:plain F{row}:plain G{row}:plain H{row}:plain\nrow 12 - A12:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"A12\").Font.Bold = True",
+    "ws.Columns(\"B\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"E7:H1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "old": "C"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$12;0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$12;0",
+    "file": "dim A1:H12\ncol 2-2 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 5-8 alignment[textRotation=90]\nrow 1-6 - E{row}:plain F{row}:plain G{row}:plain H{row}:plain\nrow 12 - A12:font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"A12\").Font.Bold = True",
+    "ws.Columns(\"A\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"E7:E1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "ghost": "C"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$E$6;0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$E$6;0",
+    "file": "dim A1:E6\ncol 1-1 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 5-5 alignment[textRotation=90]\nrow 1-6 - E{row}:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"A12\").Font.Bold = True",
+    "ws.Columns(\"A\").Font.Bold = True"
+   ],
+   "target": "ws.Range(\"E7:H1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "repeat": "C"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$6;0;-4128|-4128|-4128|-4171|-4128|-4128|Null|$A$1:$H$6;0",
+    "file": "dim A1:H6\ncol 1-1 font[<font><b<sz val=\"11\"<color theme=\"1\"<name val=\"Aptos Narrow\"<family val=\"2\"<scheme val=\"minor\"</font>]\ncol 5-8 alignment[textRotation=90]\nrow 1-6 - E{row}:plain F{row}:plain G{row}:plain H{row}:plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"E7\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"E2:G1048576\")",
+   "format": "Interior.Color",
+   "statement": "Interior.Color = 65535",
+   "read": "Interior.Color",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "after": "R",
+    "before": "C"
+   },
+   "excel": {
+    "answer": "0;16777215|16777215|16777215|65535|16777215|0|0|$E$1:$G$1;0;16777215|16777215|16777215|65535|16777215|0|0|$E$1:$G$1;0",
+    "file": "dim E1:G1\ncol 5-7 fill[patternType=solid;rgb=FFFFFF00]\nrow 1 plain"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"E7\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"E2:G1048576\")",
+   "format": "Orientation",
+   "statement": "Orientation = xlUpward",
+   "read": "Orientation",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "after": "C",
+    "before": "C"
+   },
+   "excel": {
+    "answer": "0;-4128|-4128|-4128|-4171|-4128|Null|Null|$E$1:$G$7;0;-4128|-4128|-4128|-4171|-4128|Null|Null|$E$1:$G$7;0",
+    "file": "dim E1:G7\ncol 5-7 alignment[textRotation=90]\nrow 1 - E1:plain F1:plain G1:plain\nrow 7 - E7:fill[patternType=solid;rgb=FFFFFF00] alignment[textRotation=90]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"E7\").Value = 5",
+    "ws.Range(\"E7\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"E2:G1048576\")",
+   "format": "Interior.ThemeColor",
+   "statement": "Interior.ThemeColor = 5",
+   "read": "Interior.ThemeColor",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "after": "C",
+    "before": "C"
+   },
+   "excel": {
+    "answer": "0;-4142|-4142|-4142|5|-4142|Null|Null|$E$1:$G$7;0;-4142|-4142|-4142|5|-4142|Null|Null|$E$1:$G$7;0",
+    "file": "dim E1:G7\ncol 5-7 fill[patternType=solid;theme=4]\nrow 1 - E1:plain F1:plain G1:plain\nrow 7 - E7:fill[patternType=solid;theme=4]"
+   },
+   "standard_height": "14.5"
+  },
+  {
+   "setup": "probe",
+   "setup_lines": [
+    "ws.Range(\"H7\").Interior.Color = 65535"
+   ],
+   "target": "ws.Range(\"E2:G1048576\")",
+   "format": "Interior.ThemeColor",
+   "statement": "Interior.ThemeColor = 5",
+   "read": "Interior.ThemeColor",
+   "places": [
+    "ws.Range(\"C1\")",
+    "ws.Range(\"E1\")",
+    "ws.Range(\"A12\")",
+    "ws.Range(\"E7\")",
+    "ws.Range(\"D20\")",
+    "ws.Rows(3)",
+    "ws.Columns(\"E\")"
+   ],
+   "predictions": {
+    "after": "C",
+    "before": "C"
+   },
+   "excel": {
+    "answer": "0;-4142|-4142|-4142|5|-4142|Null|Null|$E$1:$H$7;0;-4142|-4142|-4142|5|-4142|Null|Null|$E$1:$H$7;0",
+    "file": "dim E1:H7\ncol 5-7 fill[patternType=solid;theme=4]\nrow 1 - E1:plain F1:plain G1:plain\nrow 7 - H7:fill[patternType=solid;rgb=FFFFFF00]"
+   },
+   "standard_height": "14.5"
+  }
+ ]
+}

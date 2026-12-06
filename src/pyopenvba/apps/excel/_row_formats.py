@@ -40,6 +40,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from pyopenvba._a1 import MAX_COLUMNS, MAX_ROWS, Area
 from pyopenvba.apps.excel import _styles as S
 from pyopenvba.exceptions import VBAUnsupportedError
+from pyopenvba.interpreter._values import EMPTY
 
 if TYPE_CHECKING:
     from pyopenvba.apps.excel._model import Cell, Worksheet
@@ -289,6 +290,158 @@ def format_sheet(sheet: Worksheet, change: Change) -> None:
     sheet.dims.column_fonts_changed()
 
 
+def down_past_half(area: Area) -> bool:
+    """More than half the sheet's rows, down to its last, short of row 1."""
+    return area.bottom == MAX_ROWS and 1 < area.top and area.rows > MAX_ROWS // 2
+
+
+def format_down(sheet: Worksheet, area: Area, change: Change) -> bool:
+    """A format on more than half the sheet's rows down to its last one, short of row 1: Excel formats the columns the
+    area spans, whole, and gives the rows above back what they showed. False for any other area.
+
+    Whole rows give every row above with no format of its own one of the sheet's, with cells where a formatted column
+    crossed it. A block of columns does that too, unless something stands in the rows it formats short of the last, the
+    sheet's used rows run from above it into it (not out to column XFD, for more than one column), or, for one column, a
+    cell or a column format stands in that column above it: then each position above it in its columns gets a cell
+    instead (tests/fixtures/rows_side.json, rows_side_blocks.json and rows_side_pairs.json)."""
+    if not down_past_half(area):
+        return False
+    dims = sheet.dims
+    if dims.wide_left is not None or dims.opened_base is not None:
+        raise VBAUnsupportedError("formatting more than half the sheet's rows down to its last row, on a sheet whose "
+                                  "columns were formatted wide, is not implemented")
+    if area.left == 1 and area.right == MAX_COLUMNS:
+        _format_rows_down(sheet, area.top, change)
+    else:
+        _format_block_down(sheet, area, change)
+    sheet.touched()
+    return True
+
+
+def _rows_above_plain(sheet: Worksheet, top: int, base: S.Style, columns: dict[int, S.Style]) -> None:
+    """Each row above top with no format of its own takes the sheet's, and a formatted column it crosses keeps showing
+    there through a cell."""
+    dims = sheet.dims
+    crossing = {column: style for column, style in columns.items() if style != base}
+    for row in range(1, top):
+        record = dims.rows.get(row)
+        if record is not None and record.style is not None:
+            continue
+        _set_row(sheet, row, base)
+        for column, style in crossing.items():
+            if (row, column) not in sheet.cells_:
+                _put(sheet, row, column, style)
+
+
+def _column_styles(sheet: Worksheet) -> dict[int, S.Style]:
+    return {column: record.style for column, record in sheet.dims.columns.items() if record.style is not None}
+
+
+@_formats_whole
+def _format_rows_down(sheet: Worksheet, top: int, change: Change) -> None:
+    change = shared(change)
+    default = sheet.book.stylesheet.default
+    base = sheet_format(sheet)
+    columns = _column_styles(sheet)
+    dims = sheet.dims
+    dims.went_wide(1)
+    for column in range(1, MAX_COLUMNS + 1):
+        _set_column(sheet, column, change(dims.column_style(column) or default))
+    dims.widening = False
+    for row, record in list(dims.rows.items()):
+        if row >= top and record.style is not None:
+            _set_row(sheet, row, change(record.style))
+    for (row, column), cell in list(sheet.cells_.items()):
+        if row >= top:
+            _restyle_cell(sheet, row, column, cell, change(cell.style or default))
+            sheet.settle(row, column)
+            dims.fonts_changed(row)
+    _rows_above_plain(sheet, top, base, columns)
+    dims.column_fonts_changed()
+
+
+def _block_takes_cells(sheet: Worksheet, area: Area, change: Change) -> bool:
+    """Whether a block's rows above come back as cells rather than row formats (see format_down).
+
+    Cells, when Excel holds a cell or a formatted row (past one column, one the change alters) from the block's top
+    down short of the last row, counting the cells it keeps until UsedRange is read (Worksheet.unread_dropped and
+    unread_made), here and in the used block, and not an empty one of the block the change leaves with its column's
+    new format; when the used block starts above the top and reaches it; or when the cells above the top and the formatted columns stand on both sides of the
+    block's columns, short of the last column. A one-column block over a formatted column takes cells too
+    (tests/fixtures/rows_side_blocks.json, rows_side_probes.json, rows_side_round_*.json). One measured mix still
+    differs, with a format on the last row (rows_side_round_66105.json #27).
+    """
+    top, left, right = area.top, area.left, area.right
+    default = sheet.book.stylesheet.default
+    dims = sheet.dims
+    if any(top <= row < MAX_ROWS and (left == right or change(record.style) != record.style)
+           for row, record in dims.rows.items() if record.style is not None):
+        return True
+    kept = (set(sheet.unread_dropped) | sheet.unread_made) - set(sheet.cells_)
+    held = set(kept)
+    for (row, column), cell in sheet.cells_.items():
+        if (top <= row < MAX_ROWS and left <= column <= right and cell.value is EMPTY and not cell.formula
+                and not cell.html_id and not cell.ignored_errors
+                and change(cell.style or default) == change(dims.column_style(column) or default)):
+            continue
+        held.add((row, column))
+    if any(top <= row < MAX_ROWS for row, _ in held):
+        return True
+    bounds = sheet.used_bounds(kept)
+    if bounds is not None:
+        first, _, last, last_column = bounds
+        if first < top <= last and (left == right or last_column < MAX_COLUMNS):
+            return True
+    columns = [column for row, column in held if row < top] + dims.formatted_columns()
+    if columns and min(columns) <= left and any(right <= column < MAX_COLUMNS for column in columns):
+        return True
+    return left == right and dims.column_style(left) is not None
+
+
+@_formats_whole
+def _format_block_down(sheet: Worksheet, area: Area, change: Change) -> None:
+    top, left, right = area.top, area.left, area.right
+    change = shared(change)
+    default = sheet.book.stylesheet.default
+    dims = sheet.dims
+    base = sheet_format(sheet)
+    columns = _column_styles(sheet)
+    cells = _block_takes_cells(sheet, area, change)
+    above = {row for row, record in dims.rows.items() if record.style is not None and row < top}
+    if cells and above:
+        raise VBAUnsupportedError("formatting more than half the sheet's rows down to its last row, over rows with "
+                                  "formats of their own above it, is not implemented")
+    if cells and (top - 1) * area.columns > 1048576:
+        raise VBAUnsupportedError("formatting more than 1,048,576 cells at once, short of whole rows or columns, is "
+                                  "not implemented")
+    shown_above = ({(row, column): sheet.style_at(row, column) for row in range(1, top) for column in range(left, right + 1)}
+                   if cells else {})
+    styled_rows = [(row, record.style) for row, record in dims.rows.items() if record.style is not None and row >= top]
+    by_column = _cells_by_column(sheet, left, right)
+    for column in range(left, right + 1):
+        mine = by_column.get(column, {})
+        for row, style in styled_rows:
+            if row not in mine and change(style) != style:
+                _put(sheet, row, column, change(style))
+        _set_column(sheet, column, change(dims.column_style(column) or default))
+        for row, cell in mine.items():
+            if row >= top:
+                _restyle_cell(sheet, row, column, cell, change(cell.style or default))
+                sheet.settle(row, column)
+                dims.fonts_changed(row)
+    if cells:
+        for (row, column), style in shown_above.items():
+            if (row, column) not in sheet.cells_:
+                _put(sheet, row, column, style)
+    else:
+        _rows_above_plain(sheet, top, base, columns)
+    for column in range(left, right + 1):
+        for row in list(by_column.get(column, {})):
+            if row < top:
+                sheet.settle(row, column)
+    dims.column_fonts_changed()
+
+
 def format_area(sheet: Worksheet, area: Area, change: Change) -> bool:
     """Format an area that spans whole rows, whole columns or the sheet; False for any other."""
     kind = whole(area)
@@ -462,24 +615,30 @@ def distinct_styles(sheet: Worksheet, area: Area) -> set[S.Style]:
             by_row.setdefault(row, []).append((column, cell))
     styled_rows = {row: record.style for row, record in sheet.dims.rows.items()
                    if top <= row <= bottom and record.style is not None}
-    found: set[S.Style] = set()
+    # Kept by identity first: many rows share one format object, and a format hashes slowly.
+    found: dict[int, S.Style] = {}
     for row in set(by_row) | set(styled_rows):
         cells = by_row.get(row, [])
-        found.update(cell.style or default for _, cell in cells)
+        for _, cell in cells:
+            style = cell.style or default
+            found.setdefault(id(style), style)
         if len(cells) == width:
             continue
         own = styled_rows.get(row)
         if own is not None:
-            found.add(own)
+            found.setdefault(id(own), own)
             continue
         covered: dict[S.Style, int] = {}
         for column, _ in cells:
             shown = sheet.dims.column_style(column) or default
             covered[shown] = covered.get(shown, 0) + 1
-        found.update(style for style, count in groups.items() if count > covered.get(style, 0))
+        for style, count in groups.items():
+            if count > covered.get(style, 0):
+                found.setdefault(id(style), style)
     if bottom - top + 1 > len(set(by_row) | set(styled_rows)):
-        found.update(groups)
-    return found
+        for style in groups:
+            found.setdefault(id(style), style)
+    return set(found.values())
 
 
 def sample_rows(sheet: Worksheet, top: int, bottom: int, left: int, right: int) -> list[int]:

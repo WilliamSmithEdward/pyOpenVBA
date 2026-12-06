@@ -1,0 +1,515 @@
+{
+ "about": "Table styles a macro makes: TableStyles.Add, TableStyle.Duplicate and Delete, a custom style's reads, its elements' reads and changes, and what a save writes of it in styles.xml.",
+ "cases": [
+  {
+   "name": "q interior r 1",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Q\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"R\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Q|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "q interior r 1",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Q\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"R\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Q|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "q interior r 2",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Q\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"R\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Q|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "q interior r 2",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Q\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"R\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Q|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine italic two 1",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine italic two 1",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine italic two 2",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine italic two 2",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "q italic r",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Q\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"R\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Q@172R|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "q italic r",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Q\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"R\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Q@172R|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine interior two",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine interior two",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "q interior two",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Q\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Q|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "q interior two",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Q\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Q|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine italic r",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"R\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172R|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine italic r",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"R\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172R|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "w italic copy",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171W@172W copy|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "w italic copy",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171W@172W copy|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine italic three",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine italic three",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "c size x",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"C\")",
+    "ts.TableStyleElements(5).StripeSize = 0",
+    "! Set t2 = ts.Duplicate(\"x\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171C|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "c size x",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"C\")",
+    "ts.TableStyleElements(5).StripeSize = 0",
+    "! Set t2 = ts.Duplicate(\"x\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171C|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "c none x",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"C\")",
+    "! Set t2 = ts.Duplicate(\"x\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171C|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "c none x",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"C\")",
+    "! Set t2 = ts.Duplicate(\"x\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171C|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine none two",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine none two",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine size two",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(5).StripeSize = 2",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine size two",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(5).StripeSize = 2",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine both two",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine both two",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine border two",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Borders(xlEdgeTop).LineStyle = xlContinuous",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "mine border two",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Borders(xlEdgeTop).LineStyle = xlContinuous",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  }
+ ]
+}

@@ -28,7 +28,7 @@ from collections.abc import Callable, Iterable
 from copy import deepcopy
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
-from typing import TYPE_CHECKING, Final, TypeVar
+from typing import TYPE_CHECKING, Any, Final, TypeVar
 
 from pyopenvba._xml import attributes as _attributes
 from pyopenvba._xml import escape as _escape
@@ -952,6 +952,14 @@ class Stylesheet:
         self._dxf_base_count = len(self._dxfs)
         #: The default table and pivot styles a macro named since (Workbook.DefaultTableStyle), None for none.
         self._table_defaults: dict[str, str | None] = {}
+        #: The workbook's own table styles once a macro reads or changes them (_table_style_own), None before; once
+        #: changed, a save writes tableStyles from them, and declares xr9 once a macro made one.
+        self.own_styles: list[Any] | None = None
+        self.own_styles_changed = False
+        self.declares_xr9 = False
+        #: Whether a macro set a font or a border of one of those styles' elements since the workbook opened, which
+        #: TableStyle.Duplicate needs (dupes4.json).
+        self.own_styles_copyable = False
         palette = tuple(
             _attributes(one).get("rgb", "FF000000")[-6:].upper()
             for one in re.findall(r"<rgbColor\b[^>]*/>", xml)
@@ -1110,6 +1118,13 @@ class Stylesheet:
                 return index
         return self.add_dxf(root)
 
+    def replace_dxf(self, index: int, root: XmlElement) -> None:
+        """Change a dxf where it stands, as Excel changes a table style element's (tests/fixtures/table_style_custom/):
+        one of the file's is then written as Excel writes one."""
+        self._dxfs[index] = deepcopy(root)
+        if index < len(self._dxf_texts):
+            self._dxf_texts[index] = _dxf_text(root, inherited=True)
+
     def add_dxf(self, root: XmlElement) -> int:
         """A new dxf, as Excel makes one for each format a macro gives a rule though another says the same
         (tests/fixtures/dxf_table/made.xlsx); a save writes it ahead of every dxf made before it."""
@@ -1128,6 +1143,10 @@ class Stylesheet:
 
     def table_style_dxfs(self) -> list[int]:
         """The dxfs the stylesheet's table styles name, in the order they name them."""
+        if self.own_styles_changed:
+            from pyopenvba.apps.excel._table_style_own import named_dxfs
+
+            return named_dxfs(self)
         found = re.search(r"<(?P<tag>(?:[\w.-]+:)?tableStyles)\b[^>]*>(?P<body>.*?)</(?P=tag)>", self.xml, re.DOTALL)
         return [] if found is None else [int(name) for name in re.findall(r'\bdxfId="(\d+)"', found["body"])]
 
@@ -1697,6 +1716,10 @@ class Stylesheet:
         text = self.xml
         for section, entries in self._sections.items():
             text = _with_section(text, section, entries)
+        if self.own_styles_changed:
+            from pyopenvba.apps.excel._table_style_own import with_own_styles
+
+            text = with_own_styles(text, self)
         for kind, name in self._table_defaults.items():
             text = _with_table_default(text, kind, name)
         if self.colors.palette_changed:
@@ -1710,6 +1733,10 @@ class Stylesheet:
         assert after is not None, "a save prepares the stylesheet before it is written"
         moved = dict(self._written_at)
         self.xml = self.written()
+        if self._dxf_sources is not None and self.own_styles_changed:
+            from pyopenvba.apps.excel._table_style_own import renamed_dxfs
+
+            renamed_dxfs(self, self._dxf_style_names)
         if self._dxf_sources is not None:
             # The file now holds the dxfs in the order the save wrote them, which is the order they stand in.
             self._dxf_texts = self._dxf_table_entries(self.xml)[1]

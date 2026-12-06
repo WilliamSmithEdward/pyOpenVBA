@@ -50,30 +50,22 @@ _FAMILIES: Final = (("TimeSlicerStyle", "ShowAsAvailableTimelineStyle", "Timelin
                     ("SlicerStyle", "ShowAsAvailableSlicerStyle", "Slicer Style"))
 
 
-def _custom_styles(book: Workbook) -> bool:
-    """Whether the workbook's stylesheet holds a table, slicer or timeline style of its own."""
-    return re.search(r"<(?:[\w.-]+:)?(?:tableStyle|slicerStyle|timelineStyle)\b", book.stylesheet.xml) is not None
-
-
 def table_style_named(book: Workbook, name: str) -> TableStyle | None:
-    """The built-in style of this name in any case, or the workbook's own by its name in any case, spelt as the book keeps it, a
-    style it marks for pivot tables only among them; else None (tests/fixtures/table_style_own.json)."""
+    """The workbook's own style of this name in any case, spelt as the book keeps it, else the built-in one, a style
+    it marks for pivot tables only among them; else None (tests/fixtures/table_style_own.json,
+    tests/fixtures/table_style_custom/)."""
+    from pyopenvba.apps.excel._table_style_own import find
+
+    own = find(book, name) if name else None
+    if own is not None:
+        return TableStyle(book, own.name, own)
     found = _BUILT_IN.get(name.lower())
-    if found is None and name and _custom_styles(book):
-        found = next((own for own in _own_style_names(book) if own.lower() == name.lower()), None)
     return None if found is None else TableStyle(book, found)
 
 
-def _own_style_names(book: Workbook) -> list[str]:
-    """The names of the table styles the workbook's stylesheet holds of its own."""
-    from pyopenvba._xml import unescape
-
-    return [unescape(name) for name in
-            re.findall(r'<(?:[\w.-]+:)?tableStyle\b[^>]*?\bname="([^"]*)"', book.stylesheet.xml)]
-
-
 class TableStyles(VBACollection, ItemDefault, ExcelObject):
-    """The workbook's table styles: the 170 built in, in Excel's order (tests/fixtures/table_styles.json)."""
+    """The workbook's table styles: the 170 built in, in Excel's order, then its own in Excel's text order
+    (tests/fixtures/table_styles.json, tests/fixtures/table_style_custom/)."""
 
     vba_type_name = "TableStyles"
 
@@ -81,22 +73,28 @@ class TableStyles(VBACollection, ItemDefault, ExcelObject):
         self.book = book
 
     def vba_items(self) -> list[object]:
-        if _custom_styles(self.book):
-            raise VBAUnsupportedError("TableStyles of a workbook with styles of its own is not implemented")
-        return [TableStyle(self.book, name) for name in BUILT_IN_STYLES]
+        from pyopenvba.apps.excel._table_style_own import own_styles
+
+        return [*(TableStyle(self.book, name) for name in BUILT_IN_STYLES),
+                *(TableStyle(self.book, own.name, own) for own in own_styles(self.book))]
 
     def vba_lookup(self, index: object, items: list[object]) -> object:
         if isinstance(index, str) and not index.strip().isdigit():
-            found = _BUILT_IN.get(index.lower())
-            if found is None and _custom_styles(self.book):
-                raise VBAUnsupportedError("TableStyles of a style of the workbook's own is not implemented")
+            found = table_style_named(self.book, index)
             if found is None:
                 raise error(9, "Subscript out of range")
-            return TableStyle(self.book, found)
+            return found
         place = int(to_integer(index, "Long"))
         if not 1 <= place <= len(items):
             raise error(9, "Subscript out of range")
         return items[place - 1]
+
+    @method
+    def Add(self, TableStyleName: object) -> object:
+        from pyopenvba.apps.excel._table_style_own import add
+
+        made = add(self.book, TableStyleName)
+        return TableStyle(self.book, made.name, made)
 
     @member
     def Parent(self) -> object:
@@ -112,9 +110,16 @@ class TableStyle(ExcelObject):
 
     vba_type_name = "TableStyle"
 
-    def __init__(self, book: Workbook, name: str) -> None:
+    def __init__(self, book: Workbook, name: str, own: Any = None) -> None:
         self.book = book
         self.name = name
+        #: The workbook's own style this is (_table_style_own.OwnStyle), None for a built-in one.
+        self.own = own
+
+    def live(self) -> None:
+        """Refuse what a deleted style of the workbook's own answers: only its Name was measured."""
+        if self.own is not None and self.own.deleted:
+            raise VBAUnsupportedError("a deleted table style's members other than Name are not implemented")
 
     def family(self) -> tuple[str, str, str]:
         return next(family for family in _FAMILIES if self.name.startswith(family[0]))
@@ -129,7 +134,11 @@ class TableStyle(ExcelObject):
 
     @member
     def NameLocal(self) -> object:
-        """The name in English Excel's own words: TableStyleMedium2 reads Table Style Medium 2."""
+        """The name in English Excel's own words: TableStyleMedium2 reads Table Style Medium 2; a style of the
+        workbook's own reads its name."""
+        if self.own is not None:
+            self.live()
+            return self.name
         prefix, _, words = self.family()
         found = re.fullmatch(r"([A-Za-z]+?)(\d+)", self.name[len(prefix):])
         assert found is not None
@@ -137,14 +146,17 @@ class TableStyle(ExcelObject):
 
     @member
     def TableStyleElements(self) -> object:
+        self.live()
         return TableStyleElements(self)
 
     @member
     def BuiltIn(self) -> object:
-        return True
+        self.live()
+        return self.own is None
 
     @member
     def Parent(self) -> object:
+        self.live()
         return TableStyles(self.book)
 
     @member
@@ -152,9 +164,16 @@ class TableStyle(ExcelObject):
         return self.book.application
 
     def shown_in(self, gallery: str) -> object:
+        if self.own is not None:
+            self.live()
+            return {"ShowAsAvailableTableStyle": self.own.table,
+                    "ShowAsAvailablePivotTableStyle": self.own.pivot}.get(gallery, False)
         return self.family()[1] == gallery
 
     def set_shown(self, gallery: str, value: object) -> None:
+        if self.own is not None:
+            self._set_own_shown(gallery, value)
+            return
         # A built-in style keeps the gallery it shows in: changing it is error 5.
         if to_bool(value) == self.shown_in(gallery):
             raise VBAUnsupportedError(f"TableStyle.{gallery} set to what it reads is not implemented")
@@ -192,10 +211,57 @@ class TableStyle(ExcelObject):
     def _show_timeline(self, value: object) -> None:
         self.set_shown("ShowAsAvailableTimelineStyle", value)
 
+    def _set_own_shown(self, gallery: str, value: object) -> None:
+        """A style of the workbook's own shows in the table and pivot table galleries as a macro says; True for the
+        slicer or timeline gallery is error 5."""
+        from pyopenvba.apps.excel._table_style_own import changed
+        from pyopenvba.interpreter._objects import BINDING
+
+        self.live()
+        if value is NULL:
+            # Typed, VBA's conversion refuses Null with 94; bound late, Excel refuses it with 13.
+            raise error(13 if BINDING.late else 94, "Type mismatch" if BINDING.late else "Invalid use of Null")
+        wanted = to_bool(value)
+        if gallery in ("ShowAsAvailableSlicerStyle", "ShowAsAvailableTimelineStyle"):
+            if wanted:
+                raise error(5, "Invalid procedure call or argument")
+            return
+        if gallery == "ShowAsAvailableTableStyle":
+            self.own.table = wanted
+        else:
+            self.own.pivot = wanted
+        changed(self.book)
+
     @method
     def Delete(self) -> object:
-        # A built-in style cannot be deleted (tests/fixtures/table_styles.json).
-        raise error(1004, "Delete method of TableStyle class failed")
+        if self.own is not None:
+            from pyopenvba.apps.excel._table_style_own import delete
+
+            self.live()
+            delete(self.book, self.own)
+            return None
+        # A built-in style cannot be deleted (tests/fixtures/table_styles.json, table_style_custom/deletes2.json).
+        raise error(1004, "Application-defined or object-defined error")
+
+    @method
+    def Duplicate(self, NewTableStyleName: object = MISSING) -> object:
+        """A copy of a style of the workbook's own (tests/fixtures/table_style_custom/). A built-in style makes none
+        until a macro set a font or border of one of the workbook's own styles: error 7 given no name; given one,
+        Excel answers 7 or 1004 from one run to the next. After such a set Excel copies the built-in style
+        (heldout3.json). Both of those report themselves."""
+        if self.own is None:
+            if self.book.stylesheet.own_styles_copyable:
+                raise VBAUnsupportedError("TableStyle.Duplicate of a built-in style once a macro set a font or border "
+                                          "of the workbook's own table styles is not implemented: Excel copies it")
+            if NewTableStyleName is MISSING or NewTableStyleName is NULL or NewTableStyleName == "":
+                raise error(7, "Out of memory")
+            raise VBAUnsupportedError("TableStyle.Duplicate of a built-in style given a name is not implemented: Excel "
+                                      "makes nothing and answers error 7 or 1004 from one run to the next")
+        from pyopenvba.apps.excel._table_style_own import duplicate
+
+        self.live()
+        made = duplicate(self.book, self.own, NewTableStyleName)
+        return TableStyle(self.book, made.name, made)
 
 
 def table_style(book: Workbook, name: object) -> TableStyle:
@@ -205,30 +271,36 @@ def table_style(book: Workbook, name: object) -> TableStyle:
     return found
 
 
-def _style_name(value: object) -> str | None:
-    """The built-in style a value names, None for anything else."""
+def _style_name(book: Workbook, value: object) -> tuple[str | None, bool]:
+    """The style a value names and whether it is one of the workbook's own; None for anything else."""
     if isinstance(value, TableStyle):
-        return value.name
+        return value.name, value.own is not None
     if isinstance(value, str):
-        return _BUILT_IN.get(value.lower())
-    return None
+        found = table_style_named(book, value) if value else None
+        return (None, False) if found is None else (found.name, found.own is not None)
+    return None, False
 
 
 def default_style(book: Workbook, kind: str) -> object:
     """DefaultTableStyle ("table") or DefaultPivotTableStyle ("pivot")."""
     name = book.stylesheet.table_style_default(kind)
-    return "None" if name is None else TableStyle(book, name)
+    if name is None:
+        return "None"
+    return table_style_named(book, name) or TableStyle(book, name)
 
 
 def set_default_style(book: Workbook, kind: str, value: object) -> None:
-    name = _style_name(value)
+    """A built-in style of the kind, or any of the workbook's own whatever galleries it shows in
+    (tests/fixtures/table_style_custom/look3.json, defaults save)."""
+    name, own = _style_name(book, value)
     allowed = TABLE_STYLES if kind == "table" else PIVOT_STYLES
-    book.stylesheet.set_table_style_default(kind, name if name in allowed else None)
+    book.stylesheet.set_table_style_default(kind, name if own or name in allowed else None)
     book.saved = False
 
 
 def set_slicer_default(value: object, styles: tuple[str, ...], name: str) -> None:
-    if _style_name(value) not in styles:
+    found = value.name if isinstance(value, TableStyle) else _BUILT_IN.get(value.lower()) if isinstance(value, str) else None
+    if found not in styles:
         raise error(5, "Invalid procedure call or argument")  # Bound early (tests/fixtures/settable_audit.json).
     raise VBAUnsupportedError(f"Workbook.{name} set to another style is not implemented")
 
@@ -370,12 +442,19 @@ class TableStyleElements(VBACollection, ItemDefault, ExcelObject):
         self.style = style
 
     def vba_items(self) -> list[object]:
-        return [TableStyleElement(self, number) for number in range(43)]
+        return [self.element(number) for number in range(43)]
+
+    def element(self, number: int) -> object:
+        if self.style.own is not None:
+            from pyopenvba.apps.excel._table_style_own import OwnElement
+
+            return OwnElement(self, number)
+        return TableStyleElement(self, number)
 
     def vba_lookup(self, index: object, items: list[object]) -> object:
         if isinstance(index, str):
             raise error(13, "Type mismatch")
-        return TableStyleElement(self, int(to_integer(index, "Long")))
+        return self.element(int(to_integer(index, "Long")))
 
     @member
     def Parent(self) -> object:

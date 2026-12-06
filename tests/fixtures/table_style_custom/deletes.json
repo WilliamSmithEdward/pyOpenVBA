@@ -1,0 +1,121 @@
+{
+ "about": "Table styles a macro makes: TableStyles.Add, TableStyle.Duplicate and Delete, a custom style's reads, its elements' reads and changes, and what a save writes of it in styles.xml.",
+ "cases": [
+  {
+   "name": "d open",
+   "typed": false,
+   "lines": [
+    "KEEP OPEN",
+    "wb.TableStyles.Add \"Mine\"",
+    "! wb.TableStyles(\"Mine\").Delete",
+    "? wb.TableStyles.Count"
+   ],
+   "excel": {
+    "answer": "ok|E-2147417848 Method 'Delete' of object 'TableStyle' failed|Long:171",
+    "file": {}
+   }
+  },
+  {
+   "name": "d open",
+   "typed": true,
+   "lines": [
+    "KEEP OPEN",
+    "wb.TableStyles.Add \"Mine\"",
+    "! wb.TableStyles(\"Mine\").Delete",
+    "? wb.TableStyles.Count"
+   ],
+   "excel": {
+    "answer": "ok|ok|Long:171",
+    "file": {}
+   }
+  },
+  {
+   "name": "d alerts",
+   "typed": false,
+   "lines": [
+    "wb.TableStyles.Add \"Mine\"",
+    "Application.DisplayAlerts = True",
+    "! wb.TableStyles(\"Mine\").Delete"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "d alerts",
+   "typed": true,
+   "lines": [
+    "wb.TableStyles.Add \"Mine\"",
+    "Application.DisplayAlerts = True",
+    "! wb.TableStyles(\"Mine\").Delete"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "d only",
+   "typed": false,
+   "lines": [
+    "wb.TableStyles.Add \"Mine\"",
+    "wb.TableStyles(\"Mine\").Delete"
+   ],
+   "excel": {
+    "answer": "no answer runner-error: RunResult(outcome='runner-error', duration_s=8.985000000000582, value=None, output=[], error=None, message='run VBA: HRESULT 0x800706BE; The remote procedure call failed.', dialogs=[], screenshot='')",
+    "file": {}
+   }
+  },
+  {
+   "name": "d only",
+   "typed": true,
+   "lines": [
+    "wb.TableStyles.Add \"Mine\"",
+    "wb.TableStyles(\"Mine\").Delete"
+   ],
+   "excel": {
+    "answer": "no answer runner-error: RunResult(outcome='runner-error', duration_s=8.735000000000582, value=None, output=[], error=None, message='run VBA: HRESULT 0x800706BE; The remote procedure call failed.', dialogs=[], screenshot='')",
+    "file": {}
+   }
+  },
+  {
+   "name": "d var",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.Delete"
+   ],
+   "excel": {
+    "answer": "no answer runner-error: RunResult(outcome='runner-error', duration_s=8.282000000002881, value=None, output=[], error=None, message='run VBA: HRESULT 0x800706BE; The remote procedure call failed.', dialogs=[], screenshot='')",
+    "file": {}
+   }
+  },
+  {
+   "name": "d var",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.Delete"
+   ],
+   "excel": {
+    "answer": "no answer runner-error: RunResult(outcome='runner-error', duration_s=10.4220000000023, value=None, output=[], error=None, message='run VBA: HRESULT 0x800706BE; The remote procedure call failed.', dialogs=[], screenshot='')",
+    "file": {}
+   }
+  },
+  {
+   "name": "d count",
+   "typed": false,
+   "lines": [
+    "wb.TableStyles.Add \"Mine\"",
+    "wb.TableStyles(\"Mine\").Delete",
+    "? wb.TableStyles.Count",
+    "? wb.TableStyles(\"Mine\").Name"
+   ],
+   "excel": {
+    "answer": "no answer runner-error: RunResult(outcome='runner-error', duration_s=9.46900000000096, value=None, output=[], error=None, message='run VBA: HRESULT 0x800706BE; The remote procedure call failed.', dialogs=[], screenshot='')",
+    "file": {}
+   }
+  }
+ ]
+}

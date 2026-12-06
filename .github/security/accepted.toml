@@ -124,6 +124,20 @@ library's zero-runtime-dependency API without enabling DTD processing.
 tool = "Semgrep"
 rule = "python.lang.security.use-defused-xml.use-defused-xml"
 where = [
+    { path = "src/pyopenvba/apps/excel/_theme_files.py", line = "from xml.etree import ElementTree as ET" },
+]
+reason = """
+The theme scheme reader names ElementTree only in type annotations. It
+parses a scheme file through the chart reader's xml_tree, whose Expat
+parser refuses a DOCTYPE, declared entities and external entities before
+any expansion (see the chart reader entry above), and treats that refusal
+as a file Excel cannot read. No ElementTree parser is created.
+"""
+
+[[finding]]
+tool = "Semgrep"
+rule = "python.lang.security.use-defused-xml.use-defused-xml"
+where = [
     { path = "src/pyopenvba/_opc_xml.py", line = "from xml.parsers import expat" },
 ]
 reason = """

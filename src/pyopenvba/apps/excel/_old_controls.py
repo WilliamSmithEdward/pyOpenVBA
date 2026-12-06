@@ -723,6 +723,11 @@ class OLEFormat(Created):
     def Parent(self) -> object:
         return ShapeObject(self.sheet, self.shape)
 
+    @member
+    def Application(self) -> object:
+        """In the type library, but Excel answers 438 bound either way (tests/fixtures/hidden_members_more.json)."""
+        raise error(438, "Object doesn't support this property or method")
+
 
 class SpreadPart(Created):
     """A collection's own Font, Interior, Border or Characters, answering for all its items. Changing one is refused until what it writes is measured."""

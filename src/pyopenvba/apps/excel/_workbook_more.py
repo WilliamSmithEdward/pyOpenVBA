@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import re
 import uuid
+from collections.abc import Iterator
 from typing import TYPE_CHECKING, ClassVar
 
+from pyopenvba.apps.excel._creator import Enumerator
 from pyopenvba.apps.excel._model import ExcelObject
 from pyopenvba.exceptions import VBAUnsupportedError
 from pyopenvba.interpreter._objects import VBACollection, member, method, setter
@@ -133,6 +135,14 @@ class ThemeColorScheme(_Owned):
         to_text(Name)
         raise error(-2147024809, "The item with the specified name wasn't found.")
 
+    @method(name="_NewEnum")
+    def hidden_enumerator(self) -> object:
+        return Enumerator()
+
+    def vba_iterate(self) -> Iterator[object]:
+        """For Each walks none of the twelve colours, as Excel's enumerator does (tests/fixtures/hidden_members_more.json)."""
+        return iter([])
+
 
 class ThemeColor(_Owned):
     vba_type_name = "ThemeColor"
@@ -157,6 +167,10 @@ class ThemeColor(_Owned):
         colors.theme = tuple(theme)
         self.book.theme_colours_set.add(self.place)
         self.book.saved = False
+
+    @member
+    def ThemeColorSchemeIndex(self) -> object:
+        return VBAInt(self.place, "Long")
 
 
 class ThemeFontScheme(_Owned):
@@ -202,6 +216,13 @@ class ThemeFonts(_Owned):
         if not 1 <= place <= 3:
             raise error(5, "The specified value is out of range.")
         return ThemeFont(self, self.book, self.which, place)
+
+    @method(name="_NewEnum")
+    def hidden_enumerator(self) -> object:
+        return Enumerator()
+
+    def vba_iterate(self) -> Iterator[object]:
+        return iter([ThemeFont(self, self.book, self.which, place) for place in (1, 2, 3)])
 
 
 class ThemeFont(_Owned):
@@ -660,7 +681,42 @@ class DocumentInspectors(_Owned):
 
     @member
     def Count(self) -> object:
-        return VBAInt(5, "Long")
+        return VBAInt(len(_INSPECTORS), "Long")
+
+    @member(default=True, kind="method")
+    def Item(self, Index: object = MISSING) -> object:
+        """An inspector by its place, "1" as well as 1: a name is 13 and a place out of range 9
+        (tests/fixtures/hidden_members_more.json)."""
+        place = int(to_integer(Index, "Long"))
+        if not 1 <= place <= len(_INSPECTORS):
+            raise error(9, "Subscript out of range")
+        return DocumentInspector(self, self.book, place)
+
+    @method(name="_NewEnum")
+    def hidden_enumerator(self) -> object:
+        return Enumerator()
+
+    def vba_iterate(self) -> Iterator[object]:
+        return iter([DocumentInspector(self, self.book, place) for place in range(1, len(_INSPECTORS) + 1)])
+
+
+#: The inspectors Excel lists, with their menu accelerators (tests/fixtures/hidden_members_more.json).
+_INSPECTORS = ("Custom &XML Data", "&Headers and Footers", "Hidden Rows &and Columns", "Hidden &Worksheets",
+               "In&visible Content")
+
+
+class DocumentInspector(_Owned):
+    """One of the workbook's inspectors: its name. Inspecting and fixing a workbook report themselves."""
+
+    vba_type_name = "DocumentInspector"
+
+    def __init__(self, owner: object, book: Workbook, place: int) -> None:
+        super().__init__(owner, book)
+        self.place = place
+
+    @member
+    def Name(self) -> object:
+        return _INSPECTORS[self.place - 1]
 
 
 class Graphic(ExcelObject):

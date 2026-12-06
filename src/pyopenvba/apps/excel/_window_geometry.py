@@ -17,6 +17,10 @@ of eight measured cases, five took the least that shows all of it in whole rows 
 row cut off at the bottom, and nothing in the window or the sheet told them apart (tests/fixtures/window_geometry1.json,
 window_geometry2.json); the rule below is the first.
 
+A pane follows the same rules on its own side of a split (scripts/measure_pane_geometry.py, measured at 96 DPI only):
+pane_regions, pane_start, pane_screen_pixel and frozen_pane_cells say which side, where A1 falls through it, and what
+its points come to on the screen.
+
 All of it depends on the display's DPI, through the pixels a point makes and the sizes of Excel's own frame, bars and
 headings. DISPLAYS holds those for each display they were measured on, by the StandardHeight its rows have. The model
 lays sheets out at 96 DPI (StandardHeight 15), which is not measured yet, so the members report themselves unsupported
@@ -120,6 +124,14 @@ class Grid:
             if layout.frozen[axis] and self.space[axis] < self.size(axis, layout.scroll[axis]):
                 raise Unmeasured('frozen panes that leave the scrolling pane less than a row or column')
 
+    @classmethod
+    def spanning(cls, layout: Layout, space: tuple[float, float]) -> Grid:
+        """A grid ``space`` pixels high and wide, rows and columns as ``layout`` sizes them: one pane of a split
+        window, or a window whose grid was measured rather than worked out from its display."""
+        grid = cls.__new__(cls)
+        grid.layout, grid.space = layout, space
+        return grid
+
     def size(self, axis: int, index: int) -> int:
         layout = self.layout
         return zoomed(layout.row_pixels(index) if axis == 0 else layout.column_pixels(index), layout.zoom)
@@ -178,7 +190,14 @@ def visible(display: Display, layout: Layout) -> tuple[int, int, int, int]:
 
 def large_scroll(display: Display, layout: Layout, down: int, right: int) -> tuple[int, int]:
     """ScrollRow and ScrollColumn after LargeScroll moves ``down`` pages (up when below 0) and ``right`` pages."""
-    grid = Grid(display, layout)
+    return paged(Grid(display, layout), down, right)
+
+
+def paged(grid: Grid, down: int, right: int) -> tuple[int, int]:
+    """LargeScroll on a grid: through a window, or through any of its panes. A frozen window's panes all page its
+    scrolling pane; a split window's page their own side of the split, each side the size it is on the screen
+    (tests/fixtures/pane_geometry_a.json)."""
+    layout = grid.layout
     places = list(layout.scroll)
     for axis, pages in ((0, down), (1, right)):
         limit = MAX_ROWS if axis == 0 else MAX_COLUMNS
@@ -197,7 +216,11 @@ def large_scroll(display: Display, layout: Layout, down: int, right: int) -> tup
 def scroll_into_view(display: Display, layout: Layout, rectangle: tuple[int, int, int, int],
                      start: bool) -> tuple[int, int]:
     """ScrollRow and ScrollColumn after ScrollIntoView of (left, top, width, height) in pixels from A1."""
-    grid = Grid(display, layout)
+    return brought_into_view(Grid(display, layout), rectangle, start)
+
+
+def brought_into_view(grid: Grid, rectangle: tuple[int, int, int, int], start: bool) -> tuple[int, int]:
+    """ScrollIntoView on a grid, through a window or one of its panes."""
     left, top, width, height = rectangle
     places = [0, 0]
     for axis, (near, extent) in ((0, (top, height)), (1, (left, width))):
@@ -259,6 +282,50 @@ def screen_pixel(start: int, points: float) -> int:
     """PointsToScreenPixelsX or Y: a pixel for each point from A1, at any zoom. The argument is a Long, so a fraction
     rounds as VBA rounds it to a Long, half to even."""
     return start + round(points)
+
+
+def pane_screen_pixel(pixels: float, zoom: int, start: int, points: float) -> int:
+    """Pane.PointsToScreenPixelsX or Y, from the screen pixel ``start`` that A1's corner falls on through the pane.
+    Unlike the window's, which adds a pixel a point, a pane turns the points into the display's pixels at the zoom,
+    rounded to the nearest; the argument is a Long first, rounding half to even (tests/fixtures/pane_geometry_a.json,
+    at 96 DPI, where no product ends in a half)."""
+    return start + round(round(points) * pixels * zoom / 100)
+
+
+def pane_regions(pane: int, count: int, split_rows: bool, split: bool) -> tuple[int, int]:
+    """Which side of the split a pane's cells lie on, (0 top or 1 bottom, 0 left or 1 right), for Pane.VisibleRange,
+    PointsToScreenPixels, LargeScroll and ScrollIntoView. Frozen panes and two panes number as read, top left first; but a window split four ways
+    (not frozen) answers pane 2 with the bottom left pane's cells and pane 3 with the top right's, while its ScrollRow
+    and ScrollColumn still read pane 2 as the top right (tests/fixtures/pane_geometry_a.json)."""
+    if count == 1:
+        return 0, 0
+    if count == 2:
+        return (pane - 1, 0) if split_rows else (0, pane - 1)
+    if split and pane in (2, 3):
+        pane = 5 - pane
+    return (pane - 1) // 2, (pane - 1) % 2
+
+
+def pane_start(base: int, region: int, scroll: int, offset: Callable[[int], int], split_at: int, bar: int) -> int:
+    """The screen pixel A1's corner falls on through a pane, along one axis: the unsplit window's (``base``, for a
+    window scrolled to A1) less the pixels its own side has scrolled past. The far side starts ``split_at`` pixels into
+    the grid, after ``bar`` pixels of split bar: for frozen panes the split is where the frozen cells end and there is
+    no bar; a split window's bar was 4 pixels at 96 DPI."""
+    if region == 0:
+        return base - offset(scroll)
+    return base + split_at + bar - offset(scroll)
+
+
+def frozen_pane_cells(regions: tuple[int, int], frozen: tuple[int, int],
+                      scrolling: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+    """A frozen window's pane's VisibleRange as top, left, bottom, right, from the scrolling pane's (the window's own
+    VisibleRange): the frozen rows or columns on the near side, the scrolling pane's on the far side."""
+    top, left, bottom, right = scrolling
+    if regions[0] == 0 and frozen[0]:
+        top, bottom = 1, frozen[0]
+    if regions[1] == 0 and frozen[1]:
+        left, right = 1, frozen[1]
+    return top, left, bottom, right
 
 
 def range_from_point(display: Display, layout: Layout, left: float, top: float, x: int,

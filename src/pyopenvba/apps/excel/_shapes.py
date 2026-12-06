@@ -2195,6 +2195,10 @@ class CalloutFormat(HeldPart):
     def Parent(self) -> object:
         return self.owner
 
+    @member
+    def Application(self) -> object:
+        return self.owner.sheet.book.application
+
     def retype(self, lines: int, border: bool, accent: bool) -> None:
         wanted = next(key for key, one in _CALLOUT_TYPES.items() if one == (lines, border, accent))
         shape = self.owner.shape
@@ -2387,6 +2391,11 @@ class PictureCrop(HeldPart):
         return VBASingle(length)
 
     @member
+    def Application(self) -> object:
+        """Any shape's, a picture's or not (tests/fixtures/hidden_members_more.json)."""
+        return self.format.owner.sheet.book.application
+
+    @member
     def ShapeWidth(self) -> object:
         return VBASingle(self.shape().width)
 
@@ -2436,6 +2445,10 @@ class PictureFormat(HeldPart):
     @member
     def Parent(self) -> object:
         return self.owner
+
+    @member
+    def Application(self) -> object:
+        return self.owner.sheet.book.application
 
     def lum(self, at: int) -> object:
         self.picture()
@@ -3165,7 +3178,7 @@ class ConnectorFormat(HeldPart):
         return self._disconnect(False)
 
 
-class GroupItems(VBACollection, HeldPart):
+class GroupItems(VBACollection, ItemDefault, HeldPart):
     """The shapes inside a group."""
 
     vba_type_name = "GroupShapes"
@@ -3439,6 +3452,10 @@ class TextColumn2(HeldPart):
     @member
     def Parent(self) -> object:
         raise error(438, "Object doesn't support this property or method")
+
+    @member
+    def Application(self) -> object:
+        return self.frame.owner.sheet.book.application
 
     @member
     def Number(self) -> object:
@@ -4976,6 +4993,15 @@ class ControlFormat(_Drawn):
 
     def held_error(self, name: str) -> int:
         return 1004
+
+    @member
+    def Parent(self) -> object:
+        """The sheet, not the shape (tests/fixtures/hidden_members_more.json)."""
+        return self.sheet
+
+    @member
+    def Application(self) -> object:
+        return self.sheet.book.application
 
     def _numeric_property(self, name: str) -> object:
         from pyopenvba.apps.excel._controls import numeric_control, numeric_maximum

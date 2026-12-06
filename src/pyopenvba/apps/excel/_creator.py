@@ -107,4 +107,7 @@ class ItemDefault(VBAObject):
     @method(name="_Default")
     def hidden_default(self, Index: object = MISSING) -> object:  # noqa: N803 - native named argument
         assert isinstance(self, VBACollection)
-        return self.vba_lookup(Index, self.vba_items())
+        if Index is MISSING:
+            return self.vba_lookup(Index, self.vba_items())
+        # Item's own errors, which the hidden default shares (tests/fixtures/hidden_members_more.json).
+        return self.vba_get("Item", [Index])

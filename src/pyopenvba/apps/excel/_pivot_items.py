@@ -32,6 +32,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from pyopenvba.apps.excel._charts_file import XmlElement
+from pyopenvba.apps.excel._creator import ItemDefault
 from pyopenvba.apps.excel._model import ExcelObject
 from pyopenvba.apps.excel._pivot_create import encoded, node
 from pyopenvba.apps.excel._pivot_formulas import Piece, Refused, engine_node, fields, quoted, read, spelled, \
@@ -399,7 +400,7 @@ def _renumber_records(cache: PivotCache, field: int, place: int) -> None:
                 record[field].set('v', str(spot - 1))
 
 
-class CalculatedItems(VBACollection, ExcelObject):
+class CalculatedItems(VBACollection, ItemDefault, ExcelObject):
     """A field's calculated items, in the order its table lists them."""
 
     vba_type_name = 'CalculatedItems'
@@ -413,11 +414,10 @@ class CalculatedItems(VBACollection, ExcelObject):
         return [item for item in self.field.listed_items() if is_calculated(item)]
 
     def vba_lookup(self, index: object, items: list[object]) -> object:
-        from pyopenvba.apps.excel._pivots import PivotItem
-
         if isinstance(index, str):
-            for item in items:
-                if isinstance(item, PivotItem) and string_order(str(item.Name()).casefold(), index.casefold()) == 0:
+            # A name finds any item of the field, calculated or not (tests/fixtures/hidden_members_more.json).
+            for item in ([] if self.field.data or self.field.index < 0 else self.field.listed_items()):
+                if string_order(str(item.Name()).casefold(), index.casefold()) == 0:
                     return item
             raise error(1004)
         position = int(to_integer(index, 'Long'))

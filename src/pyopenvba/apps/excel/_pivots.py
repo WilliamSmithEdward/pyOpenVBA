@@ -194,7 +194,7 @@ class PivotTables(_Collection):
         return PivotCache.CreatePivotTable(TableDestination, TableName, ReadData, DefaultVersion)
 
 
-class PivotItemList(_Collection):
+class PivotItemList(_Collection, ItemDefault):
     """The items a pivot cell's row or column stands at, PivotCell.RowItems and ColumnItems (see _pivot_cells)."""
 
     vba_type_name = 'PivotItemList'

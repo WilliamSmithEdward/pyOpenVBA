@@ -32,7 +32,7 @@ from pyopenvba.formula._parse import has_dangling_reference, shift_text
 from pyopenvba.formula._prefixes import at_kept, at_shown
 from pyopenvba.formula._r1c1 import from_a1, to_a1
 from pyopenvba.apps.excel._clipboard_ends import ENDING
-from pyopenvba.apps.excel._creator import Created, ItemDefault
+from pyopenvba.apps.excel._creator import Created, Enumerator, ItemDefault
 from pyopenvba.apps.excel._find import FindState
 from pyopenvba.apps.excel._held import HeldPart
 from pyopenvba.apps.excel import _arrays, _column_fit, _dimensions, _events, _merges, _names, _precision
@@ -8031,6 +8031,11 @@ class Range(ExcelObject):
         area = _merges.at(self.sheet, self.first.top, self.first.left)
         return Range(self.sheet, [area or self.first])
 
+    @method(name="_NewEnum")
+    def hidden_enumerator(self) -> object:
+        """For Each's enumerator, an Unknown on a typed Range (tests/fixtures/hidden_members_more.json)."""
+        return Enumerator()
+
     # -- Python side
 
     def vba_iterate(self) -> Iterator[object]:
@@ -8886,7 +8891,7 @@ class QueryEntry:
     description: str = ""
 
 
-class Queries(VBACollection, ExcelObject):
+class Queries(VBACollection, ItemDefault, ExcelObject):
     """A workbook's Power Query queries."""
 
     vba_type_name = "Queries"
@@ -8916,10 +8921,11 @@ class Queries(VBACollection, ExcelObject):
 
     def vba_lookup(self, index: object, items: list[object]) -> object:
         if isinstance(index, str):
+            # A name must match in case: "Q1" does not find q1 (tests/fixtures/hidden_members_more.json).
             for entry in self.entries:
-                if entry.name.lower() == index.lower():
+                if entry.name == index:
                     return WorkbookQuery(entry, self.book)
-            raise error(ERR_SUBSCRIPT_OUT_OF_RANGE, f"there is no query called {index}")
+            raise error(-2147319765, f"there is no query called {index}")
         place = int(to_integer(index, "Long"))
         if not 1 <= place <= len(items):
             # Out of range is COM's DISP_E_BADINDEX (tests/fixtures/unassessed_members.json).

@@ -3561,7 +3561,7 @@ class Legend(ElementProperties, Created):
         return entries if Index is MISSING else entries.vba_lookup(Index, entries.vba_items())
 
 
-class LegendEntries(VBACollection, Created):
+class LegendEntries(VBACollection, ItemDefault, Created):
     """The legend's entries still shown: one per series, or in a pie or doughnut one per point
     (tests/fixtures/chart_legend_entries.json)."""
 

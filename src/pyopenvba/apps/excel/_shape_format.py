@@ -18,7 +18,7 @@ from collections.abc import Callable, Iterable, Iterator
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from pyopenvba.apps.excel._creator import Created
+from pyopenvba.apps.excel._creator import Created, Enumerator
 from pyopenvba.apps.excel._held import HeldPart
 from pyopenvba.apps.excel._styles import DEFAULT_THEME
 from pyopenvba.exceptions import VBARuntimeError, VBAUnsupportedError
@@ -1453,9 +1453,32 @@ class PictureEffects(HeldPart):
 
     @member
     def Count(self) -> object:
-        if self.fill.look().fill_picture is None:
+        """None on a picture fill or a picture (tests/fixtures/hidden_members_more.json)."""
+        if not self._has_picture():
             raise error(*_INVALID)
         return VBAInt(0, "Long")
+
+    def _has_picture(self) -> bool:
+        return self.fill.look().fill_picture is not None or self.fill.owner.shape.kind == "picture"
+
+    @member
+    def Application(self) -> object:
+        return self.fill.owner.sheet.book.application
+
+    def _pictured(self) -> None:
+        """Walking the effects of a fill with no picture, on a shape that is not one, fails as the stops of one with no
+        gradient do (tests/fixtures/hidden_members_more.json)."""
+        if not self._has_picture():
+            raise error(-2147352567, "Exception occurred.")
+
+    @method(name="_NewEnum")
+    def hidden_enumerator(self) -> object:
+        self._pictured()
+        return Enumerator()
+
+    def vba_iterate(self) -> Iterator[object]:
+        self._pictured()
+        return iter([])
 
 
 class GradientStops(HeldPart):
@@ -1474,6 +1497,16 @@ class GradientStops(HeldPart):
             # Walking the stops of a fill with no gradient fails with its own number (tests/fixtures/shape_gradient_stops.json).
             raise error(-2147352567, "Exception occurred.") from failure
         return iter([GradientStop(self.fill, index) for index in range(len(stops))])
+
+    @method(name="_NewEnum")
+    def hidden_enumerator(self) -> object:
+        """For Each's enumerator, which fails as walking does on a fill with no gradient
+        (tests/fixtures/hidden_members_more.json)."""
+        try:
+            self.fill.gradient()
+        except VBARuntimeError as failure:
+            raise error(-2147352567, "Exception occurred.") from failure
+        return Enumerator()
 
     @member
     def Parent(self) -> object:

@@ -1,1 +1,3 @@
-{}
+{
+  "a deleted table style's members other than Name are not implemented": "TableStyle.Parent reaches it only on a variable still holding a style of the workbook's own that the macro deleted; only Name was measured there, and the Parent of a live style is measured."
+}

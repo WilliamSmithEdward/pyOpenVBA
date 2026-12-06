@@ -35,13 +35,14 @@ from __future__ import annotations
 import re
 import uuid
 from dataclasses import dataclass, field
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Final
 
 from pyopenvba._xml import escape, unescape
 from pyopenvba.apps.excel import _styles as styles
 from pyopenvba.apps.excel._charts_file import XmlElement
 from pyopenvba.apps.excel._creator import ItemDefault
-from pyopenvba.apps.excel._differential import FONT_ORDER, NS, child, read_color, write_color
+from pyopenvba.apps.excel._differential import NS, child, read_color, write_color
 from pyopenvba.apps.excel._formats import LINES, PATTERNS, uniform, with_line_style, with_weight
 from pyopenvba.apps.excel._model import ExcelObject
 from pyopenvba.exceptions import VBAUnsupportedError
@@ -83,7 +84,7 @@ class OwnStyle:
     pivot: bool = False
     table: bool = False
     uid: str = ""
-    elements: dict[int, Element] = field(default_factory=dict)
+    elements: dict[int, Element] = field(default_factory=lambda: {})
     deleted: bool = False
 
     def formatted(self) -> list[int]:
@@ -168,7 +169,7 @@ def renamed_dxfs(stylesheet: styles.Stylesheet, places: list[int]) -> None:
 
 
 def _style_markup(style: OwnStyle) -> str:
-    elements = []
+    elements: list[str] = []
     for number in sorted(style.elements):
         element = style.elements[number]
         size = element.size if element.size not in (None, 1) else None
@@ -214,9 +215,9 @@ def _declared(text: str) -> str:
 # --- making, copying and deleting ---------------------------------------------------------------------------------
 
 def _refuse_built_in_name(name: str) -> None:
-    from pyopenvba.apps.excel._workbook_settings import _BUILT_IN
+    from pyopenvba.apps.excel._workbook_settings import BUILT_IN_STYLES
 
-    if name.lower() in _BUILT_IN:
+    if name.lower() in {built_in.lower() for built_in in BUILT_IN_STYLES}:
         raise VBAUnsupportedError("a table style of the workbook's own named as a built-in style is not implemented: "
                                   "Excel then writes the built-in style as changed in every later workbook")
 
@@ -359,7 +360,7 @@ class OwnElement(ExcelObject):
         found = self.style.elements.get(self.number)
         return None if found is None or found.dxf is None else self.book.stylesheet.dxf(found.dxf)
 
-    def change(self, edit: Any, copyable: bool = False) -> None:
+    def change(self, edit: Callable[[XmlElement], object], copyable: bool = False) -> None:
         """Give the element's format the change ``edit`` makes to its dxf: a new dxf for its first. A font or border
         change, ``copyable``, lets Duplicate copy the workbook's own styles (see duplicate)."""
         entry = self.entry()
@@ -730,7 +731,7 @@ class OwnBorder(_Part):
         super().__init__(element)
         self.edge = edge
 
-    def _side(self, root: XmlElement | None = None) -> XmlElement | None:
+    def side(self, root: XmlElement | None = None) -> XmlElement | None:
         found = self.element.dxf() if root is None else root
         border = None if found is None else found.find(NS + "border")
         return None if border is None else border.find(NS + _EDGES[self.edge])
@@ -741,7 +742,7 @@ class OwnBorder(_Part):
             if what == "LineStyle":
                 return VBAInt(styles.XL_NONE, "Long")
             raise VBAUnsupportedError(f"a table style element's diagonal Border.{what} is not implemented")
-        side = self._side()
+        side = self.side()
         style = "" if side is None else side.get("style", "")
         return VBAInt(LINES[style][what == "Weight"] if style else styles.XL_NONE if what == "LineStyle" else 2, "Long")
 
@@ -749,7 +750,7 @@ class OwnBorder(_Part):
         self.held(438, what, "Border")
         if self.edge in (5, 6):
             raise VBAUnsupportedError(f"a table style element's diagonal Border.{what} is not implemented")
-        side = self._side()
+        side = self.side()
         return read_color(None if side is None else side.find(NS + "color"))
 
     def _assign(self, change: Any) -> None:
@@ -762,7 +763,7 @@ class OwnBorder(_Part):
 
         self.element.change(edit, copyable=True)
 
-    def _restyle(self, chosen: styles.Side, blank: styles.Color = styles.Color("auto", 1)) -> None:
+    def restyle(self, chosen: styles.Side, blank: styles.Color = styles.Color("auto", 1)) -> None:
         """Give the side the line ``chosen``, coloured ``blank`` where it has no colour: automatic for a Border,
         indexed 64 for the four a Borders set (heldout3.json, whole lines save)."""
         def change(side: XmlElement) -> None:
@@ -777,8 +778,8 @@ class OwnBorder(_Part):
 
         self._assign(change)
 
-    def _current(self) -> styles.Side:
-        side = self._side()
+    def current(self) -> styles.Side:
+        side = self.side()
         return styles.Side("" if side is None else side.get("style", ""))
 
     @member
@@ -789,7 +790,7 @@ class OwnBorder(_Part):
     def _set_line_style(self, value: object) -> None:
         if self.edge in (5, 6):
             raise error(1004, "Unable to set the LineStyle property of the Border class")
-        self._restyle(with_line_style(self._current(), int(to_integer(value, "Long"))))
+        self.restyle(with_line_style(self.current(), int(to_integer(value, "Long"))))
 
     @member
     def Weight(self) -> object:
@@ -799,7 +800,7 @@ class OwnBorder(_Part):
     def _set_weight(self, value: object) -> None:
         if self.edge in (5, 6):
             raise error(1004, "Unable to set the Weight property of the Border class")
-        self._restyle(with_weight(self._current(), int(to_integer(value, "Long"))))
+        self.restyle(with_weight(self.current(), int(to_integer(value, "Long"))))
 
     def _set_color(self, color: styles.Color) -> None:
         def change(side: XmlElement) -> None:
@@ -864,7 +865,7 @@ class OwnBorders(VBACollection, ItemDefault, _Part):
     @member
     def LineStyle(self) -> object:
         self.held(1004, "LineStyle", "Borders")
-        found = [border._side() for border in self._edges()]
+        found = [border.side() for border in self._edges()]
         styles_ = [None if side is None or not side.get("style") else side.get("style") for side in found]
         if any(style is None for style in styles_):
             return NULL
@@ -874,7 +875,7 @@ class OwnBorders(VBACollection, ItemDefault, _Part):
     def _set_line_style(self, value: object) -> None:
         line_style = int(to_integer(value, "Long"))
         for border in self._edges():
-            border._restyle(with_line_style(border._current(), line_style), styles.FOREGROUND)
+            border.restyle(with_line_style(border.current(), line_style), styles.FOREGROUND)
 
     @member
     def Weight(self) -> object:

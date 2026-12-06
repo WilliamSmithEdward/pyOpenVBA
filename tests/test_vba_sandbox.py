@@ -55,6 +55,12 @@ WRITES_OR_READS = [
     'ActiveWorkbook.XmlMaps.Add folder & "/there.xsd", "list"',
     'Dim m As XmlMap: ActiveWorkbook.XmlImport folder & "/there.xml", m, True',
     'Dim m As XmlMap: ActiveWorkbook.SaveAsXMLData folder & "/out.xml", m',
+    # A theme's schemes saved to and loaded from files (see _theme_files).
+    'ActiveWorkbook.Theme.ThemeColorScheme.Save folder & "/out.xml"',
+    'ActiveWorkbook.Theme.ThemeColorScheme.Load folder & "/there.csv"',
+    'ActiveWorkbook.Theme.ThemeFontScheme.Save folder & "\\out.xml"',
+    'ActiveWorkbook.Theme.ThemeFontScheme.Load folder & "/there.csv"',
+    'ActiveWorkbook.Theme.ThemeEffectScheme.Load folder & "/there.xlsx"',
 ]
 NOT_YET = [
     'x = Shell("cmd")',

@@ -78,6 +78,13 @@ class OfficeTheme(_Owned):
 class ThemeEffectScheme(_Owned):
     vba_type_name = "ThemeEffectScheme"
 
+    @method
+    def Load(self, FileName: object = MISSING) -> object:
+        from pyopenvba.apps.excel._theme_files import load_effects
+
+        load_effects(self.book, FileName)
+        return None
+
 
 class ThemeColorScheme(_Owned):
     vba_type_name = "ThemeColorScheme"
@@ -103,6 +110,29 @@ class ThemeColorScheme(_Owned):
             raise error(-2147024809, "The parameter is incorrect.")
         return ThemeColor(self, self.book, place)
 
+    @method
+    def Load(self, FileName: object = MISSING) -> object:
+        from pyopenvba.apps.excel._theme_files import load_colours
+
+        load_colours(self.book, FileName)
+        return None
+
+    @method
+    def Save(self, FileName: object = MISSING) -> object:
+        from pyopenvba.apps.excel._theme_files import save
+
+        save(self.book, "clrScheme", FileName)
+        return None
+
+    @method
+    def GetCustomColor(self, Name: object = MISSING) -> object:
+        """Not found, whatever the name: on a new workbook, after a Load, and on a file whose theme part carries a custClrLst,
+        which Excel neither answers from nor keeps (tests/fixtures/theme_files.json)."""
+        if Name is MISSING:
+            raise error(450, "Wrong number of arguments or invalid property assignment")
+        to_text(Name)
+        raise error(-2147024809, "The item with the specified name wasn't found.")
+
 
 class ThemeColor(_Owned):
     vba_type_name = "ThemeColor"
@@ -125,7 +155,7 @@ class ThemeColor(_Owned):
         theme = list(colors.theme)
         theme[_THEME_PLACE[self.place - 1]] = spelled
         colors.theme = tuple(theme)
-        self.book.theme_colours_changed = True
+        self.book.theme_colours_set.add(self.place)
         self.book.saved = False
 
 
@@ -139,6 +169,20 @@ class ThemeFontScheme(_Owned):
     @member
     def MinorFont(self) -> object:
         return ThemeFonts(self, self.book, 1)
+
+    @method
+    def Load(self, FileName: object = MISSING) -> object:
+        from pyopenvba.apps.excel._theme_files import load_fonts
+
+        load_fonts(self.book, FileName)
+        return None
+
+    @method
+    def Save(self, FileName: object = MISSING) -> object:
+        from pyopenvba.apps.excel._theme_files import save
+
+        save(self.book, "fontScheme", FileName)
+        return None
 
 
 class ThemeFonts(_Owned):
@@ -170,7 +214,9 @@ class ThemeFont(_Owned):
     @member
     def Name(self) -> object:
         # msoThemeLatin, msoThemeComplexScript and msoThemeEastAsian: a new workbook names only the first.
-        return self.book.stylesheet.theme_fonts[self.which] if self.place == 1 else ""
+        from pyopenvba.apps.excel._theme_files import typeface
+
+        return self.book.stylesheet.theme_fonts[self.which] if self.place == 1 else typeface(self.book, self.which, self.place)
 
     @setter("Name")
     def _set_name(self, value: object) -> None:
@@ -178,17 +224,10 @@ class ThemeFont(_Owned):
 
 
 def write_theme(book: Workbook, package: OpcFile) -> None:
-    """The colours a macro changed, written into the file's theme part."""
-    if not book.theme_colours_changed:
-        return
-    part = next(name for name in package.names() if re.fullmatch(r"xl/theme/theme\d+\.xml", name))
-    text = package.read(part).decode("utf-8")
-    for place, name in enumerate(_SCHEME):
-        spelled = book.stylesheet.colors.theme[_THEME_PLACE[place]]
-        text = re.sub(rf"(<a:{name}>).*?(</a:{name}>)", rf'\g<1><a:srgbClr val="{spelled}"/>\g<2>', text, count=1,
-                      flags=re.DOTALL)
-    package.write(part, text.encode("utf-8"))
-    book.theme_colours_changed = False
+    """The colours a macro changed and the schemes it loaded, written into the file's theme part (see _theme_files)."""
+    from pyopenvba.apps.excel._theme_files import write
+
+    write(book, package)
 
 
 def apply_theme(book: Workbook, file_name: object) -> None:

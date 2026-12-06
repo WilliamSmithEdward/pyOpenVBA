@@ -669,6 +669,38 @@ class Point(ElementProperties, PictureMembers, Created):
     def Select(self) -> object:
         return select_element(self.series.chart, self, self.kind() != "area" and self.series.plotted())
 
+    # -- the clipboard (tests/fixtures/point_clipboard.json, five runs of each case alike)
+
+    def _held(self) -> tuple[int, ...]:
+        from pyopenvba.apps.excel._clipboard import clipboard_formats
+
+        return clipboard_formats(self.series.chart.sheet.book.application)
+
+    @method
+    def Copy(self) -> object:
+        """Selects the point and fails with error 287, on a column, pie or line chart, with the clipboard empty. What
+        it does to something already copied, and on an area chart, whose point Select does not take, was not measured."""
+        from pyopenvba.apps.excel._clipboard import NO_FORMATS
+
+        if self.kind() == "area" or self._held() != NO_FORMATS:
+            raise VBAUnsupportedError("Point.Copy is implemented on an empty clipboard and a chart other than an area "
+                                      "chart only: Excel selects the point and fails with error 287 there")
+        self.Select()
+        raise error(287, "Application-defined or object-defined error")
+
+    @method
+    def Paste(self) -> object:
+        """Error 1004 with nothing copied, or cells, a shape, a chart object, or a picture of a shape or of cells. A
+        chart's chart area copied is pasted as the point's picture, which the model does not draw; Excel's own
+        ChartArea.Copy failed in four runs of five."""
+        from pyopenvba.apps.excel._clipboard import CELL_FORMATS, NO_FORMATS, SHAPE_FORMATS
+
+        self.kind()
+        if self._held() not in (NO_FORMATS, CELL_FORMATS, SHAPE_FORMATS, (2,), (2, 11)):
+            raise VBAUnsupportedError("Point.Paste of a chart area, a shape's text or this kind of picture is not "
+                                      "implemented: Excel takes a chart area as the point's picture")
+        raise error(1004, "Application-defined or object-defined error")
+
     @method
     def Delete(self) -> object:
         """Not what its name says: it takes away the point's series."""

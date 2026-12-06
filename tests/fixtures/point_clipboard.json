@@ -1,0 +1,187 @@
+{
+ "measured_at": "2026-12-06T00:11:37.693994+00:00",
+ "standard_height": "15",
+ "source": "Private Declare PtrSafe Function OpenClipboard Lib \"user32\" (ByVal hwnd As LongPtr) As Long\nPrivate Declare PtrSafe Function EmptyClipboard Lib \"user32\" () As Long\nPrivate Declare PtrSafe Function CloseClipboard Lib \"user32\" () As Long\n\nPrivate Sub Emptied()\n    If OpenClipboard(0) <> 0 Then\n        EmptyClipboard\n        CloseClipboard\n    End If\nEnd Sub\n\nPrivate Function Formats() As String\n    Dim v As Variant, s As String, i As Long\n    On Error GoTo Bad\n    v = Application.ClipboardFormats\n    For i = LBound(v) To UBound(v)\n        s = s & \" \" & v(i)\n    Next\n    Formats = Trim(s)\n    Exit Function\nBad:\n    Formats = \"E\" & Err.Number\nEnd Function\n\nPrivate Function Filled(o As Object) As String\n    On Error GoTo Bad\n    Filled = CStr(o.Format.Fill.Type)\n    Exit Function\nBad:\n    Filled = \"E\" & Err.Number\nEnd Function\n\nPrivate Function Picked() As String\n    On Error GoTo Bad\n    Picked = TypeName(Selection)\n    Exit Function\nBad:\n    Picked = \"E\" & Err.Number\nEnd Function\n\nPrivate Sub Act(ByVal which As Long, ws As Worksheet, c As Object, s As Object, p As Object, v As Variant)\n    Select Case which\n    Case 0\n        v = p.Copy\n    Case 1\n        p.Copy: ws.Paste\n    Case 2\n        p.Copy: ws.Paste ws.Range(\"H1\")\n    Case 3\n        p.Copy: v = s.Points(3).Paste\n    Case 4\n        p.Copy: c.Chart.Paste\n    Case 5\n        v = p.Paste\n    Case 6\n        ws.Range(\"A1\").Copy: v = p.Paste\n    Case 7\n        ws.Shapes.AddShape(1, 400, 10, 50, 50).Copy: v = p.Paste\n    Case 8\n        ws.Shapes.AddShape(1, 400, 10, 50, 50).CopyPicture: v = p.Paste\n    Case 9\n        ws.Range(\"A1:B2\").CopyPicture: v = p.Paste\n    Case 10\n        c.Chart.ChartArea.Copy: v = p.Paste\n    Case 11\n        c.Copy: v = p.Paste\n    Case 12\n        ws.Shapes.AddShape(1, 400, 10, 50, 50).Copy: p.Paste: v = p.Copy: s.Points(3).Paste\n    Case 13\n        ws.Shapes.AddShape(1, 400, 10, 50, 50).Copy: v = s.Paste\n    Case 14\n        c.Chart.ChartType = xlPie: v = p.Copy\n    Case 15\n        c.Chart.ChartType = xlLineMarkers: ws.Shapes.AddShape(1, 400, 10, 50, 50).Copy: v = p.Paste\n    Case 16\n        c.Chart.ChartType = xlLineMarkers: v = p.Copy\n    Case 17\n        p.Copy: ws.Range(\"A1\").Copy\n    End Select\nEnd Sub\n\nPublic Function Probe(ByVal which As Long) As String\n    Dim wb As Workbook, ws As Worksheet, c As Object, sr As Object, pt As Object, v As Variant, t As String\n    Application.DisplayAlerts = False\n    Emptied\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    ws.Range(\"A1:B1\").Value = Array(\"x\", \"y\")\n    ws.Range(\"A2:A4\").Value = Application.Transpose(Array(\"a\", \"b\", \"c\"))\n    ws.Range(\"B2:B4\").Value = Application.Transpose(Array(1, 2, 3))\n    Set c = ws.Shapes.AddChart2(201, xlColumnClustered, 100, 100, 300, 200).Chart.Parent\n    c.Chart.SetSourceData ws.Range(\"A1:B4\")\n    Set sr = c.Chart.SeriesCollection(1)\n    Set pt = sr.Points(2)\n    v = \"unset\"\n    t = \"ok\"\n    On Error GoTo Failed\n    Act which, ws, c, sr, pt, v\nAnswered:\n    On Error GoTo 0\n    t = t & \"|\" & TypeName(v) & \"|\" & Application.CutCopyMode & \"|\" & Formats() & \"|\" & Filled(sr) & \"|\" & _\n        Filled(sr.Points(2)) & \"|\" & Filled(sr.Points(3)) & \"|\" & ws.Shapes.Count & \"|\" & Picked()\n    Application.CutCopyMode = False\n    wb.Close False\n    Emptied\n    Application.DisplayAlerts = True\n    Probe = t\n    Exit Function\nFailed:\n    t = \"Err \" & Err.Number & \" \" & Err.Description\n    Resume Answered\nEnd Function\n",
+ "cases": [
+  [
+   "v = p.Copy",
+   [
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point"
+   ]
+  ],
+  [
+   "p.Copy: ws.Paste",
+   [
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point"
+   ]
+  ],
+  [
+   "p.Copy: ws.Paste ws.Range(\"H1\")",
+   [
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point"
+   ]
+  ],
+  [
+   "p.Copy: v = s.Points(3).Paste",
+   [
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point"
+   ]
+  ],
+  [
+   "p.Copy: c.Chart.Paste",
+   [
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point"
+   ]
+  ],
+  [
+   "v = p.Paste",
+   [
+    "Err 1004 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Range"
+   ]
+  ],
+  [
+   "ws.Range(\"A1\").Copy: v = p.Paste",
+   [
+    "Err 1004 Application-defined or object-defined error|String|1|0 2 4 5 6 7 8 9 11 12 14 17 19 22 23 31 32 33 44 45 50 58 63|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|1|0 2 4 5 6 7 8 9 11 12 14 17 19 22 23 31 32 33 44 45 50 58 63|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|1|0 2 4 5 6 7 8 9 11 12 14 17 19 22 23 31 32 33 44 45 50 58 63|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|1|0 2 4 5 6 7 8 9 11 12 14 17 19 22 23 31 32 33 44 45 50 58 63|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|1|0 2 4 5 6 7 8 9 11 12 14 17 19 22 23 31 32 33 44 45 50 58 63|-2|-2|-2|1|Range"
+   ]
+  ],
+  [
+   "ws.Shapes.AddShape(1, 400, 10, 50, 50).Copy: v = p.Paste",
+   [
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range"
+   ]
+  ],
+  [
+   "ws.Shapes.AddShape(1, 400, 10, 50, 50).CopyPicture: v = p.Paste",
+   [
+    "Err 1004 Application-defined or object-defined error|String|0|2|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2|-2|-2|-2|2|Range"
+   ]
+  ],
+  [
+   "ws.Range(\"A1:B2\").CopyPicture: v = p.Paste",
+   [
+    "Err 1004 Application-defined or object-defined error|String|0|2 11|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 11|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 11|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 11|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 11|-2|-2|-2|1|Range"
+   ]
+  ],
+  [
+   "c.Chart.ChartArea.Copy: v = p.Paste",
+   [
+    "ok|Boolean|0|2 9 14 17 19 22 23 31 32 45 51 52 53 61 62 66 71 72|-2|6|-2|1|ChartArea",
+    "STOPPED vba-error []",
+    "STOPPED vba-error []",
+    "STOPPED vba-error []",
+    "STOPPED vba-error []"
+   ]
+  ],
+  [
+   "c.Copy: v = p.Paste",
+   [
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|1|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|1|Range"
+   ]
+  ],
+  [
+   "ws.Shapes.AddShape(1, 400, 10, 50, 50).Copy: p.Paste: v = p.Copy: s.Points(3).Paste",
+   [
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range"
+   ]
+  ],
+  [
+   "ws.Shapes.AddShape(1, 400, 10, 50, 50).Copy: v = s.Paste",
+   [
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range"
+   ]
+  ],
+  [
+   "c.Chart.ChartType = xlPie: v = p.Copy",
+   [
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point"
+   ]
+  ],
+  [
+   "c.Chart.ChartType = xlLineMarkers: ws.Shapes.AddShape(1, 400, 10, 50, 50).Copy: v = p.Paste",
+   [
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range",
+    "Err 1004 Application-defined or object-defined error|String|0|2 9 45 51 52 53 61 62 66 71 72|-2|-2|-2|2|Range"
+   ]
+  ],
+  [
+   "c.Chart.ChartType = xlLineMarkers: v = p.Copy",
+   [
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point"
+   ]
+  ],
+  [
+   "p.Copy: ws.Range(\"A1\").Copy",
+   [
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point",
+    "Err 287 Application-defined or object-defined error|String|0|-1|-2|-2|-2|1|Point"
+   ]
+  ]
+ ]
+}

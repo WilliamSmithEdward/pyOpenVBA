@@ -21,7 +21,6 @@ import re
 from pathlib import Path
 from typing import TYPE_CHECKING
 from xml.etree import ElementTree as ET
-from xml.sax.saxutils import unescape
 
 from pyopenvba.exceptions import VBAUnsupportedError
 from pyopenvba.interpreter._files import native_path, on_disk
@@ -123,7 +122,12 @@ def typeface(book: Workbook, which: int, place: int) -> str:
     group = ("majorFont", "minorFont")[which]
     script = {2: "cs", 3: "ea"}[place]
     found = re.search(rf'<a:{group}>.*?<a:{script} typeface="([^"]*)"', current(book, "fontScheme")[1])
-    return unescape(found.group(1), {"&quot;": '"'}) if found else ""
+    if found is None:
+        return ""
+    text = found.group(1)
+    for entity, character in (("&lt;", "<"), ("&gt;", ">"), ("&quot;", '"'), ("&apos;", "'"), ("&amp;", "&")):
+        text = text.replace(entity, character)
+    return text
 
 
 def _class(kind: str) -> str:

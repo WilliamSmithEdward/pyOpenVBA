@@ -646,7 +646,7 @@ class RectangularGradient(_Gradient):
     RectangleBottom, _set_bottom = _edge("bottom")
 
 
-class ColorStops(VBACollection, ExcelObject):
+class ColorStops(VBACollection, ItemDefault, ExcelObject):
     """A gradient's colour stops, in the order of their positions."""
 
     vba_type_name = "ColorStops"

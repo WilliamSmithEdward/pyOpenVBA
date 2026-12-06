@@ -24,6 +24,7 @@ from html import escape
 from typing import TYPE_CHECKING
 
 from pyopenvba._a1 import parse_area
+from pyopenvba.apps.excel._creator import ItemDefault
 from pyopenvba.apps.excel._model import ExcelObject, Range
 from pyopenvba.apps.excel._protection import FOLLOWING_PROTECTION, enforced, legacy_hash, spun
 from pyopenvba.exceptions import VBAUnsupportedError
@@ -114,7 +115,7 @@ def _hashed(password: str) -> tuple[str, str, int]:
     return spun(password, salt, _SPINS), base64.b64encode(salt).decode("ascii"), _SPINS
 
 
-class AllowEditRanges(VBACollection, ExcelObject):
+class AllowEditRanges(VBACollection, ItemDefault, ExcelObject):
     vba_type_name = "AllowEditRanges"
 
     def __init__(self, sheet: Worksheet) -> None:
@@ -241,7 +242,7 @@ class AllowEditRange(ExcelObject):
         return EMPTY
 
 
-class UserAccessList(VBACollection, ExcelObject):
+class UserAccessList(VBACollection, ItemDefault, ExcelObject):
     vba_type_name = "UserAccessList"
 
     def __init__(self, owner: AllowEditRange) -> None:
@@ -252,6 +253,17 @@ class UserAccessList(VBACollection, ExcelObject):
         if descriptor and descriptor != _EVERYONE:
             raise VBAUnsupportedError("a protected range's users other than Everyone are not implemented")
         return [UserAccess()] if descriptor else []
+
+    def vba_lookup(self, index: object, items: list[object]) -> object:
+        """A user by name or place; one not there is 1004 (tests/fixtures/hidden_members_more.json)."""
+        if isinstance(index, str):
+            if items and index.casefold() == "everyone":
+                return items[0]
+            raise _refused()
+        place = int(to_integer(index, "Long"))
+        if not 1 <= place <= len(items):
+            raise _refused()
+        return items[place - 1]
 
     @method
     def Add(self, Name: object = MISSING, AllowEdit: object = MISSING) -> object:

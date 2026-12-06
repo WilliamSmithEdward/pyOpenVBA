@@ -27,6 +27,7 @@ from html import escape
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from pyopenvba.apps.excel._creator import ItemDefault
 from pyopenvba.apps.excel._model import ExcelObject
 from pyopenvba.exceptions import VBAUnsupportedError
 from pyopenvba.interpreter._objects import MemberSpec, VBACollection, member, method, setter
@@ -63,7 +64,7 @@ def refuse_changed(book: Workbook) -> None:
         raise VBAUnsupportedError('saving a data connection a macro added or deleted is not implemented')
 
 
-class Connections(VBACollection, ExcelObject):
+class Connections(VBACollection, ItemDefault, ExcelObject):
     vba_type_name = 'Connections'
 
     def __init__(self, book: Workbook) -> None:
@@ -159,6 +160,15 @@ class WorkbookConnection(ExcelObject):
     def _added(self) -> None:
         if self.entry not in self.book.connections_added:
             raise VBAUnsupportedError("changing a data connection a file holds is not implemented")
+
+    @member(name='_Default')
+    def hidden_default(self) -> object:
+        """The hidden default, which reads and sets Name (tests/fixtures/hidden_members_more.json)."""
+        return self.vba_get('Name')
+
+    @setter('_Default')
+    def _set_hidden_default(self, value: object) -> None:
+        self.vba_set('Name', value)
 
     @member(default=True)
     def Name(self) -> object:

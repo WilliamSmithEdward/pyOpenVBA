@@ -1,0 +1,211 @@
+{
+ "about": "Table styles a macro makes: TableStyles.Add, TableStyle.Duplicate and Delete, a custom style's reads, its elements' reads and changes, and what a save writes of it in styles.xml.",
+ "cases": [
+  {
+   "name": "dup none",
+   "typed": false,
+   "lines": [
+    "! Set ts = wb.TableStyles(\"TableStyleMedium2\").Duplicate",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E7 Out of memory|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup none",
+   "typed": true,
+   "lines": [
+    "! Set ts = wb.TableStyles(\"TableStyleMedium2\").Duplicate",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E7 Out of memory|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup named",
+   "typed": false,
+   "lines": [
+    "! Set ts = wb.TableStyles(\"TableStyleMedium2\").Duplicate(\"Copy\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E7 Out of memory|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup named",
+   "typed": true,
+   "lines": [
+    "! Set ts = wb.TableStyles(\"TableStyleMedium2\").Duplicate(\"Copy\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E1004 Application-defined or object-defined error|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup call",
+   "typed": false,
+   "lines": [
+    "! wb.TableStyles(\"TableStyleMedium2\").Duplicate \"Copy\"",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E1004 Application-defined or object-defined error|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup call",
+   "typed": true,
+   "lines": [
+    "! wb.TableStyles(\"TableStyleMedium2\").Duplicate \"Copy\"",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E1004 Application-defined or object-defined error|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup custom",
+   "typed": false,
+   "lines": [
+    "Set t2 = wb.TableStyles.Add(\"Mine\")",
+    "! Set ts = t2.Duplicate",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup custom",
+   "typed": true,
+   "lines": [
+    "Set t2 = wb.TableStyles.Add(\"Mine\")",
+    "! Set ts = t2.Duplicate",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup custom named",
+   "typed": false,
+   "lines": [
+    "Set t2 = wb.TableStyles.Add(\"Mine\")",
+    "! Set ts = t2.Duplicate(\"Two\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup custom named",
+   "typed": true,
+   "lines": [
+    "Set t2 = wb.TableStyles.Add(\"Mine\")",
+    "! Set ts = t2.Duplicate(\"Two\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup var",
+   "typed": false,
+   "lines": [
+    "Set t2 = wb.TableStyles(\"TableStyleMedium2\")",
+    "! Set ts = t2.Duplicate(\"Copy\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup var",
+   "typed": true,
+   "lines": [
+    "Set t2 = wb.TableStyles(\"TableStyleMedium2\")",
+    "! Set ts = t2.Duplicate(\"Copy\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004 Application-defined or object-defined error|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "add descr",
+   "typed": false,
+   "lines": [
+    "! wb.TableStyles.Add \"Mine\"",
+    "! wb.TableStyles.Add \"Mine\"",
+    "! wb.TableStyles.Add \"\"",
+    "! wb.TableStyles.Add String(256, \"y\")",
+    "! wb.TableStyles.Add Null",
+    "! wb.TableStyles.Add Empty",
+    "! wb.TableStyles.Add \"tablestylemedium2\""
+   ],
+   "excel": {
+    "answer": "ok|E5 Invalid procedure call or argument|E7 Out of memory|E7 Out of memory|E94 Invalid use of Null|E7 Out of memory|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "add descr",
+   "typed": true,
+   "lines": [
+    "! wb.TableStyles.Add \"Mine\"",
+    "! wb.TableStyles.Add \"Mine\"",
+    "! wb.TableStyles.Add \"\"",
+    "! wb.TableStyles.Add String(256, \"y\")",
+    "! wb.TableStyles.Add Null",
+    "! wb.TableStyles.Add Empty",
+    "! wb.TableStyles.Add \"tablestylemedium2\""
+   ],
+   "excel": {
+    "answer": "ok|E5 Invalid procedure call or argument|E7 Out of memory|E7 Out of memory|E94 Invalid use of Null|E7 Out of memory|ok",
+    "file": {}
+   }
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "about": "Table styles a macro makes: TableStyles.Add, TableStyle.Duplicate and Delete, a custom style's reads, its elements' reads and changes, and what a save writes of it in styles.xml.",
+ "cases": [
+  {
+   "name": "dup italic",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E7 Out of memory|String:Nothing|Long:172@171Mine@172Mine 2|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup italic",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E7 Out of memory|String:Nothing|Long:172@171Mine@172Mine 2|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup italic named",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup italic named",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup explore",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "ts.TableStyleElements(5).StripeSize = 3",
+    "ts.ShowAsAvailablePivotTableStyle = True",
+    "! Set t2 = ts.Duplicate",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|E7 Out of memory|String:Nothing|Long:172@171Mine@172Mine 2|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup explore",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "ts.TableStyleElements(5).StripeSize = 3",
+    "ts.ShowAsAvailablePivotTableStyle = True",
+    "! Set t2 = ts.Duplicate",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|E7 Out of memory|String:Nothing|Long:172@171Mine@172Mine 2|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup none again",
+   "typed": false,
+   "lines": [
+    "! Set ts = wb.TableStyles(\"TableStyleMedium2\").Duplicate",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E7 Out of memory|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup none again",
+   "typed": true,
+   "lines": [
+    "! Set ts = wb.TableStyles(\"TableStyleMedium2\").Duplicate",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E7 Out of memory|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup light1",
+   "typed": false,
+   "lines": [
+    "! Set ts = wb.TableStyles(\"TableStyleLight1\").Duplicate(\"Copy\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E7 Out of memory|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup light1",
+   "typed": true,
+   "lines": [
+    "! Set ts = wb.TableStyles(\"TableStyleLight1\").Duplicate(\"Copy\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E1004 Application-defined or object-defined error|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup by index",
+   "typed": false,
+   "lines": [
+    "! Set ts = wb.TableStyles(2).Duplicate(\"Copy\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E1004 Application-defined or object-defined error|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "dup by index",
+   "typed": true,
+   "lines": [
+    "! Set ts = wb.TableStyles(2).Duplicate(\"Copy\")",
+    "? TypeName(ts)",
+    "? wb.TableStyles.Count",
+    "For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "E1004 Application-defined or object-defined error|String:Nothing|Long:170|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "same name",
+   "typed": false,
+   "lines": [
+    "! Set ts = wb.TableStyles.Add(\"TableStyleMedium2\")",
+    "? wb.TableStyles(\"TableStyleMedium2\").BuiltIn",
+    "? wb.TableStyles(\"tablestylemedium2\").BuiltIn",
+    "? wb.TableStyles(171).Name",
+    "? wb.TableStyles(171).BuiltIn",
+    "? wb.TableStyles(16).Name",
+    "? wb.TableStyles(16).BuiltIn",
+    "? wb.TableStyles(\"TableStyleMedium2\").NameLocal",
+    "? ts.NameLocal",
+    "wb.DefaultTableStyle = \"TableStyleMedium2\"",
+    "? wb.DefaultTableStyle.BuiltIn"
+   ],
+   "excel": {
+    "answer": "ok|Boolean:False|Boolean:False|String:TableStyleMedium2|Boolean:False|String:TableStyleLight16|Boolean:True|String:TableStyleMedium2|String:TableStyleMedium2|ok|Boolean:False",
+    "file": {}
+   }
+  },
+  {
+   "name": "same name",
+   "typed": true,
+   "lines": [
+    "! Set ts = wb.TableStyles.Add(\"TableStyleMedium2\")",
+    "? wb.TableStyles(\"TableStyleMedium2\").BuiltIn",
+    "? wb.TableStyles(\"tablestylemedium2\").BuiltIn",
+    "? wb.TableStyles(171).Name",
+    "? wb.TableStyles(171).BuiltIn",
+    "? wb.TableStyles(16).Name",
+    "? wb.TableStyles(16).BuiltIn",
+    "? wb.TableStyles(\"TableStyleMedium2\").NameLocal",
+    "? ts.NameLocal",
+    "wb.DefaultTableStyle = \"TableStyleMedium2\"",
+    "? wb.DefaultTableStyle.BuiltIn"
+   ],
+   "excel": {
+    "answer": "ok|Boolean:False|Boolean:False|String:TableStyleMedium2|Boolean:False|String:TableStyleLight16|Boolean:True|String:TableStyleMedium2|String:TableStyleMedium2|ok|Boolean:False",
+    "file": {}
+   }
+  }
+ ]
+}

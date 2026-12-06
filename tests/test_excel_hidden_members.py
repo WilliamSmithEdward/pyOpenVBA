@@ -60,6 +60,6 @@ def test_hidden_members_on_typed_variables() -> None:
 def test_what_is_not_followed_reports_itself() -> None:
     app = ExcelApplication(sandbox=False)
     app.add_workbook()
-    app.add_module('Function Go() As Long\n    Go = ActiveWorkbook.TableStyles.Add("Mine").ShowAsAvailableTableStyle\nEnd Function\n', name='Reporting')
+    app.add_module('Function Go() As String\n    Go = ActiveWorkbook.TableStyles(1).Duplicate("Copy").Name\nEnd Function\n', name='Reporting')
     with pytest.raises(VBAUnsupportedError):
         app.run('Reporting.Go')

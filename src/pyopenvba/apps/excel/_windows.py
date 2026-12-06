@@ -886,6 +886,48 @@ class Pane(_OfWindow):
         self.window.SmallScroll(Down, Up, ToRight, ToLeft)
         return True
 
+    # -- the pane's grid: _window_geometry's pane rules, measured at 96 DPI only (tests/fixtures/pane_geometry_a.json)
+
+    def _unmeasured_display(self, member: str) -> VBAUnsupportedError:
+        """A pane lays its cells out as the window does, so these follow the window's display table, which holds no
+        entry for the 96 DPI the model lays sheets out at."""
+        return VBAUnsupportedError(f"Pane.{member} depends on the display's DPI, and the window geometry it rests on "
+                                   "was measured at 144 DPI only; the model lays sheets out at 96 DPI")
+
+    @staticmethod
+    def _long(value: object) -> int:
+        """A required Long argument: left out is 450, text that is no number 13, as Excel answered."""
+        if value is MISSING:
+            raise error(450, "Wrong number of arguments or invalid property assignment")
+        return int(to_integer(value, "Long"))
+
+    @member
+    def VisibleRange(self) -> object:
+        raise self._unmeasured_display("VisibleRange")
+
+    @method
+    def LargeScroll(self, Down: object = MISSING, Up: object = MISSING, ToRight: object = MISSING,  # noqa: N803
+                    ToLeft: object = MISSING) -> object:  # noqa: N803
+        """Excel scrolls a frozen window's scrolling pane through whichever pane is asked, and answers Empty."""
+        raise self._unmeasured_display("LargeScroll")
+
+    @method
+    def ScrollIntoView(self, Left: object = MISSING, Top: object = MISSING, Width: object = MISSING,  # noqa: N803
+                       Height: object = MISSING, Start: object = MISSING) -> object:  # noqa: N803
+        for value in (Left, Top, Width, Height):
+            self._long(value)
+        raise self._unmeasured_display("ScrollIntoView")
+
+    @method
+    def PointsToScreenPixelsX(self, Points: object = MISSING) -> object:  # noqa: N803
+        self._long(Points)
+        raise self._unmeasured_display("PointsToScreenPixelsX")
+
+    @method
+    def PointsToScreenPixelsY(self, Points: object = MISSING) -> object:  # noqa: N803
+        self._long(Points)
+        raise self._unmeasured_display("PointsToScreenPixelsY")
+
 
 class Panes(VBACollection, ItemDefault, _OfWindow):
     """A window's panes: one, two when it is split one way, four when both."""

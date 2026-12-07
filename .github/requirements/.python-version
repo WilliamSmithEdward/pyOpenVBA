@@ -1,0 +1,7 @@
+# The Python Dependabot resolves these locks with. Without this file it uses
+# the newest it has (3.15 in December 2026), and atheris ships wheels for
+# 3.12 to 3.14 only, so every update to a package beside it in fuzz.in
+# failed. Dependabot takes the first line that is not a comment, and only a
+# version `pyenv install --list` names, so a patch release; it then uses its
+# own 3.12. The locks name their target Python in their own uv command.
+3.12.0

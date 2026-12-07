@@ -7,4 +7,4 @@
 # Dependabot proposes each new release.
 build==1.6.1
 twine==7.0.0
-hatchling==1.32.4
+hatchling==1.33.0

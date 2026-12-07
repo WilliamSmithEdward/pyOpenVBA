@@ -10,5 +10,5 @@ pytest==9.2.0
 pytest-xdist==3.8.0
 pyright==1.1.414
 openpyxl==3.1.5
-hatchling==1.32.4
+hatchling==1.33.0
 editables==0.6

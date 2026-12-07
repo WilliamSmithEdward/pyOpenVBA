@@ -5,5 +5,5 @@
 #   uv pip compile fuzz.in --universal --generate-hashes --python-version 3.12 -o fuzz.txt
 # Dependabot proposes each new release.
 atheris==3.1.0
-hatchling==1.32.4
+hatchling==1.33.0
 editables==0.6

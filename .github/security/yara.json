@@ -1,14 +1,14 @@
 {
   "yara_forge": {
-    "release": "20261129",
+    "release": "20261206",
     "asset": "yara-forge-rules-full.zip",
-    "url": "https://github.com/YARAHQ/yara-forge/releases/download/20261129/yara-forge-rules-full.zip",
-    "sha256": "ef65493db678bd958408c75a8c989b090463d308149e2995bc6b469fd1414e5a"
+    "url": "https://github.com/YARAHQ/yara-forge/releases/download/20261206/yara-forge-rules-full.zip",
+    "sha256": "ece86369a161cbc127dd85717830c05d05c1cc8d1359513cfe4eb67ddf264fb0"
   },
   "yara_x": {
-    "release": "v1.24.0",
+    "release": "v1.25.0",
     "asset": "yara-x-{release}-x86_64-unknown-linux-gnu.tar.gz",
-    "url": "https://github.com/VirusTotal/yara-x/releases/download/v1.24.0/yara-x-v1.24.0-x86_64-unknown-linux-gnu.tar.gz",
-    "sha256": "b98628160a5dcbb6afcbba6886b0f4a275df930923ae3bb3553d83115744fb29"
+    "url": "https://github.com/VirusTotal/yara-x/releases/download/v1.25.0/yara-x-v1.25.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "d41f47bf8f22fd68c70ca4d72c1d26276a81b247b23afb48acc19944ac2a3cd8"
   }
 }

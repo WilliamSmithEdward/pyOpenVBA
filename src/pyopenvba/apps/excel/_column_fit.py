@@ -62,6 +62,12 @@ if TYPE_CHECKING:
 
 #: The widest column AutoFit makes, in pixels: 255 characters.
 WIDEST = 1790
+#: Pixels ListObjects.Add adds beside a header's text (padding and dropdown), and its cap, at 96 DPI
+#: (tests/fixtures/table_widen_96.json).
+_TABLE_WIDEN_EXTRA = 22
+_TABLE_WIDEN_CAP = 514
+#: Pixels AutoFit adds for a table header's dropdown button at 96 DPI (tests/fixtures/table_widen_96.json, case 21).
+_TABLE_DROPDOWN = 16
 #: Alignments that wrap or repeat a cell's text, which AutoFit was not measured over.
 _UNMEASURED_ALIGNMENTS = ("justify", "distributed", "fill", "centerContinuous")
 #: How far italic reaches past a text for AutoFit, for each of its steps and beside them (see the module's notes).
@@ -367,6 +373,11 @@ def _fitted(sheet: Worksheet, row: int, column: int, cell: Cell, *, formatted: b
         return None
     style = sheet.style_at(row, column)
     font, alignment = style.font, style.alignment
+    header = None if formatted else _table_header_at(sheet, row, column)
+    if header is not None and ((header[0] and not font.bold) or (header[1] and not font.italic)):
+        from dataclasses import replace
+
+        font = replace(font, bold=font.bold or header[0], italic=font.italic or header[1])
     wraps = alignment.wrap and not formatted
     if wraps or alignment.indent or alignment.text_rotation or alignment.horizontal in _UNMEASURED_ALIGNMENTS:
         raise VBAUnsupportedError("AutoFit of a column whose text wraps, is indented or is turned is not implemented")
@@ -383,10 +394,14 @@ def _fitted(sheet: Worksheet, row: int, column: int, cell: Cell, *, formatted: b
 
     runs = runs_of(cell)
     if runs is not None:
-        return _rich_width(runs, font, table, shown)
-    steps = _steps(font)
-    reach = _ITALIC_STEP * steps + _ITALIC_BASE if steps else Fraction(0)
-    return column_pixels(Fraction(measured_width(table, shown)) + reach, font_pad(table))
+        pixels = _rich_width(runs, font, table, shown)
+    else:
+        steps = _steps(font)
+        reach = _ITALIC_STEP * steps + _ITALIC_BASE if steps else Fraction(0)
+        pixels = column_pixels(Fraction(measured_width(table, shown)) + reach, font_pad(table))
+    if header is not None and header[2]:
+        pixels = min(WIDEST, pixels + _TABLE_DROPDOWN)
+    return pixels
 
 
 def _rich_width(runs: tuple[Run, ...], own: Font, table: dict[str, int], shown: Display) -> int:
@@ -446,6 +461,85 @@ def widen(sheet: Worksheet, areas: list[Area]) -> None:
         if pixels > dims.column_shown_pixels(column):
             dims.fit_column(column, pixels)
             sheet.touched()
+
+
+def _table_header_style(sheet: Worksheet, style_name: str) -> tuple[bool, bool]:
+    """Whether ``style_name`` draws a table's header row bold and/or italic."""
+    from pyopenvba.apps.excel._pivot_fit import BOLD, HEADER_ROW
+
+    key = style_name.casefold()
+    if key in BOLD:
+        return (HEADER_ROW in BOLD[key], False)
+    own = sheet.book.stylesheet.own_styles or []
+    for style in own:
+        if style.name.casefold() == key:
+            element = style.elements.get(HEADER_ROW)
+            if element is not None and element.dxf is not None and 0 <= element.dxf < sheet.book.stylesheet.dxf_count:
+                from pyopenvba.apps.excel._pivots import NS
+
+                dxf = sheet.book.stylesheet.dxf(element.dxf)
+                font = dxf.find(NS + "font")
+                if font is not None:
+                    bold = font.find(NS + "b")
+                    italic = font.find(NS + "i")
+                    return (
+                        bold is not None and bold.get("val") not in ("0", "false"),
+                        italic is not None and italic.get("val") not in ("0", "false"),
+                    )
+            return (False, False)
+    return (False, False)
+
+
+def _table_header_at(sheet: Worksheet, row: int, column: int) -> tuple[bool, bool, bool] | None:
+    """If ``(row, column)`` is a table's header cell, return ``(style_bold, style_italic, has_dropdown)``."""
+    for table in sheet.tables:
+        if table.headers and row == table.area.top and table.area.left <= column <= table.area.right:
+            bold, italic = _table_header_style(sheet, table.style)
+            return (bold, italic, bool(table.auto_filter and table.drop_downs))
+    return None
+
+
+def widen_table_headers(sheet: Worksheet, row: int, left: int, right: int, style_name: str) -> None:
+    """ListObjects.Add widens each non-hidden header column to fit its header text plus its dropdown at 96 DPI,
+    never narrower and capped at 514 pixels (tests/fixtures/table_widen_96.json).
+
+    A header whose font or characters AutoFit does not measure is left as it is."""
+    from pyopenvba.apps.excel._font_widths import ascent, widths
+
+    if not sheet.dims.normal_known():
+        return
+    dims = sheet.dims
+    style_bold, style_italic = _table_header_style(sheet, style_name)
+    changed = False
+    for column in range(left, right + 1):
+        if dims.column_hidden(column):
+            continue
+        cell = sheet.cell(row, column)
+        if cell is None or not isinstance(cell.value, str) or not cell.value:
+            continue
+        text = cell.value
+        if "\n" in text or "\r" in text:
+            continue
+        font = sheet.style_at(row, column).font
+        if font.vert_align:
+            continue
+        bold = bool(font.bold or style_bold)
+        italic = bool(font.italic or style_italic)
+        glyphs = widths(font.name, bold, italic, float(font.size))
+        if glyphs is None or any(char not in glyphs for char in text):
+            continue
+        total = sum(glyphs[char] for char in text)
+        steps = 0
+        if italic:
+            found = ascent(font.name, bold, True, float(font.size))
+            if found is not None:
+                steps = found // 5
+        pixels = min(_TABLE_WIDEN_CAP, total + _TABLE_WIDEN_EXTRA + steps)
+        if pixels > dims.column_shown_pixels(column):
+            dims.set_column_width(column, pixels)
+            changed = True
+    if changed:
+        sheet.touched()
 
 
 def _cells_in(sheet: Worksheet, areas: list[Area]) -> list[tuple[int, int, Cell]]:

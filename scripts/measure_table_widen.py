@@ -191,22 +191,27 @@ def probe() -> str:
 def main() -> None:
     source = probe()
     answers: list[str] = []
-    chosen = [int(one) for one in sys.argv[1:]] or list(range(len(CASES)))
-    for index in chosen:
-        try:
-            with ExcelSession(HarnessConfig(lock_wait_s=1200.0)) as excel:
-                excel.new_document()
+    args = sys.argv[1:]
+    out = OUT
+    if len(args) >= 2 and args[0] == '--out':
+        out = Path(args[1])
+        args = args[2:]
+    chosen = [int(one) for one in args] or list(range(len(CASES)))
+    with ExcelSession(HarnessConfig(lock_wait_s=1200.0)) as excel:
+        excel.new_document()
+        for index in chosen:
+            try:
                 done = excel.run_vba(source, 'Probe', (index,), timeout=120.0, line_numbers=False)
                 answers.append(str(done.value) if done.ok and not done.dialogs
                                else f'STOPPED {done.outcome} {done.error} {done.message} {done.dialogs}')
-        except HarnessError as failure:
-            answers.append(f'STOPPED {failure}')
-        print(index, CASES[index][:90], '=>', answers[-1], flush=True)
+            except HarnessError as failure:
+                answers.append(f'STOPPED {failure}')
+            print(index, CASES[index][:90], '=>', answers[-1], flush=True)
     if len(chosen) < len(CASES):
         return
     record = {'measured_at': datetime.now(timezone.utc).isoformat(), 'source': source,
               'cases': [[statement, answer] for statement, answer in zip(CASES, answers, strict=True)]}
-    OUT.write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')
+    out.write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

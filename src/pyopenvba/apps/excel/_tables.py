@@ -853,6 +853,9 @@ def add(sheet: Worksheet, source: Range, headers: int, style: str) -> Table:
     sheet.tables.append(table)
     if taken is not None:
         taken_over(table, taken)
+    from pyopenvba.apps.excel._column_fit import widen_table_headers
+
+    widen_table_headers(sheet, area.top, area.left, area.right, style)
     sheet.touched()
     return table
 

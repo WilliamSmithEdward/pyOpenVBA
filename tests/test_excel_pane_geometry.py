@@ -251,10 +251,32 @@ def _run(statement: str) -> None:
 @pytest.mark.parametrize('statement', ['Set v = p.VisibleRange', 'p.LargeScroll Down:=1', 'v = p.LargeScroll(1)',
                                        'p.ScrollIntoView 0, 0, 10, 10', 'v = p.PointsToScreenPixelsX(0)',
                                        'v = p.PointsToScreenPixelsY(10)'])
-def test_the_model_reports_them_at_its_own_dpi(statement: str) -> None:
-    """The model lays sheets out at 96 DPI, where the window's display table has no entry yet."""
-    with pytest.raises(VBAUnsupportedError, match=r'Pane\.\w+ depends on the display'):
+def test_the_model_reports_without_a_window_size(statement: str) -> None:
+    """Before a macro sets the window's size, Pane geometry refuses as Window.Width/Height do."""
+    with pytest.raises(VBAUnsupportedError, match=r"window's size before a macro sets it"):
         _run(statement)
+
+
+def test_pane_geometry_in_the_model_at_96_dpi() -> None:
+    """Pane.VisibleRange, LargeScroll, ScrollIntoView and PointsToScreenPixelsX/Y answer in the model at 96 DPI
+    once the window's size and position are set, matching pane_geometry_a.json."""
+    app = ExcelApplication(sandbox=False)
+    app.add_workbook()
+    app.add_module("""
+Function Go() As String
+    Dim w As Object, p As Object, v As Variant, s As String
+    Set w = ActiveWindow: Set p = w.Panes(1)
+    w.Width = 486: w.Height = 366: w.Left = 0: w.Top = 0
+    s = p.VisibleRange.Address(False, False) & "|" & p.PointsToScreenPixelsX(0) & "," & p.PointsToScreenPixelsY(0)
+    s = s & "|" & p.PointsToScreenPixelsX(100) & "," & p.PointsToScreenPixelsY(100)
+    v = p.LargeScroll(Down:=1)
+    s = s & "|" & TypeName(v) & ":" & p.ScrollRow & ":" & p.VisibleRange.Address(False, False)
+    v = p.ScrollIntoView(0, 600, 10, 10, True)
+    s = s & "|" & TypeName(v) & ":" & p.ScrollRow & "," & p.ScrollColumn
+    Go = s
+End Function
+""", name='P')
+    assert app.run('P.Go') == 'A1:J10|32,238|165,371|Empty:10:A10:J19|Empty:31,1'
 
 
 @pytest.mark.parametrize('statement, number', [('v = p.PointsToScreenPixelsX("a")', 13),

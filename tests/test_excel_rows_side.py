@@ -28,8 +28,10 @@ HEAVY = ("524288:", "524289:")
 HEAVY_KEPT = {("empty", 'ws.Rows("524288:1048576")', "fill"), ("column", 'ws.Rows("524288:1048576")', "bold"),
               ("cells", 'ws.Rows("524289:1048576")', "number"), ("row above", 'ws.Rows("524288:1048576")', "centre")}
 #: Measured cases the model still gets wrong, each with what differs.
-KNOWN = {("rows_side_round_66105.json", 27): "Excel gives the rows above back as row formats; the model writes cells. "
-                                             "Which one Excel picks with a format on the last row is not fully known."}
+KNOWN: dict[tuple[str, int], str] = {
+    ("rows_side_round_66109.json", 38): "Excel writes cells on row 1 (which already holds G1) and row formats on "
+                                        "rows 2-7; the model writes row formats on rows 1-7. VBA answers match.",
+}
 
 
 def _cases() -> list[Any]:
@@ -50,10 +52,6 @@ def test_it_formats_as_excel_did(case: dict[str, Any], tmp_path: Path) -> None:
     found = MEASURE.model(case, str(tmp_path / "book.xlsx"))
     if case["format"] in BORDERS and "1048576" in case["target"] and not case["target"].startswith('ws.Rows("524289'):
         assert found["answer"].startswith("REFUSED formatting more than half"), found["answer"]
-        return
-    if "model" in case and case["model"]["answer"].startswith("REFUSED"):
-        # A held-out case the model refused when it was predicted still refuses, for the same reason.
-        assert found["answer"] == case["model"]["answer"]
         return
     assert found["answer"] == case["excel"]["answer"]
     assert found["file"] == case["excel"]["file"]

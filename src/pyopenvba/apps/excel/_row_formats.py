@@ -348,9 +348,11 @@ def _format_rows_down(sheet: Worksheet, top: int, change: Change) -> None:
     for column in range(1, MAX_COLUMNS + 1):
         _set_column(sheet, column, change(dims.column_style(column) or default))
     dims.widening = False
+    new_base = change(base)
     for row, record in list(dims.rows.items()):
         if row >= top and record.style is not None:
-            _set_row(sheet, row, change(record.style))
+            updated = change(record.style)
+            _set_row(sheet, row, None if updated == new_base else updated)
     for (row, column), cell in list(sheet.cells_.items()):
         if row >= top:
             _restyle_cell(sheet, row, column, cell, change(cell.style or default))
@@ -389,8 +391,13 @@ def _block_takes_cells(sheet: Worksheet, area: Area, change: Change) -> bool:
         return True
     bounds = sheet.used_bounds(kept)
     if bounds is not None:
-        first, _, last, last_column = bounds
-        if first < top <= last and (left == right or last_column < MAX_COLUMNS):
+        first, first_column, last, last_column = bounds
+        last_row = dims.rows.get(MAX_ROWS)
+        above = any(row < top and record.style is not None for row, record in dims.rows.items())
+        inside_last_row = (last == MAX_ROWS and last_row is not None and last_row.style is not None
+                           and not above and left <= first_column and last_column <= right)
+        if first < top <= last and (left == right or not (left <= first_column <= right)
+                                    or (last_column < MAX_COLUMNS and not inside_last_row)):
             return True
     columns = [column for row, column in held if row < top] + dims.formatted_columns()
     if columns and min(columns) <= left and any(right <= column < MAX_COLUMNS for column in columns):
@@ -408,14 +415,11 @@ def _format_block_down(sheet: Worksheet, area: Area, change: Change) -> None:
     columns = _column_styles(sheet)
     cells = _block_takes_cells(sheet, area, change)
     above = {row for row, record in dims.rows.items() if record.style is not None and row < top}
-    if cells and above:
-        raise VBAUnsupportedError("formatting more than half the sheet's rows down to its last row, over rows with "
-                                  "formats of their own above it, is not implemented")
-    if cells and (top - 1) * area.columns > 1048576:
+    if cells and (top - 1 - len(above)) * area.columns > 1048576:
         raise VBAUnsupportedError("formatting more than 1,048,576 cells at once, short of whole rows or columns, is "
                                   "not implemented")
-    shown_above = ({(row, column): sheet.style_at(row, column) for row in range(1, top) for column in range(left, right + 1)}
-                   if cells else {})
+    shown_above = ({(row, column): sheet.style_at(row, column) for row in range(1, top) if row not in above
+                    for column in range(left, right + 1)} if cells else {})
     styled_rows = [(row, record.style) for row, record in dims.rows.items() if record.style is not None and row >= top]
     by_column = _cells_by_column(sheet, left, right)
     for column in range(left, right + 1):

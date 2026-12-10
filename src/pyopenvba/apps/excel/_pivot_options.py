@@ -204,6 +204,9 @@ def set_table_style(table: PivotTable, value: object) -> None:
     from pyopenvba.apps.excel._model import ExcelObject
 
     table = table.entry
+    if table.sheet.book.stylesheet.own_styles_changed:
+        raise VBAUnsupportedError('A pivot table style set in a workbook whose own table styles a macro changed is not '
+                                  'implemented')
     text = to_text(value.vba_get('Name') if isinstance(value, ExcelObject) else value)
     name = next((style for style in _styles(table) if style.casefold() == text.casefold()), '')
     if not name:

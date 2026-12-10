@@ -1,0 +1,332 @@
+{
+ "about": "Table styles a macro makes: TableStyles.Add, TableStyle.Duplicate and Delete, a custom style's reads, its elements' reads and changes, and what a save writes of it in styles.xml.",
+ "cases": [
+  {
+   "name": "touched later save",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"M\")",
+    "ts.TableStyleElements(0).Interior.Color = 255",
+    "ts.TableStyleElements(5).Interior.Color = 65535",
+    "ts.TableStyleElements(2).Font.Underline = xlUnderlineStyleSingle",
+    "! Set t2 = ts.Duplicate(\"M2\")",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|ok|ok@171M@172M2|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"6\"><dxf><fill><patternFill><bgColor rgb=\"FFFFFF00\"/></patternFill></fill></dxf><dxf><font><u/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf><dxf><font><u/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFFFF00\"/></patternFill></fill></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"M\" pivot=\"0\" table=\"0\" count=\"3\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"5\"/><tableStyleElement type=\"totalRow\" dxfId=\"3\"/><tableStyleElement type=\"firstRowStripe\" dxfId=\"4\"/></tableStyle><tableStyle name=\"M2\" pivot=\"0\" table=\"0\" count=\"3\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"2\"/><tableStyleElement type=\"totalRow\" dxfId=\"1\"/><tableStyleElement type=\"firstRowStripe\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   },
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok@171M@172M2|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"6\"><dxf><fill><patternFill><bgColor rgb=\"FFFFFF00\"/></patternFill></fill></dxf><dxf><font><u/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf><dxf><font><u/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFFFF00\"/></patternFill></fill></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"M\" pivot=\"0\" table=\"0\" count=\"3\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"5\"/><tableStyleElement type=\"totalRow\" dxfId=\"3\"/><tableStyleElement type=\"firstRowStripe\" dxfId=\"4\"/></tableStyle><tableStyle name=\"M2\" pivot=\"0\" table=\"0\" count=\"3\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"2\"/><tableStyleElement type=\"totalRow\" dxfId=\"1\"/><tableStyleElement type=\"firstRowStripe\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "touched later save",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"M\")",
+    "ts.TableStyleElements(0).Interior.Color = 255",
+    "ts.TableStyleElements(5).Interior.Color = 65535",
+    "ts.TableStyleElements(2).Font.Underline = xlUnderlineStyleSingle",
+    "! Set t2 = ts.Duplicate(\"M2\")",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|ok|ok@171M@172M2|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"6\"><dxf><fill><patternFill><bgColor rgb=\"FFFFFF00\"/></patternFill></fill></dxf><dxf><font><u/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf><dxf><font><u/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFFFF00\"/></patternFill></fill></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"M\" pivot=\"0\" table=\"0\" count=\"3\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"5\"/><tableStyleElement type=\"totalRow\" dxfId=\"3\"/><tableStyleElement type=\"firstRowStripe\" dxfId=\"4\"/></tableStyle><tableStyle name=\"M2\" pivot=\"0\" table=\"0\" count=\"3\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"2\"/><tableStyleElement type=\"totalRow\" dxfId=\"1\"/><tableStyleElement type=\"firstRowStripe\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   },
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok@171M@172M2|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"6\"><dxf><fill><patternFill><bgColor rgb=\"FFFFFF00\"/></patternFill></fill></dxf><dxf><font><u/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf><dxf><font><u/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFFFF00\"/></patternFill></fill></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"M\" pivot=\"0\" table=\"0\" count=\"3\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"5\"/><tableStyleElement type=\"totalRow\" dxfId=\"3\"/><tableStyleElement type=\"firstRowStripe\" dxfId=\"4\"/></tableStyle><tableStyle name=\"M2\" pivot=\"0\" table=\"0\" count=\"3\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"2\"/><tableStyleElement type=\"totalRow\" dxfId=\"1\"/><tableStyleElement type=\"firstRowStripe\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "other touched",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"O\")",
+    "ts.TableStyleElements(0).Interior.Color = 255",
+    "Set t2 = wb.TableStyles.Add(\"P\")",
+    "t2.TableStyleElements(0).Borders(xlEdgeTop).LineStyle = xlContinuous",
+    "! Set t2 = ts.Duplicate(\"O2\")",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|ok|E1004 Application-defined or object-defined error@171O@172P|ok",
+    "file": {}
+   },
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok@171O@172O2@173P|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "other touched",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"O\")",
+    "ts.TableStyleElements(0).Interior.Color = 255",
+    "Set t2 = wb.TableStyles.Add(\"P\")",
+    "t2.TableStyleElements(0).Borders(xlEdgeTop).LineStyle = xlContinuous",
+    "! Set t2 = ts.Duplicate(\"O2\")",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|ok|E1004 Application-defined or object-defined error@171O@172P|ok",
+    "file": {}
+   },
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok@171O@172O2@173P|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "after first",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"O\")",
+    "Set t2 = wb.TableStyles.Add(\"P\")",
+    "t2.TableStyleElements(3).Font.Italic = True",
+    "ts.TableStyleElements(6).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"O2\")",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|ok|ok@171O@172O2@173P|ok",
+    "file": {}
+   },
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok@171O@172O2@173P|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "after first",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"O\")",
+    "Set t2 = wb.TableStyles.Add(\"P\")",
+    "t2.TableStyleElements(3).Font.Italic = True",
+    "ts.TableStyleElements(6).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"O2\")",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|ok|ok@171O@172O2@173P|ok",
+    "file": {}
+   },
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok@171O@172O2@173P|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "reopen two save",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"L\")",
+    "ts.TableStyleElements(1).Font.Bold = True",
+    "ts.TableStyleElements(2).Interior.Color = 255",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"L\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"L2\")",
+    "ts.TableStyleElements(2).Borders(xlEdgeLeft).Color = 255",
+    "! Set t2 = ts.Duplicate(\"L2\")",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next",
+    "RESAVE"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|ok|ok|E1004 Application-defined or object-defined error|ok|ok@171L@172L2|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"4\"><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill><border><left style=\"thin\"><color rgb=\"FFFF0000\"/></left></border></dxf><dxf><font><b/><i/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill><border><left style=\"thin\"><color rgb=\"FFFF0000\"/></left></border></dxf><dxf><font><b/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"L\" pivot=\"0\" table=\"0\" count=\"2\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"headerRow\" dxfId=\"3\"/><tableStyleElement type=\"totalRow\" dxfId=\"2\"/></tableStyle><tableStyle name=\"L2\" pivot=\"0\" table=\"0\" count=\"2\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"headerRow\" dxfId=\"1\"/><tableStyleElement type=\"totalRow\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   },
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok|ok|ok|E1004 Application-defined or object-defined error@171L@172L2|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"4\"><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf><dxf><font><b/><i/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill><border><left style=\"thin\"><color rgb=\"FFFF0000\"/></left></border></dxf><dxf><font><b/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"L\" pivot=\"0\" table=\"0\" count=\"2\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"headerRow\" dxfId=\"3\"/><tableStyleElement type=\"totalRow\" dxfId=\"2\"/></tableStyle><tableStyle name=\"L2\" pivot=\"0\" table=\"0\" count=\"2\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"headerRow\" dxfId=\"1\"/><tableStyleElement type=\"totalRow\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "reopen two save",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"L\")",
+    "ts.TableStyleElements(1).Font.Bold = True",
+    "ts.TableStyleElements(2).Interior.Color = 255",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"L\")",
+    "ts.TableStyleElements(1).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"L2\")",
+    "ts.TableStyleElements(2).Borders(xlEdgeLeft).Color = 255",
+    "! Set t2 = ts.Duplicate(\"L2\")",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next",
+    "RESAVE"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|ok|ok|E1004 Application-defined or object-defined error|ok|ok@171L@172L2|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"4\"><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill><border><left style=\"thin\"><color rgb=\"FFFF0000\"/></left></border></dxf><dxf><font><b/><i/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill><border><left style=\"thin\"><color rgb=\"FFFF0000\"/></left></border></dxf><dxf><font><b/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"L\" pivot=\"0\" table=\"0\" count=\"2\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"headerRow\" dxfId=\"3\"/><tableStyleElement type=\"totalRow\" dxfId=\"2\"/></tableStyle><tableStyle name=\"L2\" pivot=\"0\" table=\"0\" count=\"2\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"headerRow\" dxfId=\"1\"/><tableStyleElement type=\"totalRow\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   },
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok|ok|ok|E1004 Application-defined or object-defined error@171L@172L2|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"4\"><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill></dxf><dxf><font><b/><i/></font></dxf><dxf><fill><patternFill><bgColor rgb=\"FFFF0000\"/></patternFill></fill><border><left style=\"thin\"><color rgb=\"FFFF0000\"/></left></border></dxf><dxf><font><b/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"L\" pivot=\"0\" table=\"0\" count=\"2\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"headerRow\" dxfId=\"3\"/><tableStyleElement type=\"totalRow\" dxfId=\"2\"/></tableStyle><tableStyle name=\"L2\" pivot=\"0\" table=\"0\" count=\"2\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"headerRow\" dxfId=\"1\"/><tableStyleElement type=\"totalRow\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "unnamed numbers save",
+   "typed": false,
+   "lines": [
+    "wb.TableStyles.Add \"N 2\"",
+    "Set ts = wb.TableStyles.Add(\"N\")",
+    "ts.TableStyleElements(0).Font.Bold = True",
+    "! Set t2 = ts.Duplicate",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|E7 Out of memory@171N@172N 2@173N 3|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"2\"><dxf><font><b/><i val=\"0\"/></font></dxf><dxf><font><b/><i val=\"0\"/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"3\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"N\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"1\"/></tableStyle><tableStyle name=\"N 2\" pivot=\"0\" table=\"0\" count=\"0\" xr9:uid=\"{GUID}\"/><tableStyle name=\"N 3\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   },
+   "excel": {
+    "answer": "ok|ok|ok|E7 Out of memory@171N@172N 2@173N 3|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"2\"><dxf><font><b/><i val=\"0\"/></font></dxf><dxf><font><b/><i val=\"0\"/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"3\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"N\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"1\"/></tableStyle><tableStyle name=\"N 2\" pivot=\"0\" table=\"0\" count=\"0\" xr9:uid=\"{GUID}\"/><tableStyle name=\"N 3\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "unnamed numbers save",
+   "typed": true,
+   "lines": [
+    "wb.TableStyles.Add \"N 2\"",
+    "Set ts = wb.TableStyles.Add(\"N\")",
+    "ts.TableStyleElements(0).Font.Bold = True",
+    "! Set t2 = ts.Duplicate",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "prediction": {
+    "answer": "ok|ok|ok|E7 Out of memory@171N@172N 2@173N 3|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"2\"><dxf><font><b/><i val=\"0\"/></font></dxf><dxf><font><b/><i val=\"0\"/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"3\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"N\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"1\"/></tableStyle><tableStyle name=\"N 2\" pivot=\"0\" table=\"0\" count=\"0\" xr9:uid=\"{GUID}\"/><tableStyle name=\"N 3\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   },
+   "excel": {
+    "answer": "ok|ok|ok|E7 Out of memory@171N@172N 2@173N 3|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"2\"><dxf><font><b/><i val=\"0\"/></font></dxf><dxf><font><b/><i val=\"0\"/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"3\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"N\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"1\"/></tableStyle><tableStyle name=\"N 2\" pivot=\"0\" table=\"0\" count=\"0\" xr9:uid=\"{GUID}\"/><tableStyle name=\"N 3\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"wholeTable\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "hairline save",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Hair\")",
+    "ts.TableStyleElements(7).Borders(xlEdgeLeft).Weight = xlHairline",
+    "? ts.TableStyleElements(7).Borders(xlEdgeLeft).LineStyle",
+    "? ts.TableStyleElements(7).Borders(xlEdgeLeft).Weight",
+    "? ts.TableStyleElements(7).Borders(xlEdgeLeft).Color"
+   ],
+   "prediction": {
+    "answer": "ok|ok|Long:1|Long:1|Double:0",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><border><left style=\"hair\"><color auto=\"1\"/></left></border></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"Hair\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumnStripe\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   },
+   "excel": {
+    "answer": "ok|ok|Long:1|Long:1|Double:0",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><border><left style=\"hair\"><color auto=\"1\"/></left></border></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"Hair\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumnStripe\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "hairline save",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Hair\")",
+    "ts.TableStyleElements(7).Borders(xlEdgeLeft).Weight = xlHairline",
+    "? ts.TableStyleElements(7).Borders(xlEdgeLeft).LineStyle",
+    "? ts.TableStyleElements(7).Borders(xlEdgeLeft).Weight",
+    "? ts.TableStyleElements(7).Borders(xlEdgeLeft).Color"
+   ],
+   "prediction": {
+    "answer": "ok|ok|Long:1|Long:1|Double:0",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><border><left style=\"hair\"><color auto=\"1\"/></left></border></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"Hair\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumnStripe\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   },
+   "excel": {
+    "answer": "ok|ok|Long:1|Long:1|Double:0",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><border><left style=\"hair\"><color auto=\"1\"/></left></border></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"Hair\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumnStripe\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  }
+ ],
+ "prediction_digest": "2806f0f40add32229cacd33beea7c679107a5cd57298d6c468130efa3673ddac"
+}

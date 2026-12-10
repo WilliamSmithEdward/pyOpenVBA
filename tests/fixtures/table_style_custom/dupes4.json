@@ -1,0 +1,523 @@
+{
+ "about": "Table styles a macro makes: TableStyles.Add, TableStyle.Duplicate and Delete, a custom style's reads, its elements' reads and changes, and what a save writes of it in styles.xml.",
+ "cases": [
+  {
+   "name": "interior font read",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "? ts.TableStyleElements(1).Font.Bold",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|Null|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "interior font read",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "? ts.TableStyleElements(1).Font.Bold",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|Null|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "interior other font read",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "? ts.TableStyleElements(2).Font.Bold",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "interior other font read",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "? ts.TableStyleElements(2).Font.Bold",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "none font read",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "? ts.TableStyleElements(1).Font.Bold",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "none font read",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "? ts.TableStyleElements(1).Font.Bold",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "none font object",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "Set x = ts.TableStyleElements(1).Font",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "none font object",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "Set x = ts.TableStyleElements(1).Font",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "none border read",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "? ts.TableStyleElements(1).Borders(xlEdgeTop).LineStyle",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "none border read",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "? ts.TableStyleElements(1).Borders(xlEdgeTop).LineStyle",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|E1004|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "none borders object",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "Set x = ts.TableStyleElements(1).Borders",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "none borders object",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "Set x = ts.TableStyleElements(1).Borders",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|E1004 Application-defined or object-defined error|String:Nothing|Long:171@171Mine|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "font cleared",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Bold = True",
+    "ts.TableStyleElements(1).Clear",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "font cleared",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Bold = True",
+    "ts.TableStyleElements(1).Clear",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "border cleared",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Borders(xlEdgeTop).LineStyle = xlContinuous",
+    "ts.TableStyleElements(1).Clear",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "border cleared",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Borders(xlEdgeTop).LineStyle = xlContinuous",
+    "ts.TableStyleElements(1).Clear",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "strike only",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Strikethrough = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "strike only",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "ts.TableStyleElements(1).Font.Strikethrough = True",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|String:TableStyle|Long:172@171Mine@172Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "other style font",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "Set t2 = wb.TableStyles.Add(\"A\")",
+    "t2.TableStyleElements(1).Font.Bold = True",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok|String:TableStyle|Long:173@171A@172Mine@173Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "other style font",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"Mine\")",
+    "Set t2 = wb.TableStyles.Add(\"A\")",
+    "t2.TableStyleElements(1).Font.Bold = True",
+    "ts.TableStyleElements(1).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"Two\")",
+    "? TypeName(t2)",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok|String:TableStyle|Long:173@171A@172Mine@173Two|ok",
+    "file": {}
+   }
+  },
+  {
+   "name": "reopen plain save",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"W\")",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|E1004 Application-defined or object-defined error|Long:171@171W|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><font><b val=\"0\"/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"W\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "reopen plain save",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"W\")",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|E1004 Application-defined or object-defined error|Long:171@171W|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><font><b val=\"0\"/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"W\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "reopen read save",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"W\")",
+    "? ts.TableStyleElements(3).Font.Italic",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next",
+    "RESAVE"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|Boolean:True|E1004 Application-defined or object-defined error|Long:171@171W|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><font><b val=\"0\"/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"W\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "reopen read save",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"W\")",
+    "? ts.TableStyleElements(3).Font.Italic",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next",
+    "RESAVE"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|Boolean:True|E1004 Application-defined or object-defined error|Long:171@171W|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><font><b val=\"0\"/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"W\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "reopen set save",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next",
+    "RESAVE"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok|Long:172@171W@172W copy|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"2\"><dxf><font><b val=\"0\"/><i/></font></dxf><dxf><font><b val=\"0\"/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"W\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"1\"/></tableStyle><tableStyle name=\"W copy\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "reopen set save",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next",
+    "RESAVE"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|ok|Long:172@171W@172W copy|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"2\"><dxf><font><b val=\"0\"/><i/></font></dxf><dxf><font><b val=\"0\"/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"2\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"W\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"1\"/></tableStyle><tableStyle name=\"W copy\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "reopen interior save",
+   "typed": false,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"W\")",
+    "ts.TableStyleElements(2).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|E1004 Application-defined or object-defined error|Long:171@171W|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><font><b val=\"0\"/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"W\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  },
+  {
+   "name": "reopen interior save",
+   "typed": true,
+   "lines": [
+    "Set ts = wb.TableStyles.Add(\"W\")",
+    "ts.TableStyleElements(3).Font.Italic = True",
+    "REOPEN",
+    "Set ts = wb.TableStyles(\"W\")",
+    "ts.TableStyleElements(2).Interior.Color = 255",
+    "! Set t2 = ts.Duplicate(\"W copy\")",
+    "? wb.TableStyles.Count",
+    "i = 0: For Each x In wb.TableStyles: i = i + 1: r = r & IIf(x.BuiltIn, \"\", \"@\" & i & x.Name): Next"
+   ],
+   "excel": {
+    "answer": "ok|ok|ok|ok|E1004 Application-defined or object-defined error|Long:171@171W|ok",
+    "file": {
+     "dxfs": "<dxfs count=\"1\"><dxf><font><b val=\"0\"/><i/></font></dxf></dxfs>",
+     "tableStyles": "<tableStyles count=\"1\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"><tableStyle name=\"W\" pivot=\"0\" table=\"0\" count=\"1\" xr9:uid=\"{GUID}\"><tableStyleElement type=\"firstColumn\" dxfId=\"0\"/></tableStyle></tableStyles>",
+     "extLst": "<extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst>",
+     "root": "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr xr9\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\" xmlns:xr9=\"http://schemas.microsoft.com/office/spreadsheetml/2016/revision9\">"
+    }
+   }
+  }
+ ]
+}

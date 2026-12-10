@@ -2058,9 +2058,11 @@ class Workbook(ExcelObject):
         #: The data connections a macro added, and the names of those of the file it deleted (see _connections).
         self.connections_added: list[XmlElement] = []
         self.connections_deleted: set[str] = set()
-        #: Whether a macro changed a colour of the theme, and the workbook's custom XML parts once asked for, with how
-        #: many came from its file (see _workbook_more).
-        self.theme_colours_changed = False
+        #: The theme colours a macro set, by msoThemeColorSchemeIndex, and the colour and font schemes it loaded since the
+        #: file was read or written, each as its name and its elements as Excel spells them (see _theme_files).
+        self.theme_colours_set: set[int] = set()
+        self.theme_loaded: dict[str, tuple[str, str]] = {}
+        #: The workbook's custom XML parts once asked for, with how many came from its file (see _workbook_more).
         self.custom_xml_parts_: list[CustomXMLPart] | None = None
         #: Whether a macro added, loaded, changed or deleted a custom XML part since the file was read or written, and
         #: the CustomXMLParts a macro's WithEvents variable listens to.

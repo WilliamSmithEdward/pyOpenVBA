@@ -841,6 +841,13 @@ class _OfWindow(ExcelObject):
             return super().vba_call(name, args, named)
 
 
+def _required_long(value: object) -> int:
+    """A required Long argument: left out is 450, text that is no number 13, as Excel answered."""
+    if value is MISSING:
+        raise error(450, "Wrong number of arguments or invalid property assignment")
+    return int(to_integer(value, "Long"))
+
+
 class Pane(_OfWindow):
     """The one pane of a window with no split (tests/fixtures/window_members.json)."""
 
@@ -889,13 +896,6 @@ class Pane(_OfWindow):
 
     # -- the pane's grid: _window_geometry's pane rules, at 96 DPI (tests/fixtures/pane_geometry_a.json)
 
-    @staticmethod
-    def _long(value: object) -> int:
-        """A required Long argument: left out is 450, text that is no number 13, as Excel answered."""
-        if value is MISSING:
-            raise error(450, "Wrong number of arguments or invalid property assignment")
-        return int(to_integer(value, "Long"))
-
     @member
     def VisibleRange(self) -> object:
         return self.window.VisibleRange()
@@ -914,9 +914,9 @@ class Pane(_OfWindow):
     def _screen_pixel(self, axis: int, points: object) -> object:
         from pyopenvba.apps.excel._window_geometry import Unmeasured, origin, pane_screen_pixel
 
-        pts = self._long(points)
-        display, layout = self.window._geometry_layout()
-        left, top = self.window._geometry_place()
+        pts = _required_long(points)
+        display, layout = self.window.geometry_layout()
+        left, top = self.window.geometry_place()
         try:
             across, down = origin(display, layout, left, top)
         except Unmeasured as exc:
@@ -1603,7 +1603,7 @@ class Window(ExcelObject):
 
     # -- the grid's size, what it shows, and scrolling by it (96 DPI, StandardHeight 15)
 
-    def _geometry_layout(self) -> tuple[Any, Any]:
+    def geometry_layout(self) -> tuple[Any, Any]:
         """The 96-DPI display and current Layout for this window, refusing if size or state is unmeasured."""
         from pyopenvba.apps.excel._window_geometry import DISPLAYS, Layout
 
@@ -1637,7 +1637,7 @@ class Window(ExcelObject):
         )
         return DISPLAYS[15.0], layout
 
-    def _geometry_place(self) -> tuple[float, float]:
+    def geometry_place(self) -> tuple[float, float]:
         left, top = self.book.view.left, self.book.view.top
         if left is None or top is None:
             raise VBAUnsupportedError("a window's position before a macro sets it is the screen's, which the model "
@@ -1648,21 +1648,21 @@ class Window(ExcelObject):
     def UsableWidth(self) -> object:
         from pyopenvba.apps.excel._window_geometry import usable
 
-        display, layout = self._geometry_layout()
+        display, layout = self.geometry_layout()
         return usable(display, layout)[0]
 
     @member
     def UsableHeight(self) -> object:
         from pyopenvba.apps.excel._window_geometry import usable
 
-        display, layout = self._geometry_layout()
+        display, layout = self.geometry_layout()
         return usable(display, layout)[1]
 
     @member
     def VisibleRange(self) -> object:
         from pyopenvba.apps.excel._window_geometry import Unmeasured, visible
 
-        display, layout = self._geometry_layout()
+        display, layout = self.geometry_layout()
         try:
             top, left, bottom, right = visible(display, layout)
         except Unmeasured as exc:
@@ -1678,7 +1678,7 @@ class Window(ExcelObject):
         def amount(value: object) -> int:
             return 0 if value is MISSING else int(to_integer(value, "Long"))
 
-        display, layout = self._geometry_layout()
+        display, layout = self.geometry_layout()
         try:
             row, column = large_scroll(display, layout, amount(Down) - amount(Up), amount(ToRight) - amount(ToLeft))
         except Unmeasured as exc:
@@ -1693,12 +1693,12 @@ class Window(ExcelObject):
                        Height: object = MISSING, Start: object = MISSING) -> object:
         from pyopenvba.apps.excel._window_geometry import Unmeasured, scroll_into_view
 
-        left = Pane._long(Left)
-        top = Pane._long(Top)
-        width = Pane._long(Width)
-        height = Pane._long(Height)
+        left = _required_long(Left)
+        top = _required_long(Top)
+        width = _required_long(Width)
+        height = _required_long(Height)
         start = True if Start is MISSING else to_bool(Start)
-        display, layout = self._geometry_layout()
+        display, layout = self.geometry_layout()
         try:
             row, column = scroll_into_view(display, layout, (left, top, width, height), start)
         except Unmeasured as exc:
@@ -1711,9 +1711,9 @@ class Window(ExcelObject):
     def _screen_pixel(self, axis: int, points: object) -> object:
         from pyopenvba.apps.excel._window_geometry import Unmeasured, origin, screen_pixel
 
-        pts = Pane._long(points)
-        display, layout = self._geometry_layout()
-        left, top = self._geometry_place()
+        pts = _required_long(points)
+        display, layout = self.geometry_layout()
+        left, top = self.geometry_place()
         try:
             across, down = origin(display, layout, left, top)
         except Unmeasured as exc:
@@ -1732,10 +1732,10 @@ class Window(ExcelObject):
     def RangeFromPoint(self, x: object = MISSING, y: object = MISSING) -> object:
         from pyopenvba.apps.excel._window_geometry import Unmeasured, range_from_point
 
-        px = Pane._long(x)
-        py = Pane._long(y)
-        display, layout = self._geometry_layout()
-        left, top = self._geometry_place()
+        px = _required_long(x)
+        py = _required_long(y)
+        display, layout = self.geometry_layout()
+        left, top = self.geometry_place()
         try:
             found = range_from_point(display, layout, left, top, px, py)
         except Unmeasured as exc:

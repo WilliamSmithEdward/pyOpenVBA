@@ -172,23 +172,99 @@ def test_every_measured_case_is_replayed_or_named_as_left_out() -> None:
     assert names - set(CASES) == left_out
 
 
-@pytest.mark.parametrize('read', ['w.UsableWidth', 'w.UsableHeight', 'w.VisibleRange.Address', 'w.LargeScroll 1',
-                                  'w.ScrollIntoView 0, 0, 10, 10', 'w.PointsToScreenPixelsX(0)',
-                                  'w.PointsToScreenPixelsY(0)', 'w.RangeFromPoint(100, 100)', 'Application.Width',
-                                  'Application.Height', 'Application.Left', 'Application.Top', 'Application.UsableWidth',
-                                  'Application.UsableHeight', 'Application.Width = 600 ', 'Application.Top = 10 '])
-def test_the_model_reports_them_at_its_own_dpi(read: str) -> None:
-    """The model lays sheets out at 96 DPI, which no run has measured yet."""
+@pytest.mark.parametrize('read', ['Application.Width', 'Application.Height', 'Application.Left', 'Application.Top',
+                                  'Application.UsableWidth', 'Application.UsableHeight', 'Application.Width = 600 ',
+                                  'Application.Top = 10 '])
+def test_the_model_reports_application_frame_at_its_own_dpi(read: str) -> None:
+    """Application's own frame properties remain unimplemented in the model."""
     app = ExcelApplication(sandbox=False)
     app.add_workbook()
-    statement = read if 'Scroll' in read or read.endswith(' ') else f'v = {read}'
-    if 'RangeFromPoint' in read:
-        statement = f'Set v = {read}'
+    statement = read if read.endswith(' ') else f'v = {read}'
     app.add_module('Function Go() As String\n    Dim w As Object, v As Variant\n    Set w = ActiveWindow\n'
                    '    w.Width = 700: w.Height = 500: w.Left = 0: w.Top = 0\n' f'    {statement}\nEnd Function\n',
                    name='P')
     with pytest.raises(VBAUnsupportedError, match='96 DPI'):
         app.run('P.Go')
+
+
+def test_window_geometry_in_the_model_at_96_dpi() -> None:
+    """Window geometry (UsableWidth, UsableHeight, VisibleRange, LargeScroll, ScrollIntoView, PointsToScreenPixelsX/Y
+    and RangeFromPoint) answers in the model at 96 DPI as measured in window_geometry_a96.json and _c96.json."""
+    app = ExcelApplication(sandbox=False)
+    app.add_workbook()
+    app.add_module("""
+Function Go() As String
+    Dim w As Object, v As Variant, parts As String
+    Set w = ActiveWindow
+    w.Width = 700: w.Height = 500: w.Left = 0: w.Top = 0
+    parts = w.UsableWidth & "|" & w.UsableHeight & "|" & w.VisibleRange.Address(False, False)
+    parts = parts & "|" & w.PointsToScreenPixelsX(0) & "," & w.PointsToScreenPixelsY(0)
+    parts = parts & "|" & w.PointsToScreenPixelsX(100) & "," & w.PointsToScreenPixelsY(100)
+    parts = parts & "|" & w.RangeFromPoint(w.PointsToScreenPixelsX(0) + 5, w.PointsToScreenPixelsY(0) + 5).Address(False, False)
+    parts = parts & "|" & TypeName(w.RangeFromPoint(0, 0))
+    v = w.LargeScroll(Down:=1)
+    parts = parts & "|" & TypeName(v) & ":" & w.ScrollRow & ":" & w.VisibleRange.Address(False, False)
+    w.ScrollIntoView 0, 1000, 10, 10, True
+    parts = parts & "|" & w.ScrollRow & "," & w.ScrollColumn
+    w.Left = 100: w.Top = 60: w.ScrollRow = 1: w.ScrollColumn = 1
+    parts = parts & "|" & w.PointsToScreenPixelsX(0) & "," & w.PointsToScreenPixelsY(0)
+    Go = parts
+End Function
+""", name='P')
+    assert app.run('P.Go') == '671.25|288|A1:N19|32,238|132,338|A1|Nothing|Empty:19:A19:N37|51,1|166,318'
+
+
+@pytest.mark.parametrize('name', ['frame as set', 'application width 600.25', 'application height 450.75',
+                                  'window width 400.5', 'window height 300.25', 'formula bar off', 'status bar off',
+                                  'both bars off'])
+def test_96_dpi_frames_as_excel_answered(name: str) -> None:
+    """DISPLAYS[15.0] reproduces window_geometry_c96.json frame and usable-area measurements."""
+    d96 = DISPLAYS[15.0]
+    look96 = {n: (reads, ans) for n, _s, reads, ans in json.loads(
+        (FIXTURES / 'window_geometry_c96.json').read_text('utf-8'))['cases']}
+    reads, ans = look96[name]
+    assert ans.startswith('dpi=15|') and ans.endswith(' dpi=15'), ans
+    vals = dict(zip(reads, ans.removeprefix('dpi=15|').removesuffix(' dpi=15').split('|'), strict=True))
+    width, height, fb, sb = FRAMES[name]
+    assert _number(vals['Application.Width']) == snapped(d96, width)
+    assert _number(vals['Application.Height']) == snapped(d96, height)
+    assert (_number(vals['Application.UsableWidth']), _number(vals['Application.UsableHeight'])) == \
+        application_usable(d96, width, height, fb, sb)
+    layout = Layout(width=width, height=height, formula_bar=fb, status_bar=sb,
+                    row_pixels=lambda _r: 20, column_pixels=lambda _c: 64)
+    assert (_number(vals['w.UsableWidth']), _number(vals['w.UsableHeight'])) == usable(d96, layout)
+
+
+@pytest.mark.parametrize('name', ['pixels', 'pixels moved', 'pixels headings off', 'pixels formula bar off',
+                                  'pixels scrolled', 'pixels hidden', 'pixels shape', 'pixels rows 100'])
+def test_96_dpi_screen_pixels_and_range_from_point(name: str) -> None:
+    """DISPLAYS[15.0] reproduces window_geometry_c96.json screen pixels and RangeFromPoint."""
+    d96 = DISPLAYS[15.0]
+    base96 = Layout(width=700, height=500, row_pixels=lambda _r: 20, column_pixels=lambda _c: 64)
+    cases96: dict[str, tuple[Layout, float, float]] = {
+        'pixels': (base96, 0, 0),
+        'pixels moved': (base96, 100, 60),
+        'pixels headings off': (replace(base96, headings=False), 0, 0),
+        'pixels formula bar off': (replace(base96, formula_bar=False), 0, 0),
+        'pixels scrolled': (replace(base96, scroll=(5, 2)), 0, 0),
+        'pixels hidden': (replace(base96, row_pixels=_hidden(1, 1, 20), column_pixels=_hidden(1, 1, 64)), 0, 0),
+        'pixels shape': (base96, 0, 0),
+        'pixels rows 100': (replace(base96, scroll=(100, 1)), 0, 0),
+    }
+    look96 = {n: (reads, ans) for n, _s, reads, ans in json.loads(
+        (FIXTURES / 'window_geometry_c96.json').read_text('utf-8'))['cases']}
+    layout, left, top = cases96[name]
+    reads, ans = look96[name]
+    values = ans.removeprefix('dpi=15|').removesuffix(' dpi=15').split('|')
+    across, down = origin(d96, layout, left, top)
+    for (axis, points), value in zip(POINTS, values, strict=False):
+        assert value == f'Long:{screen_pixel(across if axis == "x" else down, points)}', (axis, points)
+    for (x, y, relative), value in zip(SPOTS, values[len(POINTS):], strict=True):
+        found = range_from_point(d96, layout, left, top, across + x if relative else x,
+                                 down + y if relative else y)
+        want = 'E91' if found is None else f'String:Range:{column_letter(found[1])}{found[0]}'
+        assert value == want, (x, y, relative)
+    assert len(reads) == len(POINTS) + len(SPOTS)
 
 
 #: Round 1's cases the rules miss: headings at 50% and 60% are wider than their size at 100% times the zoom.

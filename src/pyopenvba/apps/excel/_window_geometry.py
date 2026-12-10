@@ -22,9 +22,9 @@ pane_regions, pane_start, pane_screen_pixel and frozen_pane_cells say which side
 its points come to on the screen.
 
 All of it depends on the display's DPI, through the pixels a point makes and the sizes of Excel's own frame, bars and
-headings. DISPLAYS holds those for each display they were measured on, by the StandardHeight its rows have. The model
-lays sheets out at 96 DPI (StandardHeight 15), which is not measured yet, so the members report themselves unsupported
-until it is.
+headings. DISPLAYS holds those for each display they were measured on, by the StandardHeight its rows have: 14.5 at
+144 DPI and 15.0 at 96 DPI (tests/fixtures/window_geometry_a96.json, _b96 and _c96), which is the display the model
+lays sheets out at.
 """
 from __future__ import annotations
 
@@ -61,11 +61,15 @@ class Display:
     frame_top: int
 
 
-#: By StandardHeight: 14.5 at 144 DPI (tests/fixtures/window_geometry_a.json and _b).
+#: By StandardHeight: 14.5 at 144 DPI (tests/fixtures/window_geometry_a.json and _b), and 15.0 at 96 DPI
+#: (tests/fixtures/window_geometry_a96.json, _b96 and _c96).
 DISPLAYS: dict[float, Display] = {
     14.5: Display(pixels=2.0, row_heading=40, column_heading=29, frame_width=11.0, vertical_bar=15.5,
                   frame_height=140.0, tab_row=24.0, formula_bar=28.5, status_bar=16.5, heading_rows=999,
                   zooms=frozenset({100}), frame_left=9, frame_top=324),
+    15.0: Display(pixels=4 / 3, row_heading=26, column_heading=20, frame_width=12.0, vertical_bar=16.5,
+                  frame_height=140.25, tab_row=24.0, formula_bar=30.75, status_bar=16.5, heading_rows=999,
+                  zooms=frozenset({100}), frame_left=6, frame_top=218),
 }
 
 
@@ -255,12 +259,15 @@ def application_usable(display: Display, width: float, height: float, formula_ba
 
 def _placed(display: Display, points: float, across: bool) -> int:
     """The screen pixel a window's Left (``across``) or Top in points puts its edge at. Measured for whole points
-    only: a Left that is a whole multiple of 3 points, past 0, lands a pixel further right than the others at 144 DPI
-    (tests/fixtures/window_geometryp1.json and p2), by a conversion not pinned further."""
+    only: at 144 DPI a Left that is a whole multiple of 3 points, past 0, lands a pixel further right than the others
+    (tests/fixtures/window_geometryp1.json and p2); at 96 DPI (4/3 pixels per point) it rounds up to a whole pixel
+    (tests/fixtures/window_geometry_a96.json and _c96)."""
     if points != int(points):
         raise Unmeasured('a window placed at a point that is not whole')
     whole = int(points)
-    return int(whole * display.pixels) + (1 if across and whole > 0 and whole % 3 == 0 else 0)
+    if display.pixels == 2.0:
+        return int(whole * display.pixels) + (1 if across and whole > 0 and whole % 3 == 0 else 0)
+    return (whole * 4 + 2) // 3
 
 
 def origin(display: Display, layout: Layout, left: float, top: float) -> tuple[int, int]:

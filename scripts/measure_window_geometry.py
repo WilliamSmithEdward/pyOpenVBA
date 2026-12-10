@@ -426,7 +426,7 @@ def main() -> None:
     predictions = FIXTURES / f'window_geometry{look}_predictions.json'
     expected = json.loads(predictions.read_text('utf-8'))['cases'] if predictions.exists() else None
     cases = ([tuple(one['call']) for one in expected] if expected is not None
-             else {'_a': CASES_A, '_b': CASES_B, '_c': CASES_C}[look])
+             else {'_a': CASES_A, '_b': CASES_B, '_c': CASES_C, '_a96': CASES_A, '_b96': CASES_B, '_c96': CASES_C}[look])
     text = source(cases)
     before = placement()
     answers: list[str] = []

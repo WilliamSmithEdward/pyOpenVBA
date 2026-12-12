@@ -206,7 +206,7 @@ def XMATCH(
     if grid.height != 1 and grid.width != 1:
         # Only a row or a column is searched (tests/fixtures/xlookup_rounds.json).
         return VALUE
-    values = _vector(context, array)
+    values = [cell for row in grid.rows for cell in row]
     position = _x_search(context, values, _lookup_value(value), match_mode, search_mode)
     return NA if position is None else float(position + 1)
 

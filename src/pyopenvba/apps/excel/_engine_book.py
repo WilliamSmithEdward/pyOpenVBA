@@ -327,6 +327,9 @@ class EngineBook:
     def subtotal(self, sheet: str, row: int, column: int) -> bool:
         if self._kept(sheet) is not None:
             return False
+        compiled = self.calculator.compiled.get((sheet.lower(), row, column))
+        if compiled is not None:
+            return any(isinstance(one, Call) and one.function in _SUBTOTALS for one in walk(compiled.node))
         cell = self._sheet(sheet).cells_.get((row, column))
         if cell is None or not cell.formula:
             return False

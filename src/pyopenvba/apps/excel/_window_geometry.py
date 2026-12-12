@@ -158,7 +158,17 @@ class Grid:
     def beyond(self, axis: int, start: int) -> int:
         """The row or column holding the second pixel past the grid's end, scrolled to ``start``: the next page's
         first, a row shown but for its last pixel counting as shown."""
-        return self.holding(axis, self.offset(axis, start) + int(self.space[axis]) + 1)
+        target = int(self.space[axis]) + 1
+        if target <= 0:
+            return self.holding(axis, self.offset(axis, start) + target)
+        limit = MAX_ROWS if axis == 0 else MAX_COLUMNS
+        index, used = start, 0
+        while index < limit:
+            used += self.size(axis, index)
+            if target < used:
+                break
+            index += 1
+        return index
 
     def whole(self, axis: int, start: int) -> int:
         """The pixel, from A1, where the last row or column wholly shown from ``start`` ends."""
@@ -211,8 +221,18 @@ def paged(grid: Grid, down: int, right: int) -> tuple[int, int]:
                 places[axis] = min(max(grid.beyond(axis, here), here + 1), limit)
             else:
                 start = here
-                while start > grid.first(axis) and grid.beyond(axis, start - 1) >= here:
-                    start -= 1
+                target = int(grid.space[axis]) + 1
+                if target > 0:
+                    used = 0
+                    first = grid.first(axis)
+                    while start > first:
+                        used += grid.size(axis, start - 1)
+                        if used > target:
+                            break
+                        start -= 1
+                else:
+                    while start > grid.first(axis) and grid.beyond(axis, start - 1) >= here:
+                        start -= 1
                 places[axis] = max(min(start, here - 1), grid.first(axis))
     return places[0], places[1]
 

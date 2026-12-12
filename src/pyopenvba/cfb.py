@@ -404,6 +404,8 @@ class CFB:
         for idx, e in enumerate(self._directory):
             if e is entry and idx in self._stream_overrides:
                 return self._stream_overrides[idx]
+        if entry.size == 0:
+            return b""
         if entry.size < self.mini_stream_cutoff and entry.obj_type != _OBJTYPE_ROOT:
             # Read from mini-stream
             raw = bytearray()

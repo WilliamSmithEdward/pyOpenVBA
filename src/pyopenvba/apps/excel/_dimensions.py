@@ -434,17 +434,36 @@ class SheetDimensions:
         (tests/fixtures/used_range.json).
         """
         default = self.sheet.book.stylesheet.default
+        default_check: dict[int, tuple[Style, bool]] = {}
         for column, record in list(self.columns.items()):
-            if record.style == default:
+            style = record.style
+            if style is None:
+                continue
+            if style is default:
+                is_default = True
+            else:
+                cached = default_check.get(id(style))
+                if cached is None or cached[0] is not style:
+                    is_default = style == default
+                    default_check[id(style)] = (style, is_default)
+                else:
+                    is_default = cached[1]
+            if is_default:
                 record.style, record.xf = None, -1
                 self.tidied = self.columns_changed = True
                 if record.empty():
                     del self.columns[column]
         # How many columns show each format, and which columns each row has cells in.
-        shown: dict[Style, int] = {}
+        # Group by object identity first so 16,384 columns sharing one Style hash it once.
+        by_object: dict[int, tuple[Style, int]] = {}
         for record in self.columns.values():
-            if record.style is not None:
-                shown[record.style] = shown.get(record.style, 0) + 1
+            style = record.style
+            if style is not None:
+                found = by_object.get(id(style))
+                by_object[id(style)] = (style, found[1] + 1 if found is not None else 1)
+        shown: dict[Style, int] = {}
+        for style, count in by_object.values():
+            shown[style] = shown.get(style, 0) + count
         plain = MAX_COLUMNS - sum(shown.values())
         if plain:
             shown[default] = shown.get(default, 0) + plain
@@ -1386,11 +1405,33 @@ class SheetDimensions:
         tests/fixtures/row_formats/row_formats.json).
         """
         if self.wide_left is not None:
-            sheet = self.wide_format()
-            return [column for column in range(1, MAX_COLUMNS + 1) if self.column_style(column) != sheet]
+            return self._columns_apart_from(self.wide_format())
         if self.opened and self.opened_base is not None:
-            return [column for column in range(1, MAX_COLUMNS + 1) if self.column_style(column) != self.opened_base]
+            return self._columns_apart_from(self.opened_base)
         return [column for column, record in self.columns.items() if record.style is not None]
+
+    def _columns_apart_from(self, target: Style | None) -> list[int]:
+        """Columns whose own format differs from ``target``, comparing each distinct Style object once."""
+        same_by_id: dict[int, tuple[Style, bool]] = {}
+        cols = self.columns
+        out: list[int] = []
+        for column in range(1, MAX_COLUMNS + 1):
+            record = cols.get(column)
+            style = record.style if record is not None else None
+            if style is target:
+                continue
+            if style is None or target is None:
+                out.append(column)
+                continue
+            cached = same_by_id.get(id(style))
+            if cached is None or cached[0] is not style:
+                is_same = style == target
+                same_by_id[id(style)] = (style, is_same)
+            else:
+                is_same = cached[1]
+            if not is_same:
+                out.append(column)
+        return out
 
     def columns_written(self) -> bool:
         """Whether the sheet's cols element has to be written again."""

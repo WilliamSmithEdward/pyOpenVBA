@@ -328,7 +328,7 @@ class EngineBook:
         if self._kept(sheet) is not None:
             return False
         compiled = self.calculator.compiled.get((sheet.lower(), row, column))
-        if compiled is not None:
+        if compiled is not None and compiled.node is not None:
             return any(isinstance(one, Call) and one.function in _SUBTOTALS for one in walk(compiled.node))
         cell = self._sheet(sheet).cells_.get((row, column))
         if cell is None or not cell.formula:

@@ -27,10 +27,7 @@ HEAVY = ("524288:", "524289:")
 HEAVY_KEPT = {("empty", 'ws.Rows("524288:1048576")', "fill"), ("column", 'ws.Rows("524288:1048576")', "bold"),
               ("cells", 'ws.Rows("524289:1048576")', "number"), ("row above", 'ws.Rows("524288:1048576")', "centre")}
 #: Measured cases the model still gets wrong, each with what differs.
-KNOWN: dict[tuple[str, int], str] = {
-    ("rows_side_round_66109.json", 38): "Excel writes cells on row 1 (which already holds G1) and row formats on "
-                                        "rows 2-7; the model writes row formats on rows 1-7. VBA answers match.",
-}
+KNOWN: dict[tuple[str, int], str] = {}
 
 
 def _cases() -> list[Any]:

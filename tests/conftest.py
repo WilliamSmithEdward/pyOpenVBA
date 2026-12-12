@@ -7,12 +7,17 @@ if TYPE_CHECKING:
     import pytest
 
 
+_SHARD_BLOCK = 64
+
+
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
     """Optionally select one deterministic shard of collected tests.
 
     Set ``PYTEST_SHARD_COUNT`` (total shards, >= 1) and ``PYTEST_SHARD_INDEX``
     (0-based shard index) to split the full suite evenly across CI runners.
-    Modulo interleaving spreads slow parameterized suites evenly across shards.
+    Block round-robin keeps small modules together (avoiding duplicate
+    module-level fixture setup across shards) while still spreading huge
+    parameterized suites evenly across all shards.
     """
     raw_count = os.environ.get("PYTEST_SHARD_COUNT", "").strip()
     if not raw_count:
@@ -25,4 +30,8 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
         )
     if count == 1:
         return
-    items[:] = [item for i, item in enumerate(items) if i % count == index]
+    items[:] = [
+        item
+        for i, item in enumerate(items)
+        if (i // _SHARD_BLOCK) % count == index
+    ]

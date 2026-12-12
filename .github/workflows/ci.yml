@@ -18,12 +18,12 @@ concurrency:
 
 jobs:
   test:
-    name: Test (Python 3.14, windows-2025, shard ${{ matrix.shard }}/8)
-    runs-on: windows-2025
+    name: Test (Python 3.14, ubuntu-24.04, shard ${{ matrix.shard }}/16)
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,8 +44,8 @@ jobs:
       - name: Run pytest
         env:
           PYTEST_SHARD_INDEX: ${{ matrix.shard }}
-          PYTEST_SHARD_COUNT: "8"
-        run: pytest -p no:randomly -q -n auto
+          PYTEST_SHARD_COUNT: "16"
+        run: pytest -p no:randomly -q -n auto --dist loadscope
 
   # pyproject.toml pins pythonVersion to 3.10 in strict mode. Checking the
   # Windows platform keeps the job fast while enforcing 3.10 compatibility.

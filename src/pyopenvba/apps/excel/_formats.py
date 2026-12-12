@@ -1439,7 +1439,11 @@ class Border(ExcelObject):
 
     def _apply(self, change: Callable[[S.Side], S.Side]) -> None:
         sheet = self.target.sheet
-        areas = visible_areas(self.target) or self.target.areas
+        visible = visible_areas(self.target)
+        areas = visible or self.target.areas
+        if not visible and len(areas) == 1 and _row_formats.border_down(sheet, areas[0], self.index, change,
+                                                                        together=self.together):
+            return
         _row_formats.refuse_past_half(areas)
         if not self.collection:
             _row_formats.refuse_wide_border(sheet, areas, self.index, alone=not self.together)

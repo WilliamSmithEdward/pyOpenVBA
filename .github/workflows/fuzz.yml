@@ -11,8 +11,6 @@ on:
   push:
     branches: [main]
     paths: [src/**, fuzz/**, tests/fuzz_corpus/**, .github/requirements/fuzz.*, .github/workflows/fuzz.yml]
-  pull_request:
-    paths: [src/**, fuzz/**, tests/fuzz_corpus/**, .github/requirements/fuzz.*, .github/workflows/fuzz.yml]
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:

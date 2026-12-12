@@ -438,7 +438,23 @@ def _format_block_down(sheet: Worksheet, area: Area, change: Change) -> None:
             if (row, column) not in sheet.cells_:
                 _put(sheet, row, column, style)
     else:
-        _rows_above_plain(sheet, top, base, columns)
+        crossing = {column: style for column, style in columns.items() if style != base}
+        last_row = dims.rows.get(MAX_ROWS)
+        has_last_row = last_row is not None and last_row.style is not None
+        if has_last_row and not crossing:
+            for row in range(1, top):
+                record = dims.rows.get(row)
+                if record is not None and record.style is not None:
+                    continue
+                if any((row, column) in sheet.cells_ and sheet.cells_[(row, column)].style is not None
+                       for column in range(left, right + 1)):
+                    for column in range(left, right + 1):
+                        if (row, column) not in sheet.cells_:
+                            _put(sheet, row, column, base)
+                else:
+                    _set_row(sheet, row, base)
+        else:
+            _rows_above_plain(sheet, top, base, columns)
     for column in range(left, right + 1):
         for row in list(by_column.get(column, {})):
             if row < top:

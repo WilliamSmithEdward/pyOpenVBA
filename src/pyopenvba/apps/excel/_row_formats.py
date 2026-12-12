@@ -295,7 +295,7 @@ def down_past_half(area: Area) -> bool:
     return area.bottom == MAX_ROWS and 1 < area.top and area.rows > MAX_ROWS // 2
 
 
-def format_down(sheet: Worksheet, area: Area, change: Change) -> bool:
+def format_down(sheet: Worksheet, area: Area, change: Change, *, allow_wide: bool = False) -> bool:
     """A format on more than half the sheet's rows down to its last one, short of row 1: Excel formats the columns the
     area spans, whole, and gives the rows above back what they showed. False for any other area.
 
@@ -307,7 +307,7 @@ def format_down(sheet: Worksheet, area: Area, change: Change) -> bool:
     if not down_past_half(area):
         return False
     dims = sheet.dims
-    if dims.wide_left is not None or dims.opened_base is not None:
+    if not allow_wide and (dims.wide_left is not None or dims.opened_base is not None):
         raise VBAUnsupportedError("formatting more than half the sheet's rows down to its last row, on a sheet whose "
                                   "columns were formatted wide, is not implemented")
     if area.left == 1 and area.right == MAX_COLUMNS:
@@ -752,6 +752,97 @@ def refuse_past_half(areas: Iterable[Area]) -> None:
         if down or across:
             raise VBAUnsupportedError("formatting more than half the sheet's rows down to its last row, or more than "
                                       "half its columns to its last column short of whole columns, is not implemented")
+
+
+def border_down(sheet: Worksheet, area: Area, index: int, change: Callable[[S.Side], S.Side], *,
+                together: bool = False) -> bool:
+    """A border set on more than half the sheet's rows down to its last one, short of row 1: Excel formats the columns
+    the area spans (giving the rows above back what they showed) as for whole columns, with ``area.top`` playing the
+    role of row 1 (tests/fixtures/rows_side.json, issue #661). False for any other area."""
+    from pyopenvba.apps.excel._formats import change_side, effective_side, own_side, with_diagonal
+
+    if not down_past_half(area):
+        return False
+    dims = sheet.dims
+    if dims.opened_base is not None or (dims.wide_left is not None and not (together and index != 7)):
+        raise VBAUnsupportedError("formatting more than half the sheet's rows down to its last row, on a sheet whose "
+                                  "columns were formatted wide, is not implemented")
+    if index in (5, 6):
+        format_down(sheet, area, lambda style: S.applying(style, "border",
+                                                          border=with_diagonal(style.border, index, change)),
+                    allow_wide=True)
+        return True
+    whole_rows = area.left == 1 and area.right == MAX_COLUMNS
+    rows = sample_rows(sheet, area.top, MAX_ROWS, area.left - 1, area.right + 1)
+    if index == 10 and area.right == MAX_COLUMNS and area.columns > MAX_COLUMNS // 2:
+        format_down(sheet, area, _touch, allow_wide=True)
+    elif index in (7, 10):
+        format_down(sheet, area, _touch, allow_wide=True)
+        column = area.left if index == 7 else area.right
+        name, opposite, beyond = ("left", "right", column - 1) if index == 7 else ("right", "left", column + 1)
+        new = change(current_side((effective_side(sheet, row, column, name) for row in rows), last=index == 10))
+        format_down(sheet, Area(area.top, column, MAX_ROWS, column), lambda style: _sides(style, **{name: new}),
+                    allow_wide=True)
+        if 1 <= beyond <= MAX_COLUMNS and not together:
+            col_style = dims.column_style(beyond)
+            has_beyond = (col_style is not None and bool(getattr(col_style.border, opposite).style)) or any(
+                c == beyond and r >= area.top and bool(getattr((cell.style or sheet.book.stylesheet.default).border, opposite).style)
+                for (r, c), cell in sheet.cells_.items())
+            if has_beyond:
+                format_down(sheet, Area(area.top, beyond, MAX_ROWS, beyond),
+                            lambda style: _sides(style, **{opposite: S.NO_SIDE})
+                            if getattr(style.border, opposite).style and getattr(style.border, opposite) != new else style,
+                            allow_wide=True)
+    elif index == 11:
+        if area.left == area.right:
+            format_down(sheet, area, _touch, allow_wide=True)
+        elif area.right == MAX_COLUMNS and area.columns > MAX_COLUMNS // 2:
+            new = change(_current_pair(sheet, [(row, area.left, row, area.left + 1) for row in rows], "right", "left"))
+            format_down(sheet, area, lambda style: _sides(style, left=new, right=new), allow_wide=True)
+        else:
+            new = change(_current_pair(sheet, [(row, area.left, row, area.left + 1) for row in rows], "right", "left"))
+            format_down(sheet, area, _touch, allow_wide=True)
+            for column in range(area.left, area.right):
+                format_down(sheet, Area(area.top, column, MAX_ROWS, column),
+                            lambda style: _sides(style, right=new), allow_wide=True)  # noqa: B023
+                format_down(sheet, Area(area.top, column + 1, MAX_ROWS, column + 1),
+                            lambda style: _sides(style, left=new), allow_wide=True)  # noqa: B023
+    elif index == 12:
+        cols = (sample_columns(sheet, 1, MAX_COLUMNS, area.top - 1, MAX_ROWS) if whole_rows
+                else list(range(area.left, area.right + 1)))
+        pairs = [(row, column, row + 1, column) for column in cols for row in rows if row < MAX_ROWS]
+        new = change(_column_side(sheet, area.left, "bottom") if together
+                     else _current_pair(sheet, pairs, "bottom", "top"))
+        top_record = dims.rows.get(area.top)
+        along = (top_record is not None and top_record.style is not None) or any(row == area.top for row, _ in sheet.cells_)
+        kept_row_top = ((top_record.style.border.top if top_record is not None and top_record.style is not None
+                         else S.NO_SIDE) if whole_rows and along and not together else None)
+        kept = ({column: own_side(sheet, area.top, column, "top") for column in range(area.left, area.right + 1)}
+                if along and not together and not whole_rows else {})
+        format_down(sheet, area, lambda style: _sides(style, top=new, bottom=new), allow_wide=True)
+        if kept_row_top is not None:
+            format_rows(sheet, area.top, area.top, lambda style: _sides(style, top=kept_row_top))
+        for column, side in kept.items():
+            change_side(sheet, area.top, column, 8, lambda _: side, clear_neighbour=False)  # noqa: B023
+    else:
+        edge_row = area.top if index == 8 else MAX_ROWS
+        record = dims.rows.get(edge_row)
+        along = (record is not None and record.style is not None) or any(row == edge_row for row, _ in sheet.cells_)
+        format_down(sheet, area, _touch, allow_wide=True)
+        if along and index == 8:
+            if whole_rows:
+                cols = sample_columns(sheet, 1, MAX_COLUMNS, area.top - 1, area.top + 1)
+                new = change(current_side(own_side(sheet, edge_row, column, "top") for column in cols))
+                format_rows(sheet, edge_row, edge_row, lambda style: _sides(style, top=new))
+            else:
+                new = change(current_side(own_side(sheet, edge_row, column, "top")
+                                          for column in range(area.left, area.right + 1)))
+                for column in range(area.left, area.right + 1):
+                    change_side(sheet, edge_row, column, index, lambda _: new)  # noqa: B023
+        elif index == 9:
+            _past_the_edge(sheet, 9, area.left, area.right, records=whole_rows)
+    sheet.touched()
+    return True
 
 
 def border_area(sheet: Worksheet, area: Area, index: int, change: Callable[[S.Side], S.Side], *,

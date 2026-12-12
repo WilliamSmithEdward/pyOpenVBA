@@ -1738,6 +1738,82 @@ class PlotArea(ElementProperties, Created):
         ChartObject(self.chart.sheet, self.chart.shape).made_active('plot')
         return True
 
+    def _layout_unimplemented(self, name: str) -> VBAUnsupportedError:
+        return VBAUnsupportedError(f'PlotArea.{name} needs Excel\'s chart layout engine, which is not implemented')
+
+    def _layout_get(self, name: str) -> object:
+        self.chart.admit_read()
+        raise self._layout_unimplemented(name)
+
+    def _layout_set(self, name: str, value: object) -> None:
+        self.chart.admit_change()
+        to_number(value)
+        raise self._layout_unimplemented(name)
+
+    @member
+    def Left(self) -> object:
+        return self._layout_get('Left')
+
+    @setter('Left')
+    def _set_left(self, value: object) -> None:
+        self._layout_set('Left', value)
+
+    @member
+    def Top(self) -> object:
+        return self._layout_get('Top')
+
+    @setter('Top')
+    def _set_top(self, value: object) -> None:
+        self._layout_set('Top', value)
+
+    @member
+    def Width(self) -> object:
+        return self._layout_get('Width')
+
+    @setter('Width')
+    def _set_width(self, value: object) -> None:
+        self._layout_set('Width', value)
+
+    @member
+    def Height(self) -> object:
+        return self._layout_get('Height')
+
+    @setter('Height')
+    def _set_height(self, value: object) -> None:
+        self._layout_set('Height', value)
+
+    @member
+    def InsideLeft(self) -> object:
+        return self._layout_get('InsideLeft')
+
+    @setter('InsideLeft')
+    def _set_inside_left(self, value: object) -> None:
+        self._layout_set('InsideLeft', value)
+
+    @member
+    def InsideTop(self) -> object:
+        return self._layout_get('InsideTop')
+
+    @setter('InsideTop')
+    def _set_inside_top(self, value: object) -> None:
+        self._layout_set('InsideTop', value)
+
+    @member
+    def InsideWidth(self) -> object:
+        return self._layout_get('InsideWidth')
+
+    @setter('InsideWidth')
+    def _set_inside_width(self, value: object) -> None:
+        self._layout_set('InsideWidth', value)
+
+    @member
+    def InsideHeight(self) -> object:
+        return self._layout_get('InsideHeight')
+
+    @setter('InsideHeight')
+    def _set_inside_height(self, value: object) -> None:
+        self._layout_set('InsideHeight', value)
+
 
 class HeldByChart(Created):
     """What an embedded chart keeps of its own, which is nothing: its ChartObjects, Shapes and Hyperlinks, ChartObjects
@@ -2081,6 +2157,17 @@ class Chart(ElementProperties, HeldPart):
         from pyopenvba.apps.excel._output import copy_picture, given_arguments
 
         return copy_picture(self, 'Chart', self._book(), given_arguments(Appearance=Appearance, Format=Format, Size=Size))
+
+    @method
+    def GetChartElement(self, x: object = MISSING, y: object = MISSING, ElementID: object = MISSING,  # noqa: N803
+                        Arg1: object = MISSING, Arg2: object = MISSING) -> object:  # noqa: N803
+        for value in (x, y, ElementID, Arg1, Arg2):
+            if value is MISSING:
+                raise error(450, 'Wrong number of arguments or invalid property assignment')
+        to_integer(x, 'Long')
+        to_integer(y, 'Long')
+        self.admit_read()
+        raise VBAUnsupportedError("Chart.GetChartElement needs Excel's chart layout engine, which is not implemented")
 
     def __init__(self, sheet: Worksheet, shape: Shape) -> None:
         self.sheet, self.shape = sheet, shape

@@ -781,7 +781,7 @@ Chart,ExportAsFixedFormat,method,"ExportAsFixedFormat(Type As XlFixedFormatType,
 Chart,Floor,"property, read-only",As Floor,,PARTIAL,tests/fixtures/chart_members.json; tests/test_excel_chart_members.py,"TypeName, and Name raising 1004 on a 2-D chart."
 Chart,FullSeriesCollection,method,FullSeriesCollection([Index As Variant]) As Object,,PARTIAL,tests/test_excel_series_filter.py,"Every series, filtered or not, by number or name; adds none."
 Chart,GapDepth,property,As Long,no setter,PARTIAL,tests/fixtures/chart_type_reads.json; tests/test_excel_chart_type_reads.py,What every chart type the model makes reads; imported charts are refused. No setter.
-Chart,GetChartElement,method,"GetChartElement(x As Long, y As Long, ElementID As Long, Arg1 As Long, Arg2 As Long)",,MISSING,,
+Chart,GetChartElement,method,"GetChartElement(x As Long, y As Long, ElementID As Long, Arg1 As Long, Arg2 As Long)",,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
 Chart,GetProperty,method,GetProperty(ID As String) As Variant,no ID,PARTIAL,tests/test_excel_chart_group_looks.py,"As live Excel, for the kinds of chart the model draws."
 Chart,HasAxis,property,As Variant,,PARTIAL,tests/test_excel_chart_axes.py; tests/test_excel_combo_charts.py,"Primary and secondary, as measured."
 Chart,HasDataTable,property,As Boolean,,PARTIAL,tests/fixtures/chart_series_more.json; tests/test_excel_chart_series_more.py,"A dTable closing the plot area, on any kind."
@@ -3234,20 +3234,20 @@ PlotArea,ClearFormats,method,ClearFormats() As Variant,,PARTIAL,tests/fixtures/c
 PlotArea,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/fixtures/object_trio.json; tests/test_excel_object_trio.py; tests/fixtures/chart_areas.json; tests/test_excel_chart_areas.py,"xlCreatorCode, 1480803660, a Long, on each way measured; assigning to it is error 450."
 PlotArea,Format,"property, read-only",As ChartFormat,,PARTIAL,tests/fixtures/chart_element_format.json; tests/test_excel_chart_element_format.py,"Fill and Line: a look of its own, measured; changing it further after a hide, and taking the element away with a look, are refused."
 PlotArea,GetProperty,method,GetProperty(ID As String) As Variant,no ID,PARTIAL,tests/test_excel_chart_group_looks.py,"As live Excel, for the kinds of chart the model draws."
-PlotArea,Height,property,As Double,,MISSING,,
-PlotArea,InsideHeight,property,As Double,,MISSING,,
-PlotArea,InsideLeft,property,As Double,,MISSING,,
-PlotArea,InsideTop,property,As Double,,MISSING,,
-PlotArea,InsideWidth,property,As Double,,MISSING,,
+PlotArea,Height,property,As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
+PlotArea,InsideHeight,property,As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
+PlotArea,InsideLeft,property,As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
+PlotArea,InsideTop,property,As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
+PlotArea,InsideWidth,property,As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
 PlotArea,Interior,not in the type library,,,PARTIAL,tests/fixtures/chart_interior.json; tests/test_excel_chart_interior.py; tests/fixtures/loaded_chart_looks.json,"Color, ColorIndex, Pattern, PatternColorIndex and InvertIfNegative as Excel reads them, a view of Format.Fill; Color, ColorIndex 1 to 56 and xlNone, and Pattern xlSolid and xlNone set. Refused on a loaded styled chart."
-PlotArea,Left,property,As Double,,MISSING,,
+PlotArea,Left,property,As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
 PlotArea,Name,"property, read-only",As String,,PARTIAL,tests/fixtures/chart_areas.json; tests/test_excel_chart_areas.py,Plot.
 PlotArea,Parent,"property, read-only",As Object,,VERIFIED,tests/fixtures/object_trio.json; tests/test_excel_object_trio.py; tests/fixtures/chart_areas.json; tests/test_excel_chart_areas.py,"Chart, by the way it is reached; Set o.Parent is the error set_parent_error gives."
 PlotArea,Position,property,As XlChartElementPosition,no setter,PARTIAL,tests/fixtures/chart_areas.json; tests/test_excel_chart_areas.py,Automatic on charts the model made; imported charts are refused. No setter.
 PlotArea,Select,method,Select() As Variant,,PARTIAL,tests/fixtures/chart_areas.json; tests/test_excel_chart_areas.py,Activates the chart with its plot area selected.
 PlotArea,SetProperty,method,"SetProperty(ID As String, Value As Variant)",no ID,PARTIAL,tests/test_excel_chart_group_looks.py,"As live Excel, for the kinds of chart the model draws."
-PlotArea,Top,property,As Double,,MISSING,,
-PlotArea,Width,property,As Double,,MISSING,,
+PlotArea,Top,property,As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
+PlotArea,Width,property,As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
 Point,Application,"property, read-only",As Application,,VERIFIED,tests/fixtures/object_trio.json; tests/test_excel_object_trio.py; tests/fixtures/series_points.json; tests/test_excel_series_points.py,Application itself on each way measured; assigning to it is error 450.
 Point,ApplyDataLabels,method,"ApplyDataLabels([Type As XlDataLabelsType], [LegendKey As Variant], [AutoText As Variant], [HasLeaderLines As Variant], [ShowSeriesName As Variant], [ShowCategoryName As Variant], [ShowValue As Variant], [ShowPercentage As Variant], [ShowBubbleSize As Variant], [Separator As Variant]) As Variant",,PARTIAL,tests/test_excel_apply_data_labels.py,"As live Excel on column, pie and line charts. AutoText:=False is refused."
 Point,ApplyPictToEnd,property,As Boolean,,PARTIAL,tests/test_excel_chart_members_more.py,"As live Excel, for the kinds of chart the model draws."
@@ -3264,11 +3264,11 @@ Point,Format,"property, read-only",As ChartFormat,,PARTIAL,tests/test_excel_poin
 Point,GetProperty,method,GetProperty(ID As String) As Variant,no ID,PARTIAL,tests/test_excel_chart_group_looks.py,"As live Excel, for the kinds of chart the model draws."
 Point,Has3DEffect,property,As Boolean,no setter,PARTIAL,tests/fixtures/series_points.json; tests/test_excel_series_points.py,False. No setter.
 Point,HasDataLabel,property,As Boolean,,PARTIAL,tests/fixtures/series_points.json; tests/test_excel_series_points.py,Its own or its series'; on a series with labels only False is taken.
-Point,Height,"property, read-only",As Double,,MISSING,,
+Point,Height,"property, read-only",As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
 Point,Interior,not in the type library,,,PARTIAL,tests/fixtures/excel_everyday_14.json,Color only
 Point,InvertIfNegative,property,As Boolean,,PARTIAL,tests/fixtures/series_points.json; tests/test_excel_series_points.py,Its own or its series'; line and scatter charts are refused.
 Point,IsTotal,property,As Boolean,no setter,PARTIAL,tests/fixtures/series_points.json; tests/test_excel_series_points.py,Raises 445. No setter.
-Point,Left,"property, read-only",As Double,,MISSING,,
+Point,Left,"property, read-only",As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
 Point,MarkerBackgroundColor,property,As Long,,PARTIAL,tests/test_excel_point_markers.py,Its own or its series'; brings out the marker of a point drawn without one; an area point echoes its fill.
 Point,MarkerBackgroundColorIndex,property,As XlColorIndex,,PARTIAL,tests/test_excel_point_markers.py,"Slots 1 to 57, none and automatic; past 57 raises an automation error."
 Point,MarkerForegroundColor,property,As Long,,PARTIAL,tests/test_excel_point_markers.py,Its own or its series'; an area point echoes its line.
@@ -3285,8 +3285,8 @@ Point,SecondaryPlot,property,As Boolean,no setter,PARTIAL,tests/fixtures/series_
 Point,Select,method,Select() As Variant,,PARTIAL,tests/test_excel_chart_element_select.py,"Selection answers the point; nothing on a sheet not active; an area chart's point, or a pie's second series, fails with the chart area selected."
 Point,SetProperty,method,"SetProperty(ID As String, Value As Variant)",no ID,PARTIAL,tests/test_excel_chart_group_looks.py,"As live Excel, for the kinds of chart the model draws."
 Point,Shadow,property,As Boolean,no setter,PARTIAL,tests/fixtures/series_points.json; tests/test_excel_series_points.py,False. No setter.
-Point,Top,"property, read-only",As Double,,MISSING,,
-Point,Width,"property, read-only",As Double,,MISSING,,
+Point,Top,"property, read-only",As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
+Point,Width,"property, read-only",As Double,,PARTIAL,tests/test_excel_chart_layout.py,"Registered with VBA signature and argument validation; refuses by name (needs Excel chart layout engine; #660, #665)."
 Points,_Default,method,_Default(Index As Long) As Point,,PARTIAL,tests/fixtures/series_points.json; tests/test_excel_series_points.py,As Item.
 Points,_NewEnum,method,_NewEnum() As IUnknown,,PARTIAL,tests/fixtures/hidden_members.json; tests/test_excel_hidden_members.py,"As on a typed variable. On an Object Excel raises 438, and the model does not know how a variable was typed."
 Points,Application,"property, read-only",As Application,,VERIFIED,tests/fixtures/object_trio.json; tests/test_excel_object_trio.py; tests/fixtures/series_points.json; tests/test_excel_series_points.py,Application itself on each way measured; assigning to it is error 450.

@@ -701,6 +701,26 @@ class Point(ElementProperties, PictureMembers, Created):
                                       "implemented: Excel takes a chart area as the point's picture")
         raise error(1004, "Application-defined or object-defined error")
 
+    def _layout_unimplemented(self, name: str) -> object:
+        self.kind()
+        raise VBAUnsupportedError(f"Point.{name} needs Excel's chart layout engine, which is not implemented")
+
+    @member
+    def Left(self) -> object:
+        return self._layout_unimplemented("Left")
+
+    @member
+    def Top(self) -> object:
+        return self._layout_unimplemented("Top")
+
+    @member
+    def Width(self) -> object:
+        return self._layout_unimplemented("Width")
+
+    @member
+    def Height(self) -> object:
+        return self._layout_unimplemented("Height")
+
     @method
     def Delete(self) -> object:
         """Not what its name says: it takes away the point's series."""

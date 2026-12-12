@@ -393,10 +393,10 @@ def _block_takes_cells(sheet: Worksheet, area: Area, change: Change) -> bool:
     if bounds is not None:
         first, first_column, last, last_column = bounds
         last_row = dims.rows.get(MAX_ROWS)
+        has_last_row = last == MAX_ROWS and last_row is not None and last_row.style is not None
         above = any(row < top and record.style is not None for row, record in dims.rows.items())
-        inside_last_row = (last == MAX_ROWS and last_row is not None and last_row.style is not None
-                           and not above and left <= first_column and last_column <= right)
-        if first < top <= last and (left == right or not (left <= first_column <= right)
+        inside_last_row = has_last_row and not above and left <= first_column and last_column <= right
+        if first < top <= last and (left == right or (has_last_row and not inside_last_row)
                                     or (last_column < MAX_COLUMNS and not inside_last_row)):
             return True
     columns = [column for row, column in held if row < top] + dims.formatted_columns()

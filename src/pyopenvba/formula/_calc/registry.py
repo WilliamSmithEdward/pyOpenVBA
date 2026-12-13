@@ -198,6 +198,7 @@ def call(entry: Function, context: Context, nodes: tuple[Node, ...]) -> Value:
             context.array = True
     args: list[Any] = []
     lifted: list[int] = []
+    early_error: CellError | None = None
     for index, node in enumerate(nodes):
         kind = entry.kind(index)
         if kind is Kind.LAZY:
@@ -259,11 +260,21 @@ def call(entry: Function, context: Context, nodes: tuple[Node, ...]) -> Value:
             if isinstance(value, CellError):
                 # An error where only a range will do is handed on, ROW(#REF!) and LET(x,NA(),COUNTIF(x,1)) being
                 # the error (pyOpenVBA's tests/fixtures/formula/reference_errors.json).
-                return value
-            if not isinstance(value, Array):
-                return VALUE
-            lifted.append(index)
+                if early_error is None:
+                    early_error = value
+            elif not isinstance(value, Array):
+                if early_error is None:
+                    early_error = VALUE
+            else:
+                lifted.append(index)
         args.append(value)
+    if early_error is not None:
+        if lifted and context.from_macro:
+            arrays: list[Array] = [args[index] for index in lifted]
+            height = max(array.height for array in arrays)
+            width = max(array.width for array in arrays)
+            return Array([[early_error] * width for _ in range(height)])
+        return early_error
     if lifted:
         return _lift(entry, context, args, lifted)
     return invoke(entry, context, args)

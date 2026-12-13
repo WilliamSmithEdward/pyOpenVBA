@@ -739,6 +739,11 @@ class FillFormat(_Format):
     def _gradient_degree(self, value: object) -> None:
         self.read_only()
 
+    @method
+    def PresetTextured(self, PresetTexture: object = MISSING) -> object:  # noqa: N803
+        del PresetTexture
+        raise _unmeasured("FillFormat.PresetTextured")
+
     @member
     def PresetGradientType(self) -> object:
         self.alone()
@@ -1476,6 +1481,22 @@ class PictureEffects(HeldPart):
         self._pictured()
         return Enumerator()
 
+    @member(default=True)
+    def Item(self, Index: object = MISSING) -> object:  # noqa: N803
+        del Index
+        self._pictured()
+        raise error(*_INVALID)
+
+    @method
+    def Insert(self, EffectType: object = MISSING, Position: object = MISSING) -> object:  # noqa: N803
+        del EffectType, Position
+        raise _unmeasured("PictureEffects.Insert")
+
+    @method
+    def Delete(self, Index: object = MISSING) -> object:  # noqa: N803
+        del Index
+        raise _unmeasured("PictureEffects.Delete")
+
     def vba_iterate(self) -> Iterator[object]:
         self._pictured()
         return iter([])
@@ -1882,6 +1903,11 @@ class RangeFill(FillFormat):
         if any(one != found[0] for one in found[1:]):
             raise error(70, "Permission denied")
         return found[0]
+
+    @method
+    def PresetTextured(self, PresetTexture: object = MISSING) -> object:  # noqa: N803
+        del PresetTexture
+        raise _unmeasured("FillFormat.PresetTextured")
 
     @member
     def PresetGradientType(self) -> object:

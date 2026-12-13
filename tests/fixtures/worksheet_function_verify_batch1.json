@@ -1,0 +1,832 @@
+{
+  "measured_at": "2026-12-13T03:10:27.877808+00:00",
+  "source": "Option Explicit\n\nPrivate Function Fmt(ByVal v As Variant) As String\n    If VarType(v) = vbDouble Or VarType(v) = vbSingle Then\n        Fmt = Format(CDbl(v), \"0.0000000E+00\")\n    Else\n        Fmt = CStr(v)\n    End If\nEnd Function\n\nPublic Function RunEarly(ByVal which As Long, ByVal rnd As Long) As String\n    Dim wf As WorksheetFunction\n    Set wf = Application.WorksheetFunction\n    On Error GoTo Failed\n    RunEarly = EvalOne(wf, which, rnd)\n    Exit Function\nFailed:\n    RunEarly = \"ERR \" & Err.Number\nEnd Function\n\nPublic Function RunLate(ByVal which As Long, ByVal rnd As Long) As String\n    Dim wf As Object\n    Set wf = Application.WorksheetFunction\n    On Error GoTo Failed\n    RunLate = EvalOne(wf, which, rnd)\n    Exit Function\nFailed:\n    RunLate = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function EvalOne(ByVal wf As Object, ByVal which As Long, ByVal rnd As Long) As String\n    Select Case which\n    Case 0\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Pi())\n        Else\n            EvalOne = Fmt(wf.Pi() * 2)\n        End If\n    Case 1\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Quotient(17, 5))\n        Else\n            EvalOne = Fmt(wf.Quotient(-23, 4))\n        End If\n    Case 2\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.MultiNomial(2, 3, 4))\n        Else\n            EvalOne = Fmt(wf.MultiNomial(1, 5, 2))\n        End If\n    Case 3\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Permutationa(3, 2))\n        Else\n            EvalOne = Fmt(wf.Permutationa(5, 3))\n        End If\n    Case 4\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Delta(5, 5) & \",\" & wf.Delta(5, 4))\n        Else\n            EvalOne = Fmt(wf.Delta(0) & \",\" & wf.Delta(-3, -3))\n        End If\n    Case 5\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.GeStep(5, 4) & \",\" & wf.GeStep(3, 4))\n        Else\n            EvalOne = Fmt(wf.GeStep(-1) & \",\" & wf.GeStep(0, 0))\n        End If\n    Case 6\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Bin2Hex(\"1111011\"))\n        Else\n            EvalOne = Fmt(wf.Bin2Hex(\"101010\", 4))\n        End If\n    Case 7\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Dec2Bin(42))\n        Else\n            EvalOne = Fmt(wf.Dec2Bin(19, 8))\n        End If\n    Case 8\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Dec2Hex(255))\n        Else\n            EvalOne = Fmt(wf.Dec2Hex(4095, 4))\n        End If\n    Case 9\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Oct2Bin(\"73\"))\n        Else\n            EvalOne = Fmt(wf.Oct2Bin(\"17\", 8))\n        End If\n    Case 10\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Oct2Hex(\"77\"))\n        Else\n            EvalOne = Fmt(wf.Oct2Hex(\"123\", 4))\n        End If\n    Case 11\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.EDate(DateSerial(2024, 1, 31), 1))\n        Else\n            EvalOne = Fmt(wf.EDate(DateSerial(2025, 6, 15), -4))\n        End If\n    Case 12\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.EoMonth(DateSerial(2024, 2, 10), 0))\n        Else\n            EvalOne = Fmt(wf.EoMonth(DateSerial(2025, 1, 15), 3))\n        End If\n    Case 13\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.WeekNum(DateSerial(2025, 3, 15), 1))\n        Else\n            EvalOne = Fmt(wf.WeekNum(DateSerial(2026, 7, 4), 2))\n        End If\n    Case 14\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.NetworkDays_Intl(DateSerial(2025, 1, 1), DateSerial(2025, 1, 31), 1))\n        Else\n            EvalOne = Fmt(wf.NetworkDays_Intl(DateSerial(2025, 3, 1), DateSerial(2025, 3, 20), 7))\n        End If\n    Case 15\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.WorkDay_Intl(DateSerial(2025, 1, 2), 10, 1))\n        Else\n            EvalOne = Fmt(wf.WorkDay_Intl(DateSerial(2025, 4, 1), -7, 11))\n        End If\n    Case 16\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Erf(0.75))\n        Else\n            EvalOne = Fmt(wf.Erf(0.25, 1.25))\n        End If\n    Case 17\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.ErfC(0.5))\n        Else\n            EvalOne = Fmt(wf.ErfC(1.5))\n        End If\n    Case 18\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.ErfC_Precise(0.8))\n        Else\n            EvalOne = Fmt(wf.ErfC_Precise(1.2))\n        End If\n    Case 19\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.BesselI(1.5, 1))\n        Else\n            EvalOne = Fmt(wf.BesselI(2.2, 2))\n        End If\n    Case 20\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.BesselJ(1.9, 2))\n        Else\n            EvalOne = Fmt(wf.BesselJ(0.7, 0))\n        End If\n    Case 21\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.BesselK(1.5, 1))\n        Else\n            EvalOne = Fmt(wf.BesselK(2.5, 2))\n        End If\n    Case 22\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.BesselY(2.5, 1))\n        Else\n            EvalOne = Fmt(wf.BesselY(1.2, 0))\n        End If\n    Case 23\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Nominal(0.053543, 4))\n        Else\n            EvalOne = Fmt(wf.Nominal(0.0825, 12))\n        End If\n    Case 24\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Rri(8, 10000, 11000))\n        Else\n            EvalOne = Fmt(wf.Rri(12, 5000, 9500))\n        End If\n    Case 25\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Rate(48, -200, 8000))\n        Else\n            EvalOne = Fmt(wf.Rate(60, -350, 18000, 0, 1))\n        End If\n    Case 26\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.CumIPmt(0.09 / 12, 360, 125000, 13, 24, 0))\n        Else\n            EvalOne = Fmt(wf.CumIPmt(0.06 / 12, 180, 200000, 1, 12, 0))\n        End If\n    Case 27\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.CumPrinc(0.09 / 12, 360, 125000, 13, 24, 0))\n        Else\n            EvalOne = Fmt(wf.CumPrinc(0.06 / 12, 180, 200000, 1, 12, 0))\n        End If\n    Case 28\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Disc(DateSerial(2025, 1, 25), DateSerial(2025, 6, 15), 97.975, 100, 2))\n        Else\n            EvalOne = Fmt(wf.Disc(DateSerial(2024, 3, 1), DateSerial(2024, 9, 1), 96.5, 100, 0))\n        End If\n    Case 29\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.IntRate(DateSerial(2025, 2, 15), DateSerial(2025, 5, 15), 1000000, 1014420, 2))\n        Else\n            EvalOne = Fmt(wf.IntRate(DateSerial(2024, 1, 1), DateSerial(2024, 7, 1), 50000, 51800, 0))\n        End If\n    Case 30\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Price(DateSerial(2025, 2, 15), DateSerial(2034, 11, 15), 0.0575, 0.065, 100, 2, 0))\n        Else\n            EvalOne = Fmt(wf.Price(DateSerial(2024, 6, 1), DateSerial(2030, 6, 1), 0.04, 0.05, 100, 4, 1))\n        End If\n    Case 31\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.PriceDisc(DateSerial(2025, 2, 16), DateSerial(2025, 3, 1), 0.0525, 100, 2))\n        Else\n            EvalOne = Fmt(wf.PriceDisc(DateSerial(2024, 4, 1), DateSerial(2024, 10, 1), 0.04, 100, 0))\n        End If\n    Case 32\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.PriceMat(DateSerial(2025, 2, 15), DateSerial(2025, 4, 13), DateSerial(2024, 11, 11), 0.061, 0.061, 0))\n        Else\n            EvalOne = Fmt(wf.PriceMat(DateSerial(2025, 3, 1), DateSerial(2025, 9, 1), DateSerial(2024, 9, 1), 0.05, 0.055, 2))\n        End If\n    Case 33\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.TBillYield(DateSerial(2025, 3, 31), DateSerial(2025, 6, 1), 98.45))\n        Else\n            EvalOne = Fmt(wf.TBillYield(DateSerial(2024, 1, 15), DateSerial(2024, 4, 15), 99.1))\n        End If\n    Case 34\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.YieldDisc(DateSerial(2025, 2, 16), DateSerial(2025, 3, 1), 99.795, 100, 2))\n        Else\n            EvalOne = Fmt(wf.YieldDisc(DateSerial(2024, 5, 1), DateSerial(2024, 11, 1), 97.5, 100, 0))\n        End If\n    Case 35\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.YieldMat(DateSerial(2025, 3, 15), DateSerial(2025, 11, 3), DateSerial(2024, 11, 8), 0.0625, 100.0123, 0))\n        Else\n            EvalOne = Fmt(wf.YieldMat(DateSerial(2025, 1, 10), DateSerial(2025, 7, 10), DateSerial(2024, 7, 10), 0.045, 99.5, 2))\n        End If\n    Case 36\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Duration(DateSerial(2025, 7, 1), DateSerial(2033, 1, 1), 0.08, 0.09, 2, 1))\n        Else\n            EvalOne = Fmt(wf.Duration(DateSerial(2024, 1, 1), DateSerial(2029, 1, 1), 0.05, 0.06, 4, 0))\n        End If\n    Case 37\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.AccrInt(DateSerial(2024, 3, 1), DateSerial(2024, 8, 31), DateSerial(2024, 5, 1), 0.1, 1000, 2, 0))\n        Else\n            EvalOne = Fmt(wf.AccrInt(DateSerial(2025, 1, 1), DateSerial(2025, 7, 1), DateSerial(2025, 4, 1), 0.06, 5000, 4, 1))\n        End If\n    Case 38\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DollarFr(1.125, 16))\n        Else\n            EvalOne = Fmt(wf.DollarFr(2.75, 8))\n        End If\n    Case 39\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.CoupDayBs(DateSerial(2025, 1, 25), DateSerial(2026, 11, 15), 2, 1))\n        Else\n            EvalOne = Fmt(wf.CoupDayBs(DateSerial(2024, 4, 10), DateSerial(2027, 10, 10), 4, 0))\n        End If\n    Case 40\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.CoupDays(DateSerial(2025, 1, 25), DateSerial(2026, 11, 15), 2, 1))\n        Else\n            EvalOne = Fmt(wf.CoupDays(DateSerial(2024, 4, 10), DateSerial(2027, 10, 10), 4, 0))\n        End If\n    Case 41\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.CoupDaysNc(DateSerial(2025, 1, 25), DateSerial(2026, 11, 15), 2, 1))\n        Else\n            EvalOne = Fmt(wf.CoupDaysNc(DateSerial(2024, 4, 10), DateSerial(2027, 10, 10), 4, 0))\n        End If\n    Case 42\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.CoupNcd(DateSerial(2025, 1, 25), DateSerial(2026, 11, 15), 2, 1))\n        Else\n            EvalOne = Fmt(wf.CoupNcd(DateSerial(2024, 4, 10), DateSerial(2027, 10, 10), 4, 0))\n        End If\n    Case 43\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.CoupNum(DateSerial(2025, 1, 25), DateSerial(2026, 11, 15), 2, 1))\n        Else\n            EvalOne = Fmt(wf.CoupNum(DateSerial(2024, 4, 10), DateSerial(2027, 10, 10), 4, 0))\n        End If\n    Case 44\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.CoupPcd(DateSerial(2025, 1, 25), DateSerial(2026, 11, 15), 2, 1))\n        Else\n            EvalOne = Fmt(wf.CoupPcd(DateSerial(2024, 4, 10), DateSerial(2027, 10, 10), 4, 0))\n        End If\n    Case 45\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Beta_Dist(2, 8, 10, True, 1, 3))\n        Else\n            EvalOne = Fmt(wf.Beta_Dist(0.4, 2, 5, False))\n        End If\n    Case 46\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.BetaDist(2, 8, 10, 1, 3))\n        Else\n            EvalOne = Fmt(wf.BetaDist(0.6, 3, 4))\n        End If\n    Case 47\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.BinomDist(6, 10, 0.5, False))\n        Else\n            EvalOne = Fmt(wf.BinomDist(4, 12, 0.3, True))\n        End If\n    Case 48\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.ChiDist(18.307, 10))\n        Else\n            EvalOne = Fmt(wf.ChiDist(5.5, 4))\n        End If\n    Case 49\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.ChiInv(0.05, 10))\n        Else\n            EvalOne = Fmt(wf.ChiInv(0.25, 6))\n        End If\n    Case 50\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.ChiSq_Dist_RT(18.307, 10))\n        Else\n            EvalOne = Fmt(wf.ChiSq_Dist_RT(7.2, 5))\n        End If\n    Case 51\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.ChiSq_Inv(0.93, 1))\n        Else\n            EvalOne = Fmt(wf.ChiSq_Inv(0.5, 8))\n        End If\n    Case 52\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Confidence(0.05, 2.5, 50))\n        Else\n            EvalOne = Fmt(wf.Confidence(0.01, 4.2, 100))\n        End If\n    Case 53\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Confidence_Norm(0.05, 2.5, 50))\n        Else\n            EvalOne = Fmt(wf.Confidence_Norm(0.1, 1.8, 36))\n        End If\n    Case 54\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Confidence_T(0.05, 2.5, 50))\n        Else\n            EvalOne = Fmt(wf.Confidence_T(0.01, 3.1, 25))\n        End If\n    Case 55\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.F_Dist_RT(15.20686, 6, 4))\n        Else\n            EvalOne = Fmt(wf.F_Dist_RT(3.2, 5, 10))\n        End If\n    Case 56\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.F_Inv_RT(0.01, 6, 4))\n        Else\n            EvalOne = Fmt(wf.F_Inv_RT(0.05, 3, 12))\n        End If\n    Case 57\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Gamma_Dist(10, 9, 2, False))\n        Else\n            EvalOne = Fmt(wf.Gamma_Dist(6, 4, 1.5, True))\n        End If\n    Case 58\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.LogInv(0.039084, 3.5, 1.2))\n        Else\n            EvalOne = Fmt(wf.LogInv(0.5, 2, 0.8))\n        End If\n    Case 59\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.LogNorm_Inv(0.039084, 3.5, 1.2))\n        Else\n            EvalOne = Fmt(wf.LogNorm_Inv(0.75, 1.5, 0.5))\n        End If\n    Case 60\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.NegBinomDist(10, 5, 0.25))\n        Else\n            EvalOne = Fmt(wf.NegBinomDist(3, 4, 0.4))\n        End If\n    Case 61\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Poisson(2, 5, True))\n        Else\n            EvalOne = Fmt(wf.Poisson(3, 4, False))\n        End If\n    Case 62\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Poisson_Dist(2, 5, True))\n        Else\n            EvalOne = Fmt(wf.Poisson_Dist(4, 6, False))\n        End If\n    Case 63\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.T_Dist_2T(1.959999998, 60))\n        Else\n            EvalOne = Fmt(wf.T_Dist_2T(2.5, 15))\n        End If\n    Case 64\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.T_Dist_RT(1.959999998, 60))\n        Else\n            EvalOne = Fmt(wf.T_Dist_RT(1.8, 20))\n        End If\n    Case 65\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.T_Inv(0.75, 2))\n        Else\n            EvalOne = Fmt(wf.T_Inv(0.95, 10))\n        End If\n    Case 66\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.T_Inv_2T(0.054645, 60))\n        Else\n            EvalOne = Fmt(wf.T_Inv_2T(0.05, 15))\n        End If\n    Case 67\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.TDist(1.959999998, 60, 2))\n        Else\n            EvalOne = Fmt(wf.TDist(2.1, 12, 1))\n        End If\n    Case 68\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.TInv(0.054645, 60))\n        Else\n            EvalOne = Fmt(wf.TInv(0.01, 20))\n        End If\n    Case 69\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.ImSec(\"4+3i\"))\n        Else\n            EvalOne = Fmt(wf.ImSec(\"1-2i\"))\n        End If\n    Case 70\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Choose(2, \"a\", \"b\", \"c\"))\n        Else\n            EvalOne = Fmt(wf.Choose(3, 10, 20, 30, 40))\n        End If\n    Case 71\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.TextJoin(\"-\", True, \"a\", \"\", \"b\", \"c\"))\n        Else\n            EvalOne = Fmt(wf.TextJoin(\", \", False, \"x\", \"\", \"y\"))\n        End If\n    End Select\nEnd Function\n",
+  "methods": [
+    "Pi",
+    "Quotient",
+    "MultiNomial",
+    "Permutationa",
+    "Delta",
+    "GeStep",
+    "Bin2Hex",
+    "Dec2Bin",
+    "Dec2Hex",
+    "Oct2Bin",
+    "Oct2Hex",
+    "EDate",
+    "EoMonth",
+    "WeekNum",
+    "NetworkDays_Intl",
+    "WorkDay_Intl",
+    "Erf",
+    "ErfC",
+    "ErfC_Precise",
+    "BesselI",
+    "BesselJ",
+    "BesselK",
+    "BesselY",
+    "Nominal",
+    "Rri",
+    "Rate",
+    "CumIPmt",
+    "CumPrinc",
+    "Disc",
+    "IntRate",
+    "Price",
+    "PriceDisc",
+    "PriceMat",
+    "TBillYield",
+    "YieldDisc",
+    "YieldMat",
+    "Duration",
+    "AccrInt",
+    "DollarFr",
+    "CoupDayBs",
+    "CoupDays",
+    "CoupDaysNc",
+    "CoupNcd",
+    "CoupNum",
+    "CoupPcd",
+    "Beta_Dist",
+    "BetaDist",
+    "BinomDist",
+    "ChiDist",
+    "ChiInv",
+    "ChiSq_Dist_RT",
+    "ChiSq_Inv",
+    "Confidence",
+    "Confidence_Norm",
+    "Confidence_T",
+    "F_Dist_RT",
+    "F_Inv_RT",
+    "Gamma_Dist",
+    "LogInv",
+    "LogNorm_Inv",
+    "NegBinomDist",
+    "Poisson",
+    "Poisson_Dist",
+    "T_Dist_2T",
+    "T_Dist_RT",
+    "T_Inv",
+    "T_Inv_2T",
+    "TDist",
+    "TInv",
+    "ImSec",
+    "Choose",
+    "TextJoin"
+  ],
+  "matches": [
+    "Pi",
+    "Quotient",
+    "MultiNomial",
+    "Permutationa",
+    "Delta",
+    "GeStep",
+    "Bin2Hex",
+    "Dec2Bin",
+    "Dec2Hex",
+    "Oct2Bin",
+    "Oct2Hex",
+    "EDate",
+    "EoMonth",
+    "WeekNum",
+    "NetworkDays_Intl",
+    "WorkDay_Intl",
+    "Erf",
+    "ErfC",
+    "ErfC_Precise",
+    "BesselI",
+    "BesselJ",
+    "BesselK",
+    "BesselY",
+    "Nominal",
+    "Rri",
+    "Rate",
+    "CumIPmt",
+    "CumPrinc",
+    "Disc",
+    "IntRate",
+    "Price",
+    "PriceDisc",
+    "PriceMat",
+    "TBillYield",
+    "YieldDisc",
+    "YieldMat",
+    "Duration",
+    "DollarFr",
+    "CoupDayBs",
+    "CoupDays",
+    "CoupDaysNc",
+    "CoupNcd",
+    "CoupNum",
+    "CoupPcd",
+    "Beta_Dist",
+    "BetaDist",
+    "BinomDist",
+    "ChiDist",
+    "ChiInv",
+    "ChiSq_Dist_RT",
+    "ChiSq_Inv",
+    "Confidence",
+    "Confidence_Norm",
+    "Confidence_T",
+    "F_Dist_RT",
+    "F_Inv_RT",
+    "Gamma_Dist",
+    "LogInv",
+    "LogNorm_Inv",
+    "NegBinomDist",
+    "Poisson",
+    "Poisson_Dist",
+    "T_Dist_2T",
+    "T_Dist_RT",
+    "T_Inv",
+    "T_Inv_2T",
+    "TDist",
+    "TInv",
+    "Choose",
+    "TextJoin"
+  ],
+  "mismatches": [
+    {
+      "name": "AccrInt",
+      "predicted": {
+        "r1_early": "1.6666667E+01",
+        "r1_late": "1.6666667E+01",
+        "r2_early": "7.3972603E+01",
+        "r2_late": "7.3972603E+01"
+      },
+      "excel": {
+        "r1_early": "1.6666667E+01",
+        "r1_late": "1.6666667E+01",
+        "r2_early": "7.5000000E+01",
+        "r2_late": "7.5000000E+01"
+      }
+    },
+    {
+      "name": "ImSec",
+      "predicted": {
+        "r1_early": "-0.065294027857947-0.0752249603027732i",
+        "r1_late": "-0.065294027857947-0.0752249603027732i",
+        "r2_early": "0.151176298265577-0.226973675393722i",
+        "r2_late": "0.151176298265577-0.226973675393722i"
+      },
+      "excel": {
+        "r1_early": "-0.0652940278579471-0.0752249603027732i",
+        "r1_late": "-0.0652940278579471-0.0752249603027732i",
+        "r2_early": "0.151176298265577-0.226973675393722i",
+        "r2_late": "0.151176298265577-0.226973675393722i"
+      }
+    }
+  ],
+  "cases": [
+    [
+      "Pi",
+      {
+        "r1_early": "3.1415927E+00",
+        "r1_late": "3.1415927E+00",
+        "r2_early": "6.2831853E+00",
+        "r2_late": "6.2831853E+00"
+      }
+    ],
+    [
+      "Quotient",
+      {
+        "r1_early": "3.0000000E+00",
+        "r1_late": "3.0000000E+00",
+        "r2_early": "-5.0000000E+00",
+        "r2_late": "-5.0000000E+00"
+      }
+    ],
+    [
+      "MultiNomial",
+      {
+        "r1_early": "1.2600000E+03",
+        "r1_late": "1.2600000E+03",
+        "r2_early": "1.6800000E+02",
+        "r2_late": "1.6800000E+02"
+      }
+    ],
+    [
+      "Permutationa",
+      {
+        "r1_early": "9.0000000E+00",
+        "r1_late": "9.0000000E+00",
+        "r2_early": "1.2500000E+02",
+        "r2_late": "1.2500000E+02"
+      }
+    ],
+    [
+      "Delta",
+      {
+        "r1_early": "1,0",
+        "r1_late": "1,0",
+        "r2_early": "1,1",
+        "r2_late": "1,1"
+      }
+    ],
+    [
+      "GeStep",
+      {
+        "r1_early": "1,0",
+        "r1_late": "1,0",
+        "r2_early": "0,1",
+        "r2_late": "0,1"
+      }
+    ],
+    [
+      "Bin2Hex",
+      {
+        "r1_early": "7B",
+        "r1_late": "7B",
+        "r2_early": "002A",
+        "r2_late": "002A"
+      }
+    ],
+    [
+      "Dec2Bin",
+      {
+        "r1_early": "101010",
+        "r1_late": "101010",
+        "r2_early": "00010011",
+        "r2_late": "00010011"
+      }
+    ],
+    [
+      "Dec2Hex",
+      {
+        "r1_early": "FF",
+        "r1_late": "FF",
+        "r2_early": "0FFF",
+        "r2_late": "0FFF"
+      }
+    ],
+    [
+      "Oct2Bin",
+      {
+        "r1_early": "111011",
+        "r1_late": "111011",
+        "r2_early": "00001111",
+        "r2_late": "00001111"
+      }
+    ],
+    [
+      "Oct2Hex",
+      {
+        "r1_early": "3F",
+        "r1_late": "3F",
+        "r2_early": "0053",
+        "r2_late": "0053"
+      }
+    ],
+    [
+      "EDate",
+      {
+        "r1_early": "4.5351000E+04",
+        "r1_late": "4.5351000E+04",
+        "r2_early": "4.5703000E+04",
+        "r2_late": "4.5703000E+04"
+      }
+    ],
+    [
+      "EoMonth",
+      {
+        "r1_early": "4.5351000E+04",
+        "r1_late": "4.5351000E+04",
+        "r2_early": "4.5777000E+04",
+        "r2_late": "4.5777000E+04"
+      }
+    ],
+    [
+      "WeekNum",
+      {
+        "r1_early": "1.1000000E+01",
+        "r1_late": "1.1000000E+01",
+        "r2_early": "2.7000000E+01",
+        "r2_late": "2.7000000E+01"
+      }
+    ],
+    [
+      "NetworkDays_Intl",
+      {
+        "r1_early": "2.3000000E+01",
+        "r1_late": "2.3000000E+01",
+        "r2_early": "1.5000000E+01",
+        "r2_late": "1.5000000E+01"
+      }
+    ],
+    [
+      "WorkDay_Intl",
+      {
+        "r1_early": "4.5673000E+04",
+        "r1_late": "4.5673000E+04",
+        "r2_early": "4.5740000E+04",
+        "r2_late": "4.5740000E+04"
+      }
+    ],
+    [
+      "Erf",
+      {
+        "r1_early": "7.1115563E-01",
+        "r1_late": "7.1115563E-01",
+        "r2_early": "6.4657374E-01",
+        "r2_late": "6.4657374E-01"
+      }
+    ],
+    [
+      "ErfC",
+      {
+        "r1_early": "4.7950012E-01",
+        "r1_late": "4.7950012E-01",
+        "r2_early": "3.3894854E-02",
+        "r2_late": "3.3894854E-02"
+      }
+    ],
+    [
+      "ErfC_Precise",
+      {
+        "r1_early": "2.5789904E-01",
+        "r1_late": "2.5789904E-01",
+        "r2_early": "8.9686022E-02",
+        "r2_late": "8.9686022E-02"
+      }
+    ],
+    [
+      "BesselI",
+      {
+        "r1_early": "9.8166643E-01",
+        "r1_late": "9.8166643E-01",
+        "r2_early": "8.8905682E-01",
+        "r2_late": "8.8905682E-01"
+      }
+    ],
+    [
+      "BesselJ",
+      {
+        "r1_early": "3.2992583E-01",
+        "r1_late": "3.2992583E-01",
+        "r2_early": "8.8120089E-01",
+        "r2_late": "8.8120089E-01"
+      }
+    ],
+    [
+      "BesselK",
+      {
+        "r1_early": "2.7738780E-01",
+        "r1_late": "2.7738780E-01",
+        "r2_early": "1.2146021E-01",
+        "r2_late": "1.2146021E-01"
+      }
+    ],
+    [
+      "BesselY",
+      {
+        "r1_early": "1.4591814E-01",
+        "r1_late": "1.4591814E-01",
+        "r2_early": "2.2808351E-01",
+        "r2_late": "2.2808351E-01"
+      }
+    ],
+    [
+      "Nominal",
+      {
+        "r1_early": "5.2500320E-02",
+        "r1_late": "5.2500320E-02",
+        "r2_early": "7.9535602E-02",
+        "r2_late": "7.9535602E-02"
+      }
+    ],
+    [
+      "Rri",
+      {
+        "r1_early": "1.1985024E-02",
+        "r1_late": "1.1985024E-02",
+        "r2_early": "5.4944147E-02",
+        "r2_late": "5.4944147E-02"
+      }
+    ],
+    [
+      "Rate",
+      {
+        "r1_early": "7.7014725E-03",
+        "r1_late": "7.7014725E-03",
+        "r2_early": "5.3864729E-03",
+        "r2_late": "5.3864729E-03"
+      }
+    ],
+    [
+      "CumIPmt",
+      {
+        "r1_early": "-1.1135232E+04",
+        "r1_late": "-1.1135232E+04",
+        "r2_early": "-1.1769229E+04",
+        "r2_late": "-1.1769229E+04"
+      }
+    ],
+    [
+      "CumPrinc",
+      {
+        "r1_early": "-9.3410712E+02",
+        "r1_late": "-9.3410712E+02",
+        "r2_early": "-8.4833347E+03",
+        "r2_late": "-8.4833347E+03"
+      }
+    ],
+    [
+      "Disc",
+      {
+        "r1_early": "5.1702128E-02",
+        "r1_late": "5.1702128E-02",
+        "r2_early": "7.0000000E-02",
+        "r2_late": "7.0000000E-02"
+      }
+    ],
+    [
+      "IntRate",
+      {
+        "r1_early": "5.8328090E-02",
+        "r1_late": "5.8328090E-02",
+        "r2_early": "7.2000000E-02",
+        "r2_late": "7.2000000E-02"
+      }
+    ],
+    [
+      "Price",
+      {
+        "r1_early": "9.4634362E+01",
+        "r1_late": "9.4634362E+01",
+        "r2_early": "9.4843941E+01",
+        "r2_late": "9.4843941E+01"
+      }
+    ],
+    [
+      "PriceDisc",
+      {
+        "r1_early": "9.9810417E+01",
+        "r1_late": "9.9810417E+01",
+        "r2_early": "9.8000000E+01",
+        "r2_late": "9.8000000E+01"
+      }
+    ],
+    [
+      "PriceMat",
+      {
+        "r1_early": "9.9984499E+01",
+        "r1_late": "9.9984499E+01",
+        "r2_early": "9.9682696E+01",
+        "r2_late": "9.9682696E+01"
+      }
+    ],
+    [
+      "TBillYield",
+      {
+        "r1_early": "9.1416963E-02",
+        "r1_late": "9.1416963E-02",
+        "r2_early": "3.5927745E-02",
+        "r2_late": "3.5927745E-02"
+      }
+    ],
+    [
+      "YieldDisc",
+      {
+        "r1_early": "5.6885847E-02",
+        "r1_late": "5.6885847E-02",
+        "r2_early": "5.1282051E-02",
+        "r2_late": "5.1282051E-02"
+      }
+    ],
+    [
+      "YieldMat",
+      {
+        "r1_early": "6.0954334E-02",
+        "r1_late": "6.0954334E-02",
+        "r2_early": "5.3973233E-02",
+        "r2_late": "5.3973233E-02"
+      }
+    ],
+    [
+      "Duration",
+      {
+        "r1_early": "5.7259957E+00",
+        "r1_late": "5.7259957E+00",
+        "r2_early": "4.4397377E+00",
+        "r2_late": "4.4397377E+00"
+      }
+    ],
+    [
+      "AccrInt",
+      {
+        "r1_early": "1.6666667E+01",
+        "r1_late": "1.6666667E+01",
+        "r2_early": "7.5000000E+01",
+        "r2_late": "7.5000000E+01"
+      }
+    ],
+    [
+      "DollarFr",
+      {
+        "r1_early": "1.0200000E+00",
+        "r1_late": "1.0200000E+00",
+        "r2_early": "2.6000000E+00",
+        "r2_late": "2.6000000E+00"
+      }
+    ],
+    [
+      "CoupDayBs",
+      {
+        "r1_early": "7.1000000E+01",
+        "r1_late": "7.1000000E+01",
+        "r2_early": "0.0000000E+00",
+        "r2_late": "0.0000000E+00"
+      }
+    ],
+    [
+      "CoupDays",
+      {
+        "r1_early": "1.8100000E+02",
+        "r1_late": "1.8100000E+02",
+        "r2_early": "9.0000000E+01",
+        "r2_late": "9.0000000E+01"
+      }
+    ],
+    [
+      "CoupDaysNc",
+      {
+        "r1_early": "1.1000000E+02",
+        "r1_late": "1.1000000E+02",
+        "r2_early": "9.0000000E+01",
+        "r2_late": "9.0000000E+01"
+      }
+    ],
+    [
+      "CoupNcd",
+      {
+        "r1_early": "4.5792000E+04",
+        "r1_late": "4.5792000E+04",
+        "r2_early": "4.5483000E+04",
+        "r2_late": "4.5483000E+04"
+      }
+    ],
+    [
+      "CoupNum",
+      {
+        "r1_early": "4.0000000E+00",
+        "r1_late": "4.0000000E+00",
+        "r2_early": "1.4000000E+01",
+        "r2_late": "1.4000000E+01"
+      }
+    ],
+    [
+      "CoupPcd",
+      {
+        "r1_early": "4.5611000E+04",
+        "r1_late": "4.5611000E+04",
+        "r2_early": "4.5392000E+04",
+        "r2_late": "4.5392000E+04"
+      }
+    ],
+    [
+      "Beta_Dist",
+      {
+        "r1_early": "6.8547058E-01",
+        "r1_late": "6.8547058E-01",
+        "r2_early": "1.5552000E+00",
+        "r2_late": "1.5552000E+00"
+      }
+    ],
+    [
+      "BetaDist",
+      {
+        "r1_early": "6.8547058E-01",
+        "r1_late": "6.8547058E-01",
+        "r2_early": "8.2080000E-01",
+        "r2_late": "8.2080000E-01"
+      }
+    ],
+    [
+      "BinomDist",
+      {
+        "r1_early": "2.0507813E-01",
+        "r1_late": "2.0507813E-01",
+        "r2_early": "7.2365547E-01",
+        "r2_late": "7.2365547E-01"
+      }
+    ],
+    [
+      "ChiDist",
+      {
+        "r1_early": "5.0000589E-02",
+        "r1_late": "5.0000589E-02",
+        "r2_early": "2.3972948E-01",
+        "r2_late": "2.3972948E-01"
+      }
+    ],
+    [
+      "ChiInv",
+      {
+        "r1_early": "1.8307038E+01",
+        "r1_late": "1.8307038E+01",
+        "r2_early": "7.8408041E+00",
+        "r2_late": "7.8408041E+00"
+      }
+    ],
+    [
+      "ChiSq_Dist_RT",
+      {
+        "r1_early": "5.0000589E-02",
+        "r1_late": "5.0000589E-02",
+        "r2_early": "2.0618592E-01",
+        "r2_late": "2.0618592E-01"
+      }
+    ],
+    [
+      "ChiSq_Inv",
+      {
+        "r1_early": "3.2830203E+00",
+        "r1_late": "3.2830203E+00",
+        "r2_early": "7.3441215E+00",
+        "r2_late": "7.3441215E+00"
+      }
+    ],
+    [
+      "Confidence",
+      {
+        "r1_early": "6.9295191E-01",
+        "r1_late": "6.9295191E-01",
+        "r2_early": "1.0818483E+00",
+        "r2_late": "1.0818483E+00"
+      }
+    ],
+    [
+      "Confidence_Norm",
+      {
+        "r1_early": "6.9295191E-01",
+        "r1_late": "6.9295191E-01",
+        "r2_early": "4.9345609E-01",
+        "r2_late": "4.9345609E-01"
+      }
+    ],
+    [
+      "Confidence_T",
+      {
+        "r1_early": "7.1049214E-01",
+        "r1_late": "7.1049214E-01",
+        "r2_early": "1.7341025E+00",
+        "r2_late": "1.7341025E+00"
+      }
+    ],
+    [
+      "F_Dist_RT",
+      {
+        "r1_early": "1.0000006E-02",
+        "r1_late": "1.0000006E-02",
+        "r2_early": "5.5429370E-02",
+        "r2_late": "5.5429370E-02"
+      }
+    ],
+    [
+      "F_Inv_RT",
+      {
+        "r1_early": "1.5206865E+01",
+        "r1_late": "1.5206865E+01",
+        "r2_early": "3.4902948E+00",
+        "r2_late": "3.4902948E+00"
+      }
+    ],
+    [
+      "Gamma_Dist",
+      {
+        "r1_early": "3.2639020E-02",
+        "r1_late": "3.2639020E-02",
+        "r2_early": "5.6652988E-01",
+        "r2_late": "5.6652988E-01"
+      }
+    ],
+    [
+      "LogInv",
+      {
+        "r1_early": "4.0000252E+00",
+        "r1_late": "4.0000252E+00",
+        "r2_early": "7.3890561E+00",
+        "r2_late": "7.3890561E+00"
+      }
+    ],
+    [
+      "LogNorm_Inv",
+      {
+        "r1_early": "4.0000252E+00",
+        "r1_late": "4.0000252E+00",
+        "r2_early": "6.2792144E+00",
+        "r2_late": "6.2792144E+00"
+      }
+    ],
+    [
+      "NegBinomDist",
+      {
+        "r1_early": "5.5048660E-02",
+        "r1_late": "5.5048660E-02",
+        "r2_early": "1.1059200E-01",
+        "r2_late": "1.1059200E-01"
+      }
+    ],
+    [
+      "Poisson",
+      {
+        "r1_early": "1.2465202E-01",
+        "r1_late": "1.2465202E-01",
+        "r2_early": "1.9536681E-01",
+        "r2_late": "1.9536681E-01"
+      }
+    ],
+    [
+      "Poisson_Dist",
+      {
+        "r1_early": "1.2465202E-01",
+        "r1_late": "1.2465202E-01",
+        "r2_early": "1.3385262E-01",
+        "r2_late": "1.3385262E-01"
+      }
+    ],
+    [
+      "T_Dist_2T",
+      {
+        "r1_early": "5.4644930E-02",
+        "r1_late": "5.4644930E-02",
+        "r2_early": "2.4505803E-02",
+        "r2_late": "2.4505803E-02"
+      }
+    ],
+    [
+      "T_Dist_RT",
+      {
+        "r1_early": "2.7322465E-02",
+        "r1_late": "2.7322465E-02",
+        "r2_early": "4.3482351E-02",
+        "r2_late": "4.3482351E-02"
+      }
+    ],
+    [
+      "T_Inv",
+      {
+        "r1_early": "8.1649658E-01",
+        "r1_late": "8.1649658E-01",
+        "r2_early": "1.8124611E+00",
+        "r2_late": "1.8124611E+00"
+      }
+    ],
+    [
+      "T_Inv_2T",
+      {
+        "r1_early": "1.9599994E+00",
+        "r1_late": "1.9599994E+00",
+        "r2_early": "2.1314495E+00",
+        "r2_late": "2.1314495E+00"
+      }
+    ],
+    [
+      "TDist",
+      {
+        "r1_early": "5.4644930E-02",
+        "r1_late": "5.4644930E-02",
+        "r2_early": "2.8772469E-02",
+        "r2_late": "2.8772469E-02"
+      }
+    ],
+    [
+      "TInv",
+      {
+        "r1_early": "1.9599994E+00",
+        "r1_late": "1.9599994E+00",
+        "r2_early": "2.8453397E+00",
+        "r2_late": "2.8453397E+00"
+      }
+    ],
+    [
+      "ImSec",
+      {
+        "r1_early": "-0.0652940278579471-0.0752249603027732i",
+        "r1_late": "-0.0652940278579471-0.0752249603027732i",
+        "r2_early": "0.151176298265577-0.226973675393722i",
+        "r2_late": "0.151176298265577-0.226973675393722i"
+      }
+    ],
+    [
+      "Choose",
+      {
+        "r1_early": "b",
+        "r1_late": "b",
+        "r2_early": "3.0000000E+01",
+        "r2_late": "3.0000000E+01"
+      }
+    ],
+    [
+      "TextJoin",
+      {
+        "r1_early": "a-b-c",
+        "r1_late": "a-b-c",
+        "r2_early": "x, , y",
+        "r2_late": "x, , y"
+      }
+    ]
+  ]
+}

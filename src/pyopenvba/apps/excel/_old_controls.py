@@ -112,6 +112,21 @@ class OldObject(HeldPart):
         return self.drawn.vba_call('Delete', [])
 
     @method
+    def Copy(self) -> object:
+        return self.drawn.vba_call('Copy', [])
+
+    @method
+    def Cut(self) -> object:
+        return self.drawn.vba_call('Cut', [])
+
+    @method
+    def CopyPicture(self, Appearance: object = MISSING, Format: object = MISSING) -> object:  # noqa: N803 - native named arguments
+        args: list[object] = []
+        if Appearance is not MISSING or Format is not MISSING:
+            args = [Appearance, Format] if Format is not MISSING else [Appearance]
+        return self.drawn.vba_call('CopyPicture', args)
+
+    @method
     def Duplicate(self) -> object:
         found = self.drawn.vba_call('Duplicate', [])
         return item_of(self.sheet, getattr(found, 'shape'))
@@ -573,6 +588,14 @@ class _Listed(_Valued):
 
     vba_type_name = ''
 
+    @member(name='_Default')
+    def listed_default(self) -> object:
+        return VBAInt(int(to_number(self.Value())), 'Long')
+
+    @setter('_Default')
+    def _listed_default(self, value: object) -> None:
+        self._value(value)
+
     @member
     def List(self, Index: object = MISSING) -> object:  # noqa: N803 - native named argument
         found = self.control.vba_get('List', [] if Index is MISSING else [Index])
@@ -859,6 +882,26 @@ class OldControls(VBACollection, Created):
         for shape in list(self._shapes()):
             ShapeObject(self.sheet, shape).vba_call('Delete', [])
         return EMPTY
+
+    @method
+    def Copy(self) -> object:
+        raise VBAUnsupportedError(f'{self.vba_type_name}.Copy is not implemented')
+
+    @method
+    def Cut(self) -> object:
+        raise VBAUnsupportedError(f'{self.vba_type_name}.Cut is not implemented')
+
+    @method
+    def CopyPicture(self, Appearance: object = MISSING, Format: object = MISSING) -> object:  # noqa: N803 - native named arguments
+        from pyopenvba.apps.excel._output import copy_picture, given_arguments
+
+        return copy_picture(
+            self,
+            self.vba_type_name,
+            self.sheet.book,
+            given_arguments(Appearance=Appearance, Format=Format),
+            shown=bool(self._shapes()),
+        )
 
     @method
     def Select(self, Replace: object = MISSING) -> object:  # noqa: N803 - native named argument

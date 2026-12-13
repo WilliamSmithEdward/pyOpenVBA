@@ -1,0 +1,419 @@
+{
+  "measured_at": "2026-12-13T05:56:24.215758+00:00",
+  "source": "Option Explicit\n\nPrivate Function Case_0_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Activate: ans = ActiveCell.Address(False, False)\n    Else\n        ws.Range(\"E7\").Activate: ans = ActiveCell.Address(False, False)\n    End If\n    Case_0_E = ans\nEnd Function\n\nPrivate Function Case_0_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Activate: ans = ActiveCell.Address(False, False)\n    Else\n        ws.Range(\"E7\").Activate: ans = ActiveCell.Address(False, False)\n    End If\n    Case_0_L = ans\nEnd Function\n\nPrivate Function Case_1_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r1.Address & \"|\" & r1.Address(False, False)\n    Else\n        ans = r2.Address(True, False) & \"|\" & r2.Address(False, True)\n    End If\n    Case_1_E = ans\nEnd Function\n\nPrivate Function Case_1_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r1.Address & \"|\" & r1.Address(False, False)\n    Else\n        ans = r2.Address(True, False) & \"|\" & r2.Address(False, True)\n    End If\n    Case_1_L = ans\nEnd Function\n\nPrivate Function Case_2_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r1.AddressLocal\n    Else\n        ans = r2.AddressLocal(False, False)\n    End If\n    Case_2_E = ans\nEnd Function\n\nPrivate Function Case_2_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r1.AddressLocal\n    Else\n        ans = r2.AddressLocal(False, False)\n    End If\n    Case_2_L = ans\nEnd Function\n\nPrivate Function Case_3_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.AllowEdit)\n    Else\n        ans = CStr(r2.AllowEdit)\n    End If\n    Case_3_E = ans\nEnd Function\n\nPrivate Function Case_3_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.AllowEdit)\n    Else\n        ans = CStr(r2.AllowEdit)\n    End If\n    Case_3_L = ans\nEnd Function\n\nPrivate Function Case_4_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r1.Areas) & \"|\" & r1.Areas.Count\n    Else\n        Dim u As Range: Set u = Application.Union(r1, ws.Range(\"F1:G2\")): ans = CStr(u.Areas.Count)\n    End If\n    Case_4_E = ans\nEnd Function\n\nPrivate Function Case_4_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r1.Areas) & \"|\" & r1.Areas.Count\n    Else\n        Dim u As Range: Set u = Application.Union(r1, ws.Range(\"F1:G2\")): ans = CStr(u.Areas.Count)\n    End If\n    Case_4_L = ans\nEnd Function\n\nPrivate Function Case_5_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"C1\").Value = \"Apple\": ws.Range(\"C2\").Value = \"Apricot\": ans = r2.AutoComplete(\"Ap\")\n    Else\n        ws.Range(\"C1\").Value = \"Banana\": ws.Range(\"C2\").Value = \"Berry\": ans = r2.AutoComplete(\"Ba\")\n    End If\n    Case_5_E = ans\nEnd Function\n\nPrivate Function Case_5_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"C1\").Value = \"Apple\": ws.Range(\"C2\").Value = \"Apricot\": ans = r2.AutoComplete(\"Ap\")\n    Else\n        ws.Range(\"C1\").Value = \"Banana\": ws.Range(\"C2\").Value = \"Berry\": ans = r2.AutoComplete(\"Ba\")\n    End If\n    Case_5_L = ans\nEnd Function\n\nPrivate Function Case_6_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Formula = \"=2+3\": r2.Calculate: ans = CStr(r2.Value)\n    Else\n        ws.Range(\"A1\").Value = 10: r2.Formula = \"=A1*4\": r2.Calculate: ans = CStr(r2.Value)\n    End If\n    Case_6_E = ans\nEnd Function\n\nPrivate Function Case_6_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Formula = \"=2+3\": r2.Calculate: ans = CStr(r2.Value)\n    Else\n        ws.Range(\"A1\").Value = 10: r2.Formula = \"=A1*4\": r2.Calculate: ans = CStr(r2.Value)\n    End If\n    Case_6_L = ans\nEnd Function\n\nPrivate Function Case_7_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r1.Cells(1, 1).Address(False, False) & \"|\" & r1.Cells(2, 3).Address(False, False)\n    Else\n        ans = r2.Cells(1, 1).Address(False, False) & \"|\" & r1.Cells(4, 2).Address(False, False)\n    End If\n    Case_7_E = ans\nEnd Function\n\nPrivate Function Case_7_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r1.Cells(1, 1).Address(False, False) & \"|\" & r1.Cells(2, 3).Address(False, False)\n    Else\n        ans = r2.Cells(1, 1).Address(False, False) & \"|\" & r1.Cells(4, 2).Address(False, False)\n    End If\n    Case_7_L = ans\nEnd Function\n\nPrivate Function Case_8_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Value = \"Hello World\": ans = r2.Characters(1, 5).Text\n    Else\n        r2.Value = \"Excel VBA\": ans = r2.Characters(7, 3).Text\n    End If\n    Case_8_E = ans\nEnd Function\n\nPrivate Function Case_8_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Value = \"Hello World\": ans = r2.Characters(1, 5).Text\n    Else\n        r2.Value = \"Excel VBA\": ans = r2.Characters(7, 3).Text\n    End If\n    Case_8_L = ans\nEnd Function\n\nPrivate Function Case_9_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.Column)\n    Else\n        ans = CStr(r2.Column)\n    End If\n    Case_9_E = ans\nEnd Function\n\nPrivate Function Case_9_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.Column)\n    Else\n        ans = CStr(r2.Column)\n    End If\n    Case_9_L = ans\nEnd Function\n\nPrivate Function Case_10_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.CommentThreaded Is Nothing)\n    Else\n        ans = TypeName(r2.CommentThreaded)\n    End If\n    Case_10_E = ans\nEnd Function\n\nPrivate Function Case_10_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.CommentThreaded Is Nothing)\n    Else\n        ans = TypeName(r2.CommentThreaded)\n    End If\n    Case_10_L = ans\nEnd Function\n\nPrivate Function Case_11_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.Count)\n    Else\n        ans = CStr(r2.Count)\n    End If\n    Case_11_E = ans\nEnd Function\n\nPrivate Function Case_11_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.Count)\n    Else\n        ans = CStr(r2.Count)\n    End If\n    Case_11_L = ans\nEnd Function\n\nPrivate Function Case_12_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.CountLarge)\n    Else\n        ans = CStr(ws.Columns(1).CountLarge)\n    End If\n    Case_12_E = ans\nEnd Function\n\nPrivate Function Case_12_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.CountLarge)\n    Else\n        ans = CStr(ws.Columns(1).CountLarge)\n    End If\n    Case_12_L = ans\nEnd Function\n\nPrivate Function Case_13_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.DisplayFormat)\n    Else\n        r2.Font.Bold = True: ans = CStr(r2.DisplayFormat.Font.Bold)\n    End If\n    Case_13_E = ans\nEnd Function\n\nPrivate Function Case_13_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.DisplayFormat)\n    Else\n        r2.Font.Bold = True: ans = CStr(r2.DisplayFormat.Font.Bold)\n    End If\n    Case_13_L = ans\nEnd Function\n\nPrivate Function Case_14_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"C3\").Value = 1: ws.Range(\"C4\").Value = 2: ws.Range(\"C5\").Value = 3: ans = r2.End(xlDown).Address(False, False)\n    Else\n        ws.Range(\"C3\").Value = 1: ws.Range(\"D3\").Value = 2: ws.Range(\"E3\").Value = 3: ans = r2.End(xlToRight).Address(False, False)\n    End If\n    Case_14_E = ans\nEnd Function\n\nPrivate Function Case_14_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"C3\").Value = 1: ws.Range(\"C4\").Value = 2: ws.Range(\"C5\").Value = 3: ans = r2.End(xlDown).Address(False, False)\n    Else\n        ws.Range(\"C3\").Value = 1: ws.Range(\"D3\").Value = 2: ws.Range(\"E3\").Value = 3: ans = r2.End(xlToRight).Address(False, False)\n    End If\n    Case_14_L = ans\nEnd Function\n\nPrivate Function Case_15_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.EntireColumn.Address(False, False)\n    Else\n        ans = r1.EntireColumn.Address(False, False)\n    End If\n    Case_15_E = ans\nEnd Function\n\nPrivate Function Case_15_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.EntireColumn.Address(False, False)\n    Else\n        ans = r1.EntireColumn.Address(False, False)\n    End If\n    Case_15_L = ans\nEnd Function\n\nPrivate Function Case_16_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.EntireRow.Address(False, False)\n    Else\n        ans = r1.EntireRow.Address(False, False)\n    End If\n    Case_16_E = ans\nEnd Function\n\nPrivate Function Case_16_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.EntireRow.Address(False, False)\n    Else\n        ans = r1.EntireRow.Address(False, False)\n    End If\n    Case_16_L = ans\nEnd Function\n\nPrivate Function Case_17_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Errors)\n    Else\n        ans = CStr(r2.Errors.Item(xlEvaluateToError).Value)\n    End If\n    Case_17_E = ans\nEnd Function\n\nPrivate Function Case_17_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Errors)\n    Else\n        ans = CStr(r2.Errors.Item(xlEvaluateToError).Value)\n    End If\n    Case_17_L = ans\nEnd Function\n\nPrivate Function Case_18_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Font)\n    Else\n        r2.Font.Italic = True: ans = CStr(r2.Font.Italic)\n    End If\n    Case_18_E = ans\nEnd Function\n\nPrivate Function Case_18_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Font)\n    Else\n        r2.Font.Italic = True: ans = CStr(r2.Font.Italic)\n    End If\n    Case_18_L = ans\nEnd Function\n\nPrivate Function Case_19_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r1.FormatConditions) & \"|\" & r1.FormatConditions.Count\n    Else\n        r1.FormatConditions.Add xlCellValue, xlGreater, 5: ans = CStr(r1.FormatConditions.Count)\n    End If\n    Case_19_E = ans\nEnd Function\n\nPrivate Function Case_19_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r1.FormatConditions) & \"|\" & r1.FormatConditions.Count\n    Else\n        r1.FormatConditions.Add xlCellValue, xlGreater, 5: ans = CStr(r1.FormatConditions.Count)\n    End If\n    Case_19_L = ans\nEnd Function\n\nPrivate Function Case_20_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Value = 42: ans = CStr(r2.HasFormula)\n    Else\n        r2.Formula = \"=1+2\": ans = CStr(r2.HasFormula)\n    End If\n    Case_20_E = ans\nEnd Function\n\nPrivate Function Case_20_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Value = 42: ans = CStr(r2.HasFormula)\n    Else\n        r2.Formula = \"=1+2\": ans = CStr(r2.HasFormula)\n    End If\n    Case_20_L = ans\nEnd Function\n\nPrivate Function Case_21_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.HasRichDataType)\n    Else\n        ans = CStr(r1.HasRichDataType)\n    End If\n    Case_21_E = ans\nEnd Function\n\nPrivate Function Case_21_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.HasRichDataType)\n    Else\n        ans = CStr(r1.HasRichDataType)\n    End If\n    Case_21_L = ans\nEnd Function\n\nPrivate Function Case_22_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Height) & \"|\" & (r2.Height > 0)\n    Else\n        ans = CStr(r1.Height > r2.Height)\n    End If\n    Case_22_E = ans\nEnd Function\n\nPrivate Function Case_22_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Height) & \"|\" & (r2.Height > 0)\n    Else\n        ans = CStr(r1.Height > r2.Height)\n    End If\n    Case_22_L = ans\nEnd Function\n\nPrivate Function Case_23_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.ID\n    Else\n        r2.ID = \"tag1\": ans = r2.ID\n    End If\n    Case_23_E = ans\nEnd Function\n\nPrivate Function Case_23_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.ID\n    Else\n        r2.ID = \"tag1\": ans = r2.ID\n    End If\n    Case_23_L = ans\nEnd Function\n\nPrivate Function Case_24_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Interior)\n    Else\n        r2.Interior.Color = RGB(255, 0, 0): ans = CStr(r2.Interior.Color)\n    End If\n    Case_24_E = ans\nEnd Function\n\nPrivate Function Case_24_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Interior)\n    Else\n        r2.Interior.Color = RGB(255, 0, 0): ans = CStr(r2.Interior.Color)\n    End If\n    Case_24_L = ans\nEnd Function\n\nPrivate Function Case_25_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Left) & \"|\" & (r2.Left > 0)\n    Else\n        ans = CStr(r2.Left > r1.Left)\n    End If\n    Case_25_E = ans\nEnd Function\n\nPrivate Function Case_25_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Left) & \"|\" & (r2.Left > 0)\n    Else\n        ans = CStr(r2.Left > r1.Left)\n    End If\n    Case_25_L = ans\nEnd Function\n\nPrivate Function Case_26_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.LinkedDataTypeState)\n    Else\n        ans = CStr(r1.LinkedDataTypeState)\n    End If\n    Case_26_E = ans\nEnd Function\n\nPrivate Function Case_26_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.LinkedDataTypeState)\n    Else\n        ans = CStr(r1.LinkedDataTypeState)\n    End If\n    Case_26_L = ans\nEnd Function\n\nPrivate Function Case_27_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"B2\").Value = \"Name\": ws.Range(\"B3\").Value = \"Alice\": ws.Range(\"C2\").Value = \"Val\": ws.Range(\"C3\").Value = 10: ans = CStr(ws.Range(\"B2:C3\").ListHeaderRows)\n    Else\n        ws.Range(\"B2\").Value = 1: ws.Range(\"B3\").Value = 2: ans = CStr(ws.Range(\"B2:B3\").ListHeaderRows)\n    End If\n    Case_27_E = ans\nEnd Function\n\nPrivate Function Case_27_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"B2\").Value = \"Name\": ws.Range(\"B3\").Value = \"Alice\": ws.Range(\"C2\").Value = \"Val\": ws.Range(\"C3\").Value = 10: ans = CStr(ws.Range(\"B2:C3\").ListHeaderRows)\n    Else\n        ws.Range(\"B2\").Value = 1: ws.Range(\"B3\").Value = 2: ans = CStr(ws.Range(\"B2:B3\").ListHeaderRows)\n    End If\n    Case_27_L = ans\nEnd Function\n\nPrivate Function Case_28_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.MergeArea.Address(False, False)\n    Else\n        ws.Range(\"C3:D4\").Merge: ans = r2.MergeArea.Address(False, False)\n    End If\n    Case_28_E = ans\nEnd Function\n\nPrivate Function Case_28_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.MergeArea.Address(False, False)\n    Else\n        ws.Range(\"C3:D4\").Merge: ans = r2.MergeArea.Address(False, False)\n    End If\n    Case_28_L = ans\nEnd Function\n\nPrivate Function Case_29_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.Offset(2, 3).Address(False, False)\n    Else\n        ans = r1.Offset(-1, 1).Address(False, False)\n    End If\n    Case_29_E = ans\nEnd Function\n\nPrivate Function Case_29_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.Offset(2, 3).Address(False, False)\n    Else\n        ans = r1.Offset(-1, 1).Address(False, False)\n    End If\n    Case_29_L = ans\nEnd Function\n\nPrivate Function Case_30_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Value = \"abc\": ans = r2.PrefixCharacter\n    Else\n        r2.Value = \"'123\": ans = r2.PrefixCharacter\n    End If\n    Case_30_E = ans\nEnd Function\n\nPrivate Function Case_30_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Value = \"abc\": ans = r2.PrefixCharacter\n    Else\n        r2.Value = \"'123\": ans = r2.PrefixCharacter\n    End If\n    Case_30_L = ans\nEnd Function\n\nPrivate Function Case_31_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.QueryTable Is Nothing)\n    Else\n        ans = TypeName(r2.QueryTable)\n    End If\n    Case_31_E = ans\nEnd Function\n\nPrivate Function Case_31_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.QueryTable Is Nothing)\n    Else\n        ans = TypeName(r2.QueryTable)\n    End If\n    Case_31_L = ans\nEnd Function\n\nPrivate Function Case_32_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.Resize(3, 2).Address(False, False)\n    Else\n        ans = r1.Resize(1, 4).Address(False, False)\n    End If\n    Case_32_E = ans\nEnd Function\n\nPrivate Function Case_32_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = r2.Resize(3, 2).Address(False, False)\n    Else\n        ans = r1.Resize(1, 4).Address(False, False)\n    End If\n    Case_32_L = ans\nEnd Function\n\nPrivate Function Case_33_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.Row)\n    Else\n        ans = CStr(r2.Row)\n    End If\n    Case_33_E = ans\nEnd Function\n\nPrivate Function Case_33_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.Row)\n    Else\n        ans = CStr(r2.Row)\n    End If\n    Case_33_L = ans\nEnd Function\n\nPrivate Function Case_34_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r1.Select: ans = Selection.Address(False, False)\n    Else\n        r2.Select: ans = Selection.Address(False, False)\n    End If\n    Case_34_E = ans\nEnd Function\n\nPrivate Function Case_34_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r1.Select: ans = Selection.Address(False, False)\n    Else\n        r2.Select: ans = Selection.Address(False, False)\n    End If\n    Case_34_L = ans\nEnd Function\n\nPrivate Function Case_35_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Show: ans = r2.Address(False, False)\n    Else\n        r1.Show: ans = r1.Address(False, False)\n    End If\n    Case_35_E = ans\nEnd Function\n\nPrivate Function Case_35_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        r2.Show: ans = r2.Address(False, False)\n    Else\n        r1.Show: ans = r1.Address(False, False)\n    End If\n    Case_35_L = ans\nEnd Function\n\nPrivate Function Case_36_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.SparklineGroups) & \"|\" & r2.SparklineGroups.Count\n    Else\n        ans = CStr(r1.SparklineGroups.Count)\n    End If\n    Case_36_E = ans\nEnd Function\n\nPrivate Function Case_36_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.SparklineGroups) & \"|\" & r2.SparklineGroups.Count\n    Else\n        ans = CStr(r1.SparklineGroups.Count)\n    End If\n    Case_36_L = ans\nEnd Function\n\nPrivate Function Case_37_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.Summary)\n    Else\n        ans = CStr(r1.Summary)\n    End If\n    Case_37_E = ans\nEnd Function\n\nPrivate Function Case_37_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r2.Summary)\n    Else\n        ans = CStr(r1.Summary)\n    End If\n    Case_37_L = ans\nEnd Function\n\nPrivate Function Case_38_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Top) & \"|\" & (r2.Top > 0)\n    Else\n        ans = CStr(r2.Top > r1.Top)\n    End If\n    Case_38_E = ans\nEnd Function\n\nPrivate Function Case_38_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Top) & \"|\" & (r2.Top > 0)\n    Else\n        ans = CStr(r2.Top > r1.Top)\n    End If\n    Case_38_L = ans\nEnd Function\n\nPrivate Function Case_39_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Width) & \"|\" & (r2.Width > 0)\n    Else\n        ans = CStr(r1.Width > r2.Width)\n    End If\n    Case_39_E = ans\nEnd Function\n\nPrivate Function Case_39_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(r2.Width) & \"|\" & (r2.Width > 0)\n    Else\n        ans = CStr(r1.Width > r2.Width)\n    End If\n    Case_39_L = ans\nEnd Function\n\nPrivate Function Case_40_E(ByVal ws As Worksheet, ByVal r1 As Range, ByVal r2 As Range, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.Worksheet Is ws)\n    Else\n        ans = r2.Worksheet.Name\n    End If\n    Case_40_E = ans\nEnd Function\n\nPrivate Function Case_40_L(ByVal ws As Worksheet, ByVal r1 As Object, ByVal r2 As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(r1.Worksheet Is ws)\n    Else\n        ans = r2.Worksheet.Name\n    End If\n    Case_40_L = ans\nEnd Function\n\nPublic Function RunEarly(ByVal which As Long, ByVal rnd As Long) As String\n    Dim wb As Workbook, ws As Worksheet, r1 As Range, r2 As Range, ans As String\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    Set r1 = ws.Range(\"B2:D5\")\n    Set r2 = ws.Range(\"C3\")\n    On Error GoTo Failed\n    Select Case which\n    Case 0\n        ans = Case_0_E(ws, r1, r2, rnd)\n    Case 1\n        ans = Case_1_E(ws, r1, r2, rnd)\n    Case 2\n        ans = Case_2_E(ws, r1, r2, rnd)\n    Case 3\n        ans = Case_3_E(ws, r1, r2, rnd)\n    Case 4\n        ans = Case_4_E(ws, r1, r2, rnd)\n    Case 5\n        ans = Case_5_E(ws, r1, r2, rnd)\n    Case 6\n        ans = Case_6_E(ws, r1, r2, rnd)\n    Case 7\n        ans = Case_7_E(ws, r1, r2, rnd)\n    Case 8\n        ans = Case_8_E(ws, r1, r2, rnd)\n    Case 9\n        ans = Case_9_E(ws, r1, r2, rnd)\n    Case 10\n        ans = Case_10_E(ws, r1, r2, rnd)\n    Case 11\n        ans = Case_11_E(ws, r1, r2, rnd)\n    Case 12\n        ans = Case_12_E(ws, r1, r2, rnd)\n    Case 13\n        ans = Case_13_E(ws, r1, r2, rnd)\n    Case 14\n        ans = Case_14_E(ws, r1, r2, rnd)\n    Case 15\n        ans = Case_15_E(ws, r1, r2, rnd)\n    Case 16\n        ans = Case_16_E(ws, r1, r2, rnd)\n    Case 17\n        ans = Case_17_E(ws, r1, r2, rnd)\n    Case 18\n        ans = Case_18_E(ws, r1, r2, rnd)\n    Case 19\n        ans = Case_19_E(ws, r1, r2, rnd)\n    Case 20\n        ans = Case_20_E(ws, r1, r2, rnd)\n    Case 21\n        ans = Case_21_E(ws, r1, r2, rnd)\n    Case 22\n        ans = Case_22_E(ws, r1, r2, rnd)\n    Case 23\n        ans = Case_23_E(ws, r1, r2, rnd)\n    Case 24\n        ans = Case_24_E(ws, r1, r2, rnd)\n    Case 25\n        ans = Case_25_E(ws, r1, r2, rnd)\n    Case 26\n        ans = Case_26_E(ws, r1, r2, rnd)\n    Case 27\n        ans = Case_27_E(ws, r1, r2, rnd)\n    Case 28\n        ans = Case_28_E(ws, r1, r2, rnd)\n    Case 29\n        ans = Case_29_E(ws, r1, r2, rnd)\n    Case 30\n        ans = Case_30_E(ws, r1, r2, rnd)\n    Case 31\n        ans = Case_31_E(ws, r1, r2, rnd)\n    Case 32\n        ans = Case_32_E(ws, r1, r2, rnd)\n    Case 33\n        ans = Case_33_E(ws, r1, r2, rnd)\n    Case 34\n        ans = Case_34_E(ws, r1, r2, rnd)\n    Case 35\n        ans = Case_35_E(ws, r1, r2, rnd)\n    Case 36\n        ans = Case_36_E(ws, r1, r2, rnd)\n    Case 37\n        ans = Case_37_E(ws, r1, r2, rnd)\n    Case 38\n        ans = Case_38_E(ws, r1, r2, rnd)\n    Case 39\n        ans = Case_39_E(ws, r1, r2, rnd)\n    Case 40\n        ans = Case_40_E(ws, r1, r2, rnd)\n    End Select\nDone:\n    On Error Resume Next\n    wb.Close SaveChanges:=False\n    RunEarly = ans\n    Exit Function\nFailed:\n    ans = \"ERR \" & Err.Number\n    Resume Done\nEnd Function\n\nPublic Function RunLate(ByVal which As Long, ByVal rnd As Long) As String\n    Dim wb As Workbook, ws As Worksheet, r1 As Object, r2 As Object, ans As String\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    Set r1 = ws.Range(\"B2:D5\")\n    Set r2 = ws.Range(\"C3\")\n    On Error GoTo Failed\n    Select Case which\n    Case 0\n        ans = Case_0_L(ws, r1, r2, rnd)\n    Case 1\n        ans = Case_1_L(ws, r1, r2, rnd)\n    Case 2\n        ans = Case_2_L(ws, r1, r2, rnd)\n    Case 3\n        ans = Case_3_L(ws, r1, r2, rnd)\n    Case 4\n        ans = Case_4_L(ws, r1, r2, rnd)\n    Case 5\n        ans = Case_5_L(ws, r1, r2, rnd)\n    Case 6\n        ans = Case_6_L(ws, r1, r2, rnd)\n    Case 7\n        ans = Case_7_L(ws, r1, r2, rnd)\n    Case 8\n        ans = Case_8_L(ws, r1, r2, rnd)\n    Case 9\n        ans = Case_9_L(ws, r1, r2, rnd)\n    Case 10\n        ans = Case_10_L(ws, r1, r2, rnd)\n    Case 11\n        ans = Case_11_L(ws, r1, r2, rnd)\n    Case 12\n        ans = Case_12_L(ws, r1, r2, rnd)\n    Case 13\n        ans = Case_13_L(ws, r1, r2, rnd)\n    Case 14\n        ans = Case_14_L(ws, r1, r2, rnd)\n    Case 15\n        ans = Case_15_L(ws, r1, r2, rnd)\n    Case 16\n        ans = Case_16_L(ws, r1, r2, rnd)\n    Case 17\n        ans = Case_17_L(ws, r1, r2, rnd)\n    Case 18\n        ans = Case_18_L(ws, r1, r2, rnd)\n    Case 19\n        ans = Case_19_L(ws, r1, r2, rnd)\n    Case 20\n        ans = Case_20_L(ws, r1, r2, rnd)\n    Case 21\n        ans = Case_21_L(ws, r1, r2, rnd)\n    Case 22\n        ans = Case_22_L(ws, r1, r2, rnd)\n    Case 23\n        ans = Case_23_L(ws, r1, r2, rnd)\n    Case 24\n        ans = Case_24_L(ws, r1, r2, rnd)\n    Case 25\n        ans = Case_25_L(ws, r1, r2, rnd)\n    Case 26\n        ans = Case_26_L(ws, r1, r2, rnd)\n    Case 27\n        ans = Case_27_L(ws, r1, r2, rnd)\n    Case 28\n        ans = Case_28_L(ws, r1, r2, rnd)\n    Case 29\n        ans = Case_29_L(ws, r1, r2, rnd)\n    Case 30\n        ans = Case_30_L(ws, r1, r2, rnd)\n    Case 31\n        ans = Case_31_L(ws, r1, r2, rnd)\n    Case 32\n        ans = Case_32_L(ws, r1, r2, rnd)\n    Case 33\n        ans = Case_33_L(ws, r1, r2, rnd)\n    Case 34\n        ans = Case_34_L(ws, r1, r2, rnd)\n    Case 35\n        ans = Case_35_L(ws, r1, r2, rnd)\n    Case 36\n        ans = Case_36_L(ws, r1, r2, rnd)\n    Case 37\n        ans = Case_37_L(ws, r1, r2, rnd)\n    Case 38\n        ans = Case_38_L(ws, r1, r2, rnd)\n    Case 39\n        ans = Case_39_L(ws, r1, r2, rnd)\n    Case 40\n        ans = Case_40_L(ws, r1, r2, rnd)\n    End Select\nDone:\n    On Error Resume Next\n    wb.Close SaveChanges:=False\n    RunLate = ans\n    Exit Function\nFailed:\n    ans = \"ERR \" & Err.Number\n    Resume Done\nEnd Function\n",
+  "matches": [
+    "Activate",
+    "Address",
+    "AddressLocal",
+    "AllowEdit",
+    "Areas",
+    "AutoComplete",
+    "Calculate",
+    "Cells",
+    "Characters",
+    "Column",
+    "CommentThreaded",
+    "Count",
+    "CountLarge",
+    "DisplayFormat",
+    "End",
+    "EntireColumn",
+    "EntireRow",
+    "Errors",
+    "Font",
+    "FormatConditions",
+    "HasFormula",
+    "HasRichDataType",
+    "Height",
+    "ID",
+    "Interior",
+    "Left",
+    "LinkedDataTypeState",
+    "ListHeaderRows",
+    "MergeArea",
+    "Offset",
+    "PrefixCharacter",
+    "QueryTable",
+    "Resize",
+    "Row",
+    "Select",
+    "Show",
+    "SparklineGroups",
+    "Summary",
+    "Top",
+    "Width",
+    "Worksheet"
+  ],
+  "mismatches": [],
+  "cases": [
+    [
+      "Activate",
+      {
+        "r1_early": "C3",
+        "r1_late": "C3",
+        "r2_early": "E7",
+        "r2_late": "E7"
+      }
+    ],
+    [
+      "Address",
+      {
+        "r1_early": "$B$2:$D$5|B2:D5",
+        "r1_late": "$B$2:$D$5|B2:D5",
+        "r2_early": "C$3|$C3",
+        "r2_late": "C$3|$C3"
+      }
+    ],
+    [
+      "AddressLocal",
+      {
+        "r1_early": "$B$2:$D$5",
+        "r1_late": "$B$2:$D$5",
+        "r2_early": "C3",
+        "r2_late": "C3"
+      }
+    ],
+    [
+      "AllowEdit",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Areas",
+      {
+        "r1_early": "Areas|1",
+        "r1_late": "Areas|1",
+        "r2_early": "2",
+        "r2_late": "2"
+      }
+    ],
+    [
+      "AutoComplete",
+      {
+        "r1_early": "",
+        "r1_late": "",
+        "r2_early": "Banana",
+        "r2_late": "Banana"
+      }
+    ],
+    [
+      "Calculate",
+      {
+        "r1_early": "5",
+        "r1_late": "5",
+        "r2_early": "40",
+        "r2_late": "40"
+      }
+    ],
+    [
+      "Cells",
+      {
+        "r1_early": "B2|D3",
+        "r1_late": "B2|D3",
+        "r2_early": "C3|C5",
+        "r2_late": "C3|C5"
+      }
+    ],
+    [
+      "Characters",
+      {
+        "r1_early": "Hello",
+        "r1_late": "Hello",
+        "r2_early": "VBA",
+        "r2_late": "VBA"
+      }
+    ],
+    [
+      "Column",
+      {
+        "r1_early": "2",
+        "r1_late": "2",
+        "r2_early": "3",
+        "r2_late": "3"
+      }
+    ],
+    [
+      "CommentThreaded",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Nothing",
+        "r2_late": "Nothing"
+      }
+    ],
+    [
+      "Count",
+      {
+        "r1_early": "12",
+        "r1_late": "12",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "CountLarge",
+      {
+        "r1_early": "12",
+        "r1_late": "12",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "DisplayFormat",
+      {
+        "r1_early": "DisplayFormat",
+        "r1_late": "DisplayFormat",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "End",
+      {
+        "r1_early": "C5",
+        "r1_late": "C5",
+        "r2_early": "E3",
+        "r2_late": "E3"
+      }
+    ],
+    [
+      "EntireColumn",
+      {
+        "r1_early": "C:C",
+        "r1_late": "C:C",
+        "r2_early": "B:D",
+        "r2_late": "B:D"
+      }
+    ],
+    [
+      "EntireRow",
+      {
+        "r1_early": "3:3",
+        "r1_late": "3:3",
+        "r2_early": "2:5",
+        "r2_late": "2:5"
+      }
+    ],
+    [
+      "Errors",
+      {
+        "r1_early": "Errors",
+        "r1_late": "Errors",
+        "r2_early": "False",
+        "r2_late": "False"
+      }
+    ],
+    [
+      "Font",
+      {
+        "r1_early": "Font",
+        "r1_late": "Font",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "FormatConditions",
+      {
+        "r1_early": "FormatConditions|0",
+        "r1_late": "FormatConditions|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "HasFormula",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "HasRichDataType",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "False",
+        "r2_late": "False"
+      }
+    ],
+    [
+      "Height",
+      {
+        "r1_early": "Double|True",
+        "r1_late": "Double|True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "ID",
+      {
+        "r1_early": "",
+        "r1_late": "",
+        "r2_early": "tag1",
+        "r2_late": "tag1"
+      }
+    ],
+    [
+      "Interior",
+      {
+        "r1_early": "Interior",
+        "r1_late": "Interior",
+        "r2_early": "255",
+        "r2_late": "255"
+      }
+    ],
+    [
+      "Left",
+      {
+        "r1_early": "Double|True",
+        "r1_late": "Double|True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "LinkedDataTypeState",
+      {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "ListHeaderRows",
+      {
+        "r1_early": "1",
+        "r1_late": "1",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "MergeArea",
+      {
+        "r1_early": "C3",
+        "r1_late": "C3",
+        "r2_early": "C3:D4",
+        "r2_late": "C3:D4"
+      }
+    ],
+    [
+      "Offset",
+      {
+        "r1_early": "F5",
+        "r1_late": "F5",
+        "r2_early": "C1:E4",
+        "r2_late": "C1:E4"
+      }
+    ],
+    [
+      "PrefixCharacter",
+      {
+        "r1_early": "",
+        "r1_late": "",
+        "r2_early": "'",
+        "r2_late": "'"
+      }
+    ],
+    [
+      "QueryTable",
+      {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      }
+    ],
+    [
+      "Resize",
+      {
+        "r1_early": "C3:D5",
+        "r1_late": "C3:D5",
+        "r2_early": "B2:E2",
+        "r2_late": "B2:E2"
+      }
+    ],
+    [
+      "Row",
+      {
+        "r1_early": "2",
+        "r1_late": "2",
+        "r2_early": "3",
+        "r2_late": "3"
+      }
+    ],
+    [
+      "Select",
+      {
+        "r1_early": "B2:D5",
+        "r1_late": "B2:D5",
+        "r2_early": "C3",
+        "r2_late": "C3"
+      }
+    ],
+    [
+      "Show",
+      {
+        "r1_early": "C3",
+        "r1_late": "C3",
+        "r2_early": "B2:D5",
+        "r2_late": "B2:D5"
+      }
+    ],
+    [
+      "SparklineGroups",
+      {
+        "r1_early": "SparklineGroups|0",
+        "r1_late": "SparklineGroups|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Summary",
+      {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      }
+    ],
+    [
+      "Top",
+      {
+        "r1_early": "Double|True",
+        "r1_late": "Double|True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Width",
+      {
+        "r1_early": "Double|True",
+        "r1_late": "Double|True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Sheet1",
+        "r2_late": "Sheet1"
+      }
+    ]
+  ]
+}

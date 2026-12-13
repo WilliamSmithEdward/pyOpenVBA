@@ -1,0 +1,2996 @@
+{
+ "seed": 60203,
+ "predicted_at": "2026-12-13T21:09:49.457995+00:00",
+ "predictions_sha256_16": "06cd92fdebd67014",
+ "cases": [
+  {
+   "function": "Lookup",
+   "setup": "",
+   "arguments": "Array(\"c\", \"c\"), ws.Range(\"B1:B5\")",
+   "model_late": "Array(1 To 2) String:c String:c",
+   "model_typed": "Array(1 To 2) String:c String:c",
+   "late": "Array(1 To 2) String:c String:c",
+   "typed": "Array(1 To 2) String:c String:c"
+  },
+  {
+   "function": "Dollar",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "k, Array(2, 3)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "SeriesSum",
+   "setup": "k = \"abc\"",
+   "arguments": "Array(0.785398163, 0.3926990815), 0, 2, k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "DCountA",
+   "setup": "k = Null",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), k",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "E1004",
+   "typed": "E1004"
+  },
+  {
+   "function": "CumIPmt",
+   "setup": "",
+   "arguments": "0.0075, Array(360, 1080), 125000, 13, 24, 0",
+   "model_late": "Array(1 To 2) Double:-11135.2321307508 Double:-11249.5068423522",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:-11135.2321307508 Double:-11249.5068423522",
+   "typed": "E13"
+  },
+  {
+   "function": "Dec2Hex",
+   "setup": "",
+   "arguments": "100, Array(4, 12)",
+   "model_late": "Array(1 To 2) String:0064 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:0064 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "NumberValue",
+   "setup": "",
+   "arguments": "\"2.500,27\", \",\", Array(\".\", \".\")",
+   "model_late": "Array(1 To 2) Double:2500.27 Double:2500.27",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2500.27 Double:2500.27",
+   "typed": "E13"
+  },
+  {
+   "function": "Gcd",
+   "setup": "k = \"abc\"",
+   "arguments": "k, Array(36, 360)",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "E1004",
+   "typed": "E1004"
+  },
+  {
+   "function": "CumPrinc",
+   "setup": "k = Empty",
+   "arguments": "0.0075, 360, 125000, 13, Array(24, 48), k",
+   "model_late": "Array(1 To 2) Double:-934.107123420898 Double:-3073.41833854506",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:-934.107123420898 Double:-3073.41833854506",
+   "typed": "E13"
+  },
+  {
+   "function": "GammaDist",
+   "setup": "k = Null",
+   "arguments": "10.00001131, Array(9, 10), k, True",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "WorkDay_Intl",
+   "setup": "",
+   "arguments": "#1/1/2012#, Array(30, 15), 11",
+   "model_late": "Array(1 To 2) Double:40943 Double:40926",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:40943 Double:40926",
+   "typed": "E13"
+  },
+  {
+   "function": "NormInv",
+   "setup": "k = True",
+   "arguments": "k, 40, Array(1.5, 3)",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "GammaInv",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, 9, Array(2, 4)",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "PriceDisc",
+   "setup": "k = Null",
+   "arguments": "k, Array(#3/1/2008#, #3/1/2008#), 0.0525, 100, 2",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupDays",
+   "setup": "",
+   "arguments": "#1/25/2011#, #11/15/2011#, Array(2, 20), 1",
+   "model_late": "Array(1 To 2) Double:181 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:181 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "LogNormDist",
+   "setup": "",
+   "arguments": "4, Array(3.5, 10.5), 1.2",
+   "model_late": "Array(1 To 2) Double:3.90835557068005E-02 Double:1.54188018828571E-14",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:3.90835557068005E-02 Double:1.54188018828571E-14",
+   "typed": "E13"
+  },
+  {
+   "function": "OddFYield",
+   "setup": "",
+   "arguments": "#11/11/2008#, #3/1/2021#, #10/15/2008#, #3/1/2009#, 0.0575, 84.5, 100, 2, Array(0, 0)",
+   "model_late": "Array(1 To 2) Double:7.72455415972989E-02 Double:7.72455415972989E-02",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:7.72455415972989E-02 Double:7.72455415972989E-02",
+   "typed": "E13"
+  },
+  {
+   "function": "GeStep",
+   "setup": "k = \"abc\"",
+   "arguments": "k, Array(4, 12)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "IfNa",
+   "setup": "",
+   "arguments": "CVErr(xlErrNA), Array(\"na\", \"na\")",
+   "model_late": "Array(1 To 2) String:na String:na",
+   "model_typed": "Array(1 To 2) String:na String:na",
+   "late": "Array(1 To 2) String:na String:na",
+   "typed": "Array(1 To 2) String:na String:na"
+  },
+  {
+   "function": "DMax",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"s\", \"s\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:4 Double:4",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4 Double:4",
+   "typed": "E13"
+  },
+  {
+   "function": "IsEven",
+   "setup": "",
+   "arguments": "Array(-1, -3)",
+   "model_late": "Array(1 To 2) Boolean:False Boolean:False",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Boolean:False Boolean:False",
+   "typed": "E13"
+  },
+  {
+   "function": "TextJoin",
+   "setup": "k = True",
+   "arguments": "k, False, \"a\", Array(\"\", \"\"), \"b\"",
+   "model_late": "String:aTRUETRUETRUEb",
+   "model_typed": "String:aTRUETRUETRUEb",
+   "late": "String:aTRUETRUETRUEb",
+   "typed": "String:aTRUETRUETRUEb"
+  },
+  {
+   "function": "HypGeom_Dist",
+   "setup": "",
+   "arguments": "1, Array(4, 5), 8, 20, True",
+   "model_late": "Array(1 To 2) Double:0.465428276573787 Double:0.306501547987616",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.465428276573787 Double:0.306501547987616",
+   "typed": "E13"
+  },
+  {
+   "function": "ImSinh",
+   "setup": "",
+   "arguments": "Array(\"4+3i\", \"4+3i\")",
+   "model_late": "Array(1 To 2) String:-27.0168132580039+3.85373803791938i String:-27.0168132580039+3.85373803791938i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:-27.0168132580039+3.85373803791938i String:-27.0168132580039+3.85373803791938i",
+   "typed": "E13"
+  },
+  {
+   "function": "PriceMat",
+   "setup": "",
+   "arguments": "Array(#2/15/2008#, #2/15/2008#), #4/13/2008#, #11/11/2007#, 0.061, 0.061, 0",
+   "model_late": "Array(1 To 2) Double:99.9844988755569 Double:99.9844988755569",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:99.9844988755569 Double:99.9844988755569",
+   "typed": "E13"
+  },
+  {
+   "function": "DSum",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:2 Double:2",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2 Double:2",
+   "typed": "E13"
+  },
+  {
+   "function": "Binom_Dist_Range",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, Array(0.75, 1.5), 48",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "IfNa",
+   "setup": "k = \"abc\"",
+   "arguments": "k, Array(\"na\", \"na\")",
+   "model_late": "Array(1 To 2) String:abc String:abc",
+   "model_typed": "Array(1 To 2) String:abc String:abc",
+   "late": "Array(1 To 2) String:abc String:abc",
+   "typed": "Array(1 To 2) String:abc String:abc"
+  },
+  {
+   "function": "Days360",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "Array(#1/1/2020#, #1/1/2020#), #12/31/2020#, k",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "ExponDist",
+   "setup": "k = True",
+   "arguments": "Array(0.2, 1.2), 10, k",
+   "model_late": "Array(1 To 2) Double:0.864664716763387 Double:0.999993855787647",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.864664716763387 Double:0.999993855787647",
+   "typed": "E13"
+  },
+  {
+   "function": "Poisson_Dist",
+   "setup": "",
+   "arguments": "Array(2, 1), 5, False",
+   "model_late": "Array(1 To 2) Double:8.42243374885683E-02 Double:3.36897349954273E-02",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:8.42243374885683E-02 Double:3.36897349954273E-02",
+   "typed": "E13"
+  },
+  {
+   "function": "MIrr",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "Array(-120000, 39000, 30000, 21000, 37000, 46000), k, Array(0.12, 0.36)",
+   "model_late": "Array(1 To 5, 1 To 2) Double:0.126094130365905 Double:0.234487843569705 Double:0.126094130365905 Double:0.234487843569705 Double:0.126094130365905 Double:0.234487843569705 Double:0.126094130365905 Double:0.234487843569705 Double:0.126094130365905 Double:0.234487843569705",
+   "model_typed": "E13",
+   "late": "Array(1 To 5, 1 To 2) Double:0.126094130365905 Double:0.234487843569705 Double:0.126094130365905 Double:0.234487843569705 Double:0.126094130365905 Double:0.234487843569705 Double:0.126094130365905 Double:0.234487843569705 Double:0.126094130365905 Double:0.234487843569705",
+   "typed": "E13"
+  },
+  {
+   "function": "RoundDown",
+   "setup": "",
+   "arguments": "Array(2.345, 23.450000000000003), 1",
+   "model_late": "Array(1 To 2) Double:2.3 Double:23.4",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2.3 Double:23.4",
+   "typed": "E13"
+  },
+  {
+   "function": "ImLn",
+   "setup": "",
+   "arguments": "Array(\"3+4i\", \"3+4i\")",
+   "model_late": "Array(1 To 2) String:1.6094379124341+0.927295218001612i String:1.6094379124341+0.927295218001612i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:1.6094379124341+0.927295218001612i String:1.6094379124341+0.927295218001612i",
+   "typed": "E13"
+  },
+  {
+   "function": "F_Dist",
+   "setup": "k = Empty",
+   "arguments": "15.2069, 6, Array(4, 12), k",
+   "model_late": "Array(1 To 2) Double:1.22379170878317E-03 Double:1.88038562723317E-05",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.22379170878317E-03 Double:1.88038562723317E-05",
+   "typed": "E13"
+  },
+  {
+   "function": "NegBinomDist",
+   "setup": "",
+   "arguments": "10, Array(5, 10), 0.25",
+   "model_late": "Array(1 To 2) Double:5.50486603751779E-02 Double:4.96113763983885E-03",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.50486603751779E-02 Double:4.96113763983885E-03",
+   "typed": "E13"
+  },
+  {
+   "function": "Erf",
+   "setup": "",
+   "arguments": "0, Array(1.5, 3)",
+   "model_late": "Array(1 To 2) Double:0.966105146475311 Double:0.999977909503001",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.966105146475311 Double:0.999977909503001",
+   "typed": "E13"
+  },
+  {
+   "function": "MDuration",
+   "setup": "",
+   "arguments": "#1/1/2008#, #1/1/2016#, 0.08, 0.09, Array(2, 1), 1",
+   "model_late": "Array(1 To 2) Double:5.73566981391884 Double:5.64134668511307",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.73566981391884 Double:5.64134668511307",
+   "typed": "E13"
+  },
+  {
+   "function": "ImTan",
+   "setup": "",
+   "arguments": "Array(\"4+3i\", \"4+3i\")",
+   "model_late": "Array(1 To 2) String:0.00490825806749606+1.00070953606723i String:0.00490825806749606+1.00070953606723i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:0.00490825806749606+1.00070953606723i String:0.00490825806749606+1.00070953606723i",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupDayBs",
+   "setup": "",
+   "arguments": "#1/25/2011#, #11/15/2011#, 2, Array(1, 3)",
+   "model_late": "Array(1 To 2) Double:71 Double:71",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:71 Double:71",
+   "typed": "E13"
+  },
+  {
+   "function": "T_Inv",
+   "setup": "k = Null",
+   "arguments": "k, Array(2, 3)",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E94",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E94"
+  },
+  {
+   "function": "Norm_Inv",
+   "setup": "",
+   "arguments": "Array(0.908789, 1.908789), 40, 1.5",
+   "model_late": "Array(1 To 2) Double:42.0000020095662 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:42.0000020095662 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "Fixed",
+   "setup": "",
+   "arguments": "1234.567, Array(1, 2)",
+   "model_late": "Array(1 To 2) String:1,234.6 String:1,234.57",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:1,234.6 String:1,234.57",
+   "typed": "E13"
+  },
+  {
+   "function": "USDollar",
+   "setup": "k = Empty",
+   "arguments": "Array(1234.567, 617.2835), k",
+   "model_late": "Array(1 To 2) String:$1,235 String:$617",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:$1,235 String:$617",
+   "typed": "E13"
+  },
+  {
+   "function": "DAverage",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:2 Double:2",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2 Double:2",
+   "typed": "E13"
+  },
+  {
+   "function": "ImArgument",
+   "setup": "",
+   "arguments": "Array(\"3+4i\", \"3+4i\")",
+   "model_late": "Array(1 To 2) Double:0.927295218001612 Double:0.927295218001612",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.927295218001612 Double:0.927295218001612",
+   "typed": "E13"
+  },
+  {
+   "function": "ImSum",
+   "setup": "k = \"abc\"",
+   "arguments": "k, Array(\"5-3i\", \"5-3i\")",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "E1004",
+   "typed": "E1004"
+  },
+  {
+   "function": "LogInv",
+   "setup": "k = Empty",
+   "arguments": "k, Array(3.5, 1.75), 1.2",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "Z_Test",
+   "setup": "k = Null",
+   "arguments": "k, Array(4, 5)",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "DStDevP",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:0 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "Rank",
+   "setup": "k = Null",
+   "arguments": "3, k, Array(1, 10)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E424",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E424"
+  },
+  {
+   "function": "TTest",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "k, Array(2, 4, 5, 4, 5), 2, Array(2, 3)",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "Binom_Inv",
+   "setup": "",
+   "arguments": "6, Array(0.5, 1.5), 0.75",
+   "model_late": "Array(1 To 2) Double:4 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "CumIPmt",
+   "setup": "k = Null",
+   "arguments": "0.0075, 360, k, 13, Array(24, 240), 0",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "EoMonth",
+   "setup": "",
+   "arguments": "#1/15/2020#, Array(0, 0)",
+   "model_late": "Array(1 To 2) Double:43861 Double:43861",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:43861 Double:43861",
+   "typed": "E13"
+  },
+  {
+   "function": "PercentRank_Exc",
+   "setup": "",
+   "arguments": "ws.Range(\"A1:A5\"), Array(2, 4), 4",
+   "model_late": "Array(1 To 2) Double:0.3333 Double:0.6666",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.3333 Double:0.6666",
+   "typed": "E13"
+  },
+  {
+   "function": "DMin",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"s\", \"s\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:4 Double:4",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4 Double:4",
+   "typed": "E13"
+  },
+  {
+   "function": "IfError",
+   "setup": "",
+   "arguments": "5, Array(0, 0)",
+   "model_late": "Array(1 To 2) Double:5 Double:5",
+   "model_typed": "Array(1 To 2) Double:5 Double:5",
+   "late": "Array(1 To 2) Double:5 Double:5",
+   "typed": "Array(1 To 2) Double:5 Double:5"
+  },
+  {
+   "function": "AccrIntM",
+   "setup": "k = True",
+   "arguments": "#1/1/2020#, Array(#6/1/2020#, #6/1/2020#), 0.05, k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ImSqrt",
+   "setup": "",
+   "arguments": "Array(\"1+i\", \"1+i\")",
+   "model_late": "Array(1 To 2) String:1.09868411346781+0.455089860562227i String:1.09868411346781+0.455089860562227i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:1.09868411346781+0.455089860562227i String:1.09868411346781+0.455089860562227i",
+   "typed": "E13"
+  },
+  {
+   "function": "Phi",
+   "setup": "",
+   "arguments": "Array(0.75, 1.5)",
+   "model_late": "Array(1 To 2) Double:0.301137432154804 Double:0.129517595665892",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.301137432154804 Double:0.129517595665892",
+   "typed": "E13"
+  },
+  {
+   "function": "ChiDist",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "Array(18.307, 183.07), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "FilterXML",
+   "setup": "k = \"abc\"",
+   "arguments": "Array(\"<a><b>1</b><b>2</b></a>\", \"<a><b>1</b><b>2</b></a>\"), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Gamma",
+   "setup": "",
+   "arguments": "Array(2.5, 7.5)",
+   "model_late": "Array(1 To 2) Double:1.32934038817914 Double:1871.25430579779",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.32934038817914 Double:1871.25430579779",
+   "typed": "E13"
+  },
+  {
+   "function": "DollarFr",
+   "setup": "",
+   "arguments": "Array(1.125, 2.25), 16",
+   "model_late": "Array(1 To 2) Double:1.02 Double:2.04",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.02 Double:2.04",
+   "typed": "E13"
+  },
+  {
+   "function": "WorkDay",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "k, Array(151, 302)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ErfC",
+   "setup": "",
+   "arguments": "Array(1, 2)",
+   "model_late": "Array(1 To 2) Double:0.157299207050285 Double:4.67773498104727E-03",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.157299207050285 Double:4.67773498104726E-03",
+   "typed": "E13"
+  },
+  {
+   "function": "Sort",
+   "setup": "k = Empty",
+   "arguments": "ws.Range(\"F1:F3\"), Array(1, 2), k",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "E1004",
+   "typed": "E1004"
+  },
+  {
+   "function": "ImConjugate",
+   "setup": "",
+   "arguments": "Array(\"3+4i\", \"3+4i\")",
+   "model_late": "Array(1 To 2) String:3-4i String:3-4i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:3-4i String:3-4i",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupDaysNc",
+   "setup": "",
+   "arguments": "#1/25/2011#, Array(#11/15/2011#, #11/15/2011#), 2, 1",
+   "model_late": "Array(1 To 2) Double:110 Double:110",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:110 Double:110",
+   "typed": "E13"
+  },
+  {
+   "function": "SortBy",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, ws.Range(\"F1:F3\"), Array(1, 10)",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "Array(1 To 2) Error:2007 Error:2007"
+  },
+  {
+   "function": "Poisson_Dist",
+   "setup": "k = Empty",
+   "arguments": "k, Array(5, 2.5), False",
+   "model_late": "Array(1 To 2) Double:6.73794699908547E-03 Double:8.20849986238988E-02",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:6.73794699908547E-03 Double:8.20849986238988E-02",
+   "typed": "E13"
+  },
+  {
+   "function": "Unichar",
+   "setup": "",
+   "arguments": "Array(66, 33)",
+   "model_late": "Array(1 To 2) String:B String:!",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:B String:!",
+   "typed": "E13"
+  },
+  {
+   "function": "Received",
+   "setup": "",
+   "arguments": "#2/15/2008#, #5/15/2008#, 1000000, 0.0575, Array(2, 20)",
+   "model_late": "Array(1 To 2) Double:1014584.6544071 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1014584.6544071 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "MRound",
+   "setup": "",
+   "arguments": "Array(10, 11), 3",
+   "model_late": "Array(1 To 2) Double:9 Double:12",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:9 Double:12",
+   "typed": "E13"
+  },
+  {
+   "function": "Substitute",
+   "setup": "k = Null",
+   "arguments": "\"a-b-c\", k, Array(\"+\", \"+\")",
+   "model_late": "Array(1 To 2) String:a-b-c String:a-b-c",
+   "model_typed": "E94",
+   "late": "Array(1 To 2) String:a-b-c String:a-b-c",
+   "typed": "E94"
+  },
+  {
+   "function": "Lcm",
+   "setup": "",
+   "arguments": "24, Array(36, 18)",
+   "model_late": "Double:72",
+   "model_typed": "Double:72",
+   "late": "Double:72",
+   "typed": "Double:72"
+  },
+  {
+   "function": "OddFPrice",
+   "setup": "",
+   "arguments": "#11/11/2008#, #3/1/2021#, #10/15/2008#, Array(#3/1/2009#, #3/1/2009#), 0.0785, 0.0625, 100, 2, 1",
+   "model_late": "Array(1 To 2) Double:113.597717474079 Double:113.597717474079",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:113.597717474079 Double:113.597717474079",
+   "typed": "E13"
+  },
+  {
+   "function": "ImCosh",
+   "setup": "",
+   "arguments": "Array(\"4+3i\", \"4+3i\")",
+   "model_late": "Array(1 To 2) String:-27.0349456030742+3.85115333481178i String:-27.0349456030742+3.85115333481178i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:-27.0349456030742+3.85115333481178i String:-27.0349456030742+3.85115333481178i",
+   "typed": "E13"
+  },
+  {
+   "function": "ArrayToText",
+   "setup": "k = True",
+   "arguments": "k, Array(1, 0.5)",
+   "model_late": "Array(1 To 2) String:{TRUE} String:TRUE",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:{TRUE} String:TRUE",
+   "typed": "E13"
+  },
+  {
+   "function": "TBillEq",
+   "setup": "",
+   "arguments": "#3/31/2008#, #6/1/2008#, Array(0.0914, 0.0457)",
+   "model_late": "Array(1 To 2) Double:0.094151493565943 Double:0.046702295231413",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.094151493565943 Double:0.046702295231413",
+   "typed": "E13"
+  },
+  {
+   "function": "Ipmt",
+   "setup": "",
+   "arguments": "0.1/12, 1, 36, Array(8000, 80000)",
+   "model_late": "Array(1 To 2) Double:-66.6666666666667 Double:-666.666666666667",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:-66.6666666666667 Double:-666.666666666667",
+   "typed": "E13"
+  },
+  {
+   "function": "Binom_Inv",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "k, Array(0.5, 1.5), 0.75",
+   "model_late": "Array(1 To 5, 1 To 2) Double:1 Error:2036 Double:1 Error:2036 Double:2 Error:2036 Double:3 Error:2036 Double:3 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 5, 1 To 2) Double:1 Error:2036 Double:1 Error:2036 Double:2 Error:2036 Double:3 Error:2036 Double:3 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "Expon_Dist",
+   "setup": "",
+   "arguments": "0.2, Array(10, 5), True",
+   "model_late": "Array(1 To 2) Double:0.864664716763387 Double:0.632120558828558",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.864664716763387 Double:0.632120558828558",
+   "typed": "E13"
+  },
+  {
+   "function": "ChiSq_Dist",
+   "setup": "",
+   "arguments": "Array(0.5, 1), 1, True",
+   "model_late": "Array(1 To 2) Double:0.520499877813047 Double:0.682689492137086",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.520499877813047 Double:0.682689492137086",
+   "typed": "E13"
+  },
+  {
+   "function": "Received",
+   "setup": "",
+   "arguments": "Array(#2/15/2008#, #2/15/2008#), #5/15/2008#, 1000000, 0.0575, 2",
+   "model_late": "Array(1 To 2) Double:1014584.6544071 Double:1014584.6544071",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1014584.6544071 Double:1014584.6544071",
+   "typed": "E13"
+  },
+  {
+   "function": "SqrtPi",
+   "setup": "",
+   "arguments": "Array(2, 4)",
+   "model_late": "Array(1 To 2) Double:2.506628274631 Double:3.54490770181103",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2.506628274631 Double:3.54490770181103",
+   "typed": "E13"
+  },
+  {
+   "function": "LogNorm_Inv",
+   "setup": "",
+   "arguments": "0.039084, Array(3.5, 10.5), 1.2",
+   "model_late": "Array(1 To 2) Double:4.00002521868064 Double:4386.56028935523",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4.00002521868064 Double:4386.56028935523",
+   "typed": "E13"
+  },
+  {
+   "function": "Effect",
+   "setup": "k = Empty",
+   "arguments": "k, Array(4, 40)",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "IntRate",
+   "setup": "",
+   "arguments": "#2/15/2008#, #5/15/2008#, Array(1000000, 1000001), 1014420, 2",
+   "model_late": "Array(1 To 2) Double:0.05768 Double:5.76759423240577E-02",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.05768 Double:5.76759423240577E-02",
+   "typed": "E13"
+  },
+  {
+   "function": "NetworkDays",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "Array(#10/1/2012#, #10/1/2012#), #3/1/2013#, k",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "FVSchedule",
+   "setup": "k = Null",
+   "arguments": "Array(1, 3), k",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "E1004",
+   "typed": "E1004"
+  },
+  {
+   "function": "Erf_Precise",
+   "setup": "",
+   "arguments": "Array(1, 0.5)",
+   "model_late": "Array(1 To 2) Double:0.842700792949715 Double:0.520499877813047",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.842700792949715 Double:0.520499877813047",
+   "typed": "E13"
+  },
+  {
+   "function": "ImSub",
+   "setup": "",
+   "arguments": "\"13+4i\", Array(\"5+3i\", \"5+3i\")",
+   "model_late": "Array(1 To 2) String:8+i String:8+i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:8+i String:8+i",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupPcd",
+   "setup": "k = Null",
+   "arguments": "k, Array(#11/15/2011#, #11/15/2011#), 2, 1",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "NumberValue",
+   "setup": "",
+   "arguments": "\"2.500,27\", Array(\",\", \",\"), \".\"",
+   "model_late": "Array(1 To 2) Double:2500.27 Double:2500.27",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2500.27 Double:2500.27",
+   "typed": "E13"
+  },
+  {
+   "function": "WorkDay_Intl",
+   "setup": "",
+   "arguments": "#1/1/2012#, 30, Array(11, 5.5)",
+   "model_late": "Array(1 To 2) Double:40943 Double:40951",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:40943 Double:40951",
+   "typed": "E13"
+  },
+  {
+   "function": "Complex",
+   "setup": "",
+   "arguments": "Array(3, 1.5), 4, \"j\"",
+   "model_late": "Array(1 To 2) String:3+4j String:1.5+4j",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:3+4j String:1.5+4j",
+   "typed": "E13"
+  },
+  {
+   "function": "PriceMat",
+   "setup": "k = Null",
+   "arguments": "#2/15/2008#, k, #11/11/2007#, Array(0.061, 0.0305), 0.061, 0",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "Convert",
+   "setup": "",
+   "arguments": "Array(1, 2), \"lbm\", \"kg\"",
+   "model_late": "Array(1 To 2) Double:0.45359237 Double:0.90718474",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.45359237 Double:0.90718474",
+   "typed": "E13"
+  },
+  {
+   "function": "Binom_Dist_Range",
+   "setup": "",
+   "arguments": "60, Array(0.75, 1.5), 48",
+   "model_late": "Array(1 To 2) Double:8.39749674290475E-02 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:8.39749674290475E-02 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "NetworkDays_Intl",
+   "setup": "",
+   "arguments": "#1/1/2006#, Array(#1/31/2006#, #1/31/2006#), 7",
+   "model_late": "Array(1 To 2) Double:23 Double:23",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:23 Double:23",
+   "typed": "E13"
+  },
+  {
+   "function": "AccrInt",
+   "setup": "",
+   "arguments": "#1/1/2020#, #7/1/2020#, #3/1/2020#, 0.05, Array(1000, 1001), 2",
+   "model_late": "Array(1 To 2) Double:8.33333333333333 Double:8.34166666666667",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:8.33333333333333 Double:8.34166666666667",
+   "typed": "E13"
+  },
+  {
+   "function": "Complex",
+   "setup": "",
+   "arguments": "3, Array(4, 12)",
+   "model_late": "Array(1 To 2) String:3+4i String:3+12i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:3+4i String:3+12i",
+   "typed": "E13"
+  },
+  {
+   "function": "Ispmt",
+   "setup": "",
+   "arguments": "0.1/12, 1, Array(36, 360), 8000000",
+   "model_late": "Array(1 To 2) Double:-64814.8148148148 Double:-66481.4814814815",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:-64814.8148148148 Double:-66481.4814814815",
+   "typed": "E13"
+  },
+  {
+   "function": "NegBinom_Dist",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "10, k, Array(0.25, 0.5), True",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ImAbs",
+   "setup": "",
+   "arguments": "Array(\"5+12i\", \"5+12i\")",
+   "model_late": "Array(1 To 2) Double:13 Double:13",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:13 Double:13",
+   "typed": "E13"
+  },
+  {
+   "function": "Weibull",
+   "setup": "",
+   "arguments": "105, Array(20, 21), 100, True",
+   "model_late": "Array(1 To 2) Double:0.929581390069277 Double:0.93833030220834",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.929581390069277 Double:0.93833030220834",
+   "typed": "E13"
+  },
+  {
+   "function": "Munit",
+   "setup": "",
+   "arguments": "Array(2, 20)",
+   "model_late": "Array(1 To 2) Double:1 Double:1",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1 Double:1",
+   "typed": "E13"
+  },
+  {
+   "function": "FInv",
+   "setup": "",
+   "arguments": "0.01, Array(6, 12), 4",
+   "model_late": "Array(1 To 2) Double:15.2068648611575 Double:14.3735870122003",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:15.2068648611575 Double:14.3735870122003",
+   "typed": "E13"
+  },
+  {
+   "function": "ChiSq_Dist_RT",
+   "setup": "",
+   "arguments": "Array(18.307, 183.07), 10",
+   "model_late": "Array(1 To 2) Double:5.00005890913981E-02 Double:5.39729452895312E-34",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.00005890913981E-02 Double:5.39729452895307E-34",
+   "typed": "E13"
+  },
+  {
+   "function": "ImPower",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "k, Array(3, 6)",
+   "model_late": "Array(1 To 5, 1 To 2) String:1 String:1 String:8 String:64 String:27 String:729 String:64 String:4096 String:125 String:15625",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "OddLPrice",
+   "setup": "k = \"abc\"",
+   "arguments": "#2/7/2008#, Array(#6/15/2008#, #6/15/2008#), #10/15/2007#, 0.0375, 0.0405, 100, 2, k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "YieldDisc",
+   "setup": "k = Empty",
+   "arguments": "Array(#2/16/2008#, #2/16/2008#), #3/1/2008#, k, 100, 2",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "DGet",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"r\", \"r\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:3 Double:3",
+   "model_typed": "Array(1 To 2) Double:3 Double:3",
+   "late": "Array(1 To 2) Double:3 Double:3",
+   "typed": "Array(1 To 2) Double:3 Double:3"
+  },
+  {
+   "function": "IntRate",
+   "setup": "k = Null",
+   "arguments": "#2/15/2008#, Array(#5/15/2008#, #5/15/2008#), 1000000, k, 2",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "ImDiv",
+   "setup": "",
+   "arguments": "\"-238+240i\", Array(\"10+24i\", \"10+24i\")",
+   "model_late": "Array(1 To 2) String:5+12i String:5+12i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:5+12i String:5+12i",
+   "typed": "E13"
+  },
+  {
+   "function": "TBillEq",
+   "setup": "k = Null",
+   "arguments": "Array(#3/31/2008#, #3/31/2008#), k, 0.0914",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "MDuration",
+   "setup": "",
+   "arguments": "#1/1/2008#, #1/1/2016#, 0.08, Array(0.09, 1.09), 2, 1",
+   "model_late": "Array(1 To 2) Double:5.73566981391884 Double:0.96699908037742",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.73566981391884 Double:0.96699908037742",
+   "typed": "E13"
+  },
+  {
+   "function": "SumIfs",
+   "setup": "k = True",
+   "arguments": "ws.Range(\"A1:A5\"), k, \">1\", ws.Range(\"A1:A5\"), Array(\"<5\", \"<5\")",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E424",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E424"
+  },
+  {
+   "function": "ImProduct",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "k, Array(\"5-3i\", \"5-3i\")",
+   "model_late": "String:1920-3600i",
+   "model_typed": "String:1920-3600i",
+   "late": "String:1920-3600i",
+   "typed": "String:1920-3600i"
+  },
+  {
+   "function": "Ceiling_Math",
+   "setup": "k = Empty",
+   "arguments": "k, 2, Array(1, 2)",
+   "model_late": "Array(1 To 2) Double:0 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "Sort",
+   "setup": "",
+   "arguments": "ws.Range(\"F1:F3\"), Array(1, 2), -1",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "E1004",
+   "typed": "E1004"
+  },
+  {
+   "function": "DVarP",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:0 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "Ddb",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "2400, 300, k, Array(1, 10)",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "AccrInt",
+   "setup": "k = True",
+   "arguments": "#1/1/2020#, Array(#7/1/2020#, #7/1/2020#), #3/1/2020#, 0.05, k, 2",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Poisson",
+   "setup": "k = Null",
+   "arguments": "k, Array(5, 15), True",
+   "model_late": "Array(1 To 2) Double:6.73794699908547E-03 Double:3.05902320501826E-07",
+   "model_typed": "E94",
+   "late": "Array(1 To 2) Double:6.73794699908547E-03 Double:3.05902320501826E-07",
+   "typed": "E94"
+  },
+  {
+   "function": "CritBinom",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "Array(6, 60), 0.5, k",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "DAverage",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E424",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E424"
+  },
+  {
+   "function": "ImLog2",
+   "setup": "",
+   "arguments": "Array(\"3+4i\", \"3+4i\")",
+   "model_late": "Array(1 To 2) String:2.32192809488736+1.33780421245098i String:2.32192809488736+1.33780421245098i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:2.32192809488736+1.33780421245098i String:2.32192809488736+1.33780421245098i",
+   "typed": "E13"
+  },
+  {
+   "function": "Text",
+   "setup": "",
+   "arguments": "1234.5, Array(\"#,##0.00\", \"#,##0.00\")",
+   "model_late": "Array(1 To 2) String:1,234.50 String:1,234.50",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:1,234.50 String:1,234.50",
+   "typed": "E13"
+  },
+  {
+   "function": "ImCsch",
+   "setup": "",
+   "arguments": "Array(\"4+3i\", \"4+3i\")",
+   "model_late": "Array(1 To 2) String:-0.036275889628626-0.0051744731840194i String:-0.036275889628626-0.0051744731840194i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:-0.036275889628626-0.0051744731840194i String:-0.036275889628626-0.0051744731840194i",
+   "typed": "E13"
+  },
+  {
+   "function": "DCountA",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:1 Double:1",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1 Double:1",
+   "typed": "E13"
+  },
+  {
+   "function": "PercentRank_Exc",
+   "setup": "k = Empty",
+   "arguments": "k, 2, Array(4, 40)",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "AverageIfs",
+   "setup": "k = Empty",
+   "arguments": "ws.Range(\"A1:A5\"), ws.Range(\"A1:A5\"), k, ws.Range(\"A1:A5\"), Array(\"<5\", \"<5\")",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "SeriesSum",
+   "setup": "k = Empty",
+   "arguments": "k, Array(0, 0), 2, Array(1, -0.5, 0.041666667)",
+   "model_late": "Array(1 To 2) Double:1 Double:1",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupNum",
+   "setup": "k = True",
+   "arguments": "k, #11/15/2008#, Array(2, 1), 1",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "AmorDegrc",
+   "setup": "",
+   "arguments": "2400, #8/19/2008#, #12/31/2008#, 300, Array(1, 2), 0.15, 1",
+   "model_late": "Array(1 To 2) Double:776 Double:485",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:776 Double:485",
+   "typed": "E13"
+  },
+  {
+   "function": "MRound",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, Array(3, 9)",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "Price",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "Array(#2/15/2008#, #2/15/2008#), k, 0.0575, 95.04287, 100, 2, 0",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "LogInv",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "0.039084, k, Array(1.2, 0.6)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Gamma_Inv",
+   "setup": "",
+   "arguments": "0.068094, 9, Array(2, 3)",
+   "model_late": "Array(1 To 2) Double:10.0000111914372 Double:15.0000167871558",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:10.0000111914372 Double:15.0000167871558",
+   "typed": "E13"
+  },
+  {
+   "function": "OddFYield",
+   "setup": "k = Null",
+   "arguments": "#11/11/2008#, #3/1/2021#, #10/15/2008#, #3/1/2009#, 0.0575, 84.5, Array(100, 101), k, 0",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "WorkDay",
+   "setup": "",
+   "arguments": "Array(#10/1/2008#, #10/1/2008#), 151",
+   "model_late": "Array(1 To 2) Double:39933 Double:39933",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:39933 Double:39933",
+   "typed": "E13"
+  },
+  {
+   "function": "Lookup",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "Array(4.5, 5.5), ws.Range(\"A1:A5\"), k",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "Array(1 To 2) Error:2042 Error:2042",
+   "late": "Array(1 To 2) Double:1 Double:1",
+   "typed": "Array(1 To 2) Double:1 Double:1"
+  },
+  {
+   "function": "IfError",
+   "setup": "",
+   "arguments": "Array(5, 15), 0",
+   "model_late": "Array(1 To 2) Double:5 Double:15",
+   "model_typed": "Array(1 To 2) Double:5 Double:15",
+   "late": "Array(1 To 2) Double:5 Double:15",
+   "typed": "Array(1 To 2) Double:5 Double:15"
+  },
+  {
+   "function": "F_Inv",
+   "setup": "",
+   "arguments": "0.01, Array(6, 18), 4",
+   "model_late": "Array(1 To 2) Double:0.109309914124579 Double:0.218386579029833",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.109309914124579 Double:0.218386579029833",
+   "typed": "E13"
+  },
+  {
+   "function": "CumPrinc",
+   "setup": "k = \"abc\"",
+   "arguments": "0.0075, 360, Array(125000, 125001), 13, k, 0",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "BinomDist",
+   "setup": "",
+   "arguments": "Array(6, 18), 10, 0.5, True",
+   "model_late": "Array(1 To 2) Double:0.828125 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.828125 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "Binom_Dist",
+   "setup": "",
+   "arguments": "6, Array(10, 30), 0.5, False",
+   "model_late": "Array(1 To 2) Double:0.205078125 Double:5.52996061742306E-04",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.205078125 Double:5.52996061742305E-04",
+   "typed": "E13"
+  },
+  {
+   "function": "ChiDist",
+   "setup": "",
+   "arguments": "Array(18.307, 183.07), 10",
+   "model_late": "Array(1 To 2) Double:5.00005890913981E-02 Double:5.39729452895312E-34",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.00005890913981E-02 Double:5.39729452895307E-34",
+   "typed": "E13"
+  },
+  {
+   "function": "SortBy",
+   "setup": "",
+   "arguments": "ws.Range(\"B1:B5\"), ws.Range(\"F1:F3\"), Array(1, 10)",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "Array(1 To 2) Error:2015 Error:2015"
+  },
+  {
+   "function": "PriceDisc",
+   "setup": "",
+   "arguments": "#2/16/2008#, #3/1/2008#, Array(0.0525, 0.105), 100, 2",
+   "model_late": "Array(1 To 2) Double:99.7958333333333 Double:99.5916666666667",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:99.7958333333333 Double:99.5916666666667",
+   "typed": "E13"
+  },
+  {
+   "function": "NetworkDays_Intl",
+   "setup": "",
+   "arguments": "#1/1/2006#, Array(#1/31/2006#, #1/31/2006#), \"0010001\"",
+   "model_late": "Array(1 To 2) Double:22 Double:22",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:22 Double:22",
+   "typed": "E13"
+  },
+  {
+   "function": "WeekNum",
+   "setup": "",
+   "arguments": "#3/9/2012#, Array(2, 6)",
+   "model_late": "Array(1 To 2) Double:11 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:11 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "ValueToText",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "k, Array(1, 2)",
+   "model_late": "Array(1 To 5, 1 To 2) String:1 Error:2015 String:2 Error:2015 String:3 Error:2015 String:4 Error:2015 String:5 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 5, 1 To 2) String:1 Error:2015 String:2 Error:2015 String:3 Error:2015 String:4 Error:2015 String:5 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "YieldMat",
+   "setup": "",
+   "arguments": "#3/15/2008#, #11/3/2008#, Array(#11/8/2007#, #11/8/2007#), 0.0625, 100.0123, 0",
+   "model_late": "Array(1 To 2) Double:6.09543336915387E-02 Double:6.09543336915387E-02",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:6.09543336915387E-02 Double:6.09543336915387E-02",
+   "typed": "E13"
+  },
+  {
+   "function": "Poisson",
+   "setup": "",
+   "arguments": "2, Array(5, 15), True",
+   "model_late": "Array(1 To 2) Double:0.124652019483081 Double:3.93084481844846E-05",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.124652019483081 Double:3.93084481844846E-05",
+   "typed": "E13"
+  },
+  {
+   "function": "TBillYield",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "k, Array(#6/1/2008#, #6/1/2008#), 98.45",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Dec2Hex",
+   "setup": "",
+   "arguments": "Array(100, 101), 4",
+   "model_late": "Array(1 To 2) String:0064 String:0065",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:0064 String:0065",
+   "typed": "E13"
+  },
+  {
+   "function": "WeekNum",
+   "setup": "k = True",
+   "arguments": "Array(#3/9/2012#, #3/9/2012#), k",
+   "model_late": "Array(1 To 2) Double:10 Double:10",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Norm_Dist",
+   "setup": "",
+   "arguments": "Array(42, 84), 40, 1.5, True",
+   "model_late": "Array(1 To 2) Double:0.908788780274132 Double:1",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.908788780274132 Double:1",
+   "typed": "E13"
+  },
+  {
+   "function": "Transpose",
+   "setup": "",
+   "arguments": "Array(5, 10)",
+   "model_late": "Array(1 To 2, 1 To 1) Double:5 Double:10",
+   "model_typed": "Array(1 To 2, 1 To 1) Double:5 Double:10",
+   "late": "Array(1 To 2, 1 To 1) Double:5 Double:10",
+   "typed": "Array(1 To 2, 1 To 1) Double:5 Double:10"
+  },
+  {
+   "function": "AmorLinc",
+   "setup": "",
+   "arguments": "2400, #8/19/2008#, #12/31/2008#, 300, Array(1, 2), 0.15, 1",
+   "model_late": "Array(1 To 2) Double:360 Double:360",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:360 Double:360",
+   "typed": "E13"
+  },
+  {
+   "function": "ImExp",
+   "setup": "",
+   "arguments": "Array(\"1+i\", \"1+i\")",
+   "model_late": "Array(1 To 2) String:1.46869393991589+2.28735528717884i String:1.46869393991589+2.28735528717884i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:1.46869393991589+2.28735528717884i String:1.46869393991589+2.28735528717884i",
+   "typed": "E13"
+  },
+  {
+   "function": "Ceiling_Math",
+   "setup": "",
+   "arguments": "-2.5, 2, Array(1, 2)",
+   "model_late": "Array(1 To 2) Double:-4 Double:-4",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:-4 Double:-4",
+   "typed": "E13"
+  },
+  {
+   "function": "RoundUp",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, Array(1, 10)",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "Dec2Bin",
+   "setup": "k = Empty",
+   "arguments": "Array(9, 10), k",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "DGet",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "k, Array(\"r\", \"r\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "Array(1 To 2) Error:2015 Error:2015",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "Array(1 To 2) Error:2015 Error:2015"
+  },
+  {
+   "function": "Syd",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "k, Array(7500, 75000), 10, 1",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Delta",
+   "setup": "",
+   "arguments": "5, Array(4, 2)",
+   "model_late": "Array(1 To 2) Double:0 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "DStDevP",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E424",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E424"
+  },
+  {
+   "function": "Dec2Oct",
+   "setup": "",
+   "arguments": "58, Array(3, 9)",
+   "model_late": "Array(1 To 2) String:072 String:000000072",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:072 String:000000072",
+   "typed": "E13"
+  },
+  {
+   "function": "Replace",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "\"abcdef\", Array(2, 6), 3, k",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "F_Inv_RT",
+   "setup": "k = Empty",
+   "arguments": "k, Array(6, 7), 4",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "ValueToText",
+   "setup": "",
+   "arguments": "Array(\"a\", \"a\")",
+   "model_late": "Array(1 To 2) String:a String:a",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:a String:a",
+   "typed": "E13"
+  },
+  {
+   "function": "Gcd",
+   "setup": "k = Null",
+   "arguments": "k, Array(0, 1)",
+   "model_late": "Double:1",
+   "model_typed": "Double:1",
+   "late": "E1004",
+   "typed": "E1004"
+  },
+  {
+   "function": "CountIfs",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "ws.Range(\"A1:A5\"), Array(\">1\", \">1\"), k, \"<3\"",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "AmorLinc",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "Array(2400, 2401), #8/19/2008#, k, 300, 1, 0.15, 1",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "FactDouble",
+   "setup": "",
+   "arguments": "Array(6, 7)",
+   "model_late": "Array(1 To 2) Double:48 Double:105",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:48 Double:105",
+   "typed": "E13"
+  },
+  {
+   "function": "OddLYield",
+   "setup": "k = \"abc\"",
+   "arguments": "#4/20/2008#, #6/15/2008#, #12/24/2007#, 0.0375, 99.875, Array(100, 200), 2, k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Erf",
+   "setup": "k = True",
+   "arguments": "Array(0, 0), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "F_Inv",
+   "setup": "",
+   "arguments": "Array(0.01, 0.03), 6, 4",
+   "model_late": "Array(1 To 2) Double:0.109309914124579 Double:0.174098441491057",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.109309914124579 Double:0.174098441491058",
+   "typed": "E13"
+  },
+  {
+   "function": "Rank",
+   "setup": "k = Null",
+   "arguments": "Array(3, 30), ws.Range(\"A1:A5\"), k",
+   "model_late": "Array(1 To 2) Double:3 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:3 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "Aggregate",
+   "setup": "",
+   "arguments": "9, Array(0, 0), ws.Range(\"A1:A5\")",
+   "model_late": "Array(1 To 2) Double:15 Double:15",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:15 Double:15",
+   "typed": "E13"
+  },
+  {
+   "function": "ChiSq_Dist_RT",
+   "setup": "",
+   "arguments": "18.307, Array(10, 11)",
+   "model_late": "Array(1 To 2) Double:5.00005890913981E-02 Double:0.074725084902228",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.00005890913981E-02 Double:0.074725084902228",
+   "typed": "E13"
+  },
+  {
+   "function": "AccrIntM",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, #6/1/2020#, 0.05, Array(1000, 10000)",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "Permut",
+   "setup": "k = \"abc\"",
+   "arguments": "Array(100, 101), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ImCos",
+   "setup": "",
+   "arguments": "Array(\"1+i\", \"1+i\")",
+   "model_late": "Array(1 To 2) String:0.833730025131149-0.988897705762865i String:0.833730025131149-0.988897705762865i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:0.833730025131149-0.988897705762865i String:0.833730025131149-0.988897705762865i",
+   "typed": "E13"
+  },
+  {
+   "function": "OddLYield",
+   "setup": "",
+   "arguments": "#4/20/2008#, #6/15/2008#, #12/24/2007#, 0.0375, Array(99.875, 199.75), 100, 2, 0",
+   "model_late": "Array(1 To 2) Double:4.51922356291692E-02 Double:-3.23031685295836",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4.51922356291692E-02 Double:-3.23031685295836",
+   "typed": "E13"
+  },
+  {
+   "function": "HypGeomDist",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "Array(1, 3), k, 8, 20",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "ImProduct",
+   "setup": "",
+   "arguments": "Array(\"3+4i\", \"3+4i\"), \"5-3i\"",
+   "model_late": "String:37+141i",
+   "model_typed": "String:37+141i",
+   "late": "String:37+141i",
+   "typed": "String:37+141i"
+  },
+  {
+   "function": "NormDist",
+   "setup": "k = Null",
+   "arguments": "42, 40, Array(1.5, 3), k",
+   "model_late": "E1004",
+   "model_typed": "E13",
+   "late": "E1004",
+   "typed": "E13"
+  },
+  {
+   "function": "EoMonth",
+   "setup": "",
+   "arguments": "Array(#1/15/2020#, #1/15/2020#), 0",
+   "model_late": "Array(1 To 2) Double:43861 Double:43861",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:43861 Double:43861",
+   "typed": "E13"
+  },
+  {
+   "function": "ChiSq_Inv_RT",
+   "setup": "k = Empty",
+   "arguments": "k, Array(10, 100)",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "OddFPrice",
+   "setup": "",
+   "arguments": "#11/11/2008#, #3/1/2021#, #10/15/2008#, #3/1/2009#, 0.0785, Array(0.0625, 0.03125), 100, 2, 1",
+   "model_late": "Array(1 To 2) Double:113.597717474079 Double:147.959202433484",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:113.597717474079 Double:147.959202433484",
+   "typed": "E13"
+  },
+  {
+   "function": "DStDev",
+   "setup": "k = Null",
+   "arguments": "k, Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E424",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E424"
+  },
+  {
+   "function": "DMin",
+   "setup": "k = True",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"s\", \"s\"), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "USDollar",
+   "setup": "",
+   "arguments": "1234.567, Array(2, 20)",
+   "model_late": "Array(1 To 2) String:$1,234.57 String:$1,234.56700000000000000000",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:$1,234.57 String:$1,234.56700000000000000000",
+   "typed": "E13"
+  },
+  {
+   "function": "OddLPrice",
+   "setup": "k = Null",
+   "arguments": "Array(#2/7/2008#, #2/7/2008#), #6/15/2008#, #10/15/2007#, 0.0375, 0.0405, 100, k, 0",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "AmorDegrc",
+   "setup": "k = True",
+   "arguments": "2400, Array(#8/19/2008#, #8/19/2008#), #12/31/2008#, 300, k, 0.15, 1",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Dec2Bin",
+   "setup": "",
+   "arguments": "9, Array(4, 12)",
+   "model_late": "Array(1 To 2) String:1001 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:1001 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "Delta",
+   "setup": "",
+   "arguments": "Array(5, 2.5), 4",
+   "model_late": "Array(1 To 2) Double:0 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "BetaInv",
+   "setup": "k = Null",
+   "arguments": "0.685470581, 8, 10, Array(1, 2), k",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "ExponDist",
+   "setup": "",
+   "arguments": "Array(0.2, 1.2), 10, False",
+   "model_late": "Array(1 To 2) Double:1.35335283236613 Double:6.14421235332821E-05",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.35335283236613 Double:6.14421235332821E-05",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupDays",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "#1/25/2011#, Array(#11/15/2011#, #11/15/2011#), k, 1",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "DProduct",
+   "setup": "k = True",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupPcd",
+   "setup": "",
+   "arguments": "Array(#1/25/2011#, #1/25/2011#), #11/15/2011#, 2, 1",
+   "model_late": "Array(1 To 2) Double:40497 Double:40497",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:40497 Double:40497",
+   "typed": "E13"
+  },
+  {
+   "function": "EDate",
+   "setup": "",
+   "arguments": "#1/31/2020#, Array(1, 10)",
+   "model_late": "Array(1 To 2) Double:43890 Double:44165",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:43890 Double:44165",
+   "typed": "E13"
+  },
+  {
+   "function": "BetaInv",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "0.685470581, Array(8, 9), 10, 1, k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ImSum",
+   "setup": "k = \"abc\"",
+   "arguments": "Array(\"3+4i\", \"3+4i\"), k",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "E1004",
+   "typed": "E1004"
+  },
+  {
+   "function": "TextJoin",
+   "setup": "k = \"abc\"",
+   "arguments": "Array(\",\", \",\"), False, \"a\", \"\", k",
+   "model_late": "String:a,,abc",
+   "model_typed": "String:a,,abc",
+   "late": "String:a,,abc",
+   "typed": "String:a,,abc"
+  },
+  {
+   "function": "Text",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, Array(\"#,##0.00\", \"#,##0.00\")",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "ImCot",
+   "setup": "",
+   "arguments": "Array(\"4+3i\", \"4+3i\")",
+   "model_late": "Array(1 To 2) String:0.00490118239430447-0.999266927805902i String:0.00490118239430447-0.999266927805902i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:0.00490118239430447-0.999266927805902i String:0.00490118239430447-0.999266927805902i",
+   "typed": "E13"
+  },
+  {
+   "function": "LogNormDist",
+   "setup": "",
+   "arguments": "Array(4, 40), 3.5, 1.2",
+   "model_late": "Array(1 To 2) Double:3.90835557068005E-02 Double:0.562535014025276",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:3.90835557068005E-02 Double:0.562535014025276",
+   "typed": "E13"
+  },
+  {
+   "function": "DMax",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"s\", \"s\"), k",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "DVar",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "Dec2Oct",
+   "setup": "k = Empty",
+   "arguments": "k, Array(3, 9)",
+   "model_late": "Array(1 To 2) String:000 String:000000000",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:000 String:000000000",
+   "typed": "E13"
+  },
+  {
+   "function": "Db",
+   "setup": "",
+   "arguments": "1000000, 100000, 6, 1, Array(7, 70)",
+   "model_late": "Array(1 To 2) Double:186083.333333333 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:186083.333333333 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "LogNorm_Inv",
+   "setup": "",
+   "arguments": "Array(0.039084, 0.39084), 3.5, 1.2",
+   "model_late": "Array(1 To 2) Double:4.00002521868064 Double:23.7466994798202",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4.00002521868064 Double:23.7466994798202",
+   "typed": "E13"
+  },
+  {
+   "function": "TTest",
+   "setup": "",
+   "arguments": "Array(1, 2, 3, 4, 5), Array(2, 4, 5, 4, 5), Array(2, 1), 2",
+   "model_late": "Array(1 To 2) Double:0.295999304915703 Double:0.147999652457851",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.295999304915703 Double:0.147999652457851",
+   "typed": "E13"
+  },
+  {
+   "function": "Expon_Dist",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "k, Array(10, 5), True",
+   "model_late": "Array(1 To 5, 1 To 2) Double:0.999954600070238 Double:0.993262053000915 Double:0.999999997938846 Double:0.999954600070238 Double:0.999999999999906 Double:0.99999969409768 Double:1 Double:0.999999997938846 Double:1 Double:0.999999999986112",
+   "model_typed": "E13",
+   "late": "Array(1 To 5, 1 To 2) Double:0.999954600070238 Double:0.993262053000915 Double:0.999999997938846 Double:0.999954600070238 Double:0.999999999999906 Double:0.99999969409768 Double:1 Double:0.999999997938846 Double:1 Double:0.999999999986112",
+   "typed": "E13"
+  },
+  {
+   "function": "BinomDist",
+   "setup": "",
+   "arguments": "6, Array(10, 100), 0.5, True",
+   "model_late": "Array(1 To 2) Double:0.828125 Double:1.00297976096181E-21",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.828125 Double:1.0029797609618E-21",
+   "typed": "E13"
+  },
+  {
+   "function": "FilterXML",
+   "setup": "k = True",
+   "arguments": "k, Array(\"//b\", \"//b\")",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ImPower",
+   "setup": "",
+   "arguments": "\"2+3i\", Array(3, 6)",
+   "model_late": "Array(1 To 2) String:-46+9.00000000000001i String:2035-828i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:-46+9.00000000000001i String:2035-828i",
+   "typed": "E13"
+  },
+  {
+   "function": "RoundUp",
+   "setup": "",
+   "arguments": "Array(2.341, 23.410000000000004), 1",
+   "model_late": "Array(1 To 2) Double:2.4 Double:23.5",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2.4 Double:23.5",
+   "typed": "E13"
+  },
+  {
+   "function": "F_Dist",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "15.2069, Array(6, 3), k, True",
+   "model_late": "Array(1 To 5, 1 To 2) Double:0.806180089523851 Double:0.81419375415781 Double:0.937021301879718 Double:0.937668344626516 Double:0.976090071413427 Double:0.974467576939486 Double:0.990000043002763 Double:0.98814835266099 Double:0.99550756014639 Double:0.993978294155437",
+   "model_typed": "E13",
+   "late": "Array(1 To 5, 1 To 2) Double:0.806180089523851 Double:0.81419375415781 Double:0.937021301879718 Double:0.937668344626516 Double:0.976090071413427 Double:0.974467576939486 Double:0.990000043002763 Double:0.98814835266099 Double:0.99550756014639 Double:0.993978294155437",
+   "typed": "E13"
+  },
+  {
+   "function": "HypGeom_Dist",
+   "setup": "",
+   "arguments": "1, 4, 8, Array(20, 200), True",
+   "model_late": "Array(1 To 2) Double:0.465428276573787 Double:0.991895641876511",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.465428276573787 Double:0.991895641876511",
+   "typed": "E13"
+  },
+  {
+   "function": "DollarDe",
+   "setup": "",
+   "arguments": "Array(1.02, 0.51), 16",
+   "model_late": "Array(1 To 2) Double:1.125 Double:3.1875",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.125 Double:3.1875",
+   "typed": "E13"
+  },
+  {
+   "function": "T_Inv",
+   "setup": "",
+   "arguments": "0.75, Array(2, 3)",
+   "model_late": "Array(1 To 2) Double:0.816496580927726 Double:0.764892328404345",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.816496580927726 Double:0.764892328404345",
+   "typed": "E13"
+  },
+  {
+   "function": "Convert",
+   "setup": "k = Null",
+   "arguments": "Array(68, 34), k, \"C\"",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "Npv",
+   "setup": "k = True",
+   "arguments": "k, -10000, Array(3000, 3001), 4200, 6800",
+   "model_late": "Double:-3399.875",
+   "model_typed": "E1004",
+   "late": "Double:-3399.875",
+   "typed": "E1004"
+  },
+  {
+   "function": "Imaginary",
+   "setup": "",
+   "arguments": "Array(\"3+4i\", \"3+4i\")",
+   "model_late": "Array(1 To 2) Double:4 Double:4",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4 Double:4",
+   "typed": "E13"
+  },
+  {
+   "function": "NegBinomDist",
+   "setup": "",
+   "arguments": "10, 5, Array(0.25, 0.5)",
+   "model_late": "Array(1 To 2) Double:5.50486603751779E-02 Double:0.030548095703125",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.50486603751779E-02 Double:0.030548095703125",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupNum",
+   "setup": "",
+   "arguments": "#1/25/2007#, #11/15/2008#, Array(2, 1), 1",
+   "model_late": "Array(1 To 2) Double:4 Double:2",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4 Double:2",
+   "typed": "E13"
+  },
+  {
+   "function": "Npv",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "Array(0.1, 0.05), -10000, k, 4200, 6800",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "Z_Test",
+   "setup": "",
+   "arguments": "Array(3, 6, 7, 8, 6, 5, 4, 2, 1, 9), Array(4, 5)",
+   "model_late": "Array(1 To 2) Double:9.05741968513638E-02 Double:0.451621317527343",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:9.05741968513638E-02 Double:0.451621317527343",
+   "typed": "E13"
+  },
+  {
+   "function": "Ddb",
+   "setup": "k = True",
+   "arguments": "k, Array(300, 3000), 10, 1",
+   "model_late": "Array(1 To 2) Double:0 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "Duration",
+   "setup": "",
+   "arguments": "#7/1/2018#, #1/1/2048#, 0.08, 0.09, 2, Array(1, 2)",
+   "model_late": "Array(1 To 2) Double:10.9191452815919 Double:10.9191452815919",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:10.9191452815919 Double:10.9191452815919",
+   "typed": "E13"
+  },
+  {
+   "function": "MIrr",
+   "setup": "",
+   "arguments": "Array(-120000, 39000, 30000, 21000, 37000, 46000), 0.1, Array(0.12, 0.36)",
+   "model_late": "Array(1 To 2) Double:0.126094130365905 Double:0.234487843569705",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.126094130365905 Double:0.234487843569705",
+   "typed": "E13"
+  },
+  {
+   "function": "DProduct",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:2 Double:2",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2 Double:2",
+   "typed": "E13"
+  },
+  {
+   "function": "RoundDown",
+   "setup": "",
+   "arguments": "2.345, Array(1, 2)",
+   "model_late": "Array(1 To 2) Double:2.3 Double:2.34",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2.3 Double:2.34",
+   "typed": "E13"
+  },
+  {
+   "function": "ArrayToText",
+   "setup": "",
+   "arguments": "ws.Range(\"D1:E3\"), Array(1, 0.5)",
+   "model_late": "Array(1 To 2) String:{1,2;3,4;5,6} String:1, 2, 3, 4, 5, 6",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:{1,2;3,4;5,6} String:1, 2, 3, 4, 5, 6",
+   "typed": "E13"
+  },
+  {
+   "function": "Vdb",
+   "setup": "",
+   "arguments": "2400, Array(300, 600), 10*365, 0, 1",
+   "model_late": "Array(1 To 2) Double:1.31506849315068 Double:1.31506849315068",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.31506849315068 Double:1.31506849315068",
+   "typed": "E13"
+  },
+  {
+   "function": "Norm_S_Dist",
+   "setup": "k = \"abc\"",
+   "arguments": "Array(1.333333, 0.6666665), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "NegBinom_Dist",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "Array(10, 100), 5, k, True",
+   "model_late": "Array(1 To 5, 1 To 2) Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 5, 1 To 2) Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "T_Dist",
+   "setup": "",
+   "arguments": "60, Array(1, 3), True",
+   "model_late": "Array(1 To 2) Double:0.994695326367377 Double:0.999994900203163",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.994695326367377 Double:0.999994900203163",
+   "typed": "E13"
+  },
+  {
+   "function": "Substitute",
+   "setup": "k = \"abc\"",
+   "arguments": "\"a-b-c\", \"-\", k, Array(2, 20)",
+   "model_late": "Array(1 To 2) String:a-babcc String:a-b-c",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:a-babcc String:a-b-c",
+   "typed": "E13"
+  },
+  {
+   "function": "Ispmt",
+   "setup": "k = Empty",
+   "arguments": "0.1/12, Array(1, 0.5), 36, k",
+   "model_late": "Array(1 To 2) Double:0 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "GeStep",
+   "setup": "",
+   "arguments": "5, Array(4, 12)",
+   "model_late": "Array(1 To 2) Double:1 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "FDist",
+   "setup": "k = True",
+   "arguments": "Array(15.2069, 30.4138), k, 4",
+   "model_late": "Array(1 To 2) Double:1.75473675821823E-02 Double:5.27645040006596E-03",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.75473675821823E-02 Double:5.27645040006597E-03",
+   "typed": "E13"
+  },
+  {
+   "function": "Disc",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "#1/25/2018#, #6/15/2018#, k, 100, Array(1, 10)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "DSum",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "k, Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ImSin",
+   "setup": "",
+   "arguments": "Array(\"4+3i\", \"4+3i\")",
+   "model_late": "Array(1 To 2) String:-7.61923172032141-6.548120040911i String:-7.61923172032141-6.548120040911i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:-7.61923172032141-6.548120040911i String:-7.61923172032141-6.548120040911i",
+   "typed": "E13"
+  },
+  {
+   "function": "Norm_Dist",
+   "setup": "",
+   "arguments": "42, Array(40, 41), 1.5, True",
+   "model_late": "Array(1 To 2) Double:0.908788780274132 Double:0.747507462453077",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.908788780274132 Double:0.747507462453077",
+   "typed": "E13"
+  },
+  {
+   "function": "RandBetween",
+   "setup": "",
+   "arguments": "Array(3, 30), 3",
+   "model_late": "Array(1 To 2) Double:3 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:3 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "NormInv",
+   "setup": "",
+   "arguments": "0.908789, 40, Array(1.5, 3)",
+   "model_late": "Array(1 To 2) Double:42.0000020095662 Double:44.0000040191323",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:42.0000020095662 Double:44.0000040191323",
+   "typed": "E13"
+  },
+  {
+   "function": "Disc",
+   "setup": "",
+   "arguments": "#1/25/2018#, #6/15/2018#, Array(97.975, 293.92499999999995), 100, 1",
+   "model_late": "Array(1 To 2) Double:5.24202127659577E-02 Double:-5.02004432624113",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.24202127659577E-02 Double:-5.02004432624113",
+   "typed": "E13"
+  },
+  {
+   "function": "Dollar",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "Array(1234.567, 1235.567), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "SumIfs",
+   "setup": "",
+   "arguments": "ws.Range(\"A1:A5\"), ws.Range(\"A1:A5\"), \">1\", ws.Range(\"A1:A5\"), Array(\"<5\", \"<5\")",
+   "model_late": "Array(1 To 2) Double:9 Double:9",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:9 Double:9",
+   "typed": "E13"
+  },
+  {
+   "function": "TBillPrice",
+   "setup": "",
+   "arguments": "#3/31/2008#, Array(#6/1/2008#, #6/1/2008#), 0.09",
+   "model_late": "Array(1 To 2) Double:98.45 Double:98.45",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:98.45 Double:98.45",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupNcd",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "Array(#1/25/2011#, #1/25/2011#), #11/15/2011#, k, 1",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Ipmt",
+   "setup": "k = Empty",
+   "arguments": "0.1/12, k, 36, Array(8000, 80000)",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "CountIfs",
+   "setup": "k = Empty",
+   "arguments": "ws.Range(\"A1:A5\"), \">1\", k, Array(\"<3\", \"<3\")",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ChiSq_Dist",
+   "setup": "k = Null",
+   "arguments": "Array(0.5, 1), 1, k",
+   "model_late": "E1004",
+   "model_typed": "E13",
+   "late": "E1004",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupDaysNc",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "Array(#1/25/2011#, #1/25/2011#), #11/15/2011#, k, 1",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Beta_Inv",
+   "setup": "",
+   "arguments": "0.685470581, 8, Array(10, 100), 1, 3",
+   "model_late": "Array(1 To 2) Double:1.99999999996314 Double:1.16807449277679",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.99999999996314 Double:1.16807449277679",
+   "typed": "E13"
+  },
+  {
+   "function": "FDist",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, 6, Array(4, 40)",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "LogNorm_Dist",
+   "setup": "",
+   "arguments": "Array(4, 12), 3.5, 1.2, True",
+   "model_late": "Array(1 To 2) Double:3.90835557068005E-02 Double:0.198801162870007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:3.90835557068005E-02 Double:0.198801162870007",
+   "typed": "E13"
+  },
+  {
+   "function": "DCount",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), k",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "Weibull_Dist",
+   "setup": "k = Empty",
+   "arguments": "105, k, Array(100, 101), False",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "Db",
+   "setup": "k = \"abc\"",
+   "arguments": "1000000, k, 6, 1, Array(7, 70)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "FVSchedule",
+   "setup": "",
+   "arguments": "Array(1, 3), Array(0.09, 0.11, 0.1)",
+   "model_late": "Array(1 To 2) Double:1.33089 Double:3.99267",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.33089 Double:3.99267",
+   "typed": "E13"
+  },
+  {
+   "function": "Weibull_Dist",
+   "setup": "",
+   "arguments": "Array(105, 210), 20, 100, False",
+   "model_late": "Array(1 To 2) Double:3.55888640245036E-02 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:3.55888640245036E-02 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "Vdb",
+   "setup": "k = \"abc\"",
+   "arguments": "k, 300, 10*365, 0, Array(1, 0.5)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Lcm",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "k, Array(36, 18)",
+   "model_late": "E1004",
+   "model_typed": "E1004",
+   "late": "E1004",
+   "typed": "E1004"
+  },
+  {
+   "function": "YieldDisc",
+   "setup": "",
+   "arguments": "Array(#2/16/2008#, #2/16/2008#), #3/1/2008#, 99.795, 100, 2",
+   "model_late": "Array(1 To 2) Double:5.28225719868583E-02 Double:5.28225719868583E-02",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.28225719868583E-02 Double:5.28225719868583E-02",
+   "typed": "E13"
+  },
+  {
+   "function": "Weibull",
+   "setup": "k = True",
+   "arguments": "Array(105, 106), k, 100, True",
+   "model_late": "Array(1 To 2) Double:0.650062250888845 Double:0.653544189669943",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.650062250888845 Double:0.653544189669943",
+   "typed": "E13"
+  },
+  {
+   "function": "Replace",
+   "setup": "",
+   "arguments": "\"abcdef\", Array(2, 6), 3, \"X\"",
+   "model_late": "Array(1 To 2) String:aXef String:abcdeX",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:aXef String:abcdeX",
+   "typed": "E13"
+  },
+  {
+   "function": "T_Dist",
+   "setup": "k = Null",
+   "arguments": "60, Array(1, 3), k",
+   "model_late": "E1004",
+   "model_typed": "E13",
+   "late": "E1004",
+   "typed": "E13"
+  },
+  {
+   "function": "ImCsc",
+   "setup": "",
+   "arguments": "Array(\"4+3i\", \"4+3i\")",
+   "model_late": "Array(1 To 2) String:-0.0754898329158637+0.0648774713706355i String:-0.0754898329158637+0.0648774713706355i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:-0.0754898329158637+0.0648774713706355i String:-0.0754898329158637+0.0648774713706355i",
+   "typed": "E13"
+  },
+  {
+   "function": "ChiSq_Inv_RT",
+   "setup": "",
+   "arguments": "0.05, Array(10, 100)",
+   "model_late": "Array(1 To 2) Double:18.3070380532751 Double:124.342113404004",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:18.3070380532751 Double:124.342113404004",
+   "typed": "E13"
+  },
+  {
+   "function": "LogNorm_Dist",
+   "setup": "k = Null",
+   "arguments": "Array(4, 12), 3.5, 1.2, k",
+   "model_late": "E1004",
+   "model_typed": "E13",
+   "late": "E1004",
+   "typed": "E13"
+  },
+  {
+   "function": "CritBinom",
+   "setup": "",
+   "arguments": "6, Array(0.5, 1.5), 0.75",
+   "model_late": "Array(1 To 2) Double:4 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "Days360",
+   "setup": "k = \"abc\"",
+   "arguments": "Array(#1/1/2020#, #1/1/2020#), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ImReal",
+   "setup": "",
+   "arguments": "Array(\"6-9i\", \"6-9i\")",
+   "model_late": "Array(1 To 2) Double:6 Double:6",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:6 Double:6",
+   "typed": "E13"
+  },
+  {
+   "function": "TBillYield",
+   "setup": "k = Null",
+   "arguments": "#3/31/2008#, k, Array(98.45, 196.9)",
+   "model_late": "Array(1 To 2) Error:2042 Error:2042",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2042 Error:2042",
+   "typed": "E13"
+  },
+  {
+   "function": "ImSub",
+   "setup": "k = True",
+   "arguments": "k, Array(\"5+3i\", \"5+3i\")",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Nominal",
+   "setup": "",
+   "arguments": "Array(0.053543, 0.160629), 4",
+   "model_late": "Array(1 To 2) Double:0.052500319868356 Double:0.151770567403723",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.052500319868356 Double:0.151770567403723",
+   "typed": "E13"
+  },
+  {
+   "function": "ReplaceB",
+   "setup": "k = \"abc\"",
+   "arguments": "Array(\"abcdef\", \"abcdef\"), 2, 3, k",
+   "model_late": "Array(1 To 2) String:aabcef String:aabcef",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:aabcef String:aabcef",
+   "typed": "E13"
+  },
+  {
+   "function": "BahtText",
+   "setup": "",
+   "arguments": "Array(1234.5, 617.25)",
+   "model_late": "Array(1 To 2) String:หนึ่งพันสองร้อยสามสิบสี่บาทห้าสิบสตางค์ String:หกร้อยสิบเจ็ดบาทยี่สิบห้าสตางค์",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:หนึ่งพันสองร้อยสามสิบสี่บาทห้าสิบสตางค์ String:หกร้อยสิบเจ็ดบาทยี่สิบห้าสตางค์",
+   "typed": "E13"
+  },
+  {
+   "function": "Permut",
+   "setup": "k = True",
+   "arguments": "k, Array(3, 30)",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "AverageIfs",
+   "setup": "",
+   "arguments": "ws.Range(\"A1:A5\"), ws.Range(\"A1:A5\"), \">1\", ws.Range(\"A1:A5\"), Array(\"<5\", \"<5\")",
+   "model_late": "Array(1 To 2) Double:3 Double:3",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:3 Double:3",
+   "typed": "E13"
+  },
+  {
+   "function": "NormDist",
+   "setup": "",
+   "arguments": "42, Array(40, 400), 1.5, False",
+   "model_late": "Array(1 To 2) Double:0.109340049783996 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.109340049783996 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "DCount",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Double:1 Double:1",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1 Double:1",
+   "typed": "E13"
+  },
+  {
+   "function": "DollarFr",
+   "setup": "",
+   "arguments": "1.125, Array(16, 17)",
+   "model_late": "Array(1 To 2) Double:1.02 Double:1.02125",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:1.02 Double:1.02125",
+   "typed": "E13"
+  },
+  {
+   "function": "ImSech",
+   "setup": "",
+   "arguments": "Array(\"4+3i\", \"4+3i\")",
+   "model_late": "Array(1 To 2) String:-0.0362534969158689-0.00516434460775318i String:-0.0362534969158689-0.00516434460775318i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:-0.0362534969158689-0.00516434460775318i String:-0.0362534969158689-0.00516434460775318i",
+   "typed": "E13"
+  },
+  {
+   "function": "DollarDe",
+   "setup": "k = \"abc\"",
+   "arguments": "Array(1.02, 0.51), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Price",
+   "setup": "k = \"abc\"",
+   "arguments": "#2/15/2008#, #11/15/2017#, k, 95.04287, 100, 2, Array(0, 0)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Binom_Dist",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "Array(6, 60), 10, k, False",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "TBillPrice",
+   "setup": "k = \"abc\"",
+   "arguments": "k, Array(#6/1/2008#, #6/1/2008#), 0.09",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "RandBetween",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "k, Array(3, 30)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Aggregate",
+   "setup": "k = Empty",
+   "arguments": "Array(9, 18), 0, k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "GammaDist",
+   "setup": "",
+   "arguments": "Array(10.00001131, 5.000005655), 9, 2, True",
+   "model_late": "Array(1 To 2) Double:6.80940038697873E-02 Double:1.14026161609817E-03",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:6.80940038697873E-02 Double:1.14026161609817E-03",
+   "typed": "E13"
+  },
+  {
+   "function": "FInv",
+   "setup": "k = Empty",
+   "arguments": "k, Array(6, 12), 4",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "Gamma_Inv",
+   "setup": "",
+   "arguments": "Array(0.068094, 0.034047), 9, 2",
+   "model_late": "Array(1 To 2) Double:10.0000111914372 Double:8.71648344302463",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:10.0000111914372 Double:8.71648344302463",
+   "typed": "E13"
+  },
+  {
+   "function": "EDate",
+   "setup": "k = True",
+   "arguments": "k, Array(1, 10)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "ReplaceB",
+   "setup": "",
+   "arguments": "\"abcdef\", 2, Array(3, 30), \"X\"",
+   "model_late": "Array(1 To 2) String:aXef String:aX",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:aXef String:aX",
+   "typed": "E13"
+  },
+  {
+   "function": "Nominal",
+   "setup": "k = \"abc\"",
+   "arguments": "k, Array(4, 5)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "F_Inv_RT",
+   "setup": "k = Empty",
+   "arguments": "Array(0.01, 0.005), k, 4",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "HypGeomDist",
+   "setup": "k = Empty",
+   "arguments": "1, 4, k, Array(20, 10)",
+   "model_late": "Array(1 To 2) Double:0 Double:0",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0 Double:0",
+   "typed": "E13"
+  },
+  {
+   "function": "IsOdd",
+   "setup": "",
+   "arguments": "Array(5, 10)",
+   "model_late": "Array(1 To 2) Boolean:True Boolean:False",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Boolean:True Boolean:False",
+   "typed": "E13"
+  },
+  {
+   "function": "DVar",
+   "setup": "k = CVErr(xlErrDiv0)",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), k",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "Quotient",
+   "setup": "",
+   "arguments": "Array(5, 10), 2",
+   "model_late": "Array(1 To 2) Double:2 Double:5",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:2 Double:5",
+   "typed": "E13"
+  },
+  {
+   "function": "NetworkDays",
+   "setup": "Set k = ws.Range(\"C2\")",
+   "arguments": "k, Array(#3/1/2013#, #3/1/2013#)",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "GammaInv",
+   "setup": "",
+   "arguments": "0.068094, 9, Array(2, 4)",
+   "model_late": "Array(1 To 2) Double:10.0000111914372 Double:20.0000223828744",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:10.0000111914372 Double:20.0000223828744",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupNcd",
+   "setup": "k = \"abc\"",
+   "arguments": "#1/25/2011#, k, Array(2, 6), 1",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "CoupDayBs",
+   "setup": "",
+   "arguments": "#1/25/2011#, Array(#11/15/2011#, #11/15/2011#), 2, 1",
+   "model_late": "Array(1 To 2) Double:71 Double:71",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:71 Double:71",
+   "typed": "E13"
+  },
+  {
+   "function": "Effect",
+   "setup": "",
+   "arguments": "0.0525, Array(4, 40)",
+   "model_late": "Array(1 To 2) Double:5.35426673707584E-02 Double:5.38662842064477E-02",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:5.35426673707584E-02 Double:5.38662842064477E-02",
+   "typed": "E13"
+  },
+  {
+   "function": "Fixed",
+   "setup": "",
+   "arguments": "Array(1234.567, 1235.567), -1, True",
+   "model_late": "Array(1 To 2) String:1230 String:1240",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:1230 String:1240",
+   "typed": "E13"
+  },
+  {
+   "function": "Syd",
+   "setup": "",
+   "arguments": "Array(30000, 300000), 7500, 10, 1",
+   "model_late": "Array(1 To 2) Double:4090.90909090909 Double:53181.8181818182",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:4090.90909090909 Double:53181.8181818182",
+   "typed": "E13"
+  },
+  {
+   "function": "Quotient",
+   "setup": "Set k = ws.Range(\"A1:A5\")",
+   "arguments": "Array(-10, -5), k",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E13"
+  },
+  {
+   "function": "Beta_Inv",
+   "setup": "k = True",
+   "arguments": "0.685470581, 8, 10, Array(1, 2), k",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "Norm_S_Dist",
+   "setup": "",
+   "arguments": "Array(1.333333, 0.6666665), True",
+   "model_late": "Array(1 To 2) Double:0.908788725604095 Double:0.74750740921174",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:0.908788725604095 Double:0.74750740921174",
+   "typed": "E13"
+  },
+  {
+   "function": "DVarP",
+   "setup": "k = Empty",
+   "arguments": "k, Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Error:2015 Error:2015",
+   "model_typed": "E424",
+   "late": "Array(1 To 2) Error:2015 Error:2015",
+   "typed": "E424"
+  },
+  {
+   "function": "ImLog10",
+   "setup": "",
+   "arguments": "Array(\"3+4i\", \"3+4i\")",
+   "model_late": "Array(1 To 2) String:0.698970004336019+0.402719196273373i String:0.698970004336019+0.402719196273373i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:0.698970004336019+0.402719196273373i String:0.698970004336019+0.402719196273373i",
+   "typed": "E13"
+  },
+  {
+   "function": "DStDev",
+   "setup": "",
+   "arguments": "ws.Range(\"G1:J2\"), Array(\"q\", \"q\"), ws.Range(\"G1:G2\")",
+   "model_late": "Array(1 To 2) Error:2007 Error:2007",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2007 Error:2007",
+   "typed": "E13"
+  },
+  {
+   "function": "IsEven",
+   "setup": "",
+   "arguments": "Array(2.5, 7.5)",
+   "model_late": "Array(1 To 2) Boolean:True Boolean:False",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Boolean:True Boolean:False",
+   "typed": "E13"
+  },
+  {
+   "function": "YieldMat",
+   "setup": "k = Empty",
+   "arguments": "#3/15/2008#, #11/3/2008#, Array(#11/8/2007#, #11/8/2007#), 0.0625, k, 0",
+   "model_late": "Array(1 To 2) Error:2036 Error:2036",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Error:2036 Error:2036",
+   "typed": "E13"
+  },
+  {
+   "function": "ImDiv",
+   "setup": "",
+   "arguments": "Array(\"-238+240i\", \"-238+240i\"), \"10+24i\"",
+   "model_late": "Array(1 To 2) String:5+12i String:5+12i",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) String:5+12i String:5+12i",
+   "typed": "E13"
+  },
+  {
+   "function": "Norm_Inv",
+   "setup": "",
+   "arguments": "0.908789, Array(40, 120), 1.5",
+   "model_late": "Array(1 To 2) Double:42.0000020095662 Double:122.000002009566",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:42.0000020095662 Double:122.000002009566",
+   "typed": "E13"
+  },
+  {
+   "function": "Duration",
+   "setup": "",
+   "arguments": "Array(#7/1/2018#, #7/1/2018#), #1/1/2048#, 0.08, 0.09, 2, 1",
+   "model_late": "Array(1 To 2) Double:10.9191452815919 Double:10.9191452815919",
+   "model_typed": "E13",
+   "late": "Array(1 To 2) Double:10.9191452815919 Double:10.9191452815919",
+   "typed": "E13"
+  }
+ ],
+ "measured_at": "2026-12-13T21:12:27.779168+00:00"
+}

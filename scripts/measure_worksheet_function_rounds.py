@@ -144,9 +144,9 @@ def variants(arguments: str, rng: random.Random, arrays: bool = False) -> list[t
 ARRAYS_FROM = 60107
 
 
-#: Rounds from CHECK_FROM ask again the rows these rounds made VERIFIED, by a number given as an array alone, two calls a
-#: function: rounds 60105 and 60106 gave none.
-CHECK_FROM = 60201
+#: Rounds from CHECK_FROM ask again the rows these rounds made VERIFIED (and those demoted by 60201/60202), by a number
+#: given as an array alone, two calls a function: rounds 60105 and 60106 gave none.
+CHECK_FROM = 60203
 #: What these rounds write in a row's evidence, which tells the rows they made VERIFIED.
 EVIDENCE = 'tests/fixtures/worksheet_function_rounds/'
 
@@ -157,16 +157,26 @@ def verified_functions() -> list[str]:
                       if row['object'] == 'WorksheetFunction' and row['status'] == 'VERIFIED' and EVIDENCE in row['evidence'])
 
 
+def _check_candidates() -> list[str]:
+    names = set(verified_functions())
+    for seed in (60201, 60202):
+        path = OUT / f'round_{seed}.json'
+        if path.exists():
+            rec = json.loads(path.read_text(encoding='utf-8'))
+            names |= {case['function'] for case in rec['cases']}
+    return sorted(names - LAST_DIGIT - REFUSING - NOTHING_TO_VARY)
+
+
 def asked(seed: int) -> list[str]:
     """The functions a round asks."""
-    return verified_functions() if seed >= CHECK_FROM else partial_functions()
+    return _check_candidates() if seed >= CHECK_FROM else partial_functions()
 
 
 def _check_calls(seed: int) -> list[dict[str, str]]:
     rng = random.Random(seed)
     known = bases()
     chosen: list[dict[str, str]] = []
-    for name in verified_functions():
+    for name in _check_candidates():
         made: list[dict[str, str]] = []
         for arguments in known.get(name.lower(), []):
             parts = _top_level(arguments)

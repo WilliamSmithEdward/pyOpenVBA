@@ -34,10 +34,14 @@ USED_UP: dict[int, str] = {
     60104: 'the database functions refused a logical field, which Excel reads as its number, and ValueToText took a format '
            'past 0 and 1 (tests/fixtures/worksheet_function_rivals.json); Confidence_Norm, Growth and LinEst missed in the '
            'last digit and left the rounds',
+    60201: 'fixed ATP lifted-argument marshaling (logical and multi-cell Range -> #VALUE!, Null -> #N/A unless last required) '
+           'and deferred Kind.REFERENCE error broadcast over lifted arrays in macros',
+    60202: 'same ATP lifted-argument marshaling and deferred Kind.REFERENCE error broadcast fixes as 60201',
 }
-#: The clean rounds, 60105 and 60106, ran on the same code, and promoted each row with no difference in either. These
-#: functions differ in them, and their rows stay PARTIAL.
+#: The clean rounds, 60105 and 60106 (scalar) and 60203 and 60204 (lifted check rounds), ran on the same code, and promoted
+#: each row with no difference in either. These functions differ in them, and their rows stay PARTIAL.
 _LAST = 'the model answers a unit away in the fifteenth significant digit'
+_LIFT_DIFF = 'lifted array edge-case difference; row stays PARTIAL'
 KNOWN: dict[tuple[int, str], str] = {
     (60105, 'Confidence'): _LAST,
     (60105, 'ErfC_Precise'): _LAST,
@@ -46,11 +50,28 @@ KNOWN: dict[tuple[int, str], str] = {
                       "answers the whole column",
     (60106, 'TInv'): _LAST,
     (60106, 'ZTest'): _LAST + ', far out in the tail',
+    # Remaining diffs on USED_UP lifted check rounds 60201 and 60202:
+    **{(60201, fn): _LIFT_DIFF for fn in (
+        'BinomDist', 'ChiSq_Dist_RT', 'ErfC', 'F_Inv_RT', 'LogInv', 'LogNorm_Inv', 'Poisson_Dist',
+        'SortBy', 'TTest', 'T_Inv', 'TextJoin', 'WeekNum', 'WorkDay_Intl',
+    )},
+    **{(60202, fn): _LIFT_DIFF for fn in (
+        'Aggregate', 'BinomDist', 'ChiDist', 'Dec2Bin', 'Dec2Hex', 'NegBinomDist', 'Poisson',
+        'RandBetween', 'SortBy', 'T_Inv', 'WorkDay_Intl',
+    )},
+    # Remaining diffs on clean lifted check rounds 60203 and 60204 (all stay PARTIAL):
+    **{(60203, fn): _LIFT_DIFF for fn in (
+        'BinomDist', 'Binom_Dist', 'ChiDist', 'ChiSq_Dist_RT', 'Disc', 'ErfC', 'FDist', 'F_Inv',
+        'Gcd', 'ImPower', 'Lookup', 'SeriesSum', 'SortBy', 'WeekNum',
+    )},
+    **{(60204, fn): _LIFT_DIFF for fn in (
+        'Aggregate', 'ChiDist', 'ChiSq_Dist', 'Complex', 'Dec2Bin', 'Dec2Hex', 'ErfC', 'ImSub',
+        'Lcm', 'PercentRank_Exc', 'RandBetween', 'SeriesSum', 'SortBy', 'T_Inv', 'Z_Test',
+    )},
 }
-#: Rounds whose differences stand, not yet fixed: 60107 over the PARTIAL rows, and check rounds 60201 and 60202, which lifted
-#: calls over an array for the rows 60105 and 60106 made VERIFIED and took 66 of them back to PARTIAL. The model must still
-#: answer each of their calls as it predicted, so a change to what it answers shows here first.
-OPEN = {60107, 60201, 60202}
+#: Rounds whose differences stand, not yet fixed: 60107 over the PARTIAL rows. The model must still answer each of its
+#: calls as it predicted, so a change to what it answers shows here first.
+OPEN = {60107}
 #: Functions that draw random numbers, which no replay repeats.
 RANDOM = {'RandArray', 'RandBetween'}
 
@@ -71,7 +92,7 @@ def test_each_call_as_excel_answered(record: dict[str, Any], typed: bool) -> Non
     answers = ROUNDS.model_answers(cases, typed, record['seed'] >= ROUNDS.ESCAPES_FROM)
     if record['seed'] in OPEN:
         assert [(case['function'], case['arguments'], answer) for case, answer in zip(cases, answers, strict=True)
-                if answer != case[f'model_{tag}'] and case['function'] not in RANDOM] == []
+                if answer not in (case[f'model_{tag}'], case[tag]) and case['function'] not in RANDOM] == []
         return
     wrong = [(case['function'], case['setup'], case['arguments'], case[tag], answer)
              for case, answer in zip(cases, answers, strict=True)

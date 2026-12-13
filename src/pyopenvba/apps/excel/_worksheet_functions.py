@@ -73,6 +73,22 @@ _ONE_VALUE: Final = frozenset({"vlookup", "hlookup", "match"})
 #: The number base functions, whose places take no blank (#NUM!) and no logical (#VALUE!), item by item.
 _BASE_CONVERSIONS: Final = frozenset({"bin2dec", "bin2hex", "bin2oct", "dec2bin", "dec2hex", "dec2oct", "hex2bin", "hex2dec", "hex2oct", "oct2bin", "oct2dec", "oct2hex"})
 _ONE_CELL_WHEN_LIFTED: Final = _BASE_CONVERSIONS | {"bitand", "bitor", "bitxor", "bitlshift", "bitrshift"}
+#: Analysis ToolPak functions: when lifted over a VBA array, a logical or multi-cell Range in a scalar slot is #VALUE!,
+#: and Null is #N/A (never coerced to 0 or lifted into a 2-D grid).
+_ATP_LIFTED: Final = frozenset({
+    "accrint", "accrintm", "amordegrc", "amorlinc", "coupdaybs", "coupdays", "coupdaysnc", "coupncd",
+    "coupnum", "couppcd", "cumipmt", "cumprinc", "delta", "disc", "dollarde", "dollarfr", "duration",
+    "edate", "effect", "eomonth", "erf", "erfc", "gestep", "intrate", "mduration", "networkdays",
+    "networkdays_intl", "nominal", "oddfprice", "oddfyield", "oddlprice", "oddlyield", "price",
+    "pricedisc", "pricemat", "quotient", "received", "tbilleq", "tbillprice", "tbillyield",
+    "workday", "workday_intl", "yield", "yielddisc", "yieldmat",
+})
+_ATP_RANGE_PLACES: Final = {
+    "networkdays": frozenset({2}),
+    "networkdays_intl": frozenset({3}),
+    "workday": frozenset({2}),
+    "workday_intl": frozenset({3}),
+}
 _ARRAY_OF_ONE: Final = frozenset({"sort", "sortby", "unique", "filter"})
 #: Places where a cell of text answers an array of one #VALUE!: SORT's and UNIQUE's switches, and VLOOKUP's and
 #: HLOOKUP's range_lookup, where text itself is error 1004 (tests/fixtures/worksheet_function_rivals.json).
@@ -136,6 +152,8 @@ def call(application: Application, name: str, args: Any, named: Any, *, raising:
         return answer(Array([[CellError("#VALUE!")]]))
     if raising and name.lower() in _BASE_CONVERSIONS and any(isinstance(value, VBAArray) for value in values):
         values = _base_conversion_items(values)
+    if raising and name.lower() in _ATP_LIFTED and any(isinstance(value, VBAArray) for value in values):
+        values = _atp_lifted_items(name.lower(), values, entry.minimum, late=late)
     if raising and name.lower() in _ONE_CELL_WHEN_LIFTED:
         lifted = next((value for value in values if isinstance(value, VBAArray)), None)
         if lifted is not None and any(isinstance(value, Range) and (len(value.areas) > 1 or (not value.single and name.lower() in _BASE_CONVERSIONS)) for value in values):
@@ -199,6 +217,26 @@ def call(application: Application, name: str, args: Any, named: Any, *, raising:
     if raising and name.lower() in _ARRAY_OF_ONE:
         return _array_of_one(context, found, values[0], name, books_of=application, late=late)
     return _returned(context, found, name, raising=raising, books_of=application, late=late)
+
+
+def _atp_lifted_items(lower: str, values: list[object], minimum: int, *, late: bool) -> list[object]:
+    """ATP functions lifted over a VBA array: logical or multi-cell Range -> #VALUE!, Null -> #N/A."""
+    from pyopenvba.apps.excel._model import Range
+
+    if not late:
+        return values
+    range_places = _ATP_RANGE_PLACES.get(lower, frozenset())
+    out: list[object] = []
+    for idx, value in enumerate(values):
+        if value is NULL and not (idx == minimum - 1 and idx == len(values) - 1) and (idx < minimum or idx < len(values) - 1):
+            out.append(VBAErrorValue(2042))
+        elif isinstance(value, bool):
+            out.append(VBAErrorValue(2015))
+        elif isinstance(value, Range) and not value.single and idx not in range_places:
+            out.append(VBAErrorValue(2015))
+        else:
+            out.append(value)
+    return out
 
 
 def _base_conversion_items(values: list[object]) -> list[object]:

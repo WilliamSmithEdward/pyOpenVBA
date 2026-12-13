@@ -1,7 +1,7 @@
 """Embedded charts share their worksheet's drawing and cell state."""
 from __future__ import annotations
 
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
 import math
@@ -1623,6 +1623,11 @@ class ChartArea(Created):
     def Name(self) -> object:
         self.chart.admit_read()
         return 'Chart'
+
+    @method
+    def Clear(self) -> object:
+        self.chart.admit_read()
+        raise VBAUnsupportedError('ChartArea.Clear is not implemented')
 
     @member
     def Left(self) -> object:
@@ -4510,6 +4515,10 @@ class LeaderLines(Created):
         self.series.vba_set('HasLeaderLines', False)
         return EMPTY
 
+    @method
+    def Select(self) -> object:
+        raise VBAUnsupportedError('LeaderLines.Select is not implemented')
+
 
 class ChartCategory(Created):
     """One category of a chart group (tests/fixtures/chart_members_more.json)."""
@@ -4730,6 +4739,14 @@ class Series(PictureMembers, Created):
             raise error(NOT_A_PROPERTY, 'Automation error')
         self.vba_set('Name', Value)
         return EMPTY
+
+    @method
+    def Copy(self) -> object:
+        raise VBAUnsupportedError('Series.Copy is not implemented')
+
+    @method
+    def Paste(self) -> object:
+        raise VBAUnsupportedError('Series.Paste is not implemented')
 
     vba_type_name = 'Series'
 
@@ -5675,6 +5692,74 @@ def visible_places(sheet: Worksheet, formula: str, visible: bool) -> list[int]:
                     places.append(place)
                 place += 1
     return places
+
+
+def register_chart_layout(cls: type[Created], *, writable: frozenset[str] = frozenset()) -> None:
+    """Register display-dependent chart-element layout geometry (Left, Top, Width, Height) as named refusals."""
+    from pyopenvba.interpreter._objects import MemberSpec
+
+    type_name = cls.vba_type_name
+
+    for prop in ('Left', 'Top', 'Width', 'Height'):
+        def _make_get(prop_name: str) -> Callable[[object], object]:
+            def _get(self: object) -> object:
+                del self
+                raise VBAUnsupportedError(f'{type_name}.{prop_name} is not implemented')
+
+            return _get
+
+        def _make_set(prop_name: str) -> Callable[[object, object], None]:
+            def _set(self: object, value: object) -> None:
+                del self, value
+                raise VBAUnsupportedError(f'Setting {type_name}.{prop_name} is not implemented')
+
+            return _set
+
+        cls.vba_add_member(
+            MemberSpec(
+                name=prop,
+                kind='property',
+                getter=_make_get(prop),
+                setter=_make_set(prop) if prop in writable else None,
+            )
+        )
+
+
+def _series_collection_paste(
+    self: object,
+    Rowcol: object = MISSING,  # noqa: N803
+    SeriesLabels: object = MISSING,  # noqa: N803
+    CategoryLabels: object = MISSING,  # noqa: N803
+    Replace: object = MISSING,  # noqa: N803
+    NewSeries: object = MISSING,  # noqa: N803
+) -> object:
+    del self, Rowcol, SeriesLabels, CategoryLabels, Replace, NewSeries
+    raise VBAUnsupportedError('SeriesCollection.Paste is not implemented')
+
+
+def _register_all_chart_layout() -> None:
+    from pyopenvba.apps.excel._chart_axes import Axis, AxisTitle
+    from pyopenvba.apps.excel._chart_data_labels import DataLabel
+    from pyopenvba.interpreter._objects import MemberSpec
+
+    SeriesCollection.vba_add_member(
+        MemberSpec(
+            name='Paste',
+            kind='method',
+            getter=_series_collection_paste,
+            parameters=('Rowcol', 'SeriesLabels', 'CategoryLabels', 'Replace', 'NewSeries'),
+        )
+    )
+    register_chart_layout(Axis)
+    register_chart_layout(AxisTitle, writable=frozenset({'Left', 'Top'}))
+    register_chart_layout(ChartTitle, writable=frozenset({'Left', 'Top'}))
+    register_chart_layout(DataLabel, writable=frozenset({'Left', 'Top', 'Width', 'Height'}))
+    register_chart_layout(Legend, writable=frozenset({'Left', 'Top', 'Width', 'Height'}))
+    register_chart_layout(LegendEntry)
+    register_chart_layout(LegendKey)
+
+
+_register_all_chart_layout()
 
 
 def referenced_values(sheet: Worksheet, formula: str, *, visible: bool = False) -> list[object]:

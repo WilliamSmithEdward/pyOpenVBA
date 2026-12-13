@@ -604,6 +604,9 @@ class _Listed(_Valued):
     def _listed_default(self, value: object) -> None:
         self._value(value)
 
+    def vba_value(self) -> object:
+        return self.Value()
+
     @member
     def List(self, Index: object = MISSING) -> object:  # noqa: N803 - native named argument
         found = self.control.vba_get('List', [] if Index is MISSING else [Index])
@@ -637,17 +640,19 @@ class _Listed(_Valued):
 
     @member
     def Selected(self, Index: object = MISSING) -> object:  # noqa: N803 - native named argument
+        if isinstance(self, DropDown):
+            raise error(*_NOT_THERE)
         chosen = int(to_number(self.control.vba_get('ListIndex', [])))
         if Index is MISSING:
             count = int(to_number(self.control.vba_get('ListCount', [])))
-            if not count or isinstance(self, DropDown):
+            if not count:
                 raise error(*_NOT_THERE)
             return VBAArray([(1, count)], items=[chosen == one for one in range(1, count + 1)])
         return chosen == int(to_number(Index))
 
     @setter('Selected')
-    def _selected(self, value: object, Index: object = MISSING) -> None:  # noqa: N803 - native named argument
-        if Index is MISSING:
+    def _selected(self, Index: object = MISSING, value: object = MISSING) -> None:  # noqa: N803 - native named argument
+        if isinstance(self, DropDown) or Index is MISSING:
             raise error(*_NOT_THERE)
         if to_bool(value):
             self.control.vba_set('ListIndex', Index)

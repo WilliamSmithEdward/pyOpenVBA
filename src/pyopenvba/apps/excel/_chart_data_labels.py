@@ -659,9 +659,9 @@ class DataLabel(ElementProperties, Created):
         self._set_formula_r1c1(value)
 
     @member
-    def Characters(self) -> object:
+    def Characters(self, Start: object = MISSING, Length: object = MISSING) -> object:  # noqa: N803 - native named arguments
         self._alive()
-        return LabelCharacters(self)
+        return LabelCharacters(self, Start, Length)
 
     # -- the parts shown
 
@@ -950,8 +950,10 @@ class LabelCharacters(Created):
 
     vba_type_name = "Characters"
 
-    def __init__(self, label: DataLabel) -> None:
+    def __init__(self, label: DataLabel, start: object = MISSING, length: object = MISSING) -> None:
         self.label = label
+        self.start = start
+        self.length = length
 
     @member
     def Text(self) -> object:
@@ -963,7 +965,14 @@ class LabelCharacters(Created):
             return ""
         state = label.point_state()
         live = (state is not None and state.label is True) or label.own().touched
-        return label.said() if live else ""
+        text = label.said() if live else ""
+        if self.start is MISSING and self.length is MISSING:
+            return text
+        start_idx = max(0, int(to_number(self.start)) - 1) if self.start is not MISSING else 0
+        if self.length is MISSING:
+            return text[start_idx:]
+        count = max(0, int(to_number(self.length)))
+        return text[start_idx : start_idx + count]
 
     @setter("Text")
     def _set_text(self, value: object) -> None:

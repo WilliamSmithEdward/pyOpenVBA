@@ -345,6 +345,28 @@ class Font(ExcelObject):
         self._write(lambda font: replace(font, strike=strike))
 
     @member
+    def OutlineFont(self) -> object:
+        return self._read(lambda font: font.outline)
+
+    @setter("OutlineFont")
+    def _set_outline_font(self, value: object) -> None:
+        if value is NULL:
+            return
+        outline = _font_switch(value, "OutlineFont")
+        self._write(lambda font: replace(font, outline=outline))
+
+    @member
+    def Shadow(self) -> object:
+        return self._read(lambda font: font.shadow)
+
+    @setter("Shadow")
+    def _set_shadow(self, value: object) -> None:
+        if value is NULL:
+            return
+        shadow = _font_switch(value, "Shadow")
+        self._write(lambda font: replace(font, shadow=shadow))
+
+    @member
     def Superscript(self) -> object:
         return self._read(lambda font: font.vert_align == "superscript")
 

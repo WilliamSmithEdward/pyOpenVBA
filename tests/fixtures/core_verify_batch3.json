@@ -1,0 +1,1970 @@
+{
+  "measured_at": "2026-12-13T06:26:59.355615+00:00",
+  "source": "Option Explicit\n\nPrivate Function Case_0_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.[=2+3])\n    Else\n        ws.Range(\"A1\").Value = 7: ans = CStr(ws.[=A1*6])\n    End If\n    Case_0_E = ans\nEnd Function\n\nPrivate Function Case_0_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.[=2+3])\n    Else\n        ws.Range(\"A1\").Value = 7: ans = CStr(ws.[=A1*6])\n    End If\n    Case_0_L = ans\nEnd Function\n\nPrivate Function Case_1_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Arcs) & \"|\" & ws.Arcs.Count\n    Else\n        ans = CStr(ws.Arcs.Count)\n    End If\n    Case_1_E = ans\nEnd Function\n\nPrivate Function Case_1_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Arcs) & \"|\" & ws.Arcs.Count\n    Else\n        ans = CStr(ws.Arcs.Count)\n    End If\n    Case_1_L = ans\nEnd Function\n\nPrivate Function Case_2_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.AutoFilter Is Nothing)\n    Else\n        ws.Range(\"A1\").Value = \"K\": ws.Range(\"A2\").Value = 1: ws.Range(\"A1:A2\").AutoFilter: ans = TypeName(ws.AutoFilter)\n    End If\n    Case_2_E = ans\nEnd Function\n\nPrivate Function Case_2_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.AutoFilter Is Nothing)\n    Else\n        ws.Range(\"A1\").Value = \"K\": ws.Range(\"A2\").Value = 1: ws.Range(\"A1:A2\").AutoFilter: ans = TypeName(ws.AutoFilter)\n    End If\n    Case_2_L = ans\nEnd Function\n\nPrivate Function Case_3_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Buttons) & \"|\" & ws.Buttons.Count\n    Else\n        ws.Buttons.Add 10, 10, 60, 20: ans = CStr(ws.Buttons.Count)\n    End If\n    Case_3_E = ans\nEnd Function\n\nPrivate Function Case_3_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Buttons) & \"|\" & ws.Buttons.Count\n    Else\n        ws.Buttons.Add 10, 10, 60, 20: ans = CStr(ws.Buttons.Count)\n    End If\n    Case_3_L = ans\nEnd Function\n\nPrivate Function Case_4_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.Cells(1, 1).Address(False, False)\n    Else\n        ans = ws.Cells(3, 4).Address(False, False)\n    End If\n    Case_4_E = ans\nEnd Function\n\nPrivate Function Case_4_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.Cells(1, 1).Address(False, False)\n    Else\n        ans = ws.Cells(3, 4).Address(False, False)\n    End If\n    Case_4_L = ans\nEnd Function\n\nPrivate Function Case_5_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.CheckBoxes) & \"|\" & ws.CheckBoxes.Count\n    Else\n        ws.CheckBoxes.Add 10, 10, 60, 20: ans = CStr(ws.CheckBoxes.Count)\n    End If\n    Case_5_E = ans\nEnd Function\n\nPrivate Function Case_5_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.CheckBoxes) & \"|\" & ws.CheckBoxes.Count\n    Else\n        ws.CheckBoxes.Add 10, 10, 60, 20: ans = CStr(ws.CheckBoxes.Count)\n    End If\n    Case_5_L = ans\nEnd Function\n\nPrivate Function Case_6_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.CircleInvalid: ans = \"OK\"\n    Else\n        ws.Range(\"A1\").Value = 5: ws.CircleInvalid: ans = \"OK\"\n    End If\n    Case_6_E = ans\nEnd Function\n\nPrivate Function Case_6_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.CircleInvalid: ans = \"OK\"\n    Else\n        ws.Range(\"A1\").Value = 5: ws.CircleInvalid: ans = \"OK\"\n    End If\n    Case_6_L = ans\nEnd Function\n\nPrivate Function Case_7_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.CircularReference Is Nothing)\n    Else\n        ws.Range(\"A1\").Value = 1: ans = CStr(ws.CircularReference Is Nothing)\n    End If\n    Case_7_E = ans\nEnd Function\n\nPrivate Function Case_7_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.CircularReference Is Nothing)\n    Else\n        ws.Range(\"A1\").Value = 1: ans = CStr(ws.CircularReference Is Nothing)\n    End If\n    Case_7_L = ans\nEnd Function\n\nPrivate Function Case_8_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.ClearArrows: ans = \"OK\"\n    Else\n        ws.Range(\"A1\").Value = 1: ws.ClearArrows: ans = \"OK\"\n    End If\n    Case_8_E = ans\nEnd Function\n\nPrivate Function Case_8_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.ClearArrows: ans = \"OK\"\n    Else\n        ws.Range(\"A1\").Value = 1: ws.ClearArrows: ans = \"OK\"\n    End If\n    Case_8_L = ans\nEnd Function\n\nPrivate Function Case_9_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.ClearCircles: ans = \"OK\"\n    Else\n        ws.CircleInvalid: ws.ClearCircles: ans = \"OK\"\n    End If\n    Case_9_E = ans\nEnd Function\n\nPrivate Function Case_9_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.ClearCircles: ans = \"OK\"\n    Else\n        ws.CircleInvalid: ws.ClearCircles: ans = \"OK\"\n    End If\n    Case_9_L = ans\nEnd Function\n\nPrivate Function Case_10_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.Columns(1).Address(False, False)\n    Else\n        ans = ws.Columns(\"C:D\").Address(False, False)\n    End If\n    Case_10_E = ans\nEnd Function\n\nPrivate Function Case_10_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.Columns(1).Address(False, False)\n    Else\n        ans = ws.Columns(\"C:D\").Address(False, False)\n    End If\n    Case_10_L = ans\nEnd Function\n\nPrivate Function Case_11_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.ConsolidationFunction)\n    Else\n        ans = TypeName(ws.ConsolidationFunction)\n    End If\n    Case_11_E = ans\nEnd Function\n\nPrivate Function Case_11_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.ConsolidationFunction)\n    Else\n        ans = TypeName(ws.ConsolidationFunction)\n    End If\n    Case_11_L = ans\nEnd Function\n\nPrivate Function Case_12_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(IsArray(ws.ConsolidationOptions)) & \"|\" & UBound(ws.ConsolidationOptions)\n    Else\n        Dim co As Variant: co = ws.ConsolidationOptions: ans = CStr(co(1)) & \"|\" & CStr(co(2)) & \"|\" & CStr(co(3))\n    End If\n    Case_12_E = ans\nEnd Function\n\nPrivate Function Case_12_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(IsArray(ws.ConsolidationOptions)) & \"|\" & UBound(ws.ConsolidationOptions)\n    Else\n        Dim co As Variant: co = ws.ConsolidationOptions: ans = CStr(co(1)) & \"|\" & CStr(co(2)) & \"|\" & CStr(co(3))\n    End If\n    Case_12_L = ans\nEnd Function\n\nPrivate Function Case_13_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(IsEmpty(ws.ConsolidationSources))\n    Else\n        ans = TypeName(ws.ConsolidationSources)\n    End If\n    Case_13_E = ans\nEnd Function\n\nPrivate Function Case_13_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(IsEmpty(ws.ConsolidationSources))\n    Else\n        ans = TypeName(ws.ConsolidationSources)\n    End If\n    Case_13_L = ans\nEnd Function\n\nPrivate Function Case_14_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.DrawingObjects) & \"|\" & ws.DrawingObjects.Count\n    Else\n        ws.Buttons.Add 10, 10, 60, 20: ans = CStr(ws.DrawingObjects.Count)\n    End If\n    Case_14_E = ans\nEnd Function\n\nPrivate Function Case_14_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.DrawingObjects) & \"|\" & ws.DrawingObjects.Count\n    Else\n        ws.Buttons.Add 10, 10, 60, 20: ans = CStr(ws.DrawingObjects.Count)\n    End If\n    Case_14_L = ans\nEnd Function\n\nPrivate Function Case_15_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.DropDowns) & \"|\" & ws.DropDowns.Count\n    Else\n        ws.DropDowns.Add 10, 10, 60, 20: ans = CStr(ws.DropDowns.Count)\n    End If\n    Case_15_E = ans\nEnd Function\n\nPrivate Function Case_15_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.DropDowns) & \"|\" & ws.DropDowns.Count\n    Else\n        ws.DropDowns.Add 10, 10, 60, 20: ans = CStr(ws.DropDowns.Count)\n    End If\n    Case_15_L = ans\nEnd Function\n\nPrivate Function Case_16_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.HPageBreaks) & \"|\" & ws.HPageBreaks.Count\n    Else\n        ws.HPageBreaks.Add ws.Range(\"A5\"): ans = CStr(ws.HPageBreaks.Count)\n    End If\n    Case_16_E = ans\nEnd Function\n\nPrivate Function Case_16_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.HPageBreaks) & \"|\" & ws.HPageBreaks.Count\n    Else\n        ws.HPageBreaks.Add ws.Range(\"A5\"): ans = CStr(ws.HPageBreaks.Count)\n    End If\n    Case_16_L = ans\nEnd Function\n\nPrivate Function Case_17_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Lines) & \"|\" & ws.Lines.Count\n    Else\n        ws.Lines.Add 10, 10, 60, 60: ans = CStr(ws.Lines.Count)\n    End If\n    Case_17_E = ans\nEnd Function\n\nPrivate Function Case_17_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Lines) & \"|\" & ws.Lines.Count\n    Else\n        ws.Lines.Add 10, 10, 60, 60: ans = CStr(ws.Lines.Count)\n    End If\n    Case_17_L = ans\nEnd Function\n\nPrivate Function Case_18_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.ListBoxes) & \"|\" & ws.ListBoxes.Count\n    Else\n        ws.ListBoxes.Add 10, 10, 60, 40: ans = CStr(ws.ListBoxes.Count)\n    End If\n    Case_18_E = ans\nEnd Function\n\nPrivate Function Case_18_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.ListBoxes) & \"|\" & ws.ListBoxes.Count\n    Else\n        ws.ListBoxes.Add 10, 10, 60, 40: ans = CStr(ws.ListBoxes.Count)\n    End If\n    Case_18_L = ans\nEnd Function\n\nPrivate Function Case_19_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Names) & \"|\" & ws.Names.Count\n    Else\n        ws.Names.Add \"LocalX\", \"=123\": ans = CStr(ws.Names.Count)\n    End If\n    Case_19_E = ans\nEnd Function\n\nPrivate Function Case_19_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Names) & \"|\" & ws.Names.Count\n    Else\n        ws.Names.Add \"LocalX\", \"=123\": ans = CStr(ws.Names.Count)\n    End If\n    Case_19_L = ans\nEnd Function\n\nPrivate Function Case_20_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.Next Is Nothing)\n    Else\n        Dim ws2 As Worksheet: Set ws2 = wb.Worksheets.Add(After:=ws): ans = ws.Next.Name\n    End If\n    Case_20_E = ans\nEnd Function\n\nPrivate Function Case_20_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.Next Is Nothing)\n    Else\n        Dim ws2 As Worksheet: Set ws2 = wb.Worksheets.Add(After:=ws): ans = ws.Next.Name\n    End If\n    Case_20_L = ans\nEnd Function\n\nPrivate Function Case_21_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.OLEObjects) & \"|\" & ws.OLEObjects.Count\n    Else\n        ans = CStr(ws.OLEObjects.Count)\n    End If\n    Case_21_E = ans\nEnd Function\n\nPrivate Function Case_21_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.OLEObjects) & \"|\" & ws.OLEObjects.Count\n    Else\n        ans = CStr(ws.OLEObjects.Count)\n    End If\n    Case_21_L = ans\nEnd Function\n\nPrivate Function Case_22_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.OptionButtons) & \"|\" & ws.OptionButtons.Count\n    Else\n        ws.OptionButtons.Add 10, 10, 60, 20: ans = CStr(ws.OptionButtons.Count)\n    End If\n    Case_22_E = ans\nEnd Function\n\nPrivate Function Case_22_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.OptionButtons) & \"|\" & ws.OptionButtons.Count\n    Else\n        ws.OptionButtons.Add 10, 10, 60, 20: ans = CStr(ws.OptionButtons.Count)\n    End If\n    Case_22_L = ans\nEnd Function\n\nPrivate Function Case_23_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Outline)\n    Else\n        ans = CStr(ws.Outline.SummaryRow)\n    End If\n    Case_23_E = ans\nEnd Function\n\nPrivate Function Case_23_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Outline)\n    Else\n        ans = CStr(ws.Outline.SummaryRow)\n    End If\n    Case_23_L = ans\nEnd Function\n\nPrivate Function Case_24_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Ovals) & \"|\" & ws.Ovals.Count\n    Else\n        ws.Ovals.Add 10, 10, 40, 40: ans = CStr(ws.Ovals.Count)\n    End If\n    Case_24_E = ans\nEnd Function\n\nPrivate Function Case_24_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Ovals) & \"|\" & ws.Ovals.Count\n    Else\n        ws.Ovals.Add 10, 10, 40, 40: ans = CStr(ws.Ovals.Count)\n    End If\n    Case_24_L = ans\nEnd Function\n\nPrivate Function Case_25_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.PageSetup)\n    Else\n        ws.PageSetup.Orientation = xlLandscape: ans = CStr(ws.PageSetup.Orientation)\n    End If\n    Case_25_E = ans\nEnd Function\n\nPrivate Function Case_25_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.PageSetup)\n    Else\n        ws.PageSetup.Orientation = xlLandscape: ans = CStr(ws.PageSetup.Orientation)\n    End If\n    Case_25_L = ans\nEnd Function\n\nPrivate Function Case_26_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Pictures) & \"|\" & ws.Pictures.Count\n    Else\n        ans = CStr(ws.Pictures.Count)\n    End If\n    Case_26_E = ans\nEnd Function\n\nPrivate Function Case_26_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Pictures) & \"|\" & ws.Pictures.Count\n    Else\n        ans = CStr(ws.Pictures.Count)\n    End If\n    Case_26_L = ans\nEnd Function\n\nPrivate Function Case_27_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.Previous Is Nothing)\n    Else\n        Dim ws2 As Worksheet: Set ws2 = wb.Worksheets.Add(Before:=ws): ans = ws.Previous.Name\n    End If\n    Case_27_E = ans\nEnd Function\n\nPrivate Function Case_27_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.Previous Is Nothing)\n    Else\n        Dim ws2 As Worksheet: Set ws2 = wb.Worksheets.Add(Before:=ws): ans = ws.Previous.Name\n    End If\n    Case_27_L = ans\nEnd Function\n\nPrivate Function Case_28_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.PrintedCommentPages)\n    Else\n        ans = TypeName(ws.PrintedCommentPages)\n    End If\n    Case_28_E = ans\nEnd Function\n\nPrivate Function Case_28_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.PrintedCommentPages)\n    Else\n        ans = TypeName(ws.PrintedCommentPages)\n    End If\n    Case_28_L = ans\nEnd Function\n\nPrivate Function Case_29_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.ProtectDrawingObjects)\n    Else\n        ws.Protect DrawingObjects:=True: ans = CStr(ws.ProtectDrawingObjects)\n    End If\n    Case_29_E = ans\nEnd Function\n\nPrivate Function Case_29_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.ProtectDrawingObjects)\n    Else\n        ws.Protect DrawingObjects:=True: ans = CStr(ws.ProtectDrawingObjects)\n    End If\n    Case_29_L = ans\nEnd Function\n\nPrivate Function Case_30_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Protection)\n    Else\n        ans = CStr(ws.Protection.AllowFormattingCells)\n    End If\n    Case_30_E = ans\nEnd Function\n\nPrivate Function Case_30_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Protection)\n    Else\n        ans = CStr(ws.Protection.AllowFormattingCells)\n    End If\n    Case_30_L = ans\nEnd Function\n\nPrivate Function Case_31_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.ProtectionMode)\n    Else\n        ws.Protect UserInterfaceOnly:=True: ans = CStr(ws.ProtectionMode)\n    End If\n    Case_31_E = ans\nEnd Function\n\nPrivate Function Case_31_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.ProtectionMode)\n    Else\n        ws.Protect UserInterfaceOnly:=True: ans = CStr(ws.ProtectionMode)\n    End If\n    Case_31_L = ans\nEnd Function\n\nPrivate Function Case_32_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.ProtectScenarios)\n    Else\n        ws.Protect Scenarios:=True: ans = CStr(ws.ProtectScenarios)\n    End If\n    Case_32_E = ans\nEnd Function\n\nPrivate Function Case_32_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.ProtectScenarios)\n    Else\n        ws.Protect Scenarios:=True: ans = CStr(ws.ProtectScenarios)\n    End If\n    Case_32_L = ans\nEnd Function\n\nPrivate Function Case_33_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.QueryTables) & \"|\" & ws.QueryTables.Count\n    Else\n        ans = CStr(ws.QueryTables.Count)\n    End If\n    Case_33_E = ans\nEnd Function\n\nPrivate Function Case_33_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.QueryTables) & \"|\" & ws.QueryTables.Count\n    Else\n        ans = CStr(ws.QueryTables.Count)\n    End If\n    Case_33_L = ans\nEnd Function\n\nPrivate Function Case_34_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.Range(\"B2:C4\").Address(False, False)\n    Else\n        ans = ws.Range(ws.Cells(1, 1), ws.Cells(2, 3)).Address(False, False)\n    End If\n    Case_34_E = ans\nEnd Function\n\nPrivate Function Case_34_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.Range(\"B2:C4\").Address(False, False)\n    Else\n        ans = ws.Range(ws.Cells(1, 1), ws.Cells(2, 3)).Address(False, False)\n    End If\n    Case_34_L = ans\nEnd Function\n\nPrivate Function Case_35_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Rectangles) & \"|\" & ws.Rectangles.Count\n    Else\n        ws.Rectangles.Add 10, 10, 40, 40: ans = CStr(ws.Rectangles.Count)\n    End If\n    Case_35_E = ans\nEnd Function\n\nPrivate Function Case_35_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Rectangles) & \"|\" & ws.Rectangles.Count\n    Else\n        ws.Rectangles.Add 10, 10, 40, 40: ans = CStr(ws.Rectangles.Count)\n    End If\n    Case_35_L = ans\nEnd Function\n\nPrivate Function Case_36_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.Rows(2).Address(False, False)\n    Else\n        ans = ws.Rows(\"3:5\").Address(False, False)\n    End If\n    Case_36_E = ans\nEnd Function\n\nPrivate Function Case_36_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.Rows(2).Address(False, False)\n    Else\n        ans = ws.Rows(\"3:5\").Address(False, False)\n    End If\n    Case_36_L = ans\nEnd Function\n\nPrivate Function Case_37_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Scenarios) & \"|\" & ws.Scenarios.Count\n    Else\n        ws.Scenarios.Add \"S1\", ws.Range(\"A1\"), Array(10): ans = CStr(ws.Scenarios.Count)\n    End If\n    Case_37_E = ans\nEnd Function\n\nPrivate Function Case_37_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Scenarios) & \"|\" & ws.Scenarios.Count\n    Else\n        ws.Scenarios.Add \"S1\", ws.Range(\"A1\"), Array(10): ans = CStr(ws.Scenarios.Count)\n    End If\n    Case_37_L = ans\nEnd Function\n\nPrivate Function Case_38_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.ScrollArea\n    Else\n        ws.ScrollArea = \"A1:C5\": ans = ws.ScrollArea\n    End If\n    Case_38_E = ans\nEnd Function\n\nPrivate Function Case_38_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = ws.ScrollArea\n    Else\n        ws.ScrollArea = \"A1:C5\": ans = ws.ScrollArea\n    End If\n    Case_38_L = ans\nEnd Function\n\nPrivate Function Case_39_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Select: ans = ActiveSheet.Name\n    Else\n        Dim ws2 As Worksheet: Set ws2 = wb.Worksheets.Add(After:=ws): ws.Select: ans = ActiveSheet.Name\n    End If\n    Case_39_E = ans\nEnd Function\n\nPrivate Function Case_39_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Select: ans = ActiveSheet.Name\n    Else\n        Dim ws2 As Worksheet: Set ws2 = wb.Worksheets.Add(After:=ws): ws.Select: ans = ActiveSheet.Name\n    End If\n    Case_39_L = ans\nEnd Function\n\nPrivate Function Case_40_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Shapes) & \"|\" & ws.Shapes.Count\n    Else\n        ws.Shapes.AddShape msoShapeRectangle, 10, 10, 50, 30: ans = CStr(ws.Shapes.Count)\n    End If\n    Case_40_E = ans\nEnd Function\n\nPrivate Function Case_40_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Shapes) & \"|\" & ws.Shapes.Count\n    Else\n        ws.Shapes.AddShape msoShapeRectangle, 10, 10, 50, 30: ans = CStr(ws.Shapes.Count)\n    End If\n    Case_40_L = ans\nEnd Function\n\nPrivate Function Case_41_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"A1\").Value = \"K\": ws.Range(\"A2\").Value = 1: ws.Range(\"A3\").Value = 2: ws.Range(\"A1:A3\").AutoFilter 1, \"1\": ws.ShowAllData: ans = CStr(ws.FilterMode)\n    Else\n        ws.ShowAllData: ans = \"NOERR\"\n    End If\n    Case_41_E = ans\nEnd Function\n\nPrivate Function Case_41_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"A1\").Value = \"K\": ws.Range(\"A2\").Value = 1: ws.Range(\"A3\").Value = 2: ws.Range(\"A1:A3\").AutoFilter 1, \"1\": ws.ShowAllData: ans = CStr(ws.FilterMode)\n    Else\n        ws.ShowAllData: ans = \"NOERR\"\n    End If\n    Case_41_L = ans\nEnd Function\n\nPrivate Function Case_42_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.StandardHeight) & \"|\" & (ws.StandardHeight > 0)\n    Else\n        ans = CStr(ws.StandardHeight > 5 And ws.StandardHeight < 50)\n    End If\n    Case_42_E = ans\nEnd Function\n\nPrivate Function Case_42_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.StandardHeight) & \"|\" & (ws.StandardHeight > 0)\n    Else\n        ans = CStr(ws.StandardHeight > 5 And ws.StandardHeight < 50)\n    End If\n    Case_42_L = ans\nEnd Function\n\nPrivate Function Case_43_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.StandardWidth) & \"|\" & (ws.StandardWidth > 0)\n    Else\n        ans = CStr(ws.StandardWidth > 1 And ws.StandardWidth < 50)\n    End If\n    Case_43_E = ans\nEnd Function\n\nPrivate Function Case_43_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.StandardWidth) & \"|\" & (ws.StandardWidth > 0)\n    Else\n        ans = CStr(ws.StandardWidth > 1 And ws.StandardWidth < 50)\n    End If\n    Case_43_L = ans\nEnd Function\n\nPrivate Function Case_44_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Tab)\n    Else\n        ws.Tab.Color = RGB(0, 128, 255): ans = CStr(ws.Tab.Color)\n    End If\n    Case_44_E = ans\nEnd Function\n\nPrivate Function Case_44_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.Tab)\n    Else\n        ws.Tab.Color = RGB(0, 128, 255): ans = CStr(ws.Tab.Color)\n    End If\n    Case_44_L = ans\nEnd Function\n\nPrivate Function Case_45_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.TextBoxes) & \"|\" & ws.TextBoxes.Count\n    Else\n        ws.TextBoxes.Add 10, 10, 60, 20: ans = CStr(ws.TextBoxes.Count)\n    End If\n    Case_45_E = ans\nEnd Function\n\nPrivate Function Case_45_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.TextBoxes) & \"|\" & ws.TextBoxes.Count\n    Else\n        ws.TextBoxes.Add 10, 10, 60, 20: ans = CStr(ws.TextBoxes.Count)\n    End If\n    Case_45_L = ans\nEnd Function\n\nPrivate Function Case_46_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.TransitionExpEval)\n    Else\n        ws.TransitionExpEval = True: ans = CStr(ws.TransitionExpEval)\n    End If\n    Case_46_E = ans\nEnd Function\n\nPrivate Function Case_46_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.TransitionExpEval)\n    Else\n        ws.TransitionExpEval = True: ans = CStr(ws.TransitionExpEval)\n    End If\n    Case_46_L = ans\nEnd Function\n\nPrivate Function Case_47_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.TransitionFormEntry)\n    Else\n        ws.TransitionFormEntry = True: ans = CStr(ws.TransitionFormEntry)\n    End If\n    Case_47_E = ans\nEnd Function\n\nPrivate Function Case_47_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.TransitionFormEntry)\n    Else\n        ws.TransitionFormEntry = True: ans = CStr(ws.TransitionFormEntry)\n    End If\n    Case_47_L = ans\nEnd Function\n\nPrivate Function Case_48_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.Type)\n    Else\n        ans = CStr(ws.Type = xlWorksheet)\n    End If\n    Case_48_E = ans\nEnd Function\n\nPrivate Function Case_48_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.Type)\n    Else\n        ans = CStr(ws.Type = xlWorksheet)\n    End If\n    Case_48_L = ans\nEnd Function\n\nPrivate Function Case_49_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"B2\").Value = 1: ans = ws.UsedRange.Address(False, False)\n    Else\n        ws.Range(\"C4\").Value = 2: ws.Range(\"E6\").Value = 3: ans = ws.UsedRange.Address(False, False)\n    End If\n    Case_49_E = ans\nEnd Function\n\nPrivate Function Case_49_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"B2\").Value = 1: ans = ws.UsedRange.Address(False, False)\n    Else\n        ws.Range(\"C4\").Value = 2: ws.Range(\"E6\").Value = 3: ans = ws.UsedRange.Address(False, False)\n    End If\n    Case_49_L = ans\nEnd Function\n\nPrivate Function Case_50_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.Visible)\n    Else\n        Dim ws2 As Worksheet: Set ws2 = wb.Worksheets.Add(After:=ws): ws2.Visible = xlSheetHidden: ans = CStr(ws2.Visible)\n    End If\n    Case_50_E = ans\nEnd Function\n\nPrivate Function Case_50_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(ws.Visible)\n    Else\n        Dim ws2 As Worksheet: Set ws2 = wb.Worksheets.Add(After:=ws): ws2.Visible = xlSheetHidden: ans = CStr(ws2.Visible)\n    End If\n    Case_50_L = ans\nEnd Function\n\nPrivate Function Case_51_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.VPageBreaks) & \"|\" & ws.VPageBreaks.Count\n    Else\n        ws.VPageBreaks.Add ws.Range(\"D1\"): ans = CStr(ws.VPageBreaks.Count)\n    End If\n    Case_51_E = ans\nEnd Function\n\nPrivate Function Case_51_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(ws.VPageBreaks) & \"|\" & ws.VPageBreaks.Count\n    Else\n        ws.VPageBreaks.Add ws.Range(\"D1\"): ans = CStr(ws.VPageBreaks.Count)\n    End If\n    Case_51_L = ans\nEnd Function\n\nPrivate Function Case_52_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.[_CodeName])\n    Else\n        ans = CStr(Len(wb.[_CodeName]) >= 0)\n    End If\n    Case_52_E = ans\nEnd Function\n\nPrivate Function Case_52_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.[_CodeName])\n    Else\n        ans = CStr(Len(wb.[_CodeName]) >= 0)\n    End If\n    Case_52_L = ans\nEnd Function\n\nPrivate Function Case_53_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ActiveSlicer Is Nothing)\n    Else\n        ans = TypeName(wb.ActiveSlicer)\n    End If\n    Case_53_E = ans\nEnd Function\n\nPrivate Function Case_53_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ActiveSlicer Is Nothing)\n    Else\n        ans = TypeName(wb.ActiveSlicer)\n    End If\n    Case_53_L = ans\nEnd Function\n\nPrivate Function Case_54_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.BuiltinDocumentProperties)\n    Else\n        ans = CStr(wb.BuiltinDocumentProperties.Count > 0)\n    End If\n    Case_54_E = ans\nEnd Function\n\nPrivate Function Case_54_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.BuiltinDocumentProperties)\n    Else\n        ans = CStr(wb.BuiltinDocumentProperties.Count > 0)\n    End If\n    Case_54_L = ans\nEnd Function\n\nPrivate Function Case_55_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.CustomDocumentProperties) & \"|\" & wb.CustomDocumentProperties.Count\n    Else\n        wb.CustomDocumentProperties.Add \"Tag\", False, 4, \"Val\": ans = CStr(wb.CustomDocumentProperties.Count)\n    End If\n    Case_55_E = ans\nEnd Function\n\nPrivate Function Case_55_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.CustomDocumentProperties) & \"|\" & wb.CustomDocumentProperties.Count\n    Else\n        wb.CustomDocumentProperties.Add \"Tag\", False, 4, \"Val\": ans = CStr(wb.CustomDocumentProperties.Count)\n    End If\n    Case_55_L = ans\nEnd Function\n\nPrivate Function Case_56_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.FileFormat)\n    Else\n        ans = CStr(wb.FileFormat > 0)\n    End If\n    Case_56_E = ans\nEnd Function\n\nPrivate Function Case_56_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.FileFormat)\n    Else\n        ans = CStr(wb.FileFormat > 0)\n    End If\n    Case_56_L = ans\nEnd Function\n\nPrivate Function Case_57_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.Final)\n    Else\n        ans = TypeName(wb.Final)\n    End If\n    Case_57_E = ans\nEnd Function\n\nPrivate Function Case_57_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.Final)\n    Else\n        ans = TypeName(wb.Final)\n    End If\n    Case_57_L = ans\nEnd Function\n\nPrivate Function Case_58_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.FullName = wb.Name)\n    Else\n        ans = CStr(Len(wb.FullName) > 0)\n    End If\n    Case_58_E = ans\nEnd Function\n\nPrivate Function Case_58_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.FullName = wb.Name)\n    Else\n        ans = CStr(Len(wb.FullName) > 0)\n    End If\n    Case_58_L = ans\nEnd Function\n\nPrivate Function Case_59_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.HasVBProject)\n    Else\n        ans = TypeName(wb.HasVBProject)\n    End If\n    Case_59_E = ans\nEnd Function\n\nPrivate Function Case_59_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.HasVBProject)\n    Else\n        ans = TypeName(wb.HasVBProject)\n    End If\n    Case_59_L = ans\nEnd Function\n\nPrivate Function Case_60_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.IconSets) & \"|\" & wb.IconSets.Count\n    Else\n        ans = CStr(wb.IconSets.Count)\n    End If\n    Case_60_E = ans\nEnd Function\n\nPrivate Function Case_60_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.IconSets) & \"|\" & wb.IconSets.Count\n    Else\n        ans = CStr(wb.IconSets.Count)\n    End If\n    Case_60_L = ans\nEnd Function\n\nPrivate Function Case_61_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Names) & \"|\" & wb.Names.Count\n    Else\n        wb.Names.Add \"BookX\", \"=42\": ans = CStr(wb.Names.Count)\n    End If\n    Case_61_E = ans\nEnd Function\n\nPrivate Function Case_61_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Names) & \"|\" & wb.Names.Count\n    Else\n        wb.Names.Add \"BookX\", \"=42\": ans = CStr(wb.Names.Count)\n    End If\n    Case_61_L = ans\nEnd Function\n\nPrivate Function Case_62_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim w As Window: Set w = wb.NewWindow: ans = TypeName(w) & \"|\" & wb.Windows.Count: w.Close\n    Else\n        Dim w As Window: Set w = wb.NewWindow: ans = CStr(wb.Windows.Count = 2): w.Close\n    End If\n    Case_62_E = ans\nEnd Function\n\nPrivate Function Case_62_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim w As Window: Set w = wb.NewWindow: ans = TypeName(w) & \"|\" & wb.Windows.Count: w.Close\n    Else\n        Dim w As Window: Set w = wb.NewWindow: ans = CStr(wb.Windows.Count = 2): w.Close\n    End If\n    Case_62_L = ans\nEnd Function\n\nPrivate Function Case_63_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = wb.PasswordEncryptionAlgorithm\n    Else\n        ans = TypeName(wb.PasswordEncryptionAlgorithm)\n    End If\n    Case_63_E = ans\nEnd Function\n\nPrivate Function Case_63_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = wb.PasswordEncryptionAlgorithm\n    Else\n        ans = TypeName(wb.PasswordEncryptionAlgorithm)\n    End If\n    Case_63_L = ans\nEnd Function\n\nPrivate Function Case_64_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.PasswordEncryptionFileProperties)\n    Else\n        ans = TypeName(wb.PasswordEncryptionFileProperties)\n    End If\n    Case_64_E = ans\nEnd Function\n\nPrivate Function Case_64_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.PasswordEncryptionFileProperties)\n    Else\n        ans = TypeName(wb.PasswordEncryptionFileProperties)\n    End If\n    Case_64_L = ans\nEnd Function\n\nPrivate Function Case_65_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.PasswordEncryptionKeyLength)\n    Else\n        ans = TypeName(wb.PasswordEncryptionKeyLength)\n    End If\n    Case_65_E = ans\nEnd Function\n\nPrivate Function Case_65_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.PasswordEncryptionKeyLength)\n    Else\n        ans = TypeName(wb.PasswordEncryptionKeyLength)\n    End If\n    Case_65_L = ans\nEnd Function\n\nPrivate Function Case_66_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = wb.PasswordEncryptionProvider\n    Else\n        ans = TypeName(wb.PasswordEncryptionProvider)\n    End If\n    Case_66_E = ans\nEnd Function\n\nPrivate Function Case_66_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = wb.PasswordEncryptionProvider\n    Else\n        ans = TypeName(wb.PasswordEncryptionProvider)\n    End If\n    Case_66_L = ans\nEnd Function\n\nPrivate Function Case_67_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = wb.Path\n    Else\n        ans = CStr(Len(wb.Path))\n    End If\n    Case_67_E = ans\nEnd Function\n\nPrivate Function Case_67_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = wb.Path\n    Else\n        ans = CStr(Len(wb.Path))\n    End If\n    Case_67_L = ans\nEnd Function\n\nPrivate Function Case_68_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.PivotCaches) & \"|\" & wb.PivotCaches.Count\n    Else\n        ans = CStr(wb.PivotCaches.Count)\n    End If\n    Case_68_E = ans\nEnd Function\n\nPrivate Function Case_68_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.PivotCaches) & \"|\" & wb.PivotCaches.Count\n    Else\n        ans = CStr(wb.PivotCaches.Count)\n    End If\n    Case_68_L = ans\nEnd Function\n\nPrivate Function Case_69_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.PrecisionAsDisplayed)\n    Else\n        wb.PrecisionAsDisplayed = True: ans = CStr(wb.PrecisionAsDisplayed)\n    End If\n    Case_69_E = ans\nEnd Function\n\nPrivate Function Case_69_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.PrecisionAsDisplayed)\n    Else\n        wb.PrecisionAsDisplayed = True: ans = CStr(wb.PrecisionAsDisplayed)\n    End If\n    Case_69_L = ans\nEnd Function\n\nPrivate Function Case_70_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ProtectStructure)\n    Else\n        wb.Protect Structure:=True: ans = CStr(wb.ProtectStructure)\n    End If\n    Case_70_E = ans\nEnd Function\n\nPrivate Function Case_70_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ProtectStructure)\n    Else\n        wb.Protect Structure:=True: ans = CStr(wb.ProtectStructure)\n    End If\n    Case_70_L = ans\nEnd Function\n\nPrivate Function Case_71_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ProtectWindows)\n    Else\n        wb.Protect Windows:=True: ans = CStr(wb.ProtectWindows)\n    End If\n    Case_71_E = ans\nEnd Function\n\nPrivate Function Case_71_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ProtectWindows)\n    Else\n        wb.Protect Windows:=True: ans = CStr(wb.ProtectWindows)\n    End If\n    Case_71_L = ans\nEnd Function\n\nPrivate Function Case_72_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ReadOnly)\n    Else\n        ans = TypeName(wb.ReadOnly)\n    End If\n    Case_72_E = ans\nEnd Function\n\nPrivate Function Case_72_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ReadOnly)\n    Else\n        ans = TypeName(wb.ReadOnly)\n    End If\n    Case_72_L = ans\nEnd Function\n\nPrivate Function Case_73_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ReadOnlyRecommended)\n    Else\n        ans = TypeName(wb.ReadOnlyRecommended)\n    End If\n    Case_73_E = ans\nEnd Function\n\nPrivate Function Case_73_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.ReadOnlyRecommended)\n    Else\n        ans = TypeName(wb.ReadOnlyRecommended)\n    End If\n    Case_73_L = ans\nEnd Function\n\nPrivate Function Case_74_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.RemovePersonalInformation)\n    Else\n        wb.RemovePersonalInformation = True: ans = CStr(wb.RemovePersonalInformation)\n    End If\n    Case_74_E = ans\nEnd Function\n\nPrivate Function Case_74_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.RemovePersonalInformation)\n    Else\n        wb.RemovePersonalInformation = True: ans = CStr(wb.RemovePersonalInformation)\n    End If\n    Case_74_L = ans\nEnd Function\n\nPrivate Function Case_75_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        wb.Colors(1) = RGB(12, 34, 56): wb.ResetColors: ans = CStr(wb.Colors(1))\n    Else\n        wb.ResetColors: ans = CStr(wb.Colors(2))\n    End If\n    Case_75_E = ans\nEnd Function\n\nPrivate Function Case_75_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        wb.Colors(1) = RGB(12, 34, 56): wb.ResetColors: ans = CStr(wb.Colors(1))\n    Else\n        wb.ResetColors: ans = CStr(wb.Colors(2))\n    End If\n    Case_75_L = ans\nEnd Function\n\nPrivate Function Case_76_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.Saved)\n    Else\n        ws.Range(\"A1\").Value = 99: ans = CStr(wb.Saved)\n    End If\n    Case_76_E = ans\nEnd Function\n\nPrivate Function Case_76_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.Saved)\n    Else\n        ws.Range(\"A1\").Value = 99: ans = CStr(wb.Saved)\n    End If\n    Case_76_L = ans\nEnd Function\n\nPrivate Function Case_77_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.SaveLinkValues)\n    Else\n        wb.SaveLinkValues = False: ans = CStr(wb.SaveLinkValues)\n    End If\n    Case_77_E = ans\nEnd Function\n\nPrivate Function Case_77_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.SaveLinkValues)\n    Else\n        wb.SaveLinkValues = False: ans = CStr(wb.SaveLinkValues)\n    End If\n    Case_77_L = ans\nEnd Function\n\nPrivate Function Case_78_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Sheets) & \"|\" & wb.Sheets.Count\n    Else\n        wb.Worksheets.Add: ans = CStr(wb.Sheets.Count)\n    End If\n    Case_78_E = ans\nEnd Function\n\nPrivate Function Case_78_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Sheets) & \"|\" & wb.Sheets.Count\n    Else\n        wb.Worksheets.Add: ans = CStr(wb.Sheets.Count)\n    End If\n    Case_78_L = ans\nEnd Function\n\nPrivate Function Case_79_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.SlicerCaches) & \"|\" & wb.SlicerCaches.Count\n    Else\n        ans = CStr(wb.SlicerCaches.Count)\n    End If\n    Case_79_E = ans\nEnd Function\n\nPrivate Function Case_79_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.SlicerCaches) & \"|\" & wb.SlicerCaches.Count\n    Else\n        ans = CStr(wb.SlicerCaches.Count)\n    End If\n    Case_79_L = ans\nEnd Function\n\nPrivate Function Case_80_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Styles) & \"|\" & (wb.Styles.Count > 0)\n    Else\n        ans = wb.Styles(\"Normal\").Name\n    End If\n    Case_80_E = ans\nEnd Function\n\nPrivate Function Case_80_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Styles) & \"|\" & (wb.Styles.Count > 0)\n    Else\n        ans = wb.Styles(\"Normal\").Name\n    End If\n    Case_80_L = ans\nEnd Function\n\nPrivate Function Case_81_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.TableStyles) & \"|\" & (wb.TableStyles.Count > 0)\n    Else\n        ans = wb.TableStyles(\"TableStyleMedium2\").Name\n    End If\n    Case_81_E = ans\nEnd Function\n\nPrivate Function Case_81_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.TableStyles) & \"|\" & (wb.TableStyles.Count > 0)\n    Else\n        ans = wb.TableStyles(\"TableStyleMedium2\").Name\n    End If\n    Case_81_L = ans\nEnd Function\n\nPrivate Function Case_82_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Theme)\n    Else\n        ans = TypeName(wb.Theme.ThemeColorScheme)\n    End If\n    Case_82_E = ans\nEnd Function\n\nPrivate Function Case_82_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Theme)\n    Else\n        ans = TypeName(wb.Theme.ThemeColorScheme)\n    End If\n    Case_82_L = ans\nEnd Function\n\nPrivate Function Case_83_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.UpdateRemoteReferences)\n    Else\n        wb.UpdateRemoteReferences = False: ans = CStr(wb.UpdateRemoteReferences)\n    End If\n    Case_83_E = ans\nEnd Function\n\nPrivate Function Case_83_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.UpdateRemoteReferences)\n    Else\n        wb.UpdateRemoteReferences = False: ans = CStr(wb.UpdateRemoteReferences)\n    End If\n    Case_83_L = ans\nEnd Function\n\nPrivate Function Case_84_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.UseWholeCellCriteria)\n    Else\n        ans = TypeName(wb.UseWholeCellCriteria)\n    End If\n    Case_84_E = ans\nEnd Function\n\nPrivate Function Case_84_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.UseWholeCellCriteria)\n    Else\n        ans = TypeName(wb.UseWholeCellCriteria)\n    End If\n    Case_84_L = ans\nEnd Function\n\nPrivate Function Case_85_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.UseWildcards)\n    Else\n        ans = TypeName(wb.UseWildcards)\n    End If\n    Case_85_E = ans\nEnd Function\n\nPrivate Function Case_85_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(wb.UseWildcards)\n    Else\n        ans = TypeName(wb.UseWildcards)\n    End If\n    Case_85_L = ans\nEnd Function\n\nPrivate Function Case_86_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.WebOptions)\n    Else\n        ans = CStr(wb.WebOptions.OrganizeInFolder)\n    End If\n    Case_86_E = ans\nEnd Function\n\nPrivate Function Case_86_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.WebOptions)\n    Else\n        ans = CStr(wb.WebOptions.OrganizeInFolder)\n    End If\n    Case_86_L = ans\nEnd Function\n\nPrivate Function Case_87_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Worksheets) & \"|\" & wb.Worksheets.Count\n    Else\n        wb.Worksheets.Add: ans = CStr(wb.Worksheets.Count)\n    End If\n    Case_87_E = ans\nEnd Function\n\nPrivate Function Case_87_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.Worksheets) & \"|\" & wb.Worksheets.Count\n    Else\n        wb.Worksheets.Add: ans = CStr(wb.Worksheets.Count)\n    End If\n    Case_87_L = ans\nEnd Function\n\nPrivate Function Case_88_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = wb.WriteReservedBy\n    Else\n        ans = TypeName(wb.WriteReservedBy)\n    End If\n    Case_88_E = ans\nEnd Function\n\nPrivate Function Case_88_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = wb.WriteReservedBy\n    Else\n        ans = TypeName(wb.WriteReservedBy)\n    End If\n    Case_88_L = ans\nEnd Function\n\nPrivate Function Case_89_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.XmlMaps) & \"|\" & wb.XmlMaps.Count\n    Else\n        ans = CStr(wb.XmlMaps.Count)\n    End If\n    Case_89_E = ans\nEnd Function\n\nPrivate Function Case_89_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.XmlMaps) & \"|\" & wb.XmlMaps.Count\n    Else\n        ans = CStr(wb.XmlMaps.Count)\n    End If\n    Case_89_L = ans\nEnd Function\n\nPrivate Function Case_90_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.XmlNamespaces) & \"|\" & wb.XmlNamespaces.Count\n    Else\n        ans = CStr(wb.XmlNamespaces.Count)\n    End If\n    Case_90_E = ans\nEnd Function\n\nPrivate Function Case_90_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(wb.XmlNamespaces) & \"|\" & wb.XmlNamespaces.Count\n    Else\n        ans = CStr(wb.XmlNamespaces.Count)\n    End If\n    Case_90_L = ans\nEnd Function\n\nPrivate Function Case_91_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"A1\").Formula = \"=3+4\": app.Calculate: ans = CStr(ws.Range(\"A1\").Value)\n    Else\n        ws.Range(\"A1\").Value = 5: ws.Range(\"B1\").Formula = \"=A1*3\": app.Calculate: ans = CStr(ws.Range(\"B1\").Value)\n    End If\n    Case_91_E = ans\nEnd Function\n\nPrivate Function Case_91_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"A1\").Formula = \"=3+4\": app.Calculate: ans = CStr(ws.Range(\"A1\").Value)\n    Else\n        ws.Range(\"A1\").Value = 5: ws.Range(\"B1\").Formula = \"=A1*3\": app.Calculate: ans = CStr(ws.Range(\"B1\").Value)\n    End If\n    Case_91_L = ans\nEnd Function\n\nPrivate Function Case_92_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"A1\").Formula = \"=10+20\": app.CalculateFull: ans = CStr(ws.Range(\"A1\").Value)\n    Else\n        ws.Range(\"A1\").Value = 8: ws.Range(\"B1\").Formula = \"=A1+2\": app.CalculateFull: ans = CStr(ws.Range(\"B1\").Value)\n    End If\n    Case_92_E = ans\nEnd Function\n\nPrivate Function Case_92_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"A1\").Formula = \"=10+20\": app.CalculateFull: ans = CStr(ws.Range(\"A1\").Value)\n    Else\n        ws.Range(\"A1\").Value = 8: ws.Range(\"B1\").Formula = \"=A1+2\": app.CalculateFull: ans = CStr(ws.Range(\"B1\").Value)\n    End If\n    Case_92_L = ans\nEnd Function\n\nPrivate Function Case_93_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"A1\").Formula = \"=6*7\": app.CalculateFullRebuild: ans = CStr(ws.Range(\"A1\").Value)\n    Else\n        ws.Range(\"A1\").Value = 9: ws.Range(\"B1\").Formula = \"=A1-4\": app.CalculateFullRebuild: ans = CStr(ws.Range(\"B1\").Value)\n    End If\n    Case_93_E = ans\nEnd Function\n\nPrivate Function Case_93_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ws.Range(\"A1\").Formula = \"=6*7\": app.CalculateFullRebuild: ans = CStr(ws.Range(\"A1\").Value)\n    Else\n        ws.Range(\"A1\").Value = 9: ws.Range(\"B1\").Formula = \"=A1-4\": app.CalculateFullRebuild: ans = CStr(ws.Range(\"B1\").Value)\n    End If\n    Case_93_L = ans\nEnd Function\n\nPrivate Function Case_94_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Cells(1, 1).Address(False, False)\n    Else\n        ans = app.Cells(4, 2).Address(False, False)\n    End If\n    Case_94_E = ans\nEnd Function\n\nPrivate Function Case_94_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Cells(1, 1).Address(False, False)\n    Else\n        ans = app.Cells(4, 2).Address(False, False)\n    End If\n    Case_94_L = ans\nEnd Function\n\nPrivate Function Case_95_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Charts) & \"|\" & app.Charts.Count\n    Else\n        ans = CStr(app.Charts.Count)\n    End If\n    Case_95_E = ans\nEnd Function\n\nPrivate Function Case_95_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Charts) & \"|\" & app.Charts.Count\n    Else\n        ans = CStr(app.Charts.Count)\n    End If\n    Case_95_L = ans\nEnd Function\n\nPrivate Function Case_96_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Columns(1).Address(False, False)\n    Else\n        ans = app.Columns(\"B:C\").Address(False, False)\n    End If\n    Case_96_E = ans\nEnd Function\n\nPrivate Function Case_96_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Columns(1).Address(False, False)\n    Else\n        ans = app.Columns(\"B:C\").Address(False, False)\n    End If\n    Case_96_L = ans\nEnd Function\n\nPrivate Function Case_97_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(app.CustomListCount >= 4)\n    Else\n        ans = TypeName(app.CustomListCount)\n    End If\n    Case_97_E = ans\nEnd Function\n\nPrivate Function Case_97_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(app.CustomListCount >= 4)\n    Else\n        ans = TypeName(app.CustomListCount)\n    End If\n    Case_97_L = ans\nEnd Function\n\nPrivate Function Case_98_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.DefaultSaveFormat)\n    Else\n        ans = CStr(app.DefaultSaveFormat > 0)\n    End If\n    Case_98_E = ans\nEnd Function\n\nPrivate Function Case_98_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.DefaultSaveFormat)\n    Else\n        ans = CStr(app.DefaultSaveFormat > 0)\n    End If\n    Case_98_L = ans\nEnd Function\n\nPrivate Function Case_99_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(app.DefaultSheetDirection)\n    Else\n        ans = CStr(app.DefaultSheetDirection = xlLTR Or app.DefaultSheetDirection = xlRTL)\n    End If\n    Case_99_E = ans\nEnd Function\n\nPrivate Function Case_99_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(app.DefaultSheetDirection)\n    Else\n        ans = CStr(app.DefaultSheetDirection = xlLTR Or app.DefaultSheetDirection = xlRTL)\n    End If\n    Case_99_L = ans\nEnd Function\n\nPrivate Function Case_100_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.DisplayAlerts: app.DisplayAlerts = False: ans = CStr(app.DisplayAlerts): app.DisplayAlerts = old\n    Else\n        Dim old As Boolean: old = app.DisplayAlerts: app.DisplayAlerts = True: ans = CStr(app.DisplayAlerts): app.DisplayAlerts = old\n    End If\n    Case_100_E = ans\nEnd Function\n\nPrivate Function Case_100_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.DisplayAlerts: app.DisplayAlerts = False: ans = CStr(app.DisplayAlerts): app.DisplayAlerts = old\n    Else\n        Dim old As Boolean: old = app.DisplayAlerts: app.DisplayAlerts = True: ans = CStr(app.DisplayAlerts): app.DisplayAlerts = old\n    End If\n    Case_100_L = ans\nEnd Function\n\nPrivate Function Case_101_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.EnableEvents: app.EnableEvents = False: ans = CStr(app.EnableEvents): app.EnableEvents = old\n    Else\n        Dim old As Boolean: old = app.EnableEvents: app.EnableEvents = True: ans = CStr(app.EnableEvents): app.EnableEvents = old\n    End If\n    Case_101_E = ans\nEnd Function\n\nPrivate Function Case_101_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.EnableEvents: app.EnableEvents = False: ans = CStr(app.EnableEvents): app.EnableEvents = old\n    Else\n        Dim old As Boolean: old = app.EnableEvents: app.EnableEvents = True: ans = CStr(app.EnableEvents): app.EnableEvents = old\n    End If\n    Case_101_L = ans\nEnd Function\n\nPrivate Function Case_102_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.ErrorCheckingOptions)\n    Else\n        ans = TypeName(app.ErrorCheckingOptions.BackgroundChecking)\n    End If\n    Case_102_E = ans\nEnd Function\n\nPrivate Function Case_102_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.ErrorCheckingOptions)\n    Else\n        ans = TypeName(app.ErrorCheckingOptions.BackgroundChecking)\n    End If\n    Case_102_L = ans\nEnd Function\n\nPrivate Function Case_103_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Excel4IntlMacroSheets) & \"|\" & app.Excel4IntlMacroSheets.Count\n    Else\n        ans = CStr(app.Excel4IntlMacroSheets.Count)\n    End If\n    Case_103_E = ans\nEnd Function\n\nPrivate Function Case_103_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Excel4IntlMacroSheets) & \"|\" & app.Excel4IntlMacroSheets.Count\n    Else\n        ans = CStr(app.Excel4IntlMacroSheets.Count)\n    End If\n    Case_103_L = ans\nEnd Function\n\nPrivate Function Case_104_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Excel4MacroSheets) & \"|\" & app.Excel4MacroSheets.Count\n    Else\n        ans = CStr(app.Excel4MacroSheets.Count)\n    End If\n    Case_104_E = ans\nEnd Function\n\nPrivate Function Case_104_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Excel4MacroSheets) & \"|\" & app.Excel4MacroSheets.Count\n    Else\n        ans = CStr(app.Excel4MacroSheets.Count)\n    End If\n    Case_104_L = ans\nEnd Function\n\nPrivate Function Case_105_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.FindFormat)\n    Else\n        app.FindFormat.Clear: ans = TypeName(app.FindFormat.Font)\n    End If\n    Case_105_E = ans\nEnd Function\n\nPrivate Function Case_105_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.FindFormat)\n    Else\n        app.FindFormat.Clear: ans = TypeName(app.FindFormat.Font)\n    End If\n    Case_105_L = ans\nEnd Function\n\nPrivate Function Case_106_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.FixedDecimal: app.FixedDecimal = True: ans = CStr(app.FixedDecimal): app.FixedDecimal = old\n    Else\n        Dim old As Boolean: old = app.FixedDecimal: app.FixedDecimal = False: ans = CStr(app.FixedDecimal): app.FixedDecimal = old\n    End If\n    Case_106_E = ans\nEnd Function\n\nPrivate Function Case_106_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.FixedDecimal: app.FixedDecimal = True: ans = CStr(app.FixedDecimal): app.FixedDecimal = old\n    Else\n        Dim old As Boolean: old = app.FixedDecimal: app.FixedDecimal = False: ans = CStr(app.FixedDecimal): app.FixedDecimal = old\n    End If\n    Case_106_L = ans\nEnd Function\n\nPrivate Function Case_107_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Long: old = app.FixedDecimalPlaces: app.FixedDecimalPlaces = 3: ans = CStr(app.FixedDecimalPlaces): app.FixedDecimalPlaces = old\n    Else\n        Dim old As Long: old = app.FixedDecimalPlaces: app.FixedDecimalPlaces = 2: ans = CStr(app.FixedDecimalPlaces): app.FixedDecimalPlaces = old\n    End If\n    Case_107_E = ans\nEnd Function\n\nPrivate Function Case_107_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Long: old = app.FixedDecimalPlaces: app.FixedDecimalPlaces = 3: ans = CStr(app.FixedDecimalPlaces): app.FixedDecimalPlaces = old\n    Else\n        Dim old As Long: old = app.FixedDecimalPlaces: app.FixedDecimalPlaces = 2: ans = CStr(app.FixedDecimalPlaces): app.FixedDecimalPlaces = old\n    End If\n    Case_107_L = ans\nEnd Function\n\nPrivate Function Case_108_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(app.InchesToPoints(1))\n    Else\n        ans = CStr(app.InchesToPoints(2.5))\n    End If\n    Case_108_E = ans\nEnd Function\n\nPrivate Function Case_108_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(app.InchesToPoints(1))\n    Else\n        ans = CStr(app.InchesToPoints(2.5))\n    End If\n    Case_108_L = ans\nEnd Function\n\nPrivate Function Case_109_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Intersect(ws.Range(\"A1:C3\"), ws.Range(\"B2:D4\")).Address(False, False)\n    Else\n        ans = CStr(app.Intersect(ws.Range(\"A1:A2\"), ws.Range(\"C1:C2\")) Is Nothing)\n    End If\n    Case_109_E = ans\nEnd Function\n\nPrivate Function Case_109_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Intersect(ws.Range(\"A1:C3\"), ws.Range(\"B2:D4\")).Address(False, False)\n    Else\n        ans = CStr(app.Intersect(ws.Range(\"A1:A2\"), ws.Range(\"C1:C2\")) Is Nothing)\n    End If\n    Case_109_L = ans\nEnd Function\n\nPrivate Function Case_110_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.Iteration: app.Iteration = True: ans = CStr(app.Iteration): app.Iteration = old\n    Else\n        Dim old As Boolean: old = app.Iteration: app.Iteration = False: ans = CStr(app.Iteration): app.Iteration = old\n    End If\n    Case_110_E = ans\nEnd Function\n\nPrivate Function Case_110_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.Iteration: app.Iteration = True: ans = CStr(app.Iteration): app.Iteration = old\n    Else\n        Dim old As Boolean: old = app.Iteration: app.Iteration = False: ans = CStr(app.Iteration): app.Iteration = old\n    End If\n    Case_110_L = ans\nEnd Function\n\nPrivate Function Case_111_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Double: old = app.MaxChange: app.MaxChange = 0.01: ans = CStr(app.MaxChange): app.MaxChange = old\n    Else\n        Dim old As Double: old = app.MaxChange: app.MaxChange = 0.001: ans = CStr(app.MaxChange): app.MaxChange = old\n    End If\n    Case_111_E = ans\nEnd Function\n\nPrivate Function Case_111_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Double: old = app.MaxChange: app.MaxChange = 0.01: ans = CStr(app.MaxChange): app.MaxChange = old\n    Else\n        Dim old As Double: old = app.MaxChange: app.MaxChange = 0.001: ans = CStr(app.MaxChange): app.MaxChange = old\n    End If\n    Case_111_L = ans\nEnd Function\n\nPrivate Function Case_112_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Long: old = app.MaxIterations: app.MaxIterations = 50: ans = CStr(app.MaxIterations): app.MaxIterations = old\n    Else\n        Dim old As Long: old = app.MaxIterations: app.MaxIterations = 100: ans = CStr(app.MaxIterations): app.MaxIterations = old\n    End If\n    Case_112_E = ans\nEnd Function\n\nPrivate Function Case_112_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Long: old = app.MaxIterations: app.MaxIterations = 50: ans = CStr(app.MaxIterations): app.MaxIterations = old\n    Else\n        Dim old As Long: old = app.MaxIterations: app.MaxIterations = 100: ans = CStr(app.MaxIterations): app.MaxIterations = old\n    End If\n    Case_112_L = ans\nEnd Function\n\nPrivate Function Case_113_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Name\n    Else\n        ans = TypeName(app.Name)\n    End If\n    Case_113_E = ans\nEnd Function\n\nPrivate Function Case_113_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Name\n    Else\n        ans = TypeName(app.Name)\n    End If\n    Case_113_L = ans\nEnd Function\n\nPrivate Function Case_114_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Names) & \"|\" & app.Names.Count\n    Else\n        wb.Names.Add \"AppN\", \"=9\": ans = CStr(app.Names.Count)\n    End If\n    Case_114_E = ans\nEnd Function\n\nPrivate Function Case_114_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Names) & \"|\" & app.Names.Count\n    Else\n        wb.Names.Add \"AppN\", \"=9\": ans = CStr(app.Names.Count)\n    End If\n    Case_114_L = ans\nEnd Function\n\nPrivate Function Case_115_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Range(\"B2:D3\").Address(False, False)\n    Else\n        ans = app.Range(ws.Cells(2, 1), ws.Cells(3, 2)).Address(False, False)\n    End If\n    Case_115_E = ans\nEnd Function\n\nPrivate Function Case_115_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Range(\"B2:D3\").Address(False, False)\n    Else\n        ans = app.Range(ws.Cells(2, 1), ws.Cells(3, 2)).Address(False, False)\n    End If\n    Case_115_L = ans\nEnd Function\n\nPrivate Function Case_116_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(app.Ready)\n    Else\n        ans = TypeName(app.Ready)\n    End If\n    Case_116_E = ans\nEnd Function\n\nPrivate Function Case_116_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = CStr(app.Ready)\n    Else\n        ans = TypeName(app.Ready)\n    End If\n    Case_116_L = ans\nEnd Function\n\nPrivate Function Case_117_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Long: old = app.ReferenceStyle: app.ReferenceStyle = xlR1C1: ans = CStr(app.ReferenceStyle): app.ReferenceStyle = old\n    Else\n        Dim old As Long: old = app.ReferenceStyle: app.ReferenceStyle = xlA1: ans = CStr(app.ReferenceStyle): app.ReferenceStyle = old\n    End If\n    Case_117_E = ans\nEnd Function\n\nPrivate Function Case_117_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Long: old = app.ReferenceStyle: app.ReferenceStyle = xlR1C1: ans = CStr(app.ReferenceStyle): app.ReferenceStyle = old\n    Else\n        Dim old As Long: old = app.ReferenceStyle: app.ReferenceStyle = xlA1: ans = CStr(app.ReferenceStyle): app.ReferenceStyle = old\n    End If\n    Case_117_L = ans\nEnd Function\n\nPrivate Function Case_118_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.ReplaceFormat)\n    Else\n        app.ReplaceFormat.Clear: ans = TypeName(app.ReplaceFormat.Font)\n    End If\n    Case_118_E = ans\nEnd Function\n\nPrivate Function Case_118_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.ReplaceFormat)\n    Else\n        app.ReplaceFormat.Clear: ans = TypeName(app.ReplaceFormat.Font)\n    End If\n    Case_118_L = ans\nEnd Function\n\nPrivate Function Case_119_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Rows(1).Address(False, False)\n    Else\n        ans = app.Rows(\"2:4\").Address(False, False)\n    End If\n    Case_119_E = ans\nEnd Function\n\nPrivate Function Case_119_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Rows(1).Address(False, False)\n    Else\n        ans = app.Rows(\"2:4\").Address(False, False)\n    End If\n    Case_119_L = ans\nEnd Function\n\nPrivate Function Case_120_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.ScreenUpdating: app.ScreenUpdating = False: ans = CStr(app.ScreenUpdating): app.ScreenUpdating = old\n    Else\n        Dim old As Boolean: old = app.ScreenUpdating: app.ScreenUpdating = True: ans = CStr(app.ScreenUpdating): app.ScreenUpdating = old\n    End If\n    Case_120_E = ans\nEnd Function\n\nPrivate Function Case_120_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.ScreenUpdating: app.ScreenUpdating = False: ans = CStr(app.ScreenUpdating): app.ScreenUpdating = old\n    Else\n        Dim old As Boolean: old = app.ScreenUpdating: app.ScreenUpdating = True: ans = CStr(app.ScreenUpdating): app.ScreenUpdating = old\n    End If\n    Case_120_L = ans\nEnd Function\n\nPrivate Function Case_121_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Sheets) & \"|\" & app.Sheets.Count\n    Else\n        wb.Worksheets.Add: ans = CStr(app.Sheets.Count)\n    End If\n    Case_121_E = ans\nEnd Function\n\nPrivate Function Case_121_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Sheets) & \"|\" & app.Sheets.Count\n    Else\n        wb.Worksheets.Add: ans = CStr(app.Sheets.Count)\n    End If\n    Case_121_L = ans\nEnd Function\n\nPrivate Function Case_122_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Long: old = app.SheetsInNewWorkbook: app.SheetsInNewWorkbook = 3: ans = CStr(app.SheetsInNewWorkbook): app.SheetsInNewWorkbook = old\n    Else\n        Dim old As Long: old = app.SheetsInNewWorkbook: app.SheetsInNewWorkbook = 1: ans = CStr(app.SheetsInNewWorkbook): app.SheetsInNewWorkbook = old\n    End If\n    Case_122_E = ans\nEnd Function\n\nPrivate Function Case_122_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Long: old = app.SheetsInNewWorkbook: app.SheetsInNewWorkbook = 3: ans = CStr(app.SheetsInNewWorkbook): app.SheetsInNewWorkbook = old\n    Else\n        Dim old As Long: old = app.SheetsInNewWorkbook: app.SheetsInNewWorkbook = 1: ans = CStr(app.SheetsInNewWorkbook): app.SheetsInNewWorkbook = old\n    End If\n    Case_122_L = ans\nEnd Function\n\nPrivate Function Case_123_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Union(ws.Range(\"A1:A2\"), ws.Range(\"C1:C2\")).Address(False, False)\n    Else\n        ans = CStr(app.Union(ws.Range(\"A1:B2\"), ws.Range(\"D1:D2\")).Areas.Count)\n    End If\n    Case_123_E = ans\nEnd Function\n\nPrivate Function Case_123_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = app.Union(ws.Range(\"A1:A2\"), ws.Range(\"C1:C2\")).Address(False, False)\n    Else\n        ans = CStr(app.Union(ws.Range(\"A1:B2\"), ws.Range(\"D1:D2\")).Areas.Count)\n    End If\n    Case_123_L = ans\nEnd Function\n\nPrivate Function Case_124_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.UseSystemSeparators: app.UseSystemSeparators = False: ans = CStr(app.UseSystemSeparators): app.UseSystemSeparators = old\n    Else\n        Dim old As Boolean: old = app.UseSystemSeparators: app.UseSystemSeparators = True: ans = CStr(app.UseSystemSeparators): app.UseSystemSeparators = old\n    End If\n    Case_124_E = ans\nEnd Function\n\nPrivate Function Case_124_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        Dim old As Boolean: old = app.UseSystemSeparators: app.UseSystemSeparators = False: ans = CStr(app.UseSystemSeparators): app.UseSystemSeparators = old\n    Else\n        Dim old As Boolean: old = app.UseSystemSeparators: app.UseSystemSeparators = True: ans = CStr(app.UseSystemSeparators): app.UseSystemSeparators = old\n    End If\n    Case_124_L = ans\nEnd Function\n\nPrivate Function Case_125_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Workbooks) & \"|\" & (app.Workbooks.Count >= 1)\n    Else\n        ans = CStr(app.Workbooks(wb.Name) Is wb)\n    End If\n    Case_125_E = ans\nEnd Function\n\nPrivate Function Case_125_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Workbooks) & \"|\" & (app.Workbooks.Count >= 1)\n    Else\n        ans = CStr(app.Workbooks(wb.Name) Is wb)\n    End If\n    Case_125_L = ans\nEnd Function\n\nPrivate Function Case_126_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.WorksheetFunction)\n    Else\n        ans = CStr(app.WorksheetFunction.Sum(1, 2, 3))\n    End If\n    Case_126_E = ans\nEnd Function\n\nPrivate Function Case_126_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.WorksheetFunction)\n    Else\n        ans = CStr(app.WorksheetFunction.Sum(1, 2, 3))\n    End If\n    Case_126_L = ans\nEnd Function\n\nPrivate Function Case_127_E(ByVal app As Application, ByVal wb As Workbook, ByVal ws As Worksheet, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Worksheets) & \"|\" & app.Worksheets.Count\n    Else\n        wb.Worksheets.Add: ans = CStr(app.Worksheets.Count)\n    End If\n    Case_127_E = ans\nEnd Function\n\nPrivate Function Case_127_L(ByVal app As Object, ByVal wb As Object, ByVal ws As Object, ByVal rnd As Long) As String\n    Dim ans As String\n    If rnd = 1 Then\n        ans = TypeName(app.Worksheets) & \"|\" & app.Worksheets.Count\n    Else\n        wb.Worksheets.Add: ans = CStr(app.Worksheets.Count)\n    End If\n    Case_127_L = ans\nEnd Function\n\nPublic Function RunEarly(ByVal which As Long, ByVal rnd As Long) As String\n    Dim app As Application, wb As Workbook, ws As Worksheet, ans As String\n    Set app = Application\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    On Error GoTo Failed\n    Select Case which\n    Case 0\n        ans = Case_0_E(app, wb, ws, rnd)\n    Case 1\n        ans = Case_1_E(app, wb, ws, rnd)\n    Case 2\n        ans = Case_2_E(app, wb, ws, rnd)\n    Case 3\n        ans = Case_3_E(app, wb, ws, rnd)\n    Case 4\n        ans = Case_4_E(app, wb, ws, rnd)\n    Case 5\n        ans = Case_5_E(app, wb, ws, rnd)\n    Case 6\n        ans = Case_6_E(app, wb, ws, rnd)\n    Case 7\n        ans = Case_7_E(app, wb, ws, rnd)\n    Case 8\n        ans = Case_8_E(app, wb, ws, rnd)\n    Case 9\n        ans = Case_9_E(app, wb, ws, rnd)\n    Case 10\n        ans = Case_10_E(app, wb, ws, rnd)\n    Case 11\n        ans = Case_11_E(app, wb, ws, rnd)\n    Case 12\n        ans = Case_12_E(app, wb, ws, rnd)\n    Case 13\n        ans = Case_13_E(app, wb, ws, rnd)\n    Case 14\n        ans = Case_14_E(app, wb, ws, rnd)\n    Case 15\n        ans = Case_15_E(app, wb, ws, rnd)\n    Case 16\n        ans = Case_16_E(app, wb, ws, rnd)\n    Case 17\n        ans = Case_17_E(app, wb, ws, rnd)\n    Case 18\n        ans = Case_18_E(app, wb, ws, rnd)\n    Case 19\n        ans = Case_19_E(app, wb, ws, rnd)\n    Case 20\n        ans = Case_20_E(app, wb, ws, rnd)\n    Case 21\n        ans = Case_21_E(app, wb, ws, rnd)\n    Case 22\n        ans = Case_22_E(app, wb, ws, rnd)\n    Case 23\n        ans = Case_23_E(app, wb, ws, rnd)\n    Case 24\n        ans = Case_24_E(app, wb, ws, rnd)\n    Case 25\n        ans = Case_25_E(app, wb, ws, rnd)\n    Case 26\n        ans = Case_26_E(app, wb, ws, rnd)\n    Case 27\n        ans = Case_27_E(app, wb, ws, rnd)\n    Case 28\n        ans = Case_28_E(app, wb, ws, rnd)\n    Case 29\n        ans = Case_29_E(app, wb, ws, rnd)\n    Case 30\n        ans = Case_30_E(app, wb, ws, rnd)\n    Case 31\n        ans = Case_31_E(app, wb, ws, rnd)\n    Case 32\n        ans = Case_32_E(app, wb, ws, rnd)\n    Case 33\n        ans = Case_33_E(app, wb, ws, rnd)\n    Case 34\n        ans = Case_34_E(app, wb, ws, rnd)\n    Case 35\n        ans = Case_35_E(app, wb, ws, rnd)\n    Case 36\n        ans = Case_36_E(app, wb, ws, rnd)\n    Case 37\n        ans = Case_37_E(app, wb, ws, rnd)\n    Case 38\n        ans = Case_38_E(app, wb, ws, rnd)\n    Case 39\n        ans = Case_39_E(app, wb, ws, rnd)\n    Case 40\n        ans = Case_40_E(app, wb, ws, rnd)\n    Case 41\n        ans = Case_41_E(app, wb, ws, rnd)\n    Case 42\n        ans = Case_42_E(app, wb, ws, rnd)\n    Case 43\n        ans = Case_43_E(app, wb, ws, rnd)\n    Case 44\n        ans = Case_44_E(app, wb, ws, rnd)\n    Case 45\n        ans = Case_45_E(app, wb, ws, rnd)\n    Case 46\n        ans = Case_46_E(app, wb, ws, rnd)\n    Case 47\n        ans = Case_47_E(app, wb, ws, rnd)\n    Case 48\n        ans = Case_48_E(app, wb, ws, rnd)\n    Case 49\n        ans = Case_49_E(app, wb, ws, rnd)\n    Case 50\n        ans = Case_50_E(app, wb, ws, rnd)\n    Case 51\n        ans = Case_51_E(app, wb, ws, rnd)\n    Case 52\n        ans = Case_52_E(app, wb, ws, rnd)\n    Case 53\n        ans = Case_53_E(app, wb, ws, rnd)\n    Case 54\n        ans = Case_54_E(app, wb, ws, rnd)\n    Case 55\n        ans = Case_55_E(app, wb, ws, rnd)\n    Case 56\n        ans = Case_56_E(app, wb, ws, rnd)\n    Case 57\n        ans = Case_57_E(app, wb, ws, rnd)\n    Case 58\n        ans = Case_58_E(app, wb, ws, rnd)\n    Case 59\n        ans = Case_59_E(app, wb, ws, rnd)\n    Case 60\n        ans = Case_60_E(app, wb, ws, rnd)\n    Case 61\n        ans = Case_61_E(app, wb, ws, rnd)\n    Case 62\n        ans = Case_62_E(app, wb, ws, rnd)\n    Case 63\n        ans = Case_63_E(app, wb, ws, rnd)\n    Case 64\n        ans = Case_64_E(app, wb, ws, rnd)\n    Case 65\n        ans = Case_65_E(app, wb, ws, rnd)\n    Case 66\n        ans = Case_66_E(app, wb, ws, rnd)\n    Case 67\n        ans = Case_67_E(app, wb, ws, rnd)\n    Case 68\n        ans = Case_68_E(app, wb, ws, rnd)\n    Case 69\n        ans = Case_69_E(app, wb, ws, rnd)\n    Case 70\n        ans = Case_70_E(app, wb, ws, rnd)\n    Case 71\n        ans = Case_71_E(app, wb, ws, rnd)\n    Case 72\n        ans = Case_72_E(app, wb, ws, rnd)\n    Case 73\n        ans = Case_73_E(app, wb, ws, rnd)\n    Case 74\n        ans = Case_74_E(app, wb, ws, rnd)\n    Case 75\n        ans = Case_75_E(app, wb, ws, rnd)\n    Case 76\n        ans = Case_76_E(app, wb, ws, rnd)\n    Case 77\n        ans = Case_77_E(app, wb, ws, rnd)\n    Case 78\n        ans = Case_78_E(app, wb, ws, rnd)\n    Case 79\n        ans = Case_79_E(app, wb, ws, rnd)\n    Case 80\n        ans = Case_80_E(app, wb, ws, rnd)\n    Case 81\n        ans = Case_81_E(app, wb, ws, rnd)\n    Case 82\n        ans = Case_82_E(app, wb, ws, rnd)\n    Case 83\n        ans = Case_83_E(app, wb, ws, rnd)\n    Case 84\n        ans = Case_84_E(app, wb, ws, rnd)\n    Case 85\n        ans = Case_85_E(app, wb, ws, rnd)\n    Case 86\n        ans = Case_86_E(app, wb, ws, rnd)\n    Case 87\n        ans = Case_87_E(app, wb, ws, rnd)\n    Case 88\n        ans = Case_88_E(app, wb, ws, rnd)\n    Case 89\n        ans = Case_89_E(app, wb, ws, rnd)\n    Case 90\n        ans = Case_90_E(app, wb, ws, rnd)\n    Case 91\n        ans = Case_91_E(app, wb, ws, rnd)\n    Case 92\n        ans = Case_92_E(app, wb, ws, rnd)\n    Case 93\n        ans = Case_93_E(app, wb, ws, rnd)\n    Case 94\n        ans = Case_94_E(app, wb, ws, rnd)\n    Case 95\n        ans = Case_95_E(app, wb, ws, rnd)\n    Case 96\n        ans = Case_96_E(app, wb, ws, rnd)\n    Case 97\n        ans = Case_97_E(app, wb, ws, rnd)\n    Case 98\n        ans = Case_98_E(app, wb, ws, rnd)\n    Case 99\n        ans = Case_99_E(app, wb, ws, rnd)\n    Case 100\n        ans = Case_100_E(app, wb, ws, rnd)\n    Case 101\n        ans = Case_101_E(app, wb, ws, rnd)\n    Case 102\n        ans = Case_102_E(app, wb, ws, rnd)\n    Case 103\n        ans = Case_103_E(app, wb, ws, rnd)\n    Case 104\n        ans = Case_104_E(app, wb, ws, rnd)\n    Case 105\n        ans = Case_105_E(app, wb, ws, rnd)\n    Case 106\n        ans = Case_106_E(app, wb, ws, rnd)\n    Case 107\n        ans = Case_107_E(app, wb, ws, rnd)\n    Case 108\n        ans = Case_108_E(app, wb, ws, rnd)\n    Case 109\n        ans = Case_109_E(app, wb, ws, rnd)\n    Case 110\n        ans = Case_110_E(app, wb, ws, rnd)\n    Case 111\n        ans = Case_111_E(app, wb, ws, rnd)\n    Case 112\n        ans = Case_112_E(app, wb, ws, rnd)\n    Case 113\n        ans = Case_113_E(app, wb, ws, rnd)\n    Case 114\n        ans = Case_114_E(app, wb, ws, rnd)\n    Case 115\n        ans = Case_115_E(app, wb, ws, rnd)\n    Case 116\n        ans = Case_116_E(app, wb, ws, rnd)\n    Case 117\n        ans = Case_117_E(app, wb, ws, rnd)\n    Case 118\n        ans = Case_118_E(app, wb, ws, rnd)\n    Case 119\n        ans = Case_119_E(app, wb, ws, rnd)\n    Case 120\n        ans = Case_120_E(app, wb, ws, rnd)\n    Case 121\n        ans = Case_121_E(app, wb, ws, rnd)\n    Case 122\n        ans = Case_122_E(app, wb, ws, rnd)\n    Case 123\n        ans = Case_123_E(app, wb, ws, rnd)\n    Case 124\n        ans = Case_124_E(app, wb, ws, rnd)\n    Case 125\n        ans = Case_125_E(app, wb, ws, rnd)\n    Case 126\n        ans = Case_126_E(app, wb, ws, rnd)\n    Case 127\n        ans = Case_127_E(app, wb, ws, rnd)\n    End Select\nDone:\n    On Error Resume Next\n    wb.Close SaveChanges:=False\n    RunEarly = ans\n    Exit Function\nFailed:\n    ans = \"ERR \" & Err.Number\n    Resume Done\nEnd Function\n\nPublic Function RunLate(ByVal which As Long, ByVal rnd As Long) As String\n    Dim app As Object, wb As Object, ws As Object, ans As String\n    Set app = Application\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    On Error GoTo Failed\n    Select Case which\n    Case 0\n        ans = Case_0_L(app, wb, ws, rnd)\n    Case 1\n        ans = Case_1_L(app, wb, ws, rnd)\n    Case 2\n        ans = Case_2_L(app, wb, ws, rnd)\n    Case 3\n        ans = Case_3_L(app, wb, ws, rnd)\n    Case 4\n        ans = Case_4_L(app, wb, ws, rnd)\n    Case 5\n        ans = Case_5_L(app, wb, ws, rnd)\n    Case 6\n        ans = Case_6_L(app, wb, ws, rnd)\n    Case 7\n        ans = Case_7_L(app, wb, ws, rnd)\n    Case 8\n        ans = Case_8_L(app, wb, ws, rnd)\n    Case 9\n        ans = Case_9_L(app, wb, ws, rnd)\n    Case 10\n        ans = Case_10_L(app, wb, ws, rnd)\n    Case 11\n        ans = Case_11_L(app, wb, ws, rnd)\n    Case 12\n        ans = Case_12_L(app, wb, ws, rnd)\n    Case 13\n        ans = Case_13_L(app, wb, ws, rnd)\n    Case 14\n        ans = Case_14_L(app, wb, ws, rnd)\n    Case 15\n        ans = Case_15_L(app, wb, ws, rnd)\n    Case 16\n        ans = Case_16_L(app, wb, ws, rnd)\n    Case 17\n        ans = Case_17_L(app, wb, ws, rnd)\n    Case 18\n        ans = Case_18_L(app, wb, ws, rnd)\n    Case 19\n        ans = Case_19_L(app, wb, ws, rnd)\n    Case 20\n        ans = Case_20_L(app, wb, ws, rnd)\n    Case 21\n        ans = Case_21_L(app, wb, ws, rnd)\n    Case 22\n        ans = Case_22_L(app, wb, ws, rnd)\n    Case 23\n        ans = Case_23_L(app, wb, ws, rnd)\n    Case 24\n        ans = Case_24_L(app, wb, ws, rnd)\n    Case 25\n        ans = Case_25_L(app, wb, ws, rnd)\n    Case 26\n        ans = Case_26_L(app, wb, ws, rnd)\n    Case 27\n        ans = Case_27_L(app, wb, ws, rnd)\n    Case 28\n        ans = Case_28_L(app, wb, ws, rnd)\n    Case 29\n        ans = Case_29_L(app, wb, ws, rnd)\n    Case 30\n        ans = Case_30_L(app, wb, ws, rnd)\n    Case 31\n        ans = Case_31_L(app, wb, ws, rnd)\n    Case 32\n        ans = Case_32_L(app, wb, ws, rnd)\n    Case 33\n        ans = Case_33_L(app, wb, ws, rnd)\n    Case 34\n        ans = Case_34_L(app, wb, ws, rnd)\n    Case 35\n        ans = Case_35_L(app, wb, ws, rnd)\n    Case 36\n        ans = Case_36_L(app, wb, ws, rnd)\n    Case 37\n        ans = Case_37_L(app, wb, ws, rnd)\n    Case 38\n        ans = Case_38_L(app, wb, ws, rnd)\n    Case 39\n        ans = Case_39_L(app, wb, ws, rnd)\n    Case 40\n        ans = Case_40_L(app, wb, ws, rnd)\n    Case 41\n        ans = Case_41_L(app, wb, ws, rnd)\n    Case 42\n        ans = Case_42_L(app, wb, ws, rnd)\n    Case 43\n        ans = Case_43_L(app, wb, ws, rnd)\n    Case 44\n        ans = Case_44_L(app, wb, ws, rnd)\n    Case 45\n        ans = Case_45_L(app, wb, ws, rnd)\n    Case 46\n        ans = Case_46_L(app, wb, ws, rnd)\n    Case 47\n        ans = Case_47_L(app, wb, ws, rnd)\n    Case 48\n        ans = Case_48_L(app, wb, ws, rnd)\n    Case 49\n        ans = Case_49_L(app, wb, ws, rnd)\n    Case 50\n        ans = Case_50_L(app, wb, ws, rnd)\n    Case 51\n        ans = Case_51_L(app, wb, ws, rnd)\n    Case 52\n        ans = Case_52_L(app, wb, ws, rnd)\n    Case 53\n        ans = Case_53_L(app, wb, ws, rnd)\n    Case 54\n        ans = Case_54_L(app, wb, ws, rnd)\n    Case 55\n        ans = Case_55_L(app, wb, ws, rnd)\n    Case 56\n        ans = Case_56_L(app, wb, ws, rnd)\n    Case 57\n        ans = Case_57_L(app, wb, ws, rnd)\n    Case 58\n        ans = Case_58_L(app, wb, ws, rnd)\n    Case 59\n        ans = Case_59_L(app, wb, ws, rnd)\n    Case 60\n        ans = Case_60_L(app, wb, ws, rnd)\n    Case 61\n        ans = Case_61_L(app, wb, ws, rnd)\n    Case 62\n        ans = Case_62_L(app, wb, ws, rnd)\n    Case 63\n        ans = Case_63_L(app, wb, ws, rnd)\n    Case 64\n        ans = Case_64_L(app, wb, ws, rnd)\n    Case 65\n        ans = Case_65_L(app, wb, ws, rnd)\n    Case 66\n        ans = Case_66_L(app, wb, ws, rnd)\n    Case 67\n        ans = Case_67_L(app, wb, ws, rnd)\n    Case 68\n        ans = Case_68_L(app, wb, ws, rnd)\n    Case 69\n        ans = Case_69_L(app, wb, ws, rnd)\n    Case 70\n        ans = Case_70_L(app, wb, ws, rnd)\n    Case 71\n        ans = Case_71_L(app, wb, ws, rnd)\n    Case 72\n        ans = Case_72_L(app, wb, ws, rnd)\n    Case 73\n        ans = Case_73_L(app, wb, ws, rnd)\n    Case 74\n        ans = Case_74_L(app, wb, ws, rnd)\n    Case 75\n        ans = Case_75_L(app, wb, ws, rnd)\n    Case 76\n        ans = Case_76_L(app, wb, ws, rnd)\n    Case 77\n        ans = Case_77_L(app, wb, ws, rnd)\n    Case 78\n        ans = Case_78_L(app, wb, ws, rnd)\n    Case 79\n        ans = Case_79_L(app, wb, ws, rnd)\n    Case 80\n        ans = Case_80_L(app, wb, ws, rnd)\n    Case 81\n        ans = Case_81_L(app, wb, ws, rnd)\n    Case 82\n        ans = Case_82_L(app, wb, ws, rnd)\n    Case 83\n        ans = Case_83_L(app, wb, ws, rnd)\n    Case 84\n        ans = Case_84_L(app, wb, ws, rnd)\n    Case 85\n        ans = Case_85_L(app, wb, ws, rnd)\n    Case 86\n        ans = Case_86_L(app, wb, ws, rnd)\n    Case 87\n        ans = Case_87_L(app, wb, ws, rnd)\n    Case 88\n        ans = Case_88_L(app, wb, ws, rnd)\n    Case 89\n        ans = Case_89_L(app, wb, ws, rnd)\n    Case 90\n        ans = Case_90_L(app, wb, ws, rnd)\n    Case 91\n        ans = Case_91_L(app, wb, ws, rnd)\n    Case 92\n        ans = Case_92_L(app, wb, ws, rnd)\n    Case 93\n        ans = Case_93_L(app, wb, ws, rnd)\n    Case 94\n        ans = Case_94_L(app, wb, ws, rnd)\n    Case 95\n        ans = Case_95_L(app, wb, ws, rnd)\n    Case 96\n        ans = Case_96_L(app, wb, ws, rnd)\n    Case 97\n        ans = Case_97_L(app, wb, ws, rnd)\n    Case 98\n        ans = Case_98_L(app, wb, ws, rnd)\n    Case 99\n        ans = Case_99_L(app, wb, ws, rnd)\n    Case 100\n        ans = Case_100_L(app, wb, ws, rnd)\n    Case 101\n        ans = Case_101_L(app, wb, ws, rnd)\n    Case 102\n        ans = Case_102_L(app, wb, ws, rnd)\n    Case 103\n        ans = Case_103_L(app, wb, ws, rnd)\n    Case 104\n        ans = Case_104_L(app, wb, ws, rnd)\n    Case 105\n        ans = Case_105_L(app, wb, ws, rnd)\n    Case 106\n        ans = Case_106_L(app, wb, ws, rnd)\n    Case 107\n        ans = Case_107_L(app, wb, ws, rnd)\n    Case 108\n        ans = Case_108_L(app, wb, ws, rnd)\n    Case 109\n        ans = Case_109_L(app, wb, ws, rnd)\n    Case 110\n        ans = Case_110_L(app, wb, ws, rnd)\n    Case 111\n        ans = Case_111_L(app, wb, ws, rnd)\n    Case 112\n        ans = Case_112_L(app, wb, ws, rnd)\n    Case 113\n        ans = Case_113_L(app, wb, ws, rnd)\n    Case 114\n        ans = Case_114_L(app, wb, ws, rnd)\n    Case 115\n        ans = Case_115_L(app, wb, ws, rnd)\n    Case 116\n        ans = Case_116_L(app, wb, ws, rnd)\n    Case 117\n        ans = Case_117_L(app, wb, ws, rnd)\n    Case 118\n        ans = Case_118_L(app, wb, ws, rnd)\n    Case 119\n        ans = Case_119_L(app, wb, ws, rnd)\n    Case 120\n        ans = Case_120_L(app, wb, ws, rnd)\n    Case 121\n        ans = Case_121_L(app, wb, ws, rnd)\n    Case 122\n        ans = Case_122_L(app, wb, ws, rnd)\n    Case 123\n        ans = Case_123_L(app, wb, ws, rnd)\n    Case 124\n        ans = Case_124_L(app, wb, ws, rnd)\n    Case 125\n        ans = Case_125_L(app, wb, ws, rnd)\n    Case 126\n        ans = Case_126_L(app, wb, ws, rnd)\n    Case 127\n        ans = Case_127_L(app, wb, ws, rnd)\n    End Select\nDone:\n    On Error Resume Next\n    wb.Close SaveChanges:=False\n    RunLate = ans\n    Exit Function\nFailed:\n    ans = \"ERR \" & Err.Number\n    Resume Done\nEnd Function\n",
+  "matches": [
+    [
+      "Worksheet",
+      "_Evaluate"
+    ],
+    [
+      "Worksheet",
+      "Arcs"
+    ],
+    [
+      "Worksheet",
+      "AutoFilter"
+    ],
+    [
+      "Worksheet",
+      "Buttons"
+    ],
+    [
+      "Worksheet",
+      "Cells"
+    ],
+    [
+      "Worksheet",
+      "CheckBoxes"
+    ],
+    [
+      "Worksheet",
+      "CircleInvalid"
+    ],
+    [
+      "Worksheet",
+      "CircularReference"
+    ],
+    [
+      "Worksheet",
+      "ClearArrows"
+    ],
+    [
+      "Worksheet",
+      "ClearCircles"
+    ],
+    [
+      "Worksheet",
+      "Columns"
+    ],
+    [
+      "Worksheet",
+      "ConsolidationFunction"
+    ],
+    [
+      "Worksheet",
+      "ConsolidationOptions"
+    ],
+    [
+      "Worksheet",
+      "ConsolidationSources"
+    ],
+    [
+      "Worksheet",
+      "DrawingObjects"
+    ],
+    [
+      "Worksheet",
+      "DropDowns"
+    ],
+    [
+      "Worksheet",
+      "HPageBreaks"
+    ],
+    [
+      "Worksheet",
+      "Lines"
+    ],
+    [
+      "Worksheet",
+      "ListBoxes"
+    ],
+    [
+      "Worksheet",
+      "Names"
+    ],
+    [
+      "Worksheet",
+      "Next"
+    ],
+    [
+      "Worksheet",
+      "OLEObjects"
+    ],
+    [
+      "Worksheet",
+      "OptionButtons"
+    ],
+    [
+      "Worksheet",
+      "Outline"
+    ],
+    [
+      "Worksheet",
+      "Ovals"
+    ],
+    [
+      "Worksheet",
+      "PageSetup"
+    ],
+    [
+      "Worksheet",
+      "Pictures"
+    ],
+    [
+      "Worksheet",
+      "Previous"
+    ],
+    [
+      "Worksheet",
+      "PrintedCommentPages"
+    ],
+    [
+      "Worksheet",
+      "ProtectDrawingObjects"
+    ],
+    [
+      "Worksheet",
+      "Protection"
+    ],
+    [
+      "Worksheet",
+      "ProtectionMode"
+    ],
+    [
+      "Worksheet",
+      "ProtectScenarios"
+    ],
+    [
+      "Worksheet",
+      "QueryTables"
+    ],
+    [
+      "Worksheet",
+      "Range"
+    ],
+    [
+      "Worksheet",
+      "Rectangles"
+    ],
+    [
+      "Worksheet",
+      "Rows"
+    ],
+    [
+      "Worksheet",
+      "Scenarios"
+    ],
+    [
+      "Worksheet",
+      "ScrollArea"
+    ],
+    [
+      "Worksheet",
+      "Select"
+    ],
+    [
+      "Worksheet",
+      "Shapes"
+    ],
+    [
+      "Worksheet",
+      "ShowAllData"
+    ],
+    [
+      "Worksheet",
+      "StandardHeight"
+    ],
+    [
+      "Worksheet",
+      "StandardWidth"
+    ],
+    [
+      "Worksheet",
+      "Tab"
+    ],
+    [
+      "Worksheet",
+      "TextBoxes"
+    ],
+    [
+      "Worksheet",
+      "TransitionExpEval"
+    ],
+    [
+      "Worksheet",
+      "TransitionFormEntry"
+    ],
+    [
+      "Worksheet",
+      "Type"
+    ],
+    [
+      "Worksheet",
+      "UsedRange"
+    ],
+    [
+      "Worksheet",
+      "Visible"
+    ],
+    [
+      "Worksheet",
+      "VPageBreaks"
+    ],
+    [
+      "Workbook",
+      "_CodeName"
+    ],
+    [
+      "Workbook",
+      "ActiveSlicer"
+    ],
+    [
+      "Workbook",
+      "BuiltinDocumentProperties"
+    ],
+    [
+      "Workbook",
+      "CustomDocumentProperties"
+    ],
+    [
+      "Workbook",
+      "FileFormat"
+    ],
+    [
+      "Workbook",
+      "Final"
+    ],
+    [
+      "Workbook",
+      "FullName"
+    ],
+    [
+      "Workbook",
+      "HasVBProject"
+    ],
+    [
+      "Workbook",
+      "IconSets"
+    ],
+    [
+      "Workbook",
+      "Names"
+    ],
+    [
+      "Workbook",
+      "PasswordEncryptionAlgorithm"
+    ],
+    [
+      "Workbook",
+      "PasswordEncryptionFileProperties"
+    ],
+    [
+      "Workbook",
+      "PasswordEncryptionKeyLength"
+    ],
+    [
+      "Workbook",
+      "PasswordEncryptionProvider"
+    ],
+    [
+      "Workbook",
+      "Path"
+    ],
+    [
+      "Workbook",
+      "PivotCaches"
+    ],
+    [
+      "Workbook",
+      "PrecisionAsDisplayed"
+    ],
+    [
+      "Workbook",
+      "ProtectStructure"
+    ],
+    [
+      "Workbook",
+      "ProtectWindows"
+    ],
+    [
+      "Workbook",
+      "ReadOnly"
+    ],
+    [
+      "Workbook",
+      "ReadOnlyRecommended"
+    ],
+    [
+      "Workbook",
+      "RemovePersonalInformation"
+    ],
+    [
+      "Workbook",
+      "ResetColors"
+    ],
+    [
+      "Workbook",
+      "Saved"
+    ],
+    [
+      "Workbook",
+      "SaveLinkValues"
+    ],
+    [
+      "Workbook",
+      "Sheets"
+    ],
+    [
+      "Workbook",
+      "SlicerCaches"
+    ],
+    [
+      "Workbook",
+      "Styles"
+    ],
+    [
+      "Workbook",
+      "TableStyles"
+    ],
+    [
+      "Workbook",
+      "Theme"
+    ],
+    [
+      "Workbook",
+      "UpdateRemoteReferences"
+    ],
+    [
+      "Workbook",
+      "UseWholeCellCriteria"
+    ],
+    [
+      "Workbook",
+      "UseWildcards"
+    ],
+    [
+      "Workbook",
+      "WebOptions"
+    ],
+    [
+      "Workbook",
+      "Worksheets"
+    ],
+    [
+      "Workbook",
+      "XmlMaps"
+    ],
+    [
+      "Workbook",
+      "XmlNamespaces"
+    ],
+    [
+      "Application",
+      "Calculate"
+    ],
+    [
+      "Application",
+      "CalculateFull"
+    ],
+    [
+      "Application",
+      "CalculateFullRebuild"
+    ],
+    [
+      "Application",
+      "Cells"
+    ],
+    [
+      "Application",
+      "Charts"
+    ],
+    [
+      "Application",
+      "Columns"
+    ],
+    [
+      "Application",
+      "DefaultSaveFormat"
+    ],
+    [
+      "Application",
+      "DefaultSheetDirection"
+    ],
+    [
+      "Application",
+      "ErrorCheckingOptions"
+    ],
+    [
+      "Application",
+      "Excel4IntlMacroSheets"
+    ],
+    [
+      "Application",
+      "Excel4MacroSheets"
+    ],
+    [
+      "Application",
+      "FindFormat"
+    ],
+    [
+      "Application",
+      "InchesToPoints"
+    ],
+    [
+      "Application",
+      "Intersect"
+    ],
+    [
+      "Application",
+      "Name"
+    ],
+    [
+      "Application",
+      "Names"
+    ],
+    [
+      "Application",
+      "Range"
+    ],
+    [
+      "Application",
+      "Ready"
+    ],
+    [
+      "Application",
+      "ReplaceFormat"
+    ],
+    [
+      "Application",
+      "Rows"
+    ],
+    [
+      "Application",
+      "Sheets"
+    ],
+    [
+      "Application",
+      "Union"
+    ],
+    [
+      "Application",
+      "Workbooks"
+    ],
+    [
+      "Application",
+      "WorksheetFunction"
+    ],
+    [
+      "Application",
+      "Worksheets"
+    ]
+  ],
+  "mismatches": [
+    {
+      "object": "Workbook",
+      "member": "NewWindow",
+      "predicted": {
+        "r1_early": "Window|2",
+        "r1_late": "Window|2",
+        "r2_early": "True",
+        "r2_late": "True"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Workbook",
+      "member": "WriteReservedBy",
+      "predicted": {
+        "r1_early": "pyOpenVBA",
+        "r1_late": "pyOpenVBA",
+        "r2_early": "String",
+        "r2_late": "String"
+      },
+      "excel": {
+        "r1_early": "William",
+        "r1_late": "William",
+        "r2_early": "String",
+        "r2_late": "String"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "CustomListCount",
+      "predicted": {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Long",
+        "r2_late": "Long"
+      },
+      "excel": {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Long",
+        "r2_late": "Double"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "DisplayAlerts",
+      "predicted": {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED Worker exited during startup: (no stderr)",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "EnableEvents",
+      "predicted": {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "FixedDecimal",
+      "predicted": {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "False",
+        "r2_late": "False"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "FixedDecimalPlaces",
+      "predicted": {
+        "r1_early": "3",
+        "r1_late": "3",
+        "r2_early": "2",
+        "r2_late": "2"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "Iteration",
+      "predicted": {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "False",
+        "r2_late": "False"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED Worker exited during startup: (no stderr)",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "MaxChange",
+      "predicted": {
+        "r1_early": "0.01",
+        "r1_late": "0.01",
+        "r2_early": "0.001",
+        "r2_late": "0.001"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "MaxIterations",
+      "predicted": {
+        "r1_early": "50",
+        "r1_late": "50",
+        "r2_early": "100",
+        "r2_late": "100"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "ReferenceStyle",
+      "predicted": {
+        "r1_early": "-4150",
+        "r1_late": "-4150",
+        "r2_early": "1",
+        "r2_late": "1"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "ScreenUpdating",
+      "predicted": {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED Worker exited during startup: (no stderr)"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "SheetsInNewWorkbook",
+      "predicted": {
+        "r1_early": "3",
+        "r1_late": "3",
+        "r2_early": "1",
+        "r2_late": "1"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    },
+    {
+      "object": "Application",
+      "member": "UseSystemSeparators",
+      "predicted": {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      },
+      "excel": {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    }
+  ],
+  "cases": [
+    [
+      "Worksheet",
+      "_Evaluate",
+      {
+        "r1_early": "5",
+        "r1_late": "5",
+        "r2_early": "42",
+        "r2_late": "42"
+      }
+    ],
+    [
+      "Worksheet",
+      "Arcs",
+      {
+        "r1_early": "Arcs|0",
+        "r1_late": "Arcs|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Worksheet",
+      "AutoFilter",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "AutoFilter",
+        "r2_late": "AutoFilter"
+      }
+    ],
+    [
+      "Worksheet",
+      "Buttons",
+      {
+        "r1_early": "Buttons|0",
+        "r1_late": "Buttons|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "Cells",
+      {
+        "r1_early": "A1",
+        "r1_late": "A1",
+        "r2_early": "D3",
+        "r2_late": "D3"
+      }
+    ],
+    [
+      "Worksheet",
+      "CheckBoxes",
+      {
+        "r1_early": "CheckBoxes|0",
+        "r1_late": "CheckBoxes|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "CircleInvalid",
+      {
+        "r1_early": "OK",
+        "r1_late": "OK",
+        "r2_early": "OK",
+        "r2_late": "OK"
+      }
+    ],
+    [
+      "Worksheet",
+      "CircularReference",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      "ClearArrows",
+      {
+        "r1_early": "OK",
+        "r1_late": "OK",
+        "r2_early": "OK",
+        "r2_late": "OK"
+      }
+    ],
+    [
+      "Worksheet",
+      "ClearCircles",
+      {
+        "r1_early": "OK",
+        "r1_late": "OK",
+        "r2_early": "OK",
+        "r2_late": "OK"
+      }
+    ],
+    [
+      "Worksheet",
+      "Columns",
+      {
+        "r1_early": "A:A",
+        "r1_late": "A:A",
+        "r2_early": "C:D",
+        "r2_late": "C:D"
+      }
+    ],
+    [
+      "Worksheet",
+      "ConsolidationFunction",
+      {
+        "r1_early": "-4157",
+        "r1_late": "-4157",
+        "r2_early": "Long",
+        "r2_late": "Long"
+      }
+    ],
+    [
+      "Worksheet",
+      "ConsolidationOptions",
+      {
+        "r1_early": "True|3",
+        "r1_late": "True|3",
+        "r2_early": "False|False|False",
+        "r2_late": "False|False|False"
+      }
+    ],
+    [
+      "Worksheet",
+      "ConsolidationSources",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Empty",
+        "r2_late": "Empty"
+      }
+    ],
+    [
+      "Worksheet",
+      "DrawingObjects",
+      {
+        "r1_early": "DrawingObjects|0",
+        "r1_late": "DrawingObjects|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "DropDowns",
+      {
+        "r1_early": "DropDowns|0",
+        "r1_late": "DropDowns|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "HPageBreaks",
+      {
+        "r1_early": "HPageBreaks|0",
+        "r1_late": "HPageBreaks|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Worksheet",
+      "Lines",
+      {
+        "r1_early": "Lines|0",
+        "r1_late": "Lines|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "ListBoxes",
+      {
+        "r1_early": "ListBoxes|0",
+        "r1_late": "ListBoxes|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "Names",
+      {
+        "r1_early": "Names|0",
+        "r1_late": "Names|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "Next",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Sheet2",
+        "r2_late": "Sheet2"
+      }
+    ],
+    [
+      "Worksheet",
+      "OLEObjects",
+      {
+        "r1_early": "OLEObjects|0",
+        "r1_late": "OLEObjects|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Worksheet",
+      "OptionButtons",
+      {
+        "r1_early": "OptionButtons|0",
+        "r1_late": "OptionButtons|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "Outline",
+      {
+        "r1_early": "Outline",
+        "r1_late": "Outline",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "Ovals",
+      {
+        "r1_early": "Ovals|0",
+        "r1_late": "Ovals|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "PageSetup",
+      {
+        "r1_early": "PageSetup",
+        "r1_late": "PageSetup",
+        "r2_early": "2",
+        "r2_late": "2"
+      }
+    ],
+    [
+      "Worksheet",
+      "Pictures",
+      {
+        "r1_early": "Pictures|0",
+        "r1_late": "Pictures|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Worksheet",
+      "Previous",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Sheet2",
+        "r2_late": "Sheet2"
+      }
+    ],
+    [
+      "Worksheet",
+      "PrintedCommentPages",
+      {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "Long",
+        "r2_late": "Long"
+      }
+    ],
+    [
+      "Worksheet",
+      "ProtectDrawingObjects",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      "Protection",
+      {
+        "r1_early": "Protection",
+        "r1_late": "Protection",
+        "r2_early": "False",
+        "r2_late": "False"
+      }
+    ],
+    [
+      "Worksheet",
+      "ProtectionMode",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      "ProtectScenarios",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      "QueryTables",
+      {
+        "r1_early": "QueryTables|0",
+        "r1_late": "QueryTables|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Worksheet",
+      "Range",
+      {
+        "r1_early": "B2:C4",
+        "r1_late": "B2:C4",
+        "r2_early": "A1:C2",
+        "r2_late": "A1:C2"
+      }
+    ],
+    [
+      "Worksheet",
+      "Rectangles",
+      {
+        "r1_early": "Rectangles|0",
+        "r1_late": "Rectangles|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "Rows",
+      {
+        "r1_early": "2:2",
+        "r1_late": "2:2",
+        "r2_early": "3:5",
+        "r2_late": "3:5"
+      }
+    ],
+    [
+      "Worksheet",
+      "Scenarios",
+      {
+        "r1_early": "Scenarios|0",
+        "r1_late": "Scenarios|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "ScrollArea",
+      {
+        "r1_early": "",
+        "r1_late": "",
+        "r2_early": "$A$1:$C$5",
+        "r2_late": "$A$1:$C$5"
+      }
+    ],
+    [
+      "Worksheet",
+      "Select",
+      {
+        "r1_early": "Sheet1",
+        "r1_late": "Sheet1",
+        "r2_early": "Sheet1",
+        "r2_late": "Sheet1"
+      }
+    ],
+    [
+      "Worksheet",
+      "Shapes",
+      {
+        "r1_early": "Shapes|0",
+        "r1_late": "Shapes|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "ShowAllData",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      }
+    ],
+    [
+      "Worksheet",
+      "StandardHeight",
+      {
+        "r1_early": "Double|True",
+        "r1_late": "Double|True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      "StandardWidth",
+      {
+        "r1_early": "Double|True",
+        "r1_late": "Double|True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      "Tab",
+      {
+        "r1_early": "Tab",
+        "r1_late": "Tab",
+        "r2_early": "16744448",
+        "r2_late": "16744448"
+      }
+    ],
+    [
+      "Worksheet",
+      "TextBoxes",
+      {
+        "r1_early": "TextBoxes|0",
+        "r1_late": "TextBoxes|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Worksheet",
+      "TransitionExpEval",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      "TransitionFormEntry",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      "Type",
+      {
+        "r1_early": "-4167",
+        "r1_late": "-4167",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Worksheet",
+      "UsedRange",
+      {
+        "r1_early": "B2",
+        "r1_late": "B2",
+        "r2_early": "C4:E6",
+        "r2_late": "C4:E6"
+      }
+    ],
+    [
+      "Worksheet",
+      "Visible",
+      {
+        "r1_early": "-1",
+        "r1_late": "-1",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Worksheet",
+      "VPageBreaks",
+      {
+        "r1_early": "VPageBreaks|0",
+        "r1_late": "VPageBreaks|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Workbook",
+      "_CodeName",
+      {
+        "r1_early": "String",
+        "r1_late": "ERR 438",
+        "r2_early": "True",
+        "r2_late": "ERR 438"
+      }
+    ],
+    [
+      "Workbook",
+      "ActiveSlicer",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Nothing",
+        "r2_late": "Nothing"
+      }
+    ],
+    [
+      "Workbook",
+      "BuiltinDocumentProperties",
+      {
+        "r1_early": "DocumentProperties",
+        "r1_late": "DocumentProperties",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Workbook",
+      "CustomDocumentProperties",
+      {
+        "r1_early": "DocumentProperties|0",
+        "r1_late": "DocumentProperties|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Workbook",
+      "FileFormat",
+      {
+        "r1_early": "Long",
+        "r1_late": "Double",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Workbook",
+      "Final",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "Boolean",
+        "r2_late": "Boolean"
+      }
+    ],
+    [
+      "Workbook",
+      "FullName",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Workbook",
+      "HasVBProject",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "Boolean",
+        "r2_late": "Boolean"
+      }
+    ],
+    [
+      "Workbook",
+      "IconSets",
+      {
+        "r1_early": "IconSets|20",
+        "r1_late": "IconSets|20",
+        "r2_early": "20",
+        "r2_late": "20"
+      }
+    ],
+    [
+      "Workbook",
+      "Names",
+      {
+        "r1_early": "Names|0",
+        "r1_late": "Names|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Workbook",
+      "NewWindow",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Workbook",
+      "PasswordEncryptionAlgorithm",
+      {
+        "r1_early": "",
+        "r1_late": "",
+        "r2_early": "String",
+        "r2_late": "String"
+      }
+    ],
+    [
+      "Workbook",
+      "PasswordEncryptionFileProperties",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Boolean",
+        "r2_late": "Boolean"
+      }
+    ],
+    [
+      "Workbook",
+      "PasswordEncryptionKeyLength",
+      {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "Long",
+        "r2_late": "Long"
+      }
+    ],
+    [
+      "Workbook",
+      "PasswordEncryptionProvider",
+      {
+        "r1_early": "",
+        "r1_late": "",
+        "r2_early": "String",
+        "r2_late": "String"
+      }
+    ],
+    [
+      "Workbook",
+      "Path",
+      {
+        "r1_early": "",
+        "r1_late": "",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Workbook",
+      "PivotCaches",
+      {
+        "r1_early": "PivotCaches|0",
+        "r1_late": "PivotCaches|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Workbook",
+      "PrecisionAsDisplayed",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Workbook",
+      "ProtectStructure",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Workbook",
+      "ProtectWindows",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "False",
+        "r2_late": "False"
+      }
+    ],
+    [
+      "Workbook",
+      "ReadOnly",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "Boolean",
+        "r2_late": "Boolean"
+      }
+    ],
+    [
+      "Workbook",
+      "ReadOnlyRecommended",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "Boolean",
+        "r2_late": "Boolean"
+      }
+    ],
+    [
+      "Workbook",
+      "RemovePersonalInformation",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Workbook",
+      "ResetColors",
+      {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "16777215",
+        "r2_late": "16777215"
+      }
+    ],
+    [
+      "Workbook",
+      "Saved",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "False",
+        "r2_late": "False"
+      }
+    ],
+    [
+      "Workbook",
+      "SaveLinkValues",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "False",
+        "r2_late": "False"
+      }
+    ],
+    [
+      "Workbook",
+      "Sheets",
+      {
+        "r1_early": "Sheets|1",
+        "r1_late": "Sheets|1",
+        "r2_early": "2",
+        "r2_late": "2"
+      }
+    ],
+    [
+      "Workbook",
+      "SlicerCaches",
+      {
+        "r1_early": "SlicerCaches|0",
+        "r1_late": "SlicerCaches|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Workbook",
+      "Styles",
+      {
+        "r1_early": "Styles|True",
+        "r1_late": "Styles|True",
+        "r2_early": "Normal",
+        "r2_late": "Normal"
+      }
+    ],
+    [
+      "Workbook",
+      "TableStyles",
+      {
+        "r1_early": "TableStyles|True",
+        "r1_late": "TableStyles|True",
+        "r2_early": "TableStyleMedium2",
+        "r2_late": "TableStyleMedium2"
+      }
+    ],
+    [
+      "Workbook",
+      "Theme",
+      {
+        "r1_early": "OfficeTheme",
+        "r1_late": "OfficeTheme",
+        "r2_early": "ThemeColorScheme",
+        "r2_late": "ThemeColorScheme"
+      }
+    ],
+    [
+      "Workbook",
+      "UpdateRemoteReferences",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "False",
+        "r2_late": "False"
+      }
+    ],
+    [
+      "Workbook",
+      "UseWholeCellCriteria",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Boolean",
+        "r2_late": "Boolean"
+      }
+    ],
+    [
+      "Workbook",
+      "UseWildcards",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Boolean",
+        "r2_late": "Boolean"
+      }
+    ],
+    [
+      "Workbook",
+      "WebOptions",
+      {
+        "r1_early": "WebOptions",
+        "r1_late": "WebOptions",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Workbook",
+      "Worksheets",
+      {
+        "r1_early": "Sheets|1",
+        "r1_late": "Sheets|1",
+        "r2_early": "2",
+        "r2_late": "2"
+      }
+    ],
+    [
+      "Workbook",
+      "WriteReservedBy",
+      {
+        "r1_early": "William",
+        "r1_late": "William",
+        "r2_early": "String",
+        "r2_late": "String"
+      }
+    ],
+    [
+      "Workbook",
+      "XmlMaps",
+      {
+        "r1_early": "XmlMaps|0",
+        "r1_late": "XmlMaps|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Workbook",
+      "XmlNamespaces",
+      {
+        "r1_early": "XmlNamespaces|0",
+        "r1_late": "XmlNamespaces|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Application",
+      "Calculate",
+      {
+        "r1_early": "7",
+        "r1_late": "7",
+        "r2_early": "15",
+        "r2_late": "15"
+      }
+    ],
+    [
+      "Application",
+      "CalculateFull",
+      {
+        "r1_early": "30",
+        "r1_late": "30",
+        "r2_early": "10",
+        "r2_late": "10"
+      }
+    ],
+    [
+      "Application",
+      "CalculateFullRebuild",
+      {
+        "r1_early": "42",
+        "r1_late": "42",
+        "r2_early": "5",
+        "r2_late": "5"
+      }
+    ],
+    [
+      "Application",
+      "Cells",
+      {
+        "r1_early": "A1",
+        "r1_late": "A1",
+        "r2_early": "B4",
+        "r2_late": "B4"
+      }
+    ],
+    [
+      "Application",
+      "Charts",
+      {
+        "r1_early": "Sheets|0",
+        "r1_late": "Sheets|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Application",
+      "Columns",
+      {
+        "r1_early": "A:A",
+        "r1_late": "A:A",
+        "r2_early": "B:C",
+        "r2_late": "B:C"
+      }
+    ],
+    [
+      "Application",
+      "CustomListCount",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Long",
+        "r2_late": "Double"
+      }
+    ],
+    [
+      "Application",
+      "DefaultSaveFormat",
+      {
+        "r1_early": "Long",
+        "r1_late": "Long",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Application",
+      "DefaultSheetDirection",
+      {
+        "r1_early": "-5003",
+        "r1_late": "-5003",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Application",
+      "DisplayAlerts",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED Worker exited during startup: (no stderr)",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "EnableEvents",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "ErrorCheckingOptions",
+      {
+        "r1_early": "ErrorCheckingOptions",
+        "r1_late": "ErrorCheckingOptions",
+        "r2_early": "Boolean",
+        "r2_late": "Boolean"
+      }
+    ],
+    [
+      "Application",
+      "Excel4IntlMacroSheets",
+      {
+        "r1_early": "Sheets|0",
+        "r1_late": "Sheets|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Application",
+      "Excel4MacroSheets",
+      {
+        "r1_early": "Sheets|0",
+        "r1_late": "Sheets|0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    ],
+    [
+      "Application",
+      "FindFormat",
+      {
+        "r1_early": "CellFormat",
+        "r1_late": "CellFormat",
+        "r2_early": "Font",
+        "r2_late": "Font"
+      }
+    ],
+    [
+      "Application",
+      "FixedDecimal",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "FixedDecimalPlaces",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "InchesToPoints",
+      {
+        "r1_early": "72",
+        "r1_late": "72",
+        "r2_early": "180",
+        "r2_late": "180"
+      }
+    ],
+    [
+      "Application",
+      "Intersect",
+      {
+        "r1_early": "B2:C3",
+        "r1_late": "B2:C3",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Application",
+      "Iteration",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED Worker exited during startup: (no stderr)",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "MaxChange",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "MaxIterations",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "Name",
+      {
+        "r1_early": "Microsoft Excel",
+        "r1_late": "Microsoft Excel",
+        "r2_early": "String",
+        "r2_late": "String"
+      }
+    ],
+    [
+      "Application",
+      "Names",
+      {
+        "r1_early": "Names|0",
+        "r1_late": "Names|0",
+        "r2_early": "1",
+        "r2_late": "1"
+      }
+    ],
+    [
+      "Application",
+      "Range",
+      {
+        "r1_early": "B2:D3",
+        "r1_late": "B2:D3",
+        "r2_early": "A2:B3",
+        "r2_late": "A2:B3"
+      }
+    ],
+    [
+      "Application",
+      "Ready",
+      {
+        "r1_early": "True",
+        "r1_late": "True",
+        "r2_early": "Boolean",
+        "r2_late": "Boolean"
+      }
+    ],
+    [
+      "Application",
+      "ReferenceStyle",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "ReplaceFormat",
+      {
+        "r1_early": "CellFormat",
+        "r1_late": "CellFormat",
+        "r2_early": "Font",
+        "r2_late": "Font"
+      }
+    ],
+    [
+      "Application",
+      "Rows",
+      {
+        "r1_early": "1:1",
+        "r1_late": "1:1",
+        "r2_early": "2:4",
+        "r2_late": "2:4"
+      }
+    ],
+    [
+      "Application",
+      "ScreenUpdating",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED Worker exited during startup: (no stderr)"
+      }
+    ],
+    [
+      "Application",
+      "Sheets",
+      {
+        "r1_early": "Sheets|1",
+        "r1_late": "Sheets|1",
+        "r2_early": "2",
+        "r2_late": "2"
+      }
+    ],
+    [
+      "Application",
+      "SheetsInNewWorkbook",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "Union",
+      {
+        "r1_early": "A1:A2,C1:C2",
+        "r1_late": "A1:A2,C1:C2",
+        "r2_early": "2",
+        "r2_late": "2"
+      }
+    ],
+    [
+      "Application",
+      "UseSystemSeparators",
+      {
+        "r1_early": "STOPPED modal-blocked None",
+        "r1_late": "STOPPED modal-blocked None",
+        "r2_early": "STOPPED modal-blocked None",
+        "r2_late": "STOPPED modal-blocked None"
+      }
+    ],
+    [
+      "Application",
+      "Workbooks",
+      {
+        "r1_early": "Workbooks|True",
+        "r1_late": "Workbooks|True",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Application",
+      "WorksheetFunction",
+      {
+        "r1_early": "WorksheetFunction",
+        "r1_late": "WorksheetFunction",
+        "r2_early": "6",
+        "r2_late": "6"
+      }
+    ],
+    [
+      "Application",
+      "Worksheets",
+      {
+        "r1_early": "Sheets|1",
+        "r1_late": "Sheets|1",
+        "r2_early": "2",
+        "r2_late": "2"
+      }
+    ]
+  ]
+}

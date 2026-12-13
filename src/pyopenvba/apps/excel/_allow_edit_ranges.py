@@ -252,7 +252,7 @@ class UserAccessList(VBACollection, ItemDefault, ExcelObject):
         descriptor = self.owner.kept.descriptor
         if descriptor and descriptor != _EVERYONE:
             raise VBAUnsupportedError("a protected range's users other than Everyone are not implemented")
-        return [UserAccess()] if descriptor else []
+        return [UserAccess(self.owner)] if descriptor else []
 
     def vba_lookup(self, index: object, items: list[object]) -> object:
         """A user by name or place; one not there is 1004 (tests/fixtures/hidden_members_more.json)."""
@@ -274,11 +274,22 @@ class UserAccessList(VBACollection, ItemDefault, ExcelObject):
         self.owner.kept.descriptor = _EVERYONE
         state(self.owner.sheet).changed = True
         self.owner.sheet.touched()
-        return UserAccess()
+        return UserAccess(self.owner)
+
+    @method
+    def DeleteAll(self) -> object:
+        if self.owner.kept.descriptor:
+            self.owner.kept.descriptor = ""
+            state(self.owner.sheet).changed = True
+            self.owner.sheet.touched()
+        return EMPTY
 
 
 class UserAccess(ExcelObject):
     vba_type_name = "UserAccess"
+
+    def __init__(self, owner: AllowEditRange) -> None:
+        self.owner = owner
 
     @member
     def Name(self) -> object:
@@ -287,6 +298,14 @@ class UserAccess(ExcelObject):
     @member
     def AllowEdit(self) -> object:
         return True
+
+    @method
+    def Delete(self) -> object:
+        if self.owner.kept.descriptor:
+            self.owner.kept.descriptor = ""
+            state(self.owner.sheet).changed = True
+            self.owner.sheet.touched()
+        return EMPTY
 
 
 def copied(source: Worksheet, copy: Worksheet) -> None:

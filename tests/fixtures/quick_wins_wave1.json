@@ -1,0 +1,50 @@
+{
+  "measured_at": "2026-12-13T01:52:20.967426+00:00",
+  "source": "Option Explicit\n\nPrivate Function Case_0(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim aer As AllowEditRange, ua As UserAccess, c1 As Long, c2 As Long\n    Set aer = ws.Protection.AllowEditRanges.Add(\"R1\", ws.Range(\"A1:B2\"))\n    Set ua = aer.Users.Add(\"Everyone\", True)\n    c1 = aer.Users.Count\n    ua.Delete\n    c2 = aer.Users.Count\n    ans = c1 & \"|\" & c2\n    Case_0 = ans\nEnd Function\n\nPrivate Function Case_1(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim aer As AllowEditRange, c1 As Long, c2 As Long\n    Set aer = ws.Protection.AllowEditRanges.Add(\"R1\", ws.Range(\"A1:B2\"))\n    aer.Users.Add \"Everyone\", True\n    c1 = aer.Users.Count\n    aer.Users.DeleteAll\n    c2 = aer.Users.Count\n    ans = c1 & \"|\" & c2\n    Case_1 = ans\nEnd Function\n\nPrivate Function Case_2(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim aer As AllowEditRange\n    Set aer = ws.Protection.AllowEditRanges.Add(\"R1\", ws.Range(\"A1:B2\"))\n    aer.Users.DeleteAll\n    ans = CStr(aer.Users.Count)\n    Case_2 = ans\nEnd Function\n\nPrivate Function Case_3(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim wo As WebOptions, before1 As String, after1 As String\n    Set wo = wb.WebOptions\n    before1 = wo.FolderSuffix\n    wo.UseDefaultFolderSuffix\n    after1 = wo.FolderSuffix\n    ans = before1 & \"|\" & after1\n    Case_3 = ans\nEnd Function\n\nPrivate Function Case_4(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, tc As TextColumn2, d0 As Long, d1 As Long, d2 As Long\n    Set s = ws.Shapes.AddTextbox(1, 10, 10, 100, 40)\n    Set tc = s.TextFrame2.Column\n    d0 = tc.TextDirection\n    tc.TextDirection = 2\n    d1 = tc.TextDirection\n    tc.TextDirection = 1\n    d2 = tc.TextDirection\n    ans = d0 & \"|\" & d1 & \"|\" & d2\n    Case_4 = ans\nEnd Function\n\nPrivate Function Case_5(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape\n    Set s = ws.Shapes.AddTextbox(1, 10, 10, 100, 40)\n    s.TextFrame2.Column.TextDirection = 99\n    ans = \"ok|\" & s.TextFrame2.Column.TextDirection\n    Case_5 = ans\nEnd Function\n\nPrivate Function Case_6(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape\n    Set s = ws.Shapes.AddLine(10, 10, 80, 40)\n    ans = CStr(s.TextFrame2.Column.TextDirection)\n    Case_6 = ans\nEnd Function\n\nPrivate Function Case_7(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim pq As Variant\n    pq = ws.PageSetup.PrintQuality\n    If IsArray(pq) Then\n    ans = \"arr|\" & LBound(pq) & \"..\" & UBound(pq) & \"|\" & pq(1) & \"|\" & pq(2)\n    Else\n    ans = TypeName(pq) & \"|\" & CStr(pq)\n    End If\n    Case_7 = ans\nEnd Function\n\nPrivate Function Case_8(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    ans = ws.PageSetup.PrintQuality(1) & \"|\" & ws.PageSetup.PrintQuality(2)\n    Case_8 = ans\nEnd Function\n\nPrivate Function Case_9(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    ans = CStr(ws.PageSetup.PrintQuality(3))\n    Case_9 = ans\nEnd Function\n\nPrivate Function Case_10(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim r1 As Variant, r2 As Variant, r3 As Variant\n    r1 = Application.Windows.Arrange(xlArrangeStyleTiled)\n    r2 = Application.Windows.Arrange(xlArrangeStyleHorizontal)\n    r3 = Application.Windows.Arrange\n    ans = TypeName(r1) & \"|\" & CStr(r1) & \"|\" & CStr(r2) & \"|\" & CStr(r3)\n    Case_10 = ans\nEnd Function\n\nPublic Function Probe(ByVal which As Long) As String\n    Dim wb As Workbook, ws As Worksheet, ans As String\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    On Error GoTo Failed\n    Select Case which\n    Case 0\n        ans = Case_0(wb, ws)\n    Case 1\n        ans = Case_1(wb, ws)\n    Case 2\n        ans = Case_2(wb, ws)\n    Case 3\n        ans = Case_3(wb, ws)\n    Case 4\n        ans = Case_4(wb, ws)\n    Case 5\n        ans = Case_5(wb, ws)\n    Case 6\n        ans = Case_6(wb, ws)\n    Case 7\n        ans = Case_7(wb, ws)\n    Case 8\n        ans = Case_8(wb, ws)\n    Case 9\n        ans = Case_9(wb, ws)\n    Case 10\n        ans = Case_10(wb, ws)\n    End Select\nDone:\n    On Error Resume Next\n    wb.Close SaveChanges:=False\n    Probe = ans\n    Exit Function\nFailed:\n    ans = \"ERR \" & Err.Number\n    Resume Done\nEnd Function\n",
+  "cases": [
+    [
+      "useraccess_delete",
+      "1|0"
+    ],
+    [
+      "useraccesslist_deleteall",
+      "1|0"
+    ],
+    [
+      "useraccesslist_deleteall_empty",
+      "0"
+    ],
+    [
+      "weboptions_usedefaultfoldersuffix",
+      "_files|_files"
+    ],
+    [
+      "textcolumn2_textdirection_default_and_set",
+      "1|2|1"
+    ],
+    [
+      "textcolumn2_textdirection_invalid",
+      "ERR -2147024809"
+    ],
+    [
+      "textcolumn2_textdirection_on_line",
+      "ERR -2147024809"
+    ],
+    [
+      "pagesetup_printquality_default",
+      "arr|1..2|600|600"
+    ],
+    [
+      "pagesetup_printquality_indexed",
+      "600|600"
+    ],
+    [
+      "pagesetup_printquality_bad_index",
+      "ERR 9"
+    ],
+    [
+      "windows_arrange_styles",
+      "Boolean|True|True|True"
+    ]
+  ]
+}

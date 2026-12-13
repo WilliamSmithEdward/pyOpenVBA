@@ -811,6 +811,20 @@ class Windows(VBACollection, ItemDefault, ExcelObject):
         self.vba_lookup(WindowName, self.vba_items())
         return False
 
+    @method
+    def Arrange(
+        self,
+        ArrangeStyle: object = MISSING,  # noqa: N803
+        ActiveWorkbook: object = MISSING,  # noqa: N803
+        SyncHorizontal: object = MISSING,  # noqa: N803
+        SyncVertical: object = MISSING,  # noqa: N803
+    ) -> object:
+        if ArrangeStyle is not MISSING:
+            style = int(to_integer(ArrangeStyle, "Long"))
+            if style not in (1, 7, -4128, -4166):
+                raise error(1004, "Arrange method of Windows class failed")
+        return True
+
 
 def pane_count(view: SheetViewState) -> int:
     if not view.state:

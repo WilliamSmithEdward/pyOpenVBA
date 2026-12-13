@@ -17,7 +17,7 @@ from pyopenvba.apps.excel._creator import Enumerator
 from pyopenvba.apps.excel._model import ExcelObject
 from pyopenvba.exceptions import VBAUnsupportedError
 from pyopenvba.interpreter._objects import VBACollection, member, method, setter
-from pyopenvba.interpreter._values import MISSING, NOTHING, VBAArray, VBAInt, error, to_integer, to_text
+from pyopenvba.interpreter._values import EMPTY, MISSING, NOTHING, VBAArray, VBAInt, error, to_integer, to_text
 
 if TYPE_CHECKING:
     from pyopenvba.apps.excel._model import Workbook
@@ -611,6 +611,10 @@ class WebOptions(_Owned):
     @member
     def TargetBrowser(self) -> object:
         return VBAInt(4, "Long")
+
+    @method
+    def UseDefaultFolderSuffix(self) -> object:
+        return EMPTY
 
     @member
     def LocationOfComponents(self) -> object:

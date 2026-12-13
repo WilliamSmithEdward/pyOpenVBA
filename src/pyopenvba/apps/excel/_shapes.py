@@ -3481,6 +3481,18 @@ class TextColumn2(HeldPart):
             raise error(-2147024809, "The specified value is out of range.")
         self.frame._changed().column_spacing = wanted  # pyright: ignore[reportPrivateUsage]
 
+    @member
+    def TextDirection(self) -> object:
+        return VBAInt(2 if self.look().rtl else 1, "Long")
+
+    @setter("TextDirection")
+    def _text_direction(self, value: object) -> None:
+        wanted = int(to_number(value))
+        self.look()
+        if wanted not in (1, 2):
+            raise error(-2147024809, "The specified value is out of range.")
+        self.frame._changed().rtl = wanted == 2  # pyright: ignore[reportPrivateUsage]
+
 
 class TextFrame2(_TextLayout):
     """The newer way to the same text (tests/fixtures/text_frame2.json).

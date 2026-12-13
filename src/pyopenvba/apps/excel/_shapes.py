@@ -296,6 +296,35 @@ class Shapes(VBACollection, ItemDefault, HeldPart):
         return ShapeObject(self.sheet, shape)
 
     @method
+    def AddLabel(
+        self,
+        Orientation: object = MISSING,
+        Left: object = MISSING,
+        Top: object = MISSING,
+        Width: object = MISSING,
+        Height: object = MISSING,
+    ) -> object:
+        """A text label: a TextBox with no fill or line, AutoSize=msoAutoSizeShapeToFitText, and orientation 1..6
+        (tests/fixtures/shapes_label_and_trio.json)."""
+        from pyopenvba.apps.excel._protection import drawing_enforced
+        from pyopenvba.shapes._values import FillLine
+
+        if drawing_enforced(self.sheet):
+            raise error(1004, "The specified value is out of range.")
+        wanted = int(to_number(Orientation)) if Orientation is not MISSING else 1
+        if wanted not in range(1, 7):
+            raise error(1004, "Application-defined or object-defined error")
+        shape = self._made(
+            kind="textBox", geometry="rect", stem="TextBox", box=(Left, Top, Width, Height)
+        )
+        shape.fill_line = FillLine(fill_hidden=True, line_hidden=True, no_fill=True)
+        shape.text_look = TextLook(
+            autofit="sp",
+            vert=_ORIENTATIONS[wanted - 1] if wanted != 1 else None,
+        )
+        return ShapeObject(self.sheet, shape)
+
+    @method
     def AddLine(
         self,
         BeginX: object = MISSING,
@@ -4977,6 +5006,15 @@ class TextRange2(_ShapeText):
         if not self.kind:
             return iter([self])
         return iter([TextRange2(self.owner, at, size, self.kind) for at, size in self.parts(self.kind)])
+
+
+def _text_range_enumerator(self: object, *arguments: object) -> object:
+    if BINDING.late:
+        raise error(438, "Object doesn't support this property or method")
+    return Enumerator()
+
+
+TextRange2.vba_add_member(MemberSpec(name="_NewEnum", kind="method", getter=_text_range_enumerator))
 
 
 class ControlFormat(_Drawn):

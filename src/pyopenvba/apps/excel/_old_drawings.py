@@ -766,7 +766,7 @@ class _BoxAdded(_Drawings):
 
 
 class TextBoxes(_BoxAdded):
-    spread_reads = frozenset({'AddIndent', 'AutoScaleFont', 'Border', 'Caption', 'Characters', 'Enabled', 'Font', 'Formula', 'Height', 'HorizontalAlignment', 'Interior', 'Left', 'Locked', 'LockedText', 'Orientation', 'Placement', 'PrintObject', 'ReadingOrder', 'RoundedCorners', 'Shadow', 'ShapeRange', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
+    spread_reads = frozenset({'AddIndent', 'AutoScaleFont', 'AutoSize', 'Border', 'Caption', 'Characters', 'Enabled', 'Font', 'Formula', 'Height', 'HorizontalAlignment', 'Interior', 'Left', 'Locked', 'LockedText', 'Orientation', 'Placement', 'PrintObject', 'ReadingOrder', 'RoundedCorners', 'Shadow', 'ShapeRange', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
     spread_sets = frozenset({'AddIndent', 'AutoScaleFont', 'Caption', 'Enabled', 'Formula', 'Height', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'Placement', 'PrintObject', 'ReadingOrder', 'RoundedCorners', 'Shadow', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width'})
     vba_type_name = 'TextBoxes'
     refused_sets = frozenset({'formula'})
@@ -838,7 +838,7 @@ class Lines(_Drawings):
 
 
 class Pictures(_Drawings):
-    spread_reads = frozenset({'Border', 'Enabled', 'Height', 'Interior', 'Left', 'Locked', 'Placement', 'PrintObject', 'Shadow', 'ShapeRange', 'Top', 'Visible', 'Width', 'ZOrder'})
+    spread_reads = frozenset({'Border', 'Enabled', 'Formula', 'Height', 'Interior', 'Left', 'Locked', 'Placement', 'PrintObject', 'Shadow', 'ShapeRange', 'Top', 'Visible', 'Width', 'ZOrder'})
     spread_sets = frozenset({'Enabled', 'Height', 'Left', 'Locked', 'Placement', 'PrintObject', 'Shadow', 'Top', 'Visible', 'Width'})
     vba_type_name = 'Pictures'
     parts = frozenset({'Border', 'Interior'})
@@ -889,7 +889,7 @@ class Pictures(_Drawings):
 class DrawingObjects(_Drawings, ValueDefault, ListedControls):
     parts = frozenset()
     several = {}
-    spread_reads = frozenset({'Accelerator', 'AddIndent', 'ArrowHeadLength', 'ArrowHeadStyle', 'ArrowHeadWidth', 'Border', 'CancelButton', 'Caption', 'Characters', 'DefaultButton', 'DismissButton', 'Display3DShading', 'DisplayVerticalScrollBar', 'DropDownLines', 'Enabled', 'Font', 'Height', 'HelpButton', 'HorizontalAlignment', 'InputType', 'Interior', 'LargeChange', 'Left', 'LinkedCell', 'ListFillRange', 'ListIndex', 'Locked', 'LockedText', 'Max', 'Min', 'MultiLine', 'MultiSelect', 'Orientation', 'PhoneticAccelerator', 'Placement', 'PrintObject', 'ReadingOrder', 'RoundedCorners', 'Shadow', 'ShapeRange', 'SmallChange', 'Text', 'Top', 'Value', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
+    spread_reads = frozenset({'Accelerator', 'AddIndent', 'ArrowHeadLength', 'ArrowHeadStyle', 'ArrowHeadWidth', 'AutoSize', 'Border', 'CancelButton', 'Caption', 'Characters', 'DefaultButton', 'DismissButton', 'Display3DShading', 'DisplayVerticalScrollBar', 'DropDownLines', 'Enabled', 'Font', 'Height', 'HelpButton', 'HorizontalAlignment', 'InputType', 'Interior', 'LargeChange', 'Left', 'LinkedCell', 'ListFillRange', 'ListIndex', 'Locked', 'LockedText', 'Max', 'Min', 'MultiLine', 'MultiSelect', 'Orientation', 'PhoneticAccelerator', 'Placement', 'PrintObject', 'ReadingOrder', 'RoundedCorners', 'Shadow', 'ShapeRange', 'SmallChange', 'Text', 'Top', 'Value', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
 
     def vba_get(self, name: str, args: Sequence[object] = (), named: dict[str, object] | None = None) -> object:
         """A member of the collection; of its items' members, the few Excel answers over a sheet's every kind, whatever they hold, and 1004 for the rest

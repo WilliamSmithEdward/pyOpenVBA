@@ -51,6 +51,7 @@ if TYPE_CHECKING:
     from pyopenvba.apps.excel._chart_sheets import ChartSheet
     from pyopenvba.apps.excel._model import Application, Range, Workbook, Worksheet
     from pyopenvba.apps.excel._pivots import PivotTable
+    from pyopenvba.apps.excel._query_tables import QueryTable
 
 
 def _on(book: Workbook) -> bool:
@@ -380,6 +381,22 @@ def new_sheet(book: Workbook, sheet: Worksheet | ChartSheet, left: Worksheet | C
     _handle(book, "Workbook_NewSheet", [sheet])
     _sinks(book, book.application, "WorkbookNewSheet", [book, sheet])
     activated(book, left, sheet)
+
+
+def query_table_before_refresh(table: QueryTable) -> bool:
+    """Fire QueryTable.BeforeRefresh(Cancel As Boolean). Returns True when cancelled."""
+    if not _on(table.sheet.book):
+        return False
+    cancel = Slot(False, "Boolean")
+    _sinks(table.sheet.book, table, "BeforeRefresh", [cancel])
+    return to_bool(cancel.value)
+
+
+def query_table_after_refresh(table: QueryTable, success: bool) -> None:
+    """Fire QueryTable.AfterRefresh(Success As Boolean)."""
+    if not _on(table.sheet.book):
+        return
+    _sinks(table.sheet.book, table, "AfterRefresh", [bool(success)])
 
 
 def _listening_for_calculate(book: Workbook) -> bool:

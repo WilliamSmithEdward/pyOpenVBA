@@ -9,7 +9,9 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from pathlib import Path
+from typing import cast
 
 from pyopenvba.apps.excel import ExcelApplication
 
@@ -154,7 +156,12 @@ End Function
 ''',
         name="ETSCheck",
     )
-    res = list(app.run("ETSCheck.Check"))
+    raw = app.run("ETSCheck.Check")
+    assert isinstance(raw, (list, tuple))
+    res: list[float] = []
+    for item in cast(Sequence[object], raw):
+        assert isinstance(item, (int, float))
+        res.append(float(item))
     assert math.isclose(res[0], 30.0, abs_tol=1e-4)
     assert math.isclose(res[1], 30.0, abs_tol=1e-4)
     assert math.isclose(res[2], 3.0, abs_tol=1e-9)

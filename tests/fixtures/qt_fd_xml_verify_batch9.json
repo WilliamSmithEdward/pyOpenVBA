@@ -565,8 +565,8 @@
       "predicted": {
         "r1_early": "String",
         "r1_late": "String",
-        "r2_early": "F:\\GitHub\\pyOpenVBA\\sample.csv",
-        "r2_late": "F:\\GitHub\\pyOpenVBA\\sample.csv"
+        "r2_early": "<CWD>/sample.csv",
+        "r2_late": "<CWD>/sample.csv"
       },
       "excel": {
         "r1_early": "String",

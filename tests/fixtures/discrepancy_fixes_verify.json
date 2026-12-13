@@ -1,0 +1,107 @@
+{
+  "measured_at": "2026-12-13T20:38:28.970226+00:00",
+  "source": "Option Explicit\n\nPrivate Function M_0_1_E(ByVal x As DropDown) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x)\n    M_0_1_E = ans\n    Exit Function\nFailed:\n    M_0_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_2_E(ByVal x As DropDown) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": x.ListIndex = 2: ans = CStr(x)\n    M_0_2_E = ans\n    Exit Function\nFailed:\n    M_0_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_1_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x)\n    M_0_1_L = ans\n    Exit Function\nFailed:\n    M_0_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_2_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": x.ListIndex = 2: ans = CStr(x)\n    M_0_2_L = ans\n    Exit Function\nFailed:\n    M_0_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_1_E(ByVal x As DropDown) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": ans = CStr(x.Selected(1))\n    M_1_1_E = ans\n    Exit Function\nFailed:\n    M_1_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_2_E(ByVal x As DropDown) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": x.Selected(2) = True: ans = CStr(x.Selected(2))\n    M_1_2_E = ans\n    Exit Function\nFailed:\n    M_1_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_1_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": ans = CStr(x.Selected(1))\n    M_1_1_L = ans\n    Exit Function\nFailed:\n    M_1_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_2_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": x.Selected(2) = True: ans = CStr(x.Selected(2))\n    M_1_2_L = ans\n    Exit Function\nFailed:\n    M_1_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_1_E(ByVal x As ListBox) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x)\n    M_2_1_E = ans\n    Exit Function\nFailed:\n    M_2_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_2_E(ByVal x As ListBox) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": x.ListIndex = 2: ans = CStr(x)\n    M_2_2_E = ans\n    Exit Function\nFailed:\n    M_2_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_1_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x)\n    M_2_1_L = ans\n    Exit Function\nFailed:\n    M_2_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_2_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": x.ListIndex = 2: ans = CStr(x)\n    M_2_2_L = ans\n    Exit Function\nFailed:\n    M_2_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_1_E(ByVal x As ListBox) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": ans = CStr(x.Selected(1))\n    M_3_1_E = ans\n    Exit Function\nFailed:\n    M_3_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_2_E(ByVal x As ListBox) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": x.Selected(2) = True: ans = CStr(x.Selected(2))\n    M_3_2_E = ans\n    Exit Function\nFailed:\n    M_3_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_1_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": ans = CStr(x.Selected(1))\n    M_3_1_L = ans\n    Exit Function\nFailed:\n    M_3_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_2_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.AddItem \"A\": x.AddItem \"B\": x.Selected(2) = True: ans = CStr(x.Selected(2))\n    M_3_2_L = ans\n    Exit Function\nFailed:\n    M_3_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_1_E(ByVal x As DataLabel) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.Text = \"Alpha\": ans = x.Characters.Text & \"|\" & x.Characters(2, 3).Text\n    M_4_1_E = ans\n    Exit Function\nFailed:\n    M_4_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_2_E(ByVal x As DataLabel) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.Text = \"Twenty\": ans = x.Characters(1, 3).Text & \"|\" & x.Characters(4).Text\n    M_4_2_E = ans\n    Exit Function\nFailed:\n    M_4_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_1_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.Text = \"Alpha\": ans = x.Characters.Text & \"|\" & x.Characters(2, 3).Text\n    M_4_1_L = ans\n    Exit Function\nFailed:\n    M_4_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_2_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.Text = \"Twenty\": ans = x.Characters(1, 3).Text & \"|\" & x.Characters(4).Text\n    M_4_2_L = ans\n    Exit Function\nFailed:\n    M_4_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_1_E(ByVal x As Font) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x.OutlineFont)\n    M_5_1_E = ans\n    Exit Function\nFailed:\n    M_5_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_2_E(ByVal x As Font) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.OutlineFont = True: ans = CStr(x.OutlineFont)\n    M_5_2_E = ans\n    Exit Function\nFailed:\n    M_5_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_1_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x.OutlineFont)\n    M_5_1_L = ans\n    Exit Function\nFailed:\n    M_5_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_2_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.OutlineFont = True: ans = CStr(x.OutlineFont)\n    M_5_2_L = ans\n    Exit Function\nFailed:\n    M_5_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_1_E(ByVal x As Font) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x.Shadow)\n    M_6_1_E = ans\n    Exit Function\nFailed:\n    M_6_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_2_E(ByVal x As Font) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.Shadow = True: ans = CStr(x.Shadow)\n    M_6_2_E = ans\n    Exit Function\nFailed:\n    M_6_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_1_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x.Shadow)\n    M_6_1_L = ans\n    Exit Function\nFailed:\n    M_6_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_2_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.Shadow = True: ans = CStr(x.Shadow)\n    M_6_2_L = ans\n    Exit Function\nFailed:\n    M_6_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPublic Function RunEarly(ByVal which As Long, ByVal rnd As Long) As String\n    Dim wb As Workbook, ws As Worksheet, co As ChartObject, ans As String\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    Select Case which\n    Case 0\n        Dim xE_0 As DropDown\n    Set xE_0 = ws.DropDowns.Add(10, 10, 80, 25)\n        If rnd = 1 Then ans = M_0_1_E(xE_0) Else ans = M_0_2_E(xE_0)\n    Case 1\n        Dim xE_1 As DropDown\n    Set xE_1 = ws.DropDowns.Add(10, 10, 80, 25)\n        If rnd = 1 Then ans = M_1_1_E(xE_1) Else ans = M_1_2_E(xE_1)\n    Case 2\n        Dim xE_2 As ListBox\n    Set xE_2 = ws.ListBoxes.Add(10, 10, 80, 60)\n        If rnd = 1 Then ans = M_2_1_E(xE_2) Else ans = M_2_2_E(xE_2)\n    Case 3\n        Dim xE_3 As ListBox\n    Set xE_3 = ws.ListBoxes.Add(10, 10, 80, 60)\n        If rnd = 1 Then ans = M_3_1_E(xE_3) Else ans = M_3_2_E(xE_3)\n    Case 4\n        Dim xE_4 As DataLabel\n    ws.Range(\"A1\").Value = \"Cat\": ws.Range(\"B1\").Value = \"S1\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    ws.Range(\"A3\").Value = \"Y\": ws.Range(\"B3\").Value = 25\n    ws.Shapes.AddChart xlColumnClustered, 100, 10, 320, 220\n    Set co = ws.ChartObjects(1)\n    co.Chart.SetSourceData Source:=ws.Range(\"A1:B3\")\n    co.Chart.SeriesCollection(1).HasDataLabels = True\n    Set xE_4 = co.Chart.SeriesCollection(1).Points(1).DataLabel\n        If rnd = 1 Then ans = M_4_1_E(xE_4) Else ans = M_4_2_E(xE_4)\n    Case 5\n        Dim xE_5 As Font\n    Set xE_5 = ws.Range(\"A1\").Font\n        If rnd = 1 Then ans = M_5_1_E(xE_5) Else ans = M_5_2_E(xE_5)\n    Case 6\n        Dim xE_6 As Font\n    Set xE_6 = ws.Range(\"A1\").Font\n        If rnd = 1 Then ans = M_6_1_E(xE_6) Else ans = M_6_2_E(xE_6)\n    End Select\n    wb.Close SaveChanges:=False\n    RunEarly = ans\nEnd Function\n\nPublic Function RunLate(ByVal which As Long, ByVal rnd As Long) As String\n    Dim wb As Workbook, ws As Worksheet, co As ChartObject, ans As String\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    Select Case which\n    Case 0\n        Dim xL_0 As Object\n    Set xL_0 = ws.DropDowns.Add(10, 10, 80, 25)\n        If rnd = 1 Then ans = M_0_1_L(xL_0) Else ans = M_0_2_L(xL_0)\n    Case 1\n        Dim xL_1 As Object\n    Set xL_1 = ws.DropDowns.Add(10, 10, 80, 25)\n        If rnd = 1 Then ans = M_1_1_L(xL_1) Else ans = M_1_2_L(xL_1)\n    Case 2\n        Dim xL_2 As Object\n    Set xL_2 = ws.ListBoxes.Add(10, 10, 80, 60)\n        If rnd = 1 Then ans = M_2_1_L(xL_2) Else ans = M_2_2_L(xL_2)\n    Case 3\n        Dim xL_3 As Object\n    Set xL_3 = ws.ListBoxes.Add(10, 10, 80, 60)\n        If rnd = 1 Then ans = M_3_1_L(xL_3) Else ans = M_3_2_L(xL_3)\n    Case 4\n        Dim xL_4 As Object\n    ws.Range(\"A1\").Value = \"Cat\": ws.Range(\"B1\").Value = \"S1\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    ws.Range(\"A3\").Value = \"Y\": ws.Range(\"B3\").Value = 25\n    ws.Shapes.AddChart xlColumnClustered, 100, 10, 320, 220\n    Set co = ws.ChartObjects(1)\n    co.Chart.SetSourceData Source:=ws.Range(\"A1:B3\")\n    co.Chart.SeriesCollection(1).HasDataLabels = True\n    Set xL_4 = co.Chart.SeriesCollection(1).Points(1).DataLabel\n        If rnd = 1 Then ans = M_4_1_L(xL_4) Else ans = M_4_2_L(xL_4)\n    Case 5\n        Dim xL_5 As Object\n    Set xL_5 = ws.Range(\"A1\").Font\n        If rnd = 1 Then ans = M_5_1_L(xL_5) Else ans = M_5_2_L(xL_5)\n    Case 6\n        Dim xL_6 As Object\n    Set xL_6 = ws.Range(\"A1\").Font\n        If rnd = 1 Then ans = M_6_1_L(xL_6) Else ans = M_6_2_L(xL_6)\n    End Select\n    wb.Close SaveChanges:=False\n    RunLate = ans\nEnd Function\n",
+  "matches": [
+    [
+      "DropDown",
+      "_Default"
+    ],
+    [
+      "DropDown",
+      "Selected"
+    ],
+    [
+      "ListBox",
+      "_Default"
+    ],
+    [
+      "ListBox",
+      "Selected"
+    ],
+    [
+      "DataLabel",
+      "Characters"
+    ],
+    [
+      "Font",
+      "OutlineFont"
+    ],
+    [
+      "Font",
+      "Shadow"
+    ]
+  ],
+  "mismatches": [],
+  "cases": [
+    [
+      "DropDown",
+      "_Default",
+      {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "2",
+        "r2_late": "2"
+      }
+    ],
+    [
+      "DropDown",
+      "Selected",
+      {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      }
+    ],
+    [
+      "ListBox",
+      "_Default",
+      {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "2",
+        "r2_late": "2"
+      }
+    ],
+    [
+      "ListBox",
+      "Selected",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "DataLabel",
+      "Characters",
+      {
+        "r1_early": "Alpha|lph",
+        "r1_late": "Alpha|lph",
+        "r2_early": "Twe|nty",
+        "r2_late": "Twe|nty"
+      }
+    ],
+    [
+      "Font",
+      "OutlineFont",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Font",
+      "Shadow",
+      {
+        "r1_early": "False",
+        "r1_late": "False",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ]
+  ]
+}

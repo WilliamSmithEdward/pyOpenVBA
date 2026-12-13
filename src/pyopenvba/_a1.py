@@ -218,6 +218,8 @@ def parse_area(text: str, *, sheet: str = "") -> Area:
             raise ValueError(f"{text!r} names a whole column or row, which needs a colon")
         return Area(top, left, top, left, named or sheet)
     stop = _corner(last)
+    if (start[0] is None) != (stop[0] is None) or (start[1] is None) != (stop[1] is None):
+        raise ValueError(f"{text!r} mixes cell, row and column corners")
     tops = [value for value in (start[0], stop[0]) if value is not None]
     lefts = [value for value in (start[1], stop[1]) if value is not None]
     if start[0] is None and stop[0] is None:
@@ -254,13 +256,38 @@ def _corner(text: str) -> tuple[int | None, int | None]:
     raise ValueError(f"{text!r} is not a cell reference")
 
 
+def _strip_outer_parens(text: str) -> str:
+    """Strip one wrapping ``(...)`` pair only when the opening ``(`` matches the final ``)``."""
+    if not (text.startswith("(") and text.endswith(")")):
+        return text
+    depth = 0
+    quoted = False
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "'":
+            if quoted and i + 1 < n and text[i + 1] == "'":
+                i += 2
+                continue
+            quoted = not quoted
+        elif not quoted:
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    return text[1:-1] if i == n - 1 else text
+        i += 1
+    return text
+
+
 def parse_reference(text: str, *, sheet: str = "") -> list[Area]:
     """Every rectangle in a reference, which a comma may list several of. A space between two references is where
     they meet, and binds tighter than a comma: A1:C3 B2:D4,E5 is B2:C3 and E5; references that do not meet are no
     reference (tests/fixtures/excel_model/)."""
-    if text.startswith("(") and text.endswith(")"):
-        # A union in parentheses, as a chart series holds several areas.
-        text = text[1:-1]
+    # A union in parentheses, as a chart series holds several areas.
+    text = _strip_outer_parens(text)
     pieces = [piece for piece in _split_areas(text) if piece.strip()]
     if not pieces:
         raise ValueError("an empty reference")

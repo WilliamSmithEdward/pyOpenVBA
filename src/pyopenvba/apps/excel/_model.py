@@ -7845,12 +7845,29 @@ class Range(ExcelObject):
 
         dims = self.sheet.dims
 
+        def next_shown_row(at_row: int, step: int) -> int:
+            if not (1 <= at_row <= MAX_ROWS):
+                return at_row
+            if not dims.row_hidden(at_row):
+                return at_row
+            if dims.zero_height:
+                # Only listed rows with hidden=False are visible; jump directly instead of scanning 1M rows.
+                candidates = [
+                    r for r, rec in dims.rows.items()
+                    if not rec.hidden and (r - at_row) * step > 0
+                ]
+                if not candidates:
+                    return MAX_ROWS + 1 if step > 0 else 0
+                return min(candidates) if step > 0 else max(candidates)
+            while 1 <= at_row <= MAX_ROWS and dims.row_hidden(at_row):
+                at_row += step
+            return at_row
+
         def following(at_row: int, at_column: int) -> tuple[int, int]:
             # Hidden lines are not there to land on, whatever hid them (tests/fixtures/excel_everyday_13.json).
             at_row, at_column = at_row + down, at_column + across
             if down:
-                while 1 <= at_row <= MAX_ROWS and dims.row_hidden(at_row):
-                    at_row += down
+                at_row = next_shown_row(at_row, down)
             else:
                 while 1 <= at_column <= MAX_COLUMNS and dims.column_hidden(at_column):
                     at_column += across
@@ -7884,9 +7901,16 @@ class Range(ExcelObject):
                 at = min(shown) if step > 0 else max(shown)
             else:
                 edge = (MAX_ROWS if down else MAX_COLUMNS) if step > 0 else 1
-                while edge != at and hidden(edge):
-                    edge -= step
-                at = edge
+                if down and dims.zero_height:
+                    candidates = [
+                        r for r, rec in dims.rows.items()
+                        if not rec.hidden and (r - at) * step > 0
+                    ]
+                    at = (max(candidates) if step > 0 else min(candidates)) if candidates else at
+                else:
+                    while edge != at and hidden(edge):
+                        edge -= step
+                    at = edge
             row, column = (at, fixed) if down else (fixed, at)
         return Range(self.sheet, [Area(row, column, row, column, self.first.sheet)])
 

@@ -248,22 +248,23 @@ class Section:
         self._splice(member.formula_start, member.formula_end, formula)
 
     def set_description(self, name: str, description: str | None) -> None:
-        """Add, change or drop the attribute record ahead of a member."""
+        """Add, change or drop the Description field in a member's attribute record."""
         member = self.member(name)
-        record = None if description is None else f'[ Description = "{_escape_m(description)}" ]'
+        formatted = None if description is None else f'"{_escape_m(description)}"'
         if member.attributes is None:
-            if record is None:
+            if formatted is None:
                 return
-            self._splice(member.start, member.start, record + NEWLINE)
+            self._splice(member.start, member.start, f"[ Description = {formatted} ]" + NEWLINE)
             return
         attribute_end = member.start + len(member.attributes)
-        if record is None:
+        updated = _update_attribute_record(member.attributes, "Description", formatted)
+        if updated is None:
             trailing = attribute_end
             while trailing < len(self._text) and self._text[trailing] in "\r\n":
                 trailing += 1
             self._splice(member.start, trailing, "")
             return
-        self._splice(member.start, attribute_end, record)
+        self._splice(member.start, attribute_end, updated)
 
     def rename(self, old: str, new: str, *, update_references: bool = False) -> None:
         """Rename a member, and optionally the references to it.
@@ -396,6 +397,66 @@ def _identifier_continues(text: str, at: int) -> bool:
 
 def _escape_m(value: str) -> str:
     return value.replace('"', '""')
+
+
+def _attribute_fields(record: str) -> list[tuple[str, str, str]] | None:
+    """Parse top-level ``key = value`` entries of an M attribute record.
+
+    Returns ``(unquoted_key, raw_key, raw_value)`` tuples, or ``None`` if the
+    record cannot be parsed as a simple ``[ ... ]`` record.
+    """
+    inner = record.strip()
+    if not (inner.startswith("[") and inner.endswith("]")):
+        return None
+    body = inner[1:-1]
+    fields: list[tuple[str, str, str]] = []
+    at = 0
+    while at < len(body):
+        finder = _Scanner(body)
+        finder.at = at
+        finder.skip_trivia()
+        if finder.at >= len(body):
+            break
+        key_start = finder.at
+        finder.step()
+        while finder.at < len(body) and body[finder.at] == ".":
+            finder.at += 1
+            finder.step()
+        raw_key = body[key_start : finder.at]
+        key = unquote_name(raw_key)
+        finder.skip_trivia()
+        if finder.at < len(body) and body[finder.at] == "=":
+            value_start = finder.at + 1
+            comma = _Scanner(body)
+            comma.at = value_start
+            end = comma.find_top_level(",")
+            end = len(body) if end < 0 else end
+            fields.append((key, raw_key, body[value_start:end].strip()))
+            at = end + 1
+            continue
+        return None
+    return fields
+
+
+def _update_attribute_record(record: str, field: str, formatted_value: str | None) -> str | None:
+    """Update or remove one field inside an M attribute record, keeping other fields intact."""
+    fields = _attribute_fields(record)
+    if fields is None:
+        return None if formatted_value is None else f"[ {field} = {formatted_value} ]"
+    out: list[str] = []
+    replaced = False
+    for key, raw_key, raw_value in fields:
+        if key == field:
+            if formatted_value is not None:
+                out.append(f"{raw_key} = {formatted_value}")
+            replaced = True
+        else:
+            out.append(f"{raw_key} = {raw_value}")
+    if not replaced and formatted_value is not None:
+        out.append(f"{field} = {formatted_value}")
+    if not out:
+        return None
+    return f"[ {', '.join(out)} ]"
 
 
 def _attribute_text(record: str, field: str) -> str | None:

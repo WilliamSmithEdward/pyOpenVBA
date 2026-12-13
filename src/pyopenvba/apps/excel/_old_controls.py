@@ -744,7 +744,13 @@ class OLEFormat(Created):
 
     @member
     def Parent(self) -> object:
-        return ShapeObject(self.sheet, self.shape)
+        """In the type library, but Excel answers 438 bound either way (tests/fixtures/shapes_label_and_trio.json)."""
+        raise error(438, "Object doesn't support this property or method")
+
+    @member
+    def Creator(self) -> object:
+        """In the type library, but Excel answers 438 bound either way (tests/fixtures/shapes_label_and_trio.json)."""
+        raise error(438, "Object doesn't support this property or method")
 
     @member
     def Application(self) -> object:

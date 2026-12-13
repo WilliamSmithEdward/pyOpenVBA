@@ -1,0 +1,86 @@
+{
+  "measured_at": "2026-12-13T01:35:55.526347+00:00",
+  "source": "Option Explicit\n\nPrivate Function Case_0(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape\n    Set s = ws.Shapes.AddLabel(1, 20, 30, 120, 40)\n    ans = s.Name & \"|\" & s.Type & \"|\" & s.AutoShapeType & \"|\" & s.Left & \"|\" & s.Top & \"|\" & s.Width & \"|\" & s.Height & \"|\" & s.Fill.Visible & \"|\" & s.Line.Visible & \"|\" & s.TextFrame2.AutoSize & \"|\" & s.TextFrame2.WordWrap & \"|\" & s.TextFrame2.Orientation\n    Case_0 = ans\nEnd Function\n\nPrivate Function Case_1(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim a As Shape, b As Shape\n    Set a = ws.Shapes.AddTextbox(1, 10, 10, 80, 30)\n    Set b = ws.Shapes.AddLabel(1, 10, 50, 80, 30)\n    ans = a.Name & \"|\" & b.Name\n    Case_1 = ans\nEnd Function\n\nPrivate Function Case_2(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim i As Long, s As Shape, parts As String\n    For i = 1 To 6\n    Set s = ws.Shapes.AddLabel(i, 10, i * 40, 80, 30)\n    If i > 1 Then parts = parts & \",\"\n    parts = parts & i & \":\" & s.TextFrame2.Orientation\n    Next i\n    ans = parts\n    Case_2 = ans\nEnd Function\n\nPrivate Function Case_3(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape\n    Set s = ws.Shapes.AddLabel(0, 10, 10, 80, 30)\n    ans = \"ok|\" & s.TextFrame2.Orientation\n    Case_3 = ans\nEnd Function\n\nPrivate Function Case_4(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape\n    Set s = ws.Shapes.AddLabel(7, 10, 10, 80, 30)\n    ans = \"ok|\" & s.TextFrame2.Orientation\n    Case_4 = ans\nEnd Function\n\nPrivate Function Case_5(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape\n    Set s = ws.Shapes.AddLabel(1, 20, 30, 120, 40)\n    s.TextFrame2.TextRange.Text = \"Label Text\"\n    ans = s.TextFrame2.TextRange.Text & \"|\" & s.TextFrame.Characters.Text & \"|\" & s.Fill.Visible & \"|\" & s.Line.Visible\n    Case_5 = ans\nEnd Function\n\nPrivate Function Case_6(ByVal ws As Worksheet) As String\n    Dim ans As String\n    ws.Protect DrawingObjects:=True\n    Dim s As Shape\n    Set s = ws.Shapes.AddLabel(1, 10, 10, 80, 30)\n    ans = \"ok|\" & s.Name\n    Case_6 = ans\nEnd Function\n\nPrivate Function Case_7(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, tr As TextRange2, item As Variant, a As String, b As String\n    Set s = ws.Shapes.AddTextbox(1, 10, 10, 120, 40)\n    Set tr = s.TextFrame2.TextRange\n    tr.Text = \"one two\"\n    For Each item In tr\n    a = a & \"[\" & item.Text & \"]\"\n    Next item\n    For Each item In tr.Words\n    b = b & \"[\" & item.Text & \"]\"\n    Next item\n    ans = a & \"|\" & b\n    Case_7 = ans\nEnd Function\n\nPrivate Function Case_8(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, tr As TextRange2, e As Variant\n    Set s = ws.Shapes.AddTextbox(1, 10, 10, 120, 40)\n    Set tr = s.TextFrame2.TextRange\n    tr.Text = \"ab\"\n    Set e = tr.[_NewEnum]\n    ans = TypeName(e)\n    Case_8 = ans\nEnd Function\n\nPrivate Function Case_9(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, tr As Object, e As Object\n    Set s = ws.Shapes.AddTextbox(1, 10, 10, 120, 40)\n    Set tr = s.TextFrame2.TextRange\n    tr.Text = \"ab\"\n    Set e = tr.[_NewEnum]\n    ans = TypeName(e)\n    Case_9 = ans\nEnd Function\n\nPrivate Function Case_10(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim ff As FreeformBuilder, poly As Shape, n As ShapeNode, o As Object\n    Set ff = ws.Shapes.BuildFreeform(0, 10, 10)\n    ff.AddNodes 0, 0, 100, 10\n    ff.AddNodes 0, 0, 100, 100\n    Set poly = ff.ConvertToShape\n    Set n = poly.Nodes(1)\n    Set o = n\n    ans = (n.Application Is Application) & \"|\" & (o.Application Is Application) & \"|\" & n.Application.Name\n    Case_10 = ans\nEnd Function\n\nPrivate Function Case_11(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, tr As TextRange2, o As Object\n    Set s = ws.Shapes.AddTextbox(1, 10, 10, 100, 40)\n    Set tr = s.TextFrame2.TextRange\n    Set o = tr\n    ans = (tr.Application Is Application) & \"|\" & (o.Application Is Application) & \"|\" & tr.Application.Name\n    Case_11 = ans\nEnd Function\n\nPrivate Function Case_12(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, td As ThreeDFormat, o As Object\n    Set s = ws.Shapes.AddTextbox(1, 10, 10, 100, 40)\n    Set td = s.ThreeD\n    Set o = td\n    ans = (td.Application Is Application) & \"|\" & (o.Application Is Application) & \"|\" & td.Application.Name\n    Case_12 = ans\nEnd Function\n\nPrivate Function Case_13(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, pe As PictureEffects, o As Object\n    Set s = ws.Shapes.AddTextbox(1, 10, 10, 100, 40)\n    Set pe = s.Fill.PictureEffects\n    Set o = pe\n    ans = pe.Creator & \"|\" & o.Creator\n    Case_13 = ans\nEnd Function\n\nPrivate Function Case_14(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, f As OLEFormat\n    Set s = ws.Shapes.AddFormControl(0, 10, 10, 80, 25)\n    Set f = s.OLEFormat\n    ans = TypeName(f) & \"|\" & TypeName(f.Parent) & \"|\" & (f.Parent.Name = s.Name) & \"|\" & TypeName(f.Object) & \"|\" & f.Object.Name\n    Case_14 = ans\nEnd Function\n\nPrivate Function Case_15(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, f As OLEFormat\n    Set s = ws.Shapes.AddFormControl(0, 10, 10, 80, 25)\n    Set f = s.OLEFormat\n    ans = CStr(f.Creator)\n    Case_15 = ans\nEnd Function\n\nPrivate Function Case_16(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, f As Object\n    Set s = ws.Shapes.AddFormControl(0, 10, 10, 80, 25)\n    Set f = s.OLEFormat\n    ans = CStr(f.Creator)\n    Case_16 = ans\nEnd Function\n\nPrivate Function Case_17(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, f As Object\n    Set s = ws.Shapes.AddFormControl(0, 10, 10, 80, 25)\n    Set f = s.OLEFormat\n    ans = TypeName(f.Parent) & \"|\" & (f.Parent.Name = s.Name)\n    Case_17 = ans\nEnd Function\n\nPrivate Function Case_18(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, f As Object\n    Set s = ws.Shapes.AddFormControl(0, 10, 10, 80, 25)\n    Set f = s.OLEFormat\n    ans = TypeName(f.Object) & \"|\" & f.Object.Name\n    Case_18 = ans\nEnd Function\n\nPrivate Function Case_19(ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim s As Shape, f As OLEFormat\n    Set s = ws.Shapes.AddTextbox(1, 10, 10, 80, 30)\n    Set f = s.OLEFormat\n    ans = TypeName(f)\n    Case_19 = ans\nEnd Function\n\nPublic Function Probe(ByVal which As Long) As String\n    Dim wb As Workbook, ws As Worksheet, ans As String\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    On Error GoTo Failed\n    Select Case which\n    Case 0\n        ans = Case_0(ws)\n    Case 1\n        ans = Case_1(ws)\n    Case 2\n        ans = Case_2(ws)\n    Case 3\n        ans = Case_3(ws)\n    Case 4\n        ans = Case_4(ws)\n    Case 5\n        ans = Case_5(ws)\n    Case 6\n        ans = Case_6(ws)\n    Case 7\n        ans = Case_7(ws)\n    Case 8\n        ans = Case_8(ws)\n    Case 9\n        ans = Case_9(ws)\n    Case 10\n        ans = Case_10(ws)\n    Case 11\n        ans = Case_11(ws)\n    Case 12\n        ans = Case_12(ws)\n    Case 13\n        ans = Case_13(ws)\n    Case 14\n        ans = Case_14(ws)\n    Case 15\n        ans = Case_15(ws)\n    Case 16\n        ans = Case_16(ws)\n    Case 17\n        ans = Case_17(ws)\n    Case 18\n        ans = Case_18(ws)\n    Case 19\n        ans = Case_19(ws)\n    End Select\nDone:\n    On Error Resume Next\n    wb.Close SaveChanges:=False\n    Probe = ans\n    Exit Function\nFailed:\n    ans = \"ERR \" & Err.Number\n    Resume Done\nEnd Function\n",
+  "cases": [
+    [
+      "addlabel_horizontal_defaults",
+      "TextBox 1|17|1|20|30|120|40|0|0|1|-1|1"
+    ],
+    [
+      "addlabel_shares_textbox_naming",
+      "TextBox 1|TextBox 2"
+    ],
+    [
+      "addlabel_orientations_1_to_6",
+      "1:1,2:2,3:3,4:4,5:5,6:6"
+    ],
+    [
+      "addlabel_invalid_orientation_0",
+      "ERR 1004"
+    ],
+    [
+      "addlabel_invalid_orientation_7",
+      "ERR 1004"
+    ],
+    [
+      "addlabel_text_roundtrip",
+      "Label Text|Label Text|0|0"
+    ],
+    [
+      "addlabel_protected_sheet",
+      "ERR 1004"
+    ],
+    [
+      "textrange2_foreach_self_and_words",
+      "[one two]|[one ][two]"
+    ],
+    [
+      "textrange2_newenum_typed",
+      "Unknown"
+    ],
+    [
+      "textrange2_newenum_late",
+      "ERR 438"
+    ],
+    [
+      "shapenode_application",
+      "True|True|Microsoft Excel"
+    ],
+    [
+      "textrange2_application",
+      "True|True|Microsoft Excel"
+    ],
+    [
+      "threedformat_application",
+      "True|True|Microsoft Excel"
+    ],
+    [
+      "pictureeffects_creator",
+      "1480803660|1480803660"
+    ],
+    [
+      "shape_oleformat_formcontrol_typed",
+      "ERR 438"
+    ],
+    [
+      "oleformat_creator_typed",
+      "ERR 438"
+    ],
+    [
+      "oleformat_creator_late",
+      "ERR 438"
+    ],
+    [
+      "oleformat_parent_late",
+      "ERR 438"
+    ],
+    [
+      "oleformat_object_late",
+      "Button|Button 1"
+    ],
+    [
+      "shape_oleformat_on_textbox",
+      "OLEFormat"
+    ]
+  ]
+}

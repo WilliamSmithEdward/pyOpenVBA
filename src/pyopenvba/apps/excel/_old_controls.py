@@ -566,6 +566,14 @@ class _Ticked(_Valued, _Captioned):
     def vba_value(self) -> object:
         return self.Value()
 
+    @member
+    def Border(self) -> object:
+        raise VBAUnsupportedError(f'{self.vba_type_name}.Border is not implemented')
+
+    @member
+    def Interior(self) -> object:
+        raise VBAUnsupportedError(f'{self.vba_type_name}.Interior is not implemented')
+
 
 class CheckBox(_Ticked):
     vba_type_name = 'CheckBox'
@@ -756,6 +764,19 @@ class OLEFormat(Created):
     def Application(self) -> object:
         """In the type library, but Excel answers 438 bound either way (tests/fixtures/hidden_members_more.json)."""
         raise error(438, "Object doesn't support this property or method")
+
+    @member
+    def progID(self) -> object:
+        raise VBAUnsupportedError('OLEFormat.progID is not implemented')
+
+    @method
+    def Activate(self) -> object:
+        raise VBAUnsupportedError('OLEFormat.Activate is not implemented')
+
+    @method
+    def Verb(self, Verb: object = MISSING) -> object:  # noqa: N803
+        del Verb
+        raise VBAUnsupportedError('OLEFormat.Verb is not implemented')
 
 
 class SpreadPart(Created):

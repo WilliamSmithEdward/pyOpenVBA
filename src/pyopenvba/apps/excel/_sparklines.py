@@ -612,6 +612,15 @@ class SparklineGroup(ExcelObject):
             raise error(1004)
         return SparklineObject(self, self.group.sparklines[place - 1])
 
+    @member(name='_NewEnum')
+    def hidden_enumerator(self) -> object:
+        from pyopenvba.apps.excel._creator import Enumerator
+        from pyopenvba.interpreter._objects import BINDING
+
+        if BINDING.late:
+            raise error(438, "Object doesn't support this property or method")
+        return Enumerator()
+
     @member
     def Type(self) -> object:
         written = self.group.attributes.get('type')

@@ -552,19 +552,36 @@ class TextBox(_Shadowed, _Cornered, _Texted):
     vba_type_name = 'TextBox'
 
 
+def _drawing_check_spelling(
+    self: object,
+    CustomDictionary: object = MISSING,  # noqa: N803
+    IgnoreUppercase: object = MISSING,  # noqa: N803
+    AlwaysSuggest: object = MISSING,  # noqa: N803
+    SpellLang: object = MISSING,  # noqa: N803
+) -> object:
+    del CustomDictionary, IgnoreUppercase, AlwaysSuggest, SpellLang
+    raise VBAUnsupportedError(f'{getattr(self, "vba_type_name", "Drawing")}.CheckSpelling is not implemented')
+
+
 class Rectangle(_Shadowed, _Cornered, _Texted):
     vba_type_name = 'Rectangle'
 
     def holds(self, shape: Shape) -> bool:
         return _is_rectangle(shape)
 
+    CheckSpelling = method(name='CheckSpelling')(_drawing_check_spelling)
+
 
 class Oval(_Shadowed, _Texted):
     vba_type_name = 'Oval'
 
+    CheckSpelling = method(name='CheckSpelling')(_drawing_check_spelling)
+
 
 class Arc(_Texted):
     vba_type_name = 'Arc'
+
+    CheckSpelling = method(name='CheckSpelling')(_drawing_check_spelling)
 
 
 class Line(OldDrawing):
@@ -779,6 +796,7 @@ class Rectangles(_BoxAdded):
     parts = frozenset({'Border', 'Characters', 'Font', 'Interior'})
     several = {'addindent': False, 'autoscalefont': False, 'readingorder': VBAInt(27, 'Long')}
     item = Rectangle
+    CheckSpelling = method(name='CheckSpelling')(_drawing_check_spelling)
 
 
 class Ovals(_BoxAdded):
@@ -787,6 +805,7 @@ class Ovals(_BoxAdded):
     vba_type_name = 'Ovals'
     item = Oval
     shape_type = 9
+    CheckSpelling = method(name='CheckSpelling')(_drawing_check_spelling)
 
 
 class Arcs(_Drawings):
@@ -794,6 +813,7 @@ class Arcs(_Drawings):
     spread_sets = frozenset({'AddIndent', 'AutoScaleFont', 'AutoSize', 'Caption', 'Enabled', 'Height', 'HorizontalAlignment', 'Locked', 'LockedText', 'Orientation', 'Placement', 'PrintObject', 'ReadingOrder', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width'})
     vba_type_name = 'Arcs'
     item = Arc
+    CheckSpelling = method(name='CheckSpelling')(_drawing_check_spelling)
 
     @method
     def Add(self, X1: object = MISSING, Y1: object = MISSING, X2: object = MISSING, Y2: object = MISSING) -> object:  # noqa: N803 - native named arguments

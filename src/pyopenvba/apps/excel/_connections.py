@@ -467,6 +467,20 @@ class OLEDBConnection(ExcelObject):
     def SourceConnectionFile(self) -> object:
         return self.connection.entry.get('odcFile', '')
 
+    @method
+    def Refresh(self) -> object:
+        raise VBAUnsupportedError('OLEDBConnection.Refresh is not implemented')
+
+    @method
+    def SaveAsODC(
+        self,
+        ODCFileName: object = MISSING,  # noqa: N803
+        Description: object = MISSING,  # noqa: N803
+        Keywords: object = MISSING,  # noqa: N803
+    ) -> object:
+        del ODCFileName, Description, Keywords
+        raise VBAUnsupportedError('OLEDBConnection.SaveAsODC is not implemented')
+
     @member
     def ServerCredentialsMethod(self) -> object:
         if self.connection.entry.get('credentials', 'integrated') != 'integrated':

@@ -722,6 +722,20 @@ class DocumentInspector(_Owned):
     def Name(self) -> object:
         return _INSPECTORS[self.place - 1]
 
+    @member
+    def Description(self) -> object:
+        raise VBAUnsupportedError("DocumentInspector.Description is not implemented")
+
+    @method
+    def Inspect(self, Status: object = MISSING, Results: object = MISSING) -> object:  # noqa: N803
+        del Status, Results
+        raise VBAUnsupportedError("DocumentInspector.Inspect is not implemented")
+
+    @method
+    def Fix(self, Status: object = MISSING, Results: object = MISSING) -> object:  # noqa: N803
+        del Status, Results
+        raise VBAUnsupportedError("DocumentInspector.Fix is not implemented")
+
 
 class Graphic(ExcelObject):
     """A picture in a header or a footer: of a sheet with none, every member fails."""

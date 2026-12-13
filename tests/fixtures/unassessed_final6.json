@@ -1,0 +1,79 @@
+{
+  "measured_at": "2026-12-13T13:27:45.259479+00:00",
+  "source": "Option Explicit\n\nPrivate Function M_0_1_E(ByVal x As Application) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = TypeName(x.UserName)\n    M_0_1_E = ans\n    Exit Function\nFailed:\n    M_0_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_2_E(ByVal x As Application) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(Len(x.UserName) > 0)\n    M_0_2_E = ans\n    Exit Function\nFailed:\n    M_0_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_1_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = TypeName(x.UserName)\n    M_0_1_L = ans\n    Exit Function\nFailed:\n    M_0_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_2_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(Len(x.UserName) > 0)\n    M_0_2_L = ans\n    Exit Function\nFailed:\n    M_0_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_1_E(ByVal x As Application) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = TypeName(x.Visible)\n    M_1_1_E = ans\n    Exit Function\nFailed:\n    M_1_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_2_E(ByVal x As Application) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x.Visible)\n    M_1_2_E = ans\n    Exit Function\nFailed:\n    M_1_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_1_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = TypeName(x.Visible)\n    M_1_1_L = ans\n    Exit Function\nFailed:\n    M_1_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_2_L(ByVal x As Object) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x.Visible)\n    M_1_2_L = ans\n    Exit Function\nFailed:\n    M_1_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_1_E(ByVal x As ChartArea, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim v As Variant: v = x.Copy: ans = TypeName(v)\n    M_2_1_E = ans\n    Exit Function\nFailed:\n    M_2_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_2_E(ByVal x As ChartArea, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.Copy: ans = TypeName(Selection)\n    M_2_2_E = ans\n    Exit Function\nFailed:\n    M_2_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_1_L(ByVal x As Object, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim v As Variant: v = x.Copy: ans = TypeName(v)\n    M_2_1_L = ans\n    Exit Function\nFailed:\n    M_2_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_2_L(ByVal x As Object, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    x.Copy: ans = TypeName(Selection)\n    M_2_2_L = ans\n    Exit Function\nFailed:\n    M_2_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_1_E(ByVal x As Walls, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x.Creator)\n    M_3_1_E = ans\n    Exit Function\nFailed:\n    M_3_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_2_E(ByVal x As Walls, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(co.Chart.Floor.Creator)\n    M_3_2_E = ans\n    Exit Function\nFailed:\n    M_3_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_1_L(ByVal x As Object, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(x.Creator)\n    M_3_1_L = ans\n    Exit Function\nFailed:\n    M_3_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_2_L(ByVal x As Object, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = CStr(co.Chart.Floor.Creator)\n    M_3_2_L = ans\n    Exit Function\nFailed:\n    M_3_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_1_E(ByVal x As Walls, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = x.Name\n    M_4_1_E = ans\n    Exit Function\nFailed:\n    M_4_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_2_E(ByVal x As Walls, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = co.Chart.Floor.Name\n    M_4_2_E = ans\n    Exit Function\nFailed:\n    M_4_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_1_L(ByVal x As Object, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = x.Name\n    M_4_1_L = ans\n    Exit Function\nFailed:\n    M_4_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_2_L(ByVal x As Object, ByVal co As ChartObject) As String\n    Dim ans As String\n    On Error GoTo Failed\n    ans = co.Chart.Floor.Name\n    M_4_2_L = ans\n    Exit Function\nFailed:\n    M_4_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPublic Function RunEarly(ByVal which As Long, ByVal rnd As Long) As String\n    Dim wb As Workbook, ws As Worksheet, co As ChartObject, ans As String\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    Select Case which\n    Case 0\n        Dim xE_0 As Application\n    Set xE_0 = Application\n        If rnd = 1 Then ans = M_0_1_E(xE_0) Else ans = M_0_2_E(xE_0)\n    Case 1\n        Dim xE_1 As Application\n    Set xE_1 = Application\n        If rnd = 1 Then ans = M_1_1_E(xE_1) Else ans = M_1_2_E(xE_1)\n    Case 2\n        Dim xE_2 As ChartArea\n    ws.Range(\"A1\").Value = \"K\": ws.Range(\"B1\").Value = \"V\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    ws.Range(\"A3\").Value = \"Y\": ws.Range(\"B3\").Value = 20\n    ws.Shapes.AddChart xlColumnClustered, 100, 10, 300, 200\n    Set co = ws.ChartObjects(1)\n    co.Chart.SetSourceData Source:=ws.Range(\"A1:B3\")\n    Set xE_2 = co.Chart.ChartArea\n        If rnd = 1 Then ans = M_2_1_E(xE_2, co) Else ans = M_2_2_E(xE_2, co)\n    Case 3\n        Dim xE_3 As Walls\n    ws.Range(\"A1\").Value = \"K\": ws.Range(\"B1\").Value = \"V\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    ws.Range(\"A3\").Value = \"Y\": ws.Range(\"B3\").Value = 20\n    ws.Shapes.AddChart xlColumnClustered, 100, 10, 300, 200\n    Set co = ws.ChartObjects(1)\n    co.Chart.SetSourceData Source:=ws.Range(\"A1:B3\")\n    Set xE_3 = co.Chart.Walls\n        If rnd = 1 Then ans = M_3_1_E(xE_3, co) Else ans = M_3_2_E(xE_3, co)\n    Case 4\n        Dim xE_4 As Walls\n    ws.Range(\"A1\").Value = \"K\": ws.Range(\"B1\").Value = \"V\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    ws.Range(\"A3\").Value = \"Y\": ws.Range(\"B3\").Value = 20\n    ws.Shapes.AddChart xlColumnClustered, 100, 10, 300, 200\n    Set co = ws.ChartObjects(1)\n    co.Chart.SetSourceData Source:=ws.Range(\"A1:B3\")\n    Set xE_4 = co.Chart.Walls\n        If rnd = 1 Then ans = M_4_1_E(xE_4, co) Else ans = M_4_2_E(xE_4, co)\n    End Select\n    wb.Close SaveChanges:=False\n    RunEarly = ans\nEnd Function\n\nPublic Function RunLate(ByVal which As Long, ByVal rnd As Long) As String\n    Dim wb As Workbook, ws As Worksheet, co As ChartObject, ans As String\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    Select Case which\n    Case 0\n        Dim xL_0 As Object\n    Set xL_0 = Application\n        If rnd = 1 Then ans = M_0_1_L(xL_0) Else ans = M_0_2_L(xL_0)\n    Case 1\n        Dim xL_1 As Object\n    Set xL_1 = Application\n        If rnd = 1 Then ans = M_1_1_L(xL_1) Else ans = M_1_2_L(xL_1)\n    Case 2\n        Dim xL_2 As Object\n    ws.Range(\"A1\").Value = \"K\": ws.Range(\"B1\").Value = \"V\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    ws.Range(\"A3\").Value = \"Y\": ws.Range(\"B3\").Value = 20\n    ws.Shapes.AddChart xlColumnClustered, 100, 10, 300, 200\n    Set co = ws.ChartObjects(1)\n    co.Chart.SetSourceData Source:=ws.Range(\"A1:B3\")\n    Set xL_2 = co.Chart.ChartArea\n        If rnd = 1 Then ans = M_2_1_L(xL_2, co) Else ans = M_2_2_L(xL_2, co)\n    Case 3\n        Dim xL_3 As Object\n    ws.Range(\"A1\").Value = \"K\": ws.Range(\"B1\").Value = \"V\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    ws.Range(\"A3\").Value = \"Y\": ws.Range(\"B3\").Value = 20\n    ws.Shapes.AddChart xlColumnClustered, 100, 10, 300, 200\n    Set co = ws.ChartObjects(1)\n    co.Chart.SetSourceData Source:=ws.Range(\"A1:B3\")\n    Set xL_3 = co.Chart.Walls\n        If rnd = 1 Then ans = M_3_1_L(xL_3, co) Else ans = M_3_2_L(xL_3, co)\n    Case 4\n        Dim xL_4 As Object\n    ws.Range(\"A1\").Value = \"K\": ws.Range(\"B1\").Value = \"V\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    ws.Range(\"A3\").Value = \"Y\": ws.Range(\"B3\").Value = 20\n    ws.Shapes.AddChart xlColumnClustered, 100, 10, 300, 200\n    Set co = ws.ChartObjects(1)\n    co.Chart.SetSourceData Source:=ws.Range(\"A1:B3\")\n    Set xL_4 = co.Chart.Walls\n        If rnd = 1 Then ans = M_4_1_L(xL_4, co) Else ans = M_4_2_L(xL_4, co)\n    End Select\n    wb.Close SaveChanges:=False\n    RunLate = ans\nEnd Function\n",
+  "matches": [
+    [
+      "Application",
+      "UserName"
+    ],
+    [
+      "Application",
+      "Visible"
+    ],
+    [
+      "ChartArea",
+      "Copy"
+    ],
+    [
+      "ChartSurface",
+      "Creator"
+    ],
+    [
+      "ChartSurface",
+      "Name"
+    ]
+  ],
+  "mismatches": [],
+  "cases": [
+    [
+      "Application",
+      "UserName",
+      {
+        "r1_early": "String",
+        "r1_late": "String",
+        "r2_early": "True",
+        "r2_late": "True"
+      }
+    ],
+    [
+      "Application",
+      "Visible",
+      {
+        "r1_early": "Boolean",
+        "r1_late": "Boolean",
+        "r2_early": "False",
+        "r2_late": "False"
+      }
+    ],
+    [
+      "ChartArea",
+      "Copy",
+      {
+        "r1_early": "Empty",
+        "r1_late": "Empty",
+        "r2_early": "ChartArea",
+        "r2_late": "ChartArea"
+      }
+    ],
+    [
+      "ChartSurface",
+      "Creator",
+      {
+        "r1_early": "1480803660",
+        "r1_late": "1480803660",
+        "r2_early": "1480803660",
+        "r2_late": "1480803660"
+      }
+    ],
+    [
+      "ChartSurface",
+      "Name",
+      {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      }
+    ]
+  ]
+}

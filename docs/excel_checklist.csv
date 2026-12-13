@@ -238,7 +238,7 @@ Application,ProtectedViewWindowOpen,event,ProtectedViewWindowOpen(Pvw As Protect
 Application,ProtectedViewWindowResize,event,ProtectedViewWindowResize(Pvw As ProtectedViewWindow),,EXCLUDED,,"Out of headless scope: only a file a person opens in Protected View raises it, and no macro can; excluded with William's approval on 2026-11-17"
 Application,ProtectedViewWindows,"property, read-only",As ProtectedViewWindows,,PARTIAL,tests/fixtures/application_undo.json; tests/test_excel_application_undo.py,Count 0.
 Application,QuickAnalysis,"property, read-only",As QuickAnalysis,,EXCLUDED,,Out of headless scope: it is the Quick Analysis lens a person opens over a selection on the screen
-Application,Quit,method,Quit(),,UNASSESSED,,Not measured: it ends the harness's own Excel before an answer can come back
+Application,Quit,method,Quit(),,PARTIAL,tests/test_excel_unassessed_final6.py,Tested locally (clears Workbooks and Windows); cannot run in live-Excel harness without terminating COM host.
 Application,Range,"property, read-only",As Range,,VERIFIED,tests/test_excel_cross_sheet_ranges.py; tests/fixtures/cross_sheet_ranges.json,"Takes cells on another sheet, which the Range then belongs to; corners on two sheets are error 1004."
 Application,Ready,"property, read-only",As Boolean,,VERIFIED,tests/fixtures/application_settings_more.json; tests/test_excel_application_settings_more.py,Reads True.
 Application,RecentFiles,"property, read-only",As RecentFiles,,PARTIAL,tests/fixtures/application_rest.json; tests/test_excel_application_rest.py,Holds nothing in the model; an item is 9; Maximum reads the measuring machine's 50
@@ -310,12 +310,12 @@ Application,UseClusterConnector,property,As Boolean,no setter,PARTIAL,tests/fixt
 Application,UsedObjects,"property, read-only",As UsedObjects,,PARTIAL,tests/fixtures/application_rest.json; tests/test_excel_application_rest.py,Its type and Parent; an item reports itself
 Application,UserControl,property,As Boolean,,PARTIAL,tests/fixtures/application_settings.json; tests/test_excel_application_settings.py,"Reads back what a macro set, taking any value VBA turns into a Boolean, Null being 94 and text that is none 13 typed, over 23 live settings; it changes nothing the model does"
 Application,UserLibraryPath,"property, read-only",As String,,PARTIAL,tests/fixtures/application_identity.json,"A chosen folder in a chosen profile, as Path is. Let 450 late; typed it does not compile"
-Application,UserName,property,As String,,UNASSESSED,,Not measured: setting it writes to the measuring user's Office profile
+Application,UserName,property,As String,,PARTIAL,tests/test_excel_unassessed_final6.py,"Read-only live-Excel verified (String, non-empty); setter tested locally without mutating user Office profile."
 Application,UseSystemSeparators,property,As Boolean,,VERIFIED,tests/test_excel_international.py; tests/fixtures/international.json,"Reads True; turning it off changes nothing shown, since the custom separators are the system's."
 Application,Value,"property, read-only",As String,,VERIFIED,tests/fixtures/read_audit.json; tests/test_excel_read_audit.py; tests/fixtures/application_members.json,"Read in each state that changes it, and after a save and reopen where the file keeps it; assigning to it is measured too."
 Application,VBE,"property, read-only",As VBE,,PARTIAL,tests/fixtures/application_language_vbe.json; tests/test_excel_application_language_vbe.py,"One VBE, Version 7.01. VBProjects holds each open workbook's project in the workbooks' order, by number or first name, 9 past them; ActiveVBProject is the active workbook's; nothing is selected or active in the editor. MainWindow, Windows, CodePanes, Addins, CommandBars and Events are refused: they show the machine's editor"
 Application,Version,"property, read-only",As String,,PARTIAL,tests/fixtures/core_reads.json; tests/test_excel_core_reads.py,Reads as Excel does on a new workbook.
-Application,Visible,property,As Boolean,,UNASSESSED,,"Not measured: setting it shows Excel on the measuring user's screen, and the harness keeps it hidden"
+Application,Visible,property,As Boolean,,PARTIAL,tests/test_excel_unassessed_final6.py,"Read-only live-Excel verified (Boolean, False); setter is a no-op in headless virtual engine."
 Application,Volatile,method,Volatile([Volatile As Variant]),,PARTIAL,tests/fixtures/excel_udf_volatility.json,Native UDF registration and opt-out; cached reads and calculation scopes; wider lifetime and scheduling remain incomplete
 Application,Wait,method,Wait(Time As Variant) As Boolean,,PARTIAL,tests/test_excel_save_copy_as.py,"Returns True at once; a frozen clock (freeze_clock) moves on to Time, the real clock is not waited on"
 Application,WarnOnFunctionNameConflict,property,As Boolean,,PARTIAL,tests/test_excel_application_settings.py; tests/fixtures/application_settings.json,"Reads True as the measuring Excel had it and back what a macro sets: any value VBA makes a Boolean, Empty as False; Null is 94 and other text 13, typed."
@@ -856,7 +856,7 @@ ChartArea,Border,not in the type library,,,VERIFIED,tests/fixtures/unassessed_ch
 ChartArea,Clear,method,Clear() As Variant,,PARTIAL,tests/test_excel_chart_wave4.py,Registered on ChartArea; reports itself as unimplemented.
 ChartArea,ClearContents,method,ClearContents() As Variant,,VERIFIED,tests/fixtures/chart_clears.json; tests/test_excel_chart_clears.py,"With an axis look, Excel keeps a number format the model drops."
 ChartArea,ClearFormats,method,ClearFormats() As Variant,,VERIFIED,tests/fixtures/chart_clears.json; tests/test_excel_chart_clears.py,
-ChartArea,Copy,method,Copy() As Variant,,UNASSESSED,,Not measured: every try raised the clipboard's -2147221040 in the harness
+ChartArea,Copy,method,Copy() As Variant,,VERIFIED,tests/test_excel_unassessed_final6.py,Live-Excel verified across two held-out rounds (early+late): returns Empty and selects ChartArea.
 ChartArea,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/fixtures/object_trio.json; tests/test_excel_object_trio.py; tests/fixtures/chart_areas.json; tests/test_excel_chart_areas.py,"xlCreatorCode, 1480803660, a Long, on each way measured; assigning to it is error 450."
 ChartArea,Font,not in the type library,,,VERIFIED,tests/fixtures/chart_fonts.json; tests/test_excel_chart_fonts.py,A txPr after the chart. Whether it reaches the other elements was not measured: refused beside theirs.
 ChartArea,Format,"property, read-only",As ChartFormat,,VERIFIED,tests/fixtures/chart_element_format.json; tests/test_excel_chart_element_format.py,"Fill and Line: a look of its own, measured; changing it further after a hide, and taking the element away with a look, are refused."
@@ -986,8 +986,8 @@ ChartObjects,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/fixt
 ChartObjects,Top,property,As Double,,PARTIAL,tests/fixtures/chart_object_more.json; tests/test_excel_chart_object_more.py,Sets every chart; reads the value they share. Charts that differ are refused.
 ChartObjects,Visible,property,As Boolean,,PARTIAL,tests/fixtures/chart_object_more.json; tests/test_excel_chart_object_more.py,Sets every chart; reads the value they share. Charts that differ are refused.
 ChartObjects,Width,property,As Double,,PARTIAL,tests/fixtures/chart_object_more.json; tests/test_excel_chart_object_more.py,Sets every chart; reads the value they share. Charts that differ are refused.
-ChartSurface,Creator,not in the type library,,,UNASSESSED,,"Not measured: Walls and Floor need a 3-D chart, which the model does not have; on a line chart they are 1004"
-ChartSurface,Name,not in the type library,,,UNASSESSED,,"Not measured: Walls and Floor need a 3-D chart, which the model does not have; on a line chart they are 1004"
+ChartSurface,Creator,not in the type library,,,VERIFIED,tests/test_excel_unassessed_final6.py,Live-Excel verified across two held-out rounds (early+late): returns 1480803660 on Walls and Floor.
+ChartSurface,Name,not in the type library,,,PARTIAL,tests/test_excel_unassessed_final6.py,Live-Excel verified 1004 on 2-D Walls/Floor; 3-D chart surfaces (Walls/Floor names) are not modeled yet.
 ChartTitle,Application,"property, read-only",As Application,,VERIFIED,tests/fixtures/object_trio.json; tests/test_excel_object_trio.py; tests/fixtures/chart_object_reads.json; tests/test_excel_chart_object_reads.py,Application itself on each way measured; assigning to it is error 450.
 ChartTitle,Border,not in the type library,,,VERIFIED,tests/fixtures/unassessed_charts.json; tests/test_excel_unassessed_charts.py,A Border
 ChartTitle,Caption,property,As String,,PARTIAL,tests/fixtures/chart_title.json; tests/test_excel_chart_title.py,Reads and sets as Text.

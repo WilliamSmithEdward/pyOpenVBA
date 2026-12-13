@@ -859,6 +859,16 @@ class ThreeDFormat(HeldPart):
         self._turn(2, _stored(-(self._turned(2, -1) + float(to_number(Increment)))))
         return EMPTY
 
+    @method
+    def IncrementRotationHorizontal(self, Increment: object) -> object:  # noqa: N803 - native named argument
+        del Increment
+        raise VBAUnsupportedError('ThreeDFormat.IncrementRotationHorizontal is not implemented')
+
+    @method
+    def IncrementRotationVertical(self, Increment: object) -> object:  # noqa: N803 - native named argument
+        del Increment
+        raise VBAUnsupportedError('ThreeDFormat.IncrementRotationVertical is not implemented')
+
     # IncrementRotationHorizontal and IncrementRotationVertical are left out, and report themselves as real members not
     # implemented: Excel writes the lon or lat one short some of the time, past nothing or not (Horizontal -15 from 0 and 20
     # from 60, not 10 or 45 from 0; Vertical 10 and 20 from 0 and -20 from 300, not 45 from 0 or 10 from 30), by no rule found

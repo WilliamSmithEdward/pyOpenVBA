@@ -325,6 +325,65 @@ class Shapes(VBACollection, ItemDefault, HeldPart):
         return ShapeObject(self.sheet, shape)
 
     @method
+    def Add3DModel(
+        self,
+        Filename: object = MISSING,  # noqa: N803
+        LinkToFile: object = MISSING,  # noqa: N803
+        SaveWithDocument: object = MISSING,  # noqa: N803
+        Left: object = MISSING,  # noqa: N803
+        Top: object = MISSING,  # noqa: N803
+        Width: object = MISSING,  # noqa: N803
+        Height: object = MISSING,  # noqa: N803
+    ) -> object:
+        del Filename, LinkToFile, SaveWithDocument, Left, Top, Width, Height
+        raise _unsupported("Shapes.Add3DModel")
+
+    @method
+    def AddOLEObject(
+        self,
+        ClassType: object = MISSING,  # noqa: N803
+        Filename: object = MISSING,  # noqa: N803
+        Link: object = MISSING,  # noqa: N803
+        DisplayAsIcon: object = MISSING,  # noqa: N803
+        IconFileName: object = MISSING,  # noqa: N803
+        IconIndex: object = MISSING,  # noqa: N803
+        IconLabel: object = MISSING,  # noqa: N803
+        Left: object = MISSING,  # noqa: N803
+        Top: object = MISSING,  # noqa: N803
+        Width: object = MISSING,  # noqa: N803
+        Height: object = MISSING,  # noqa: N803
+    ) -> object:
+        del ClassType, Filename, Link, DisplayAsIcon, IconFileName, IconIndex, IconLabel, Left, Top, Width, Height
+        raise _unsupported("Shapes.AddOLEObject")
+
+    @method
+    def AddSmartArt(
+        self,
+        Layout: object = MISSING,  # noqa: N803
+        Left: object = MISSING,  # noqa: N803
+        Top: object = MISSING,  # noqa: N803
+        Width: object = MISSING,  # noqa: N803
+        Height: object = MISSING,  # noqa: N803
+    ) -> object:
+        del Layout, Left, Top, Width, Height
+        raise _unsupported("Shapes.AddSmartArt")
+
+    @method
+    def AddTextEffect(
+        self,
+        PresetTextEffect: object = MISSING,  # noqa: N803
+        Text: object = MISSING,  # noqa: N803
+        FontName: object = MISSING,  # noqa: N803
+        FontSize: object = MISSING,  # noqa: N803
+        FontBold: object = MISSING,  # noqa: N803
+        FontItalic: object = MISSING,  # noqa: N803
+        Left: object = MISSING,  # noqa: N803
+        Top: object = MISSING,  # noqa: N803
+    ) -> object:
+        del PresetTextEffect, Text, FontName, FontSize, FontBold, FontItalic, Left, Top
+        raise _unsupported("Shapes.AddTextEffect")
+
+    @method
     def AddLine(
         self,
         BeginX: object = MISSING,
@@ -614,6 +673,16 @@ class ShapeRange(VBACollection, HeldPart):
     def vba_value(self) -> object:
         # Its default member takes an index (tests/fixtures/old_collection_members.json).
         raise error(450, "Wrong number of arguments or invalid property assignment")
+
+    @method
+    def SetShapesDefaultProperties(self) -> object:
+        if len(self.shapes) == 1:
+            return self.shapes[0].vba_call("SetShapesDefaultProperties", [])
+        raise _unsupported("ShapeRange.SetShapesDefaultProperties over multiple shapes")
+
+    @member
+    def TextEffect(self) -> object:
+        raise _unsupported("ShapeRange.TextEffect")
 
     def held_gone(self) -> bool:
         """A range goes on with the shapes it has left, and has gone with the last of them."""
@@ -1656,6 +1725,22 @@ class ShapeObject(_Drawn):
         if self.shape.kind != "formControl":
             raise _unsupported("the OLEFormat of a shape but a form control")
         return OLEFormat(self.sheet, self.shape)
+
+    @member
+    def LinkFormat(self) -> object:
+        raise _unsupported("Shape.LinkFormat")
+
+    @member
+    def Model3D(self) -> object:
+        raise _unsupported("Shape.Model3D")
+
+    @member
+    def SmartArt(self) -> object:
+        raise _unsupported("Shape.SmartArt")
+
+    @member
+    def TextEffect(self) -> object:
+        raise _unsupported("Shape.TextEffect")
 
     @member
     def OnAction(self) -> object:
@@ -3550,6 +3635,23 @@ class TextFrame2(_TextLayout):
     def HasText(self) -> object:
         return VBAInt(-1 if self.owner.shape.text else 0, "Long")
 
+    @member
+    def Ruler(self) -> object:
+        raise _unsupported("TextFrame2.Ruler")
+
+    @member
+    def ThreeD(self) -> object:
+        raise _unsupported("TextFrame2.ThreeD")
+
+    @member
+    def WordArtformat(self) -> object:
+        raise _unsupported("TextFrame2.WordArtformat")
+
+    @setter("WordArtformat")
+    def _set_wordart_format(self, value: object) -> None:
+        del value
+        raise _unsupported("setting TextFrame2.WordArtformat")
+
     def _no_warp(self, what: str) -> object:
         if self.owner.shape.kind in ("shape", "textBox") and self._look().warp is not None:
             raise _unsupported(f"the {what} of a shape's text warp")
@@ -4627,6 +4729,37 @@ class TextRange2(_ShapeText):
     @member
     def Count(self) -> object:
         return VBAInt(len(self.parts(self.kind)) if self.kind else 1, "Long")
+
+    @member
+    def BoundLeft(self) -> object:
+        raise _unsupported("TextRange2.BoundLeft")
+
+    @member
+    def BoundTop(self) -> object:
+        raise _unsupported("TextRange2.BoundTop")
+
+    @member
+    def BoundWidth(self) -> object:
+        raise _unsupported("TextRange2.BoundWidth")
+
+    @member
+    def BoundHeight(self) -> object:
+        raise _unsupported("TextRange2.BoundHeight")
+
+    @method
+    def RotatedBounds(
+        self,
+        X1: object = MISSING,  # noqa: N803
+        Y1: object = MISSING,  # noqa: N803
+        X2: object = MISSING,  # noqa: N803
+        Y2: object = MISSING,  # noqa: N803
+        X3: object = MISSING,  # noqa: N803
+        Y3: object = MISSING,  # noqa: N803
+        x4: object = MISSING,  # noqa: N803
+        y4: object = MISSING,  # noqa: N803
+    ) -> object:
+        del X1, Y1, X2, Y2, X3, Y3, x4, y4
+        raise _unsupported("TextRange2.RotatedBounds")
 
     @member
     def Characters(self, Start: object = MISSING, Length: object = MISSING) -> object:

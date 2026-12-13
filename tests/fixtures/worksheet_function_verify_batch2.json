@@ -1,0 +1,477 @@
+{
+  "measured_at": "2026-12-13T03:24:05.070495+00:00",
+  "source": "Option Explicit\n\nPrivate Function Fmt(ByVal v As Variant) As String\n    If VarType(v) = vbDouble Or VarType(v) = vbSingle Then\n        Fmt = Format(CDbl(v), \"0.0000000E+00\")\n    Else\n        Fmt = CStr(v)\n    End If\nEnd Function\n\nPrivate Function JoinArr(ByVal a As Variant) As String\n    Dim i As Long, j As Long, s As String, dims As Long\n    On Error Resume Next\n    j = UBound(a, 2)\n    If Err.Number = 0 Then dims = 2 Else dims = 1\n    Err.Clear\n    On Error GoTo 0\n    If dims = 1 Then\n        For i = LBound(a) To UBound(a)\n            If Len(s) > 0 Then s = s & \",\"\n            s = s & Fmt(a(i))\n        Next i\n    Else\n        For i = LBound(a, 1) To UBound(a, 1)\n            If i > LBound(a, 1) Then s = s & \";\"\n            For j = LBound(a, 2) To UBound(a, 2)\n                If j > LBound(a, 2) Then s = s & \",\"\n                s = s & Fmt(a(i, j))\n            Next j\n        Next i\n    End If\n    JoinArr = s\nEnd Function\n\nPublic Sub SeedSheet(ByVal ws As Worksheet)\n    ws.Range(\"A1\").Value = \"Cat\": ws.Range(\"B1\").Value = \"Score\": ws.Range(\"C1\").Value = \"Weight\"\n    ws.Range(\"A2\").Value = \"A\": ws.Range(\"B2\").Value = 10: ws.Range(\"C2\").Value = 2\n    ws.Range(\"A3\").Value = \"B\": ws.Range(\"B3\").Value = 20: ws.Range(\"C3\").Value = 4\n    ws.Range(\"A4\").Value = \"A\": ws.Range(\"B4\").Value = 30: ws.Range(\"C4\").Value = 6\n    ws.Range(\"A5\").Value = \"B\": ws.Range(\"B5\").Value = 40: ws.Range(\"C5\").Value = 8\n    ws.Range(\"A6\").Value = \"C\": ws.Range(\"B6\").Value = 50: ws.Range(\"C6\").Value = 10\n    ws.Range(\"E1\").Value = \"Cat\": ws.Range(\"E2\").Value = \"A\"\n    ws.Range(\"F1\").Value = \"Cat\": ws.Range(\"F2\").Value = \"B\"\n    ws.Range(\"G1\").Value = \"Cat\": ws.Range(\"G2\").Value = \"C\"\n    ws.Range(\"H1\").Value = 1: ws.Range(\"H2\").Value = 2: ws.Range(\"H3\").Value = 3: ws.Range(\"H4\").Value = 4: ws.Range(\"H5\").Value = 5\n    ws.Range(\"I1\").Value = 2: ws.Range(\"I2\").Value = 4: ws.Range(\"I3\").Value = 5: ws.Range(\"I4\").Value = 4: ws.Range(\"I5\").Value = 5\n    ws.Range(\"J1\").Value = 0.1: ws.Range(\"J2\").Value = 0.2: ws.Range(\"J3\").Value = 0.4: ws.Range(\"J4\").Value = 0.2: ws.Range(\"J5\").Value = 0.1\n    ws.Range(\"K1\").Value = 3: ws.Range(\"K2\").Value = 5: ws.Range(\"K3\").Value = 7: ws.Range(\"K4\").Value = 9: ws.Range(\"K5\").Value = 11\n    ws.Range(\"L1\").Value = 2: ws.Range(\"L2\").Value = 4: ws.Range(\"L3\").Value = 8: ws.Range(\"L4\").Value = 16: ws.Range(\"L5\").Value = 32\n    ws.Range(\"M2\").Value = True: ws.Range(\"M3\").Value = False: ws.Range(\"M4\").Value = True: ws.Range(\"M5\").Value = False: ws.Range(\"M6\").Value = True\n    ws.Range(\"N2\").Value = False: ws.Range(\"N3\").Value = True: ws.Range(\"N4\").Value = False: ws.Range(\"N5\").Value = True: ws.Range(\"N6\").Value = False\nEnd Sub\n\nPublic Function RunEarly(ByVal which As Long, ByVal rnd As Long) As String\n    Dim ws As Worksheet, wf As WorksheetFunction\n    Set ws = ActiveSheet\n    If ws.Range(\"A1\").Value <> \"Cat\" Then SeedSheet ws\n    Set wf = Application.WorksheetFunction\n    On Error GoTo Failed\n    RunEarly = EvalOne(ws, wf, which, rnd)\n    Exit Function\nFailed:\n    RunEarly = \"ERR \" & Err.Number\nEnd Function\n\nPublic Function RunLate(ByVal which As Long, ByVal rnd As Long) As String\n    Dim ws As Worksheet, wf As Object\n    Set ws = ActiveSheet\n    If ws.Range(\"A1\").Value <> \"Cat\" Then SeedSheet ws\n    Set wf = Application.WorksheetFunction\n    On Error GoTo Failed\n    RunLate = EvalOne(ws, wf, which, rnd)\n    Exit Function\nFailed:\n    RunLate = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function EvalOne(ByVal ws As Worksheet, ByVal wf As Object, ByVal which As Long, ByVal rnd As Long) As String\n    Select Case which\n    Case 0\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Aggregate(9, 4, ws.Range(\"B2:B6\")))\n        Else\n            EvalOne = Fmt(wf.Aggregate(1, 4, ws.Range(\"C2:C6\")))\n        End If\n    Case 1\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.AverageIf(ws.Range(\"A2:A6\"), \"A\", ws.Range(\"B2:B6\")))\n        Else\n            EvalOne = Fmt(wf.AverageIf(ws.Range(\"A2:A6\"), \"B\", ws.Range(\"C2:C6\")))\n        End If\n    Case 2\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.AverageIfs(ws.Range(\"B2:B6\"), ws.Range(\"A2:A6\"), \"A\"))\n        Else\n            EvalOne = Fmt(wf.AverageIfs(ws.Range(\"C2:C6\"), ws.Range(\"A2:A6\"), \"B\", ws.Range(\"B2:B6\"), \">15\"))\n        End If\n    Case 3\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.CountIf(ws.Range(\"A2:A6\"), \"A\"))\n        Else\n            EvalOne = Fmt(wf.CountIf(ws.Range(\"B2:B6\"), \">=30\"))\n        End If\n    Case 4\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.SumIf(ws.Range(\"A2:A6\"), \"A\", ws.Range(\"B2:B6\")))\n        Else\n            EvalOne = Fmt(wf.SumIf(ws.Range(\"B2:B6\"), \">25\"))\n        End If\n    Case 5\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.SumIfs(ws.Range(\"B2:B6\"), ws.Range(\"A2:A6\"), \"B\"))\n        Else\n            EvalOne = Fmt(wf.SumIfs(ws.Range(\"C2:C6\"), ws.Range(\"A2:A6\"), \"A\", ws.Range(\"B2:B6\"), \">=10\"))\n        End If\n    Case 6\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.MaxIfs(ws.Range(\"B2:B6\"), ws.Range(\"A2:A6\"), \"A\"))\n        Else\n            EvalOne = Fmt(wf.MaxIfs(ws.Range(\"C2:C6\"), ws.Range(\"A2:A6\"), \"B\"))\n        End If\n    Case 7\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.MinIfs(ws.Range(\"B2:B6\"), ws.Range(\"A2:A6\"), \"A\"))\n        Else\n            EvalOne = Fmt(wf.MinIfs(ws.Range(\"C2:C6\"), ws.Range(\"A2:A6\"), \"B\"))\n        End If\n    Case 8\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Subtotal(9, ws.Range(\"B2:B6\")))\n        Else\n            EvalOne = Fmt(wf.Subtotal(1, ws.Range(\"C2:C6\")))\n        End If\n    Case 9\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DAverage(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DAverage(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"F1:F2\")))\n        End If\n    Case 10\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DCount(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DCount(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"F1:F2\")))\n        End If\n    Case 11\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DCountA(ws.Range(\"A1:C6\"), \"Cat\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DCountA(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"F1:F2\")))\n        End If\n    Case 12\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DGet(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"G1:G2\")))\n        Else\n            EvalOne = Fmt(wf.DGet(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"G1:G2\")))\n        End If\n    Case 13\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DMax(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DMax(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"F1:F2\")))\n        End If\n    Case 14\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DMin(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DMin(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"F1:F2\")))\n        End If\n    Case 15\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DStDev(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DStDev(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"F1:F2\")))\n        End If\n    Case 16\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DStDevP(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DStDevP(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"F1:F2\")))\n        End If\n    Case 17\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DSum(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DSum(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"F1:F2\")))\n        End If\n    Case 18\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DVar(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DVar(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"F1:F2\")))\n        End If\n    Case 19\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.DVarP(ws.Range(\"A1:C6\"), \"Score\", ws.Range(\"E1:E2\")))\n        Else\n            EvalOne = Fmt(wf.DVarP(ws.Range(\"A1:C6\"), \"Weight\", ws.Range(\"F1:F2\")))\n        End If\n    Case 20\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Forecast_Linear(6, ws.Range(\"I1:I5\"), ws.Range(\"H1:H5\")))\n        Else\n            EvalOne = Fmt(wf.Forecast_Linear(10, ws.Range(\"K1:K5\"), ws.Range(\"H1:H5\")))\n        End If\n    Case 21\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Prob(ws.Range(\"H1:H5\"), ws.Range(\"J1:J5\"), 2, 4))\n        Else\n            EvalOne = Fmt(wf.Prob(ws.Range(\"H1:H5\"), ws.Range(\"J1:J5\"), 3))\n        End If\n    Case 22\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Rank_Avg(30, ws.Range(\"B2:B6\"), 0))\n        Else\n            EvalOne = Fmt(wf.Rank_Avg(4, ws.Range(\"I1:I5\"), 1))\n        End If\n    Case 23\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Rank_Eq(30, ws.Range(\"B2:B6\"), 0))\n        Else\n            EvalOne = Fmt(wf.Rank_Eq(4, ws.Range(\"I1:I5\"), 1))\n        End If\n    Case 24\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Match(30, ws.Range(\"B2:B6\"), 0))\n        Else\n            EvalOne = Fmt(wf.Match(\"C\", ws.Range(\"A2:A6\"), 0))\n        End If\n    Case 25\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.VLookup(\"B\", ws.Range(\"A2:C6\"), 2, False))\n        Else\n            EvalOne = Fmt(wf.VLookup(\"C\", ws.Range(\"A2:C6\"), 3, False))\n        End If\n    Case 26\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.HLookup(\"Score\", ws.Range(\"A1:C6\"), 3, False))\n        Else\n            EvalOne = Fmt(wf.HLookup(\"Weight\", ws.Range(\"A1:C6\"), 5, False))\n        End If\n    Case 27\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.Index(ws.Range(\"A2:C6\"), 3, 2).Value)\n        Else\n            EvalOne = Fmt(wf.Index(ws.Range(\"B2:B6\"), 4).Value)\n        End If\n    Case 28\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.XLookup(\"C\", ws.Range(\"A2:A6\"), ws.Range(\"B2:B6\")).Value)\n        Else\n            EvalOne = Fmt(wf.XLookup(\"Z\", ws.Range(\"A2:A6\"), ws.Range(\"B2:B6\"), \"missing\"))\n        End If\n    Case 29\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.T_Test(ws.Range(\"I1:I5\"), ws.Range(\"K1:K5\"), 2, 1))\n        Else\n            EvalOne = Fmt(wf.T_Test(ws.Range(\"I1:I5\"), ws.Range(\"K1:K5\"), 1, 2))\n        End If\n    Case 30\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.TTest(ws.Range(\"I1:I5\"), ws.Range(\"K1:K5\"), 2, 1))\n        Else\n            EvalOne = Fmt(wf.TTest(ws.Range(\"I1:I5\"), ws.Range(\"K1:K5\"), 2, 3))\n        End If\n    Case 31\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.ZTest(ws.Range(\"B2:B6\"), 25))\n        Else\n            EvalOne = Fmt(wf.ZTest(ws.Range(\"I1:I5\"), 3.5, 1.2))\n        End If\n    Case 32\n        If rnd = 1 Then\n            EvalOne = Fmt(JoinArr(wf.Sequence(2, 3, 1, 2)))\n        Else\n            EvalOne = Fmt(JoinArr(wf.Sequence(3, 1, 10, -3)))\n        End If\n    Case 33\n        If rnd = 1 Then\n            EvalOne = Fmt(JoinArr(wf.Unique(ws.Range(\"A2:A6\"))))\n        Else\n            EvalOne = Fmt(JoinArr(wf.Unique(ws.Range(\"I1:I5\"))))\n        End If\n    Case 34\n        If rnd = 1 Then\n            EvalOne = Fmt(JoinArr(wf.SortBy(ws.Range(\"A2:A6\"), ws.Range(\"B2:B6\"), -1)))\n        Else\n            EvalOne = Fmt(JoinArr(wf.SortBy(ws.Range(\"H1:H5\"), ws.Range(\"I1:I5\"), 1)))\n        End If\n    Case 35\n        If rnd = 1 Then\n            EvalOne = Fmt(JoinArr(wf.Filter(ws.Range(\"B2:B6\"), ws.Range(\"M2:M6\"))))\n        Else\n            EvalOne = Fmt(JoinArr(wf.Filter(ws.Range(\"C2:C6\"), ws.Range(\"N2:N6\"))))\n        End If\n    Case 36\n        If rnd = 1 Then\n            EvalOne = Fmt(JoinArr(wf.LinEst(ws.Range(\"I1:I5\"), ws.Range(\"H1:H5\"))))\n        Else\n            EvalOne = Fmt(JoinArr(wf.LinEst(ws.Range(\"K1:K5\"), ws.Range(\"H1:H5\"))))\n        End If\n    Case 37\n        If rnd = 1 Then\n            EvalOne = Fmt(JoinArr(wf.LogEst(ws.Range(\"L1:L5\"), ws.Range(\"H1:H5\"))))\n        Else\n            EvalOne = Fmt(JoinArr(wf.LogEst(ws.Range(\"K1:K5\"), ws.Range(\"H1:H5\"))))\n        End If\n    Case 38\n        If rnd = 1 Then\n            EvalOne = Fmt(JoinArr(wf.Trend(ws.Range(\"I1:I5\"), ws.Range(\"H1:H5\"))))\n        Else\n            EvalOne = Fmt(JoinArr(wf.Trend(ws.Range(\"K1:K5\"), ws.Range(\"H1:H5\"), ws.Range(\"H1:H3\"))))\n        End If\n    Case 39\n        If rnd = 1 Then\n            EvalOne = Fmt(JoinArr(wf.Growth(ws.Range(\"L1:L5\"), ws.Range(\"H1:H5\"))))\n        Else\n            EvalOne = Fmt(JoinArr(wf.Growth(ws.Range(\"L1:L5\"), ws.Range(\"H1:H5\"), ws.Range(\"H1:H3\"))))\n        End If\n    Case 40\n        If rnd = 1 Then\n            EvalOne = Fmt(wf.AmorLinc(2400, DateSerial(2024, 8, 19), DateSerial(2024, 12, 31), 300, 1, 0.15, 1))\n        Else\n            EvalOne = Fmt(wf.AmorLinc(5000, DateSerial(2025, 3, 1), DateSerial(2025, 12, 31), 500, 2, 0.2, 0))\n        End If\n    End Select\nEnd Function\n",
+  "methods": [
+    "Aggregate",
+    "AverageIf",
+    "AverageIfs",
+    "CountIf",
+    "SumIf",
+    "SumIfs",
+    "MaxIfs",
+    "MinIfs",
+    "Subtotal",
+    "DAverage",
+    "DCount",
+    "DCountA",
+    "DGet",
+    "DMax",
+    "DMin",
+    "DStDev",
+    "DStDevP",
+    "DSum",
+    "DVar",
+    "DVarP",
+    "Forecast_Linear",
+    "Prob",
+    "Rank_Avg",
+    "Rank_Eq",
+    "Match",
+    "VLookup",
+    "HLookup",
+    "Index",
+    "XLookup",
+    "T_Test",
+    "TTest",
+    "ZTest",
+    "Sequence",
+    "Unique",
+    "SortBy",
+    "Filter",
+    "LinEst",
+    "LogEst",
+    "Trend",
+    "Growth",
+    "AmorLinc"
+  ],
+  "matches": [
+    "Aggregate",
+    "AverageIf",
+    "AverageIfs",
+    "CountIf",
+    "SumIf",
+    "SumIfs",
+    "MaxIfs",
+    "MinIfs",
+    "Subtotal",
+    "DAverage",
+    "DCount",
+    "DCountA",
+    "DGet",
+    "DMax",
+    "DMin",
+    "DStDev",
+    "DStDevP",
+    "DSum",
+    "DVar",
+    "DVarP",
+    "Forecast_Linear",
+    "Prob",
+    "Rank_Avg",
+    "Rank_Eq",
+    "Match",
+    "VLookup",
+    "HLookup",
+    "Index",
+    "T_Test",
+    "TTest",
+    "ZTest",
+    "Sequence",
+    "Unique",
+    "SortBy",
+    "Filter",
+    "LinEst",
+    "LogEst",
+    "Trend",
+    "Growth",
+    "AmorLinc"
+  ],
+  "mismatches": [
+    {
+      "name": "XLookup",
+      "predicted": {
+        "r1_early": "ERR 424",
+        "r1_late": "ERR 424",
+        "r2_early": "missing",
+        "r2_late": "missing"
+      },
+      "excel": {
+        "r1_early": "5.0000000E+01",
+        "r1_late": "5.0000000E+01",
+        "r2_early": "missing",
+        "r2_late": "missing"
+      }
+    }
+  ],
+  "cases": [
+    [
+      "Aggregate",
+      {
+        "r1_early": "1.5000000E+02",
+        "r1_late": "1.5000000E+02",
+        "r2_early": "6.0000000E+00",
+        "r2_late": "6.0000000E+00"
+      }
+    ],
+    [
+      "AverageIf",
+      {
+        "r1_early": "2.0000000E+01",
+        "r1_late": "2.0000000E+01",
+        "r2_early": "6.0000000E+00",
+        "r2_late": "6.0000000E+00"
+      }
+    ],
+    [
+      "AverageIfs",
+      {
+        "r1_early": "2.0000000E+01",
+        "r1_late": "2.0000000E+01",
+        "r2_early": "6.0000000E+00",
+        "r2_late": "6.0000000E+00"
+      }
+    ],
+    [
+      "CountIf",
+      {
+        "r1_early": "2.0000000E+00",
+        "r1_late": "2.0000000E+00",
+        "r2_early": "3.0000000E+00",
+        "r2_late": "3.0000000E+00"
+      }
+    ],
+    [
+      "SumIf",
+      {
+        "r1_early": "4.0000000E+01",
+        "r1_late": "4.0000000E+01",
+        "r2_early": "1.2000000E+02",
+        "r2_late": "1.2000000E+02"
+      }
+    ],
+    [
+      "SumIfs",
+      {
+        "r1_early": "6.0000000E+01",
+        "r1_late": "6.0000000E+01",
+        "r2_early": "8.0000000E+00",
+        "r2_late": "8.0000000E+00"
+      }
+    ],
+    [
+      "MaxIfs",
+      {
+        "r1_early": "3.0000000E+01",
+        "r1_late": "3.0000000E+01",
+        "r2_early": "8.0000000E+00",
+        "r2_late": "8.0000000E+00"
+      }
+    ],
+    [
+      "MinIfs",
+      {
+        "r1_early": "1.0000000E+01",
+        "r1_late": "1.0000000E+01",
+        "r2_early": "4.0000000E+00",
+        "r2_late": "4.0000000E+00"
+      }
+    ],
+    [
+      "Subtotal",
+      {
+        "r1_early": "1.5000000E+02",
+        "r1_late": "1.5000000E+02",
+        "r2_early": "6.0000000E+00",
+        "r2_late": "6.0000000E+00"
+      }
+    ],
+    [
+      "DAverage",
+      {
+        "r1_early": "2.0000000E+01",
+        "r1_late": "2.0000000E+01",
+        "r2_early": "6.0000000E+00",
+        "r2_late": "6.0000000E+00"
+      }
+    ],
+    [
+      "DCount",
+      {
+        "r1_early": "2.0000000E+00",
+        "r1_late": "2.0000000E+00",
+        "r2_early": "2.0000000E+00",
+        "r2_late": "2.0000000E+00"
+      }
+    ],
+    [
+      "DCountA",
+      {
+        "r1_early": "2.0000000E+00",
+        "r1_late": "2.0000000E+00",
+        "r2_early": "2.0000000E+00",
+        "r2_late": "2.0000000E+00"
+      }
+    ],
+    [
+      "DGet",
+      {
+        "r1_early": "5.0000000E+01",
+        "r1_late": "5.0000000E+01",
+        "r2_early": "1.0000000E+01",
+        "r2_late": "1.0000000E+01"
+      }
+    ],
+    [
+      "DMax",
+      {
+        "r1_early": "3.0000000E+01",
+        "r1_late": "3.0000000E+01",
+        "r2_early": "8.0000000E+00",
+        "r2_late": "8.0000000E+00"
+      }
+    ],
+    [
+      "DMin",
+      {
+        "r1_early": "1.0000000E+01",
+        "r1_late": "1.0000000E+01",
+        "r2_early": "4.0000000E+00",
+        "r2_late": "4.0000000E+00"
+      }
+    ],
+    [
+      "DStDev",
+      {
+        "r1_early": "1.4142136E+01",
+        "r1_late": "1.4142136E+01",
+        "r2_early": "2.8284271E+00",
+        "r2_late": "2.8284271E+00"
+      }
+    ],
+    [
+      "DStDevP",
+      {
+        "r1_early": "1.0000000E+01",
+        "r1_late": "1.0000000E+01",
+        "r2_early": "2.0000000E+00",
+        "r2_late": "2.0000000E+00"
+      }
+    ],
+    [
+      "DSum",
+      {
+        "r1_early": "4.0000000E+01",
+        "r1_late": "4.0000000E+01",
+        "r2_early": "1.2000000E+01",
+        "r2_late": "1.2000000E+01"
+      }
+    ],
+    [
+      "DVar",
+      {
+        "r1_early": "2.0000000E+02",
+        "r1_late": "2.0000000E+02",
+        "r2_early": "8.0000000E+00",
+        "r2_late": "8.0000000E+00"
+      }
+    ],
+    [
+      "DVarP",
+      {
+        "r1_early": "1.0000000E+02",
+        "r1_late": "1.0000000E+02",
+        "r2_early": "4.0000000E+00",
+        "r2_late": "4.0000000E+00"
+      }
+    ],
+    [
+      "Forecast_Linear",
+      {
+        "r1_early": "5.8000000E+00",
+        "r1_late": "5.8000000E+00",
+        "r2_early": "2.1000000E+01",
+        "r2_late": "2.1000000E+01"
+      }
+    ],
+    [
+      "Prob",
+      {
+        "r1_early": "8.0000000E-01",
+        "r1_late": "8.0000000E-01",
+        "r2_early": "4.0000000E-01",
+        "r2_late": "4.0000000E-01"
+      }
+    ],
+    [
+      "Rank_Avg",
+      {
+        "r1_early": "3.0000000E+00",
+        "r1_late": "3.0000000E+00",
+        "r2_early": "2.5000000E+00",
+        "r2_late": "2.5000000E+00"
+      }
+    ],
+    [
+      "Rank_Eq",
+      {
+        "r1_early": "3.0000000E+00",
+        "r1_late": "3.0000000E+00",
+        "r2_early": "2.0000000E+00",
+        "r2_late": "2.0000000E+00"
+      }
+    ],
+    [
+      "Match",
+      {
+        "r1_early": "3.0000000E+00",
+        "r1_late": "3.0000000E+00",
+        "r2_early": "5.0000000E+00",
+        "r2_late": "5.0000000E+00"
+      }
+    ],
+    [
+      "VLookup",
+      {
+        "r1_early": "2.0000000E+01",
+        "r1_late": "2.0000000E+01",
+        "r2_early": "1.0000000E+01",
+        "r2_late": "1.0000000E+01"
+      }
+    ],
+    [
+      "HLookup",
+      {
+        "r1_early": "2.0000000E+01",
+        "r1_late": "2.0000000E+01",
+        "r2_early": "8.0000000E+00",
+        "r2_late": "8.0000000E+00"
+      }
+    ],
+    [
+      "Index",
+      {
+        "r1_early": "3.0000000E+01",
+        "r1_late": "3.0000000E+01",
+        "r2_early": "4.0000000E+01",
+        "r2_late": "4.0000000E+01"
+      }
+    ],
+    [
+      "XLookup",
+      {
+        "r1_early": "5.0000000E+01",
+        "r1_late": "5.0000000E+01",
+        "r2_early": "missing",
+        "r2_late": "missing"
+      }
+    ],
+    [
+      "T_Test",
+      {
+        "r1_early": "4.5911512E-02",
+        "r1_late": "4.5911512E-02",
+        "r2_early": "4.1643964E-02",
+        "r2_late": "4.1643964E-02"
+      }
+    ],
+    [
+      "TTest",
+      {
+        "r1_early": "4.5911512E-02",
+        "r1_late": "4.5911512E-02",
+        "r2_early": "1.0290625E-01",
+        "r2_late": "1.0290625E-01"
+      }
+    ],
+    [
+      "ZTest",
+      {
+        "r1_early": "2.3975006E-01",
+        "r1_late": "2.3975006E-01",
+        "r2_early": "1.7574709E-01",
+        "r2_late": "1.7574709E-01"
+      }
+    ],
+    [
+      "Sequence",
+      {
+        "r1_early": "1.0000000E+00,3.0000000E+00,5.0000000E+00;7.0000000E+00,9.0000000E+00,1.1000000E+01",
+        "r1_late": "1.0000000E+00,3.0000000E+00,5.0000000E+00;7.0000000E+00,9.0000000E+00,1.1000000E+01",
+        "r2_early": "1.0000000E+01;7.0000000E+00;4.0000000E+00",
+        "r2_late": "1.0000000E+01;7.0000000E+00;4.0000000E+00"
+      }
+    ],
+    [
+      "Unique",
+      {
+        "r1_early": "A;B;C",
+        "r1_late": "A;B;C",
+        "r2_early": "2.0000000E+00;4.0000000E+00;5.0000000E+00",
+        "r2_late": "2.0000000E+00;4.0000000E+00;5.0000000E+00"
+      }
+    ],
+    [
+      "SortBy",
+      {
+        "r1_early": "C;B;A;B;A",
+        "r1_late": "C;B;A;B;A",
+        "r2_early": "1.0000000E+00;2.0000000E+00;4.0000000E+00;3.0000000E+00;5.0000000E+00",
+        "r2_late": "1.0000000E+00;2.0000000E+00;4.0000000E+00;3.0000000E+00;5.0000000E+00"
+      }
+    ],
+    [
+      "Filter",
+      {
+        "r1_early": "1.0000000E+01;3.0000000E+01;5.0000000E+01",
+        "r1_late": "1.0000000E+01;3.0000000E+01;5.0000000E+01",
+        "r2_early": "4.0000000E+00;8.0000000E+00",
+        "r2_late": "4.0000000E+00;8.0000000E+00"
+      }
+    ],
+    [
+      "LinEst",
+      {
+        "r1_early": "6.0000000E-01,2.2000000E+00",
+        "r1_late": "6.0000000E-01,2.2000000E+00",
+        "r2_early": "2.0000000E+00,1.0000000E+00",
+        "r2_late": "2.0000000E+00,1.0000000E+00"
+      }
+    ],
+    [
+      "LogEst",
+      {
+        "r1_early": "2.0000000E+00,1.0000000E+00",
+        "r1_late": "2.0000000E+00,1.0000000E+00",
+        "r2_early": "1.3752496E+00,2.4446703E+00",
+        "r2_late": "1.3752496E+00,2.4446703E+00"
+      }
+    ],
+    [
+      "Trend",
+      {
+        "r1_early": "2.8000000E+00;3.4000000E+00;4.0000000E+00;4.6000000E+00;5.2000000E+00",
+        "r1_late": "2.8000000E+00;3.4000000E+00;4.0000000E+00;4.6000000E+00;5.2000000E+00",
+        "r2_early": "3.0000000E+00;5.0000000E+00;7.0000000E+00",
+        "r2_late": "3.0000000E+00;5.0000000E+00;7.0000000E+00"
+      }
+    ],
+    [
+      "Growth",
+      {
+        "r1_early": "2.0000000E+00;4.0000000E+00;8.0000000E+00;1.6000000E+01;3.2000000E+01",
+        "r1_late": "2.0000000E+00;4.0000000E+00;8.0000000E+00;1.6000000E+01;3.2000000E+01",
+        "r2_early": "2.0000000E+00;4.0000000E+00;8.0000000E+00",
+        "r2_late": "2.0000000E+00;4.0000000E+00;8.0000000E+00"
+      }
+    ],
+    [
+      "AmorLinc",
+      {
+        "r1_early": "3.6000000E+02",
+        "r1_late": "3.6000000E+02",
+        "r2_early": "1.0000000E+03",
+        "r2_late": "1.0000000E+03"
+      }
+    ]
+  ]
+}

@@ -17,8 +17,7 @@ from pyopenvba.exceptions import VBAUnsupportedError
 RECORD: dict[str, Any] = json.loads((Path(__file__).parent / 'fixtures/query_tables.json').read_text(encoding='utf-8'))
 NAMES = [case[0] for case in RECORD['cases']]
 #: Refused, which each case below checks.
-REFUSED = ('q.PostText = "x"', 'q.Connection = "URL;', 'q.TextFilePromptOnRefresh = True', '"URL;http', 'q.TextFilePlatform = 1252', 'q.TextFilePlatform = 65001',
-           'TypeName(q.Parameters)', 'TypeName(q.Sort)')
+REFUSED = ('q.PostText = "x"', 'q.Connection = "URL;', 'q.TextFilePromptOnRefresh = True', '"URL;http', 'q.TextFilePlatform = 1252', 'q.TextFilePlatform = 65001')
 #: What is measured and not modelled, so not replayed: widths after AdjustColumnWidth, which a 144-DPI display decides; what a
 #: refresh does to formats in its way; a name changed by hand; and a table's cells all deleted.
 LEFT_OUT = ('.ColumnWidth', 'Interior.ColorIndex', 'A2").NumberFormat', 'ws.Names(1).Delete', 'ws.Names(1).RefersTo =', 'ws.Rows("1:3").Delete', 'r = q.Delete & ')

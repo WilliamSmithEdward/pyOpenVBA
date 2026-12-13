@@ -264,6 +264,26 @@ class QueryTable(Created):
     def setting(self, name: str, default: object) -> object:
         return self.settings.get(name, default)
 
+    @member
+    def Sort(self) -> object:
+        from pyopenvba.apps.excel._sort import SortObject
+
+        return SortObject(self.sheet)
+
+    @member
+    def Parameters(self) -> object:
+        from pyopenvba.apps.excel._empty_collections import EmptyCollection
+
+        return EmptyCollection(self.sheet, self.sheet.book, 'Parameters', set())
+
+    @member
+    def EditWebPage(self) -> object:
+        return to_text(self.settings.get('EditWebPage', ''))
+
+    @setter('EditWebPage')
+    def _set_edit_web_page(self, value: object) -> None:
+        self.settings['EditWebPage'] = to_text(value)
+
     # -- where it is
 
     def _entry(self) -> object:

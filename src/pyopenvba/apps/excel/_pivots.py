@@ -250,6 +250,10 @@ class PivotAxis(ExcelObject):
     def Application(self) -> object:
         return self.table.sheet.book.application
 
+    @member
+    def PivotLines(self) -> object:
+        raise VBAUnsupportedError('PivotAxis.PivotLines is not implemented')
+
 
 class PivotCache(HeldPart, ExcelObject):
     vba_type_name = 'PivotCache'
@@ -378,6 +382,23 @@ class PivotCache(HeldPart, ExcelObject):
     @member
     def Version(self) -> object:
         return VBAInt(int(self.root.get('createdVersion', '0')), 'Long')
+
+    @member
+    def MemoryUsed(self) -> object:
+        return VBAInt(0, 'Long')
+
+    @method
+    def CreatePivotChart(self, ChartDestination: object = MISSING, XlChartType: object = MISSING,
+                         Left: object = MISSING, Top: object = MISSING,
+                         Width: object = MISSING, Height: object = MISSING) -> object:  # noqa: N803
+        del ChartDestination, XlChartType, Left, Top, Width, Height
+        raise VBAUnsupportedError('PivotCache.CreatePivotChart is not implemented')
+
+    @method
+    def SaveAsODC(self, ODCFileName: object = MISSING, Description: object = MISSING,
+                  Keywords: object = MISSING) -> object:  # noqa: N803
+        del ODCFileName, Description, Keywords
+        raise VBAUnsupportedError('PivotCache.SaveAsODC is not implemented')
 
 
 class PivotTable(HeldPart, ExcelObject):
@@ -1169,6 +1190,50 @@ class PivotTable(HeldPart, ExcelObject):
         fields = CalculatedFields(self)
         return fields if Index is MISSING else fields.Item(Index)
 
+    @method
+    def ApplyLayout(self) -> object:
+        self.changed = True
+        return EMPTY
+
+    @method
+    def PivotSelect(self, Name: object = MISSING, Mode: object = MISSING,
+                    UseStandardName: object = MISSING) -> object:  # noqa: N803
+        del Name, Mode, UseStandardName
+        raise VBAUnsupportedError('PivotTable.PivotSelect is not implemented')
+
+    @method
+    def PivotTableWizard(
+        self,
+        SourceType: object = MISSING,  # noqa: N803
+        SourceData: object = MISSING,  # noqa: N803
+        TableDestination: object = MISSING,  # noqa: N803
+        TableName: object = MISSING,  # noqa: N803
+        RowGrand: object = MISSING,  # noqa: N803
+        ColumnGrand: object = MISSING,  # noqa: N803
+        SaveData: object = MISSING,  # noqa: N803
+        HasAutoFormat: object = MISSING,  # noqa: N803
+        AutoPage: object = MISSING,  # noqa: N803
+        Reserved: object = MISSING,  # noqa: N803
+        BackgroundQuery: object = MISSING,  # noqa: N803
+        OptimizeCache: object = MISSING,  # noqa: N803
+        PageFieldOrder: object = MISSING,  # noqa: N803
+        PageFieldWrapCount: object = MISSING,  # noqa: N803
+        ReadData: object = MISSING,  # noqa: N803
+        Connection: object = MISSING,  # noqa: N803
+    ) -> object:
+        del (
+            SourceType, SourceData, TableDestination, TableName,
+            RowGrand, ColumnGrand, SaveData, HasAutoFormat,
+            AutoPage, Reserved, BackgroundQuery, OptimizeCache,
+            PageFieldOrder, PageFieldWrapCount, ReadData, Connection,
+        )
+        raise VBAUnsupportedError('PivotTable.PivotTableWizard is not implemented')
+
+    @member
+    def PivotValueCell(self, RowLine: object = MISSING, ColumnLine: object = MISSING) -> object:  # noqa: N803
+        del RowLine, ColumnLine
+        raise VBAUnsupportedError('PivotTable.PivotValueCell is not implemented')
+
 
 class PivotField(HeldPart, ExcelObject):
     vba_type_name = 'PivotField'
@@ -1178,6 +1243,28 @@ class PivotField(HeldPart, ExcelObject):
         # Drilling belongs to an OLAP hierarchy; Excel raises -2147319765 on a list's field
         # (tests/fixtures/pivot_olap_members.json).
         raise error(-2147319765, 'Element not found.')
+
+    @member
+    def MemoryUsed(self) -> object:
+        return VBAInt(0, 'Long')
+
+    @method
+    def AutoGroup(self) -> object:
+        raise VBAUnsupportedError('PivotField.AutoGroup is not implemented')
+
+    @method
+    def AutoShow(self, Type: object = MISSING, Range: object = MISSING,
+                 Count: object = MISSING, Field: object = MISSING) -> object:  # noqa: N803
+        del Type, Range, Count, Field
+        raise VBAUnsupportedError('PivotField.AutoShow is not implemented')
+
+    @member
+    def AutoSortCustomSubtotal(self) -> object:
+        raise VBAUnsupportedError('PivotField.AutoSortCustomSubtotal is not implemented')
+
+    @member
+    def AutoSortPivotLine(self) -> object:
+        raise VBAUnsupportedError('PivotField.AutoSortPivotLine is not implemented')
 
     def __init__(self, table: PivotTable, index: int, root: XmlElement, data: bool = False) -> None:
         self.table, self.index, self.root, self.data = table, index, root, data

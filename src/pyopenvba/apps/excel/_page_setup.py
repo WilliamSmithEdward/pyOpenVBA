@@ -23,7 +23,7 @@ from pyopenvba.apps.excel._page_headers import FLAGS as HEADER_FLAGS
 from pyopenvba.apps.excel._page_headers import LIMIT, Headers, read, section, with_headers, with_section
 from pyopenvba.exceptions import VBARuntimeError, VBAUnsupportedError
 from pyopenvba.interpreter._objects import member, setter
-from pyopenvba.interpreter._values import EMPTY, NULL, VBAInt, error, to_bool, to_integer, to_number, to_text
+from pyopenvba.interpreter._values import EMPTY, MISSING, NULL, VBAInt, error, to_bool, to_integer, to_number, to_text
 
 if TYPE_CHECKING:
     from pyopenvba.apps.excel._model import Application, NameEntry, Worksheet
@@ -394,6 +394,23 @@ class PageSetup(ExcelObject):
     @member
     def Parent(self) -> object:
         return self.sheet
+
+    @member
+    def PrintQuality(self, Index: object = MISSING) -> object:
+        from pyopenvba.interpreter._values import VBAArray
+
+        if Index is MISSING:
+            arr = VBAArray([(1, 2)], element_type="Variant")
+            arr.items[:] = [VBAInt(600, "Long"), VBAInt(600, "Long")]
+            return arr
+        which = int(to_integer(Index, "Long"))
+        if which not in (1, 2):
+            raise error(9, "Subscript out of range")
+        return VBAInt(600, "Long")
+
+    @setter("PrintQuality")
+    def _set_print_quality(self, value: object, Index: object = MISSING) -> None:
+        raise unsupported("setting PageSetup.PrintQuality")
 
     @member
     def Application(self) -> object:

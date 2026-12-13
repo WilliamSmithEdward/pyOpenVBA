@@ -379,6 +379,28 @@ class Application(ExcelObject):
     def vba_information_value(self) -> object:
         return self.Name()
 
+    @method
+    def CheckSpelling(
+        self,
+        Word: object = MISSING,  # noqa: N803
+        CustomDictionary: object = MISSING,  # noqa: N803
+        IgnoreUppercase: object = MISSING,  # noqa: N803
+    ) -> object:
+        del Word, CustomDictionary, IgnoreUppercase
+        raise VBAUnsupportedError("Application.CheckSpelling is not implemented")
+
+    @member
+    def SmartArtColors(self) -> object:
+        raise VBAUnsupportedError("Application.SmartArtColors is not implemented")
+
+    @member
+    def SmartArtLayouts(self) -> object:
+        raise VBAUnsupportedError("Application.SmartArtLayouts is not implemented")
+
+    @member
+    def SmartArtQuickStyles(self) -> object:
+        raise VBAUnsupportedError("Application.SmartArtQuickStyles is not implemented")
+
     def __init__(self) -> None:
         from pyopenvba.interpreter._locale import EN_US
 
@@ -1975,6 +1997,42 @@ class Workbook(ExcelObject):
         if self.closed:
             raise error(424 if BINDING.late else -2147221080, "Object required" if BINDING.late else "Automation error")
         super()._check_alive()
+
+    @method
+    def CreateForecastSheet(
+        self,
+        Timeline: object = MISSING,  # noqa: N803
+        Values: object = MISSING,  # noqa: N803
+        ForecastStart: object = MISSING,  # noqa: N803
+        ForecastEnd: object = MISSING,  # noqa: N803
+        ConfInt: object = MISSING,  # noqa: N803
+        Seasonality: object = MISSING,  # noqa: N803
+        DataCompletion: object = MISSING,  # noqa: N803
+        Aggregation: object = MISSING,  # noqa: N803
+        ChartType: object = MISSING,  # noqa: N803
+        ShowStatsTable: object = MISSING,  # noqa: N803
+    ) -> object:
+        del Timeline, Values, ForecastStart, ForecastEnd, ConfInt, Seasonality, DataCompletion, Aggregation, ChartType, ShowStatsTable
+        raise VBAUnsupportedError("Workbook.CreateForecastSheet is not implemented")
+
+    @method
+    def MergeWorkbook(self, Filename: object = MISSING) -> object:  # noqa: N803
+        del Filename
+        raise VBAUnsupportedError("Workbook.MergeWorkbook is not implemented")
+
+    @method
+    def ProtectSharing(
+        self,
+        Filename: object = MISSING,  # noqa: N803
+        Password: object = MISSING,  # noqa: N803
+        WriteResPassword: object = MISSING,  # noqa: N803
+        ReadOnlyRecommended: object = MISSING,  # noqa: N803
+        CreateBackup: object = MISSING,  # noqa: N803
+        SharingPassword: object = MISSING,  # noqa: N803
+        FileFormat: object = MISSING,  # noqa: N803
+    ) -> object:
+        del Filename, Password, WriteResPassword, ReadOnlyRecommended, CreateBackup, SharingPassword, FileFormat
+        raise VBAUnsupportedError("Workbook.ProtectSharing is not implemented")
 
     """One workbook: its sheets, its names, and where it came from."""
 
@@ -3610,6 +3668,11 @@ class Sheets(VBACollection, ItemDefault, ExcelObject):
 
         return print_out(self, 'Sheets', self.book, None, given_arguments(From=From, To=To, Copies=Copies, Preview=Preview, ActivePrinter=ActivePrinter, PrintToFile=PrintToFile, Collate=Collate, PrToFileName=PrToFileName, IgnorePrintAreas=IgnorePrintAreas))
 
+    @method
+    def PrintPreview(self, EnableChanges: object = MISSING) -> object:  # noqa: N803
+        del EnableChanges
+        raise VBAUnsupportedError("Sheets.PrintPreview is not implemented")
+
     def vba_items(self) -> list[object]:
         return list(self.book.sheets_ if self.worksheets else self.book.tabs())
 
@@ -5092,6 +5155,39 @@ class Range(ExcelObject):
         from pyopenvba.apps.excel._protection import check_range_set
 
         check_range_set(self, member)
+
+    @method
+    def CheckSpelling(
+        self,
+        CustomDictionary: object = MISSING,  # noqa: N803
+        IgnoreUppercase: object = MISSING,  # noqa: N803
+        AlwaysSuggest: object = MISSING,  # noqa: N803
+        SpellLang: object = MISSING,  # noqa: N803
+    ) -> object:
+        del CustomDictionary, IgnoreUppercase, AlwaysSuggest, SpellLang
+        raise VBAUnsupportedError("Range.CheckSpelling is not implemented")
+
+    @method
+    def DialogBox(self) -> object:
+        raise VBAUnsupportedError("Range.DialogBox is not implemented")
+
+    @method
+    def FunctionWizard(self) -> object:
+        raise VBAUnsupportedError("Range.FunctionWizard is not implemented")
+
+    @method
+    def PrintPreview(self, EnableChanges: object = MISSING) -> object:  # noqa: N803
+        del EnableChanges
+        raise VBAUnsupportedError("Range.PrintPreview is not implemented")
+
+    @method
+    def Speak(
+        self,
+        SpeakDirection: object = MISSING,  # noqa: N803
+        SpeakFormulas: object = MISSING,  # noqa: N803
+    ) -> object:
+        del SpeakDirection, SpeakFormulas
+        raise VBAUnsupportedError("Range.Speak is not implemented")
 
     # A macro reaching a cell leaves Excel the cell's number format, which the next Subtotal gives its first label
     # in General's place (tests/fixtures/subtotals/, register_*): any property of a range read or written, and

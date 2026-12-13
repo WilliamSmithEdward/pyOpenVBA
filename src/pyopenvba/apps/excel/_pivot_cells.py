@@ -309,6 +309,14 @@ class PivotCell(ExcelObject):
     def ServerActions(self) -> object:
         raise error(1004, 'Unable to get the ServerActions property of the PivotCell class')
 
+    @member
+    def PivotColumnLine(self) -> object:
+        raise VBAUnsupportedError('PivotCell.PivotColumnLine is not implemented')
+
+    @member
+    def PivotRowLine(self) -> object:
+        raise VBAUnsupportedError('PivotCell.PivotRowLine is not implemented')
+
     def __init__(self, table: pivots.PivotTable, found: Role, cell: _model.Range) -> None:
         self.table, self.found, self.cell = table, found, cell
 

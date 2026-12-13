@@ -1,7 +1,7 @@
 """Embedded charts share their worksheet's drawing and cell state."""
 from __future__ import annotations
 
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
 import math

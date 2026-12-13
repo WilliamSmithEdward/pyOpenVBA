@@ -1,0 +1,26 @@
+{
+  "measured_at": "2026-12-13T02:07:35.129646+00:00",
+  "source": "Option Explicit\n\nPrivate Function Case_0(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim pc As PivotCache, pt As PivotTable, pf As PivotField\n    ws.Range(\"A1\").Value = \"Cat\": ws.Range(\"B1\").Value = \"Val\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    Set pc = wb.PivotCaches.Create(xlDatabase, ws.Range(\"A1:B2\"))\n    Set pt = pc.CreatePivotTable(ws.Range(\"E1\"), \"PT1\")\n    Set pf = pt.PivotFields(\"Cat\")\n    pf.Orientation = xlRowField\n    pt.AddDataField pt.PivotFields(\"Val\"), \"Sum of Val\", xlSum\n    pt.ApplyLayout\n    ans = \"ok|\" & pt.TableRange1.Address(False, False)\n    Case_0 = ans\nEnd Function\n\nPrivate Function Case_1(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim pc As PivotCache, pt As PivotTable, pf As PivotField\n    ws.Range(\"A1\").Value = \"Cat\": ws.Range(\"B1\").Value = \"Val\"\n    ws.Range(\"A2\").Value = \"X\": ws.Range(\"B2\").Value = 10\n    Set pc = wb.PivotCaches.Create(xlDatabase, ws.Range(\"A1:B2\"))\n    Set pt = pc.CreatePivotTable(ws.Range(\"E1\"), \"PT1\")\n    Set pf = pt.PivotFields(\"Cat\")\n    ans = TypeName(pc.MemoryUsed) & \"|\" & (pc.MemoryUsed >= 0) & \"|\" & TypeName(pf.MemoryUsed) & \"|\" & (pf.MemoryUsed >= 0)\n    Case_1 = ans\nEnd Function\n\nPrivate Function Case_2(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim qt As QueryTable, s As String, p As String, e As String\n    Set qt = ws.QueryTables.Add(\"TEXT;C:\\nonexistent.txt\", ws.Range(\"A1\"))\n    s = TypeName(qt.Sort)\n    On Error Resume Next\n    p = TypeName(qt.Parameters)\n    If Err.Number <> 0 Then p = \"ERR \" & Err.Number: Err.Clear\n    e = CStr(qt.EditWebPage)\n    If Err.Number <> 0 Then e = \"ERR \" & Err.Number: Err.Clear\n    On Error GoTo 0\n    ans = s & \"|\" & p & \"|\" & e\n    Case_2 = ans\nEnd Function\n\nPrivate Function Case_3(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim i As Long, f As Double, c As Double, s As Double\n    For i = 1 To 12\n    ws.Cells(i, 1).Value = i\n    ws.Cells(i, 2).Value = 10 + 2 * i\n    Next i\n    f = Application.WorksheetFunction.Forecast_ETS(13, ws.Range(\"B1:B12\"), ws.Range(\"A1:A12\"), 0, 1, 1)\n    c = Application.WorksheetFunction.Forecast_ETS_ConfInt(13, ws.Range(\"B1:B12\"), ws.Range(\"A1:A12\"), 0.95, 0, 1, 1)\n    s = Application.WorksheetFunction.Forecast_ETS_Seasonality(ws.Range(\"B1:B12\"), ws.Range(\"A1:A12\"), 1, 1)\n    ans = Round(f, 4) & \"|\" & Round(c, 4) & \"|\" & s\n    Case_3 = ans\nEnd Function\n\nPrivate Function Case_4(ByVal wb As Workbook, ByVal ws As Worksheet) As String\n    Dim ans As String\n    Dim i As Long, k As Long, parts As String\n    For i = 1 To 12\n    ws.Cells(i, 1).Value = i\n    ws.Cells(i, 2).Value = 10 + 2 * i\n    Next i\n    For k = 1 To 8\n    If k > 1 Then parts = parts & \",\"\n    parts = parts & k & \":\" & Round(Application.WorksheetFunction.Forecast_ETS_STAT(ws.Range(\"B1:B12\"), ws.Range(\"A1:A12\"), k, 0, 1, 1), 4)\n    Next k\n    ans = parts\n    Case_4 = ans\nEnd Function\n\nPublic Function Probe(ByVal which As Long) As String\n    Dim wb As Workbook, ws As Worksheet, ans As String\n    Set wb = Workbooks.Add(xlWBATWorksheet)\n    Set ws = wb.Worksheets(1)\n    On Error GoTo Failed\n    Select Case which\n    Case 0\n        ans = Case_0(wb, ws)\n    Case 1\n        ans = Case_1(wb, ws)\n    Case 2\n        ans = Case_2(wb, ws)\n    Case 3\n        ans = Case_3(wb, ws)\n    Case 4\n        ans = Case_4(wb, ws)\n    End Select\nDone:\n    On Error Resume Next\n    wb.Close SaveChanges:=False\n    Probe = ans\n    Exit Function\nFailed:\n    ans = \"ERR \" & Err.Number\n    Resume Done\nEnd Function\n",
+  "cases": [
+    [
+      "pivottable_applylayout",
+      "ok|E1:F3"
+    ],
+    [
+      "pivot_memoryused",
+      "Long|True|Long|True"
+    ],
+    [
+      "querytable_sort_and_editwebpage_and_parameters",
+      "Sort|Parameters|"
+    ],
+    [
+      "forecast_ets_linear_series",
+      "36|0|0"
+    ],
+    [
+      "forecast_ets_stat_types",
+      "1:0.9,2:0.001,3:0,4:0,5:0,6:0,7:0,8:1"
+    ]
+  ]
+}

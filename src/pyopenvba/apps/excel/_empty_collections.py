@@ -47,6 +47,7 @@ KINDS = {
     'HPageBreaks': Kind('HPageBreaks', 9, 13, frozenset()),
     'VPageBreaks': Kind('VPageBreaks', 9, 13, frozenset()),
     'Pages': Kind('Pages', 9, 9, frozenset()),
+    'Parameters': Kind('Parameters', 9, 9, frozenset()),
 }
 
 

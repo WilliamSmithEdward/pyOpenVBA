@@ -352,49 +352,49 @@ Application,Workbooks,"property, read-only",As Workbooks,,VERIFIED,tests/fixture
 Application,WorkbookSync,event,"WorkbookSync(Wb As Workbook, SyncEventType As MsoSyncEventType)",,EXCLUDED,,Out of headless scope: it fires when a workbook syncs with its copy on a Document Workspace server
 Application,WorksheetFunction,"property, read-only",As WorksheetFunction,,VERIFIED,tests/fixtures/excel_model/probes.txt,
 Application,Worksheets,"property, read-only",As Sheets,,VERIFIED,tests/fixtures/core_reads.json; tests/test_excel_core_reads.py,Reads as Excel does on a new workbook.
-Arc,AddIndent,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads False. Set on a drawing loaded from a file, it is taken and kept nowhere, reading False and writing nothing, as Excel does (tests/fixtures/loaded_drawing_edits.json)."
-Arc,Application,"property, read-only",As Application,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,AutoScaleFont,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Taken, reads False and writes nothing, on a new or loaded drawing."
+Arc,AddIndent,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads False. Set on a drawing loaded from a file, it is taken and kept nowhere, reading False and writing nothing, as Excel does (tests/fixtures/loaded_drawing_edits.json)."
+Arc,Application,"property, read-only",As Application,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,AutoScaleFont,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Taken, reads False and writes nothing, on a new or loaded drawing."
 Arc,AutoSize,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,Reads False. Fitting a text box reports itself.
-Arc,Border,"property, read-only",As Border,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
-Arc,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,Border,"property, read-only",As Border,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
+Arc,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Arc,Caption,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Arc,Characters,"property, read-only",As Characters,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,Characters,"property, read-only",As Characters,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Arc,CheckSpelling,method,"CheckSpelling([CustomDictionary As Variant], [IgnoreUppercase As Variant], [AlwaysSuggest As Variant], [SpellLang As Variant]) As Variant",,PARTIAL,tests/test_excel_wave6.py,Registered on Arc; reports itself as unimplemented.
 Arc,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 Arc,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
 Arc,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Arc,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
-Arc,Delete,method,Delete() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,Delete,method,Delete() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Arc,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,A line's and an arc's report themselves.
-Arc,Enabled,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Arc,Enabled,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
 Arc,Font,"property, read-only",As Font,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Arc,Formula,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Links the text to one cell on the sheet, new or loaded: textlink and a TxLink field in the cell's font showing its text, which follows the cell. Reads the link with a space after it. Formula = """" keeps the text in a plain run. Ranges, other sheets, a cell in italic, underline, strikethrough or another size, a drawing with more than one run, relinking a link from a file, and the Font of a linked drawing report themselves."
-Arc,Height,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,HorizontalAlignment,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Arc,Index,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,Interior,"property, read-only",As Interior,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex and Pattern over the shape's fill. A picture's, and a text box's or arc's colour, report themselves."
-Arc,Left,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,Locked,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Arc,Height,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,HorizontalAlignment,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Arc,Index,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,Interior,"property, read-only",As Interior,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex and Pattern over the shape's fill. A picture's, and a text box's or arc's colour, report themselves."
+Arc,Left,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,Locked,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
 Arc,LockedText,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Turned off on a new or loaded drawing, the file says fLocksText=""0"". Turning a file's back on reports itself."
-Arc,Name,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,OnAction,not in the type library,,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,Name,property,As String,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,OnAction,not in the type library,,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Arc,Orientation,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads its text frame's orientation as Excel names it: xlHorizontal, xlUpward, xlDownward or xlVertical. Set on a drawing loaded from a file to xlUpward, xlDownward or xlVertical, it is written as Excel writes it (tests/fixtures/loaded_drawing_edits.json); xlHorizontal on text already horizontal writes nothing, where Excel writes vert=""horz"", and is not replayed."
-Arc,Parent,"property, read-only",As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,Placement,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Arc,PrintObject,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Arc,ReadingOrder,property,As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"As the shape's TextFrame: rtl on each paragraph, xlContext 1004, on a new or loaded drawing. A loaded drawing whose text is linked to a cell takes it too."
-Arc,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,Parent,"property, read-only",As Object,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,Placement,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Arc,PrintObject,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Arc,ReadingOrder,property,As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"As the shape's TextFrame: rtl on each paragraph, xlContext 1004, on a new or loaded drawing. A loaded drawing whose text is linked to a cell takes it too."
+Arc,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Arc,Text,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,Top,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,VerticalAlignment,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Arc,Visible,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Arc,Width,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Arc,ZOrder,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,Top,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,VerticalAlignment,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Arc,Visible,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Arc,Width,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Arc,ZOrder,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Arcs,_NewEnum,method,_NewEnum() As IUnknown,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,For Each walks the collection. Reading _NewEnum itself is not measured on this collection.
 Arcs,Add,method,"Add(X1 As Double, Y1 As Double, X2 As Double, Y2 As Double) As Arc",,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Arcs,AddIndent,property,As Boolean,,PARTIAL,tests/fixtures/old_collection_reads.json; tests/test_excel_old_collection_reads.py; tests/fixtures/old_collection_lets.json; tests/test_excel_old_collection_lets.py,"Read on the collection as Excel answers it, typed and late, on a saved and a made workbook, as each is, with every item alike and with one different. Set on the collection as Excel answers it, typed and late, in the session and after a save and a reopen (tests/fixtures/old_collection_lets.json)."
@@ -572,53 +572,53 @@ Borders,ThemeColor,property,As Variant,,PARTIAL,tests/fixtures/given_value_round
 Borders,TintAndShade,property,As Variant,,PARTIAL,tests/fixtures/format_properties.json; tests/test_excel_format_properties.py; tests/fixtures/range_format.json; tests/fixtures/format/formats_answers.json; tests/fixtures/format/border_storage.json; tests/test_live_excel_model_gate.py; tests/test_excel_conditional_border_context.py,"What it reads depends on what was given to earlier borders of the book, by a rule not known. Every kind of value on fresh and changed objects, both bindings, a save and reopen, and a save live Excel reads back. Late and early binding answer alike."
 Borders,Value,property,As Variant,,PARTIAL,tests/fixtures/format_properties.json; tests/test_excel_format_properties.py; tests/fixtures/range_format.json; tests/fixtures/format/formats_answers.json; tests/fixtures/format/border_storage.json; tests/test_live_excel_model_gate.py; tests/fixtures/rows_side.json; tests/test_excel_rows_side.py; tests/fixtures/rows_side_round_66111.json; tests/fixtures/rows_side_round_66112.json,"Every kind of value on fresh and changed objects, both bindings, a save and reopen, and a save live Excel reads back. Late and early binding answer alike. Null is not measured: the assignment ends Excel. A border set on more than half the rows down to the last row, short of row 1, follows Excel: the whole columns take it and the rows above get theirs back, as row formats or as cells, verified through held-out rounds 66111 and 66112 (tests/fixtures/rows_side*.json). On more than half the columns to the last column, short of whole columns, or on a sheet whose columns were formatted wide, it is refused (tests/fixtures/used_range.json)."
 Borders,Weight,property,As Variant,,PARTIAL,tests/fixtures/format_properties.json; tests/test_excel_format_properties.py; tests/fixtures/range_format.json; tests/fixtures/format/formats_answers.json; tests/fixtures/format/border_storage.json; tests/test_live_excel_model_gate.py; tests/fixtures/rows_side.json; tests/test_excel_rows_side.py; tests/fixtures/rows_side_round_66111.json; tests/fixtures/rows_side_round_66112.json,"Every kind of value on fresh and changed objects, both bindings, a save and reopen, and a save live Excel reads back. Late and early binding answer alike. Null is not measured: the assignment ends Excel. A border set on more than half the rows down to the last row, short of row 1, follows Excel: the whole columns take it and the rows above get theirs back, as row formats or as cells, verified through held-out rounds 66111 and 66112 (tests/fixtures/rows_side*.json). On more than half the columns to the last column, short of whole columns, or on a sheet whose columns were formatted wide, it is refused (tests/fixtures/used_range.json)."
-Button,Accelerator,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Accelerator,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,AddIndent,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads False, before and after a set. Set on a button loaded from a file or a new one, its VML gets JustLastX as Excel's does (tests/fixtures/loaded_control_edits.json, new_control_edits.json)."
-Button,Application,"property, read-only",As Application,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Application,"property, read-only",As Application,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,AutoScaleFont,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py; tests/fixtures/old_collection_leftovers.json; tests/test_excel_old_collection_leftovers.py,"Reads False. A new or loaded button takes a set and goes on reading False, writing nothing, as Excel does."
 Button,AutoSize,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,Reads what Excel answers for a new control; setting it is refused.
-Button,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,CancelButton,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/button_roles.json; tests/test_excel_old_collection_lets.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what Excel answers for a new control. Set on a button loaded from a file, it reads True for the session, and Excel reads none back from the file (tests/fixtures/loaded_control_edits.json). One button on a sheet holds it: setting it clears it on the others, and the other roles stay (tests/fixtures/button_roles.json). On a new button it reads True for the session, as in Excel; its save reports itself, as Excel reads the role from the DrawingML text body a new button gets, which the model does not write yet (tests/fixtures/new_control_edits.json)."
 Button,Caption,property,As String,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-Button,Characters,"property, read-only",As Characters,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Characters,"property, read-only",As Characters,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,CheckSpelling,method,"CheckSpelling([CustomDictionary As Variant], [IgnoreUppercase As Variant], [AlwaysSuggest As Variant], [SpellLang As Variant]) As Variant",,EXCLUDED,,Out of headless scope: it shows the spelling dialog; excluded with William's approval on 2026-11-25
 Button,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 Button,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
-Button,Creator,"property, read-only",As XlCreator,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
 Button,DefaultButton,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/button_roles.json; tests/test_excel_old_collection_lets.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what Excel answers for a new control. Set on a button loaded from a file, it reads True for the session, and Excel reads none back from the file (tests/fixtures/loaded_control_edits.json). One button on a sheet holds it: setting it clears it on the others, and the other roles stay (tests/fixtures/button_roles.json). On a new button it reads True for the session, as in Excel; its save reports itself, as Excel reads the role from the DrawingML text body a new button gets, which the model does not write yet (tests/fixtures/new_control_edits.json)."
-Button,Delete,method,Delete() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Delete,method,Delete() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,DismissButton,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what Excel answers for a new control. Set on a button loaded from a file, it reads True for the session, and Excel reads none back from the file (tests/fixtures/loaded_control_edits.json). On a new button it reads True for the session, as in Excel; its save reports itself, as Excel reads the role from the DrawingML text body a new button gets, which the model does not write yet (tests/fixtures/new_control_edits.json)."
 Button,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,Enabled,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Enabled,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,Font,"property, read-only",As Font,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,Formula,property,As String,,PARTIAL,tests/test_excel_old_controls.py; tests/fixtures/old_collection_rest.json; tests/fixtures/old_collection_rest_a.json; tests/fixtures/old_collection_rest_b.json; tests/fixtures/old_collection_rest_c.json; tests/fixtures/old_collection_rest_d.json; tests/test_excel_old_collection_rest.py,"Links the caption to one cell on the sheet, new or loaded: it shows the cell's text and follows it, the VML gets FmlaTxbx and text=""t"" on its lock, and it reads back the cell as given, without the = (""=B2"" reads B2). Formula = """" keeps the caption as it shows. Held-out rounds c and d 10 of 10 on one commit, at StandardHeight 15. Ranges, other sheets, an empty cell, changing a link a file holds, and setting the caption of a linked button report themselves."
-Button,Height,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Height,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,HelpButton,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/button_roles.json; tests/test_excel_old_collection_lets.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what Excel answers for a new control. Set on a button loaded from a file, it reads True for the session, and Excel reads none back from the file (tests/fixtures/loaded_control_edits.json). One button on a sheet holds it: setting it clears it on the others, and the other roles stay (tests/fixtures/button_roles.json). On a new button it reads True for the session, as in Excel; its save reports itself, as Excel reads the role from the DrawingML text body a new button gets, which the model does not write yet (tests/fixtures/new_control_edits.json)."
 Button,HorizontalAlignment,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what its DrawingML holds. Set on a button loaded from a file and laid out as measured, every value is written as Excel writes it, one of the alignments and Orientation at a time (tests/fixtures/button_text.json). On a new button the set reads as Excel's does for the session, and a set to the centred, horizontal layout it has saves; any other reports itself at the save, as Excel reads it from the DrawingML text body a new button gets, which the model does not write yet (tests/fixtures/new_control_edits.json)."
-Button,Index,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,Left,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,Locked,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-Button,LockedText,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,Name,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,OnAction,not in the type library,,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Index,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Left,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Locked,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+Button,LockedText,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Name,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,OnAction,not in the type library,,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,Orientation,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what its DrawingML holds. Set on a button loaded from a file and laid out as measured, every value is written as Excel writes it, one of the alignments and Orientation at a time (tests/fixtures/button_text.json). On a new button the set reads as Excel's does for the session, and a set to the centred, horizontal layout it has saves; any other reports itself at the save, as Excel reads it from the DrawingML text body a new button gets, which the model does not write yet (tests/fixtures/new_control_edits.json)."
-Button,Parent,"property, read-only",As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Parent,"property, read-only",As Object,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,PhoneticAccelerator,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads an empty string; a control loaded from a file or a new one takes one and goes on reading none, writing nothing, as Excel does (tests/fixtures/button_text.json, new_control_edits.json)."
-Button,Placement,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-Button,PrintObject,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Placement,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+Button,PrintObject,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,ReadingOrder,property,As Long,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads 27 whatever is set, and a button loaded from a file or a new one takes xlRTL, xlLTR and xlContext writing nothing, as Excel does (tests/fixtures/button_text.json, new_control_edits.json)."
-Button,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,Text,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,Top,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Top,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Button,VerticalAlignment,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what its DrawingML holds; Justify and Distributed read back Center after a reopen, as in Excel. Set on a button loaded from a file and laid out as measured, every value is written as Excel writes it, one of the alignments and Orientation at a time (tests/fixtures/button_text.json). On a new button the set reads as Excel's does for the session, and a set to the centred, horizontal layout it has saves; any other reports itself at the save, as Excel reads it from the DrawingML text body a new button gets, which the model does not write yet (tests/fixtures/new_control_edits.json)."
-Button,Visible,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-Button,Width,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-Button,ZOrder,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,Visible,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+Button,Width,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+Button,ZOrder,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 Buttons,_NewEnum,method,_NewEnum() As IUnknown,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,For Each walks the collection. Reading _NewEnum itself is not measured on this collection.
 Buttons,Accelerator,property,As Variant,,PARTIAL,tests/fixtures/old_collection_reads.json; tests/test_excel_old_collection_reads.py; tests/fixtures/old_collection_lets.json; tests/test_excel_old_collection_lets.py,"Read on the collection as Excel answers it, typed and late, on a saved and a made workbook, as each is, with every item alike and with one different. Set on the collection as Excel answers it, typed and late, in the session and after a save and a reopen (tests/fixtures/old_collection_lets.json)."
 Buttons,Add,method,"Add(Left As Double, Top As Double, Width As Double, Height As Double) As Button",,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
@@ -1018,46 +1018,46 @@ ChartTitle,Text,property,As String,,PARTIAL,tests/fixtures/excel_chart_objects.j
 ChartTitle,Top,property,As Double,,PARTIAL,tests/test_excel_chart_wave4.py,Registered on ChartTitle; reports itself as unimplemented because chart-element layout depends on native font rendering.
 ChartTitle,VerticalAlignment,property,As Variant,,PARTIAL,tests/fixtures/chart_title.json; tests/test_excel_chart_title.py,"Excel accepts a set and keeps the title centred, so it reads xlCenter and writes nothing."
 ChartTitle,Width,"property, read-only",As Double,,PARTIAL,tests/test_excel_chart_wave4.py,Registered on ChartTitle; reports itself as unimplemented because chart-element layout depends on native font rendering.
-CheckBox,_Default,property,As Long,,PARTIAL,tests/fixtures/old_collection_rest.json; tests/fixtures/old_collection_rest_a.json; tests/fixtures/old_collection_rest_b.json; tests/fixtures/old_collection_rest_c.json; tests/fixtures/old_collection_rest_d.json; tests/test_excel_old_collection_rest.py,"Typed, Value as a Long (1, 2 for mixed, or xlOff), on the file's check box and a new one; a set, and a Let to the control, sets Value, 0 turning it off. Read where a value is wanted the control is Value, a Double or xlOff. Late bound Excel answers 438 for it, as for every hidden member; the model follows the typed answers. Held-out rounds c and d 10 of 10 on one commit."
-CheckBox,Accelerator,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Application,"property, read-only",As Application,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,_Default,property,As Long,,VERIFIED,tests/fixtures/old_collection_rest.json; tests/fixtures/old_collection_rest_a.json; tests/fixtures/old_collection_rest_b.json; tests/fixtures/old_collection_rest_c.json; tests/fixtures/old_collection_rest_d.json; tests/test_excel_old_collection_rest.py,"Typed, Value as a Long (1, 2 for mixed, or xlOff), on the file's check box and a new one; a set, and a Let to the control, sets Value, 0 turning it off. Read where a value is wanted the control is Value, a Double or xlOff. Late bound Excel answers 438 for it, as for every hidden member; the model follows the typed answers. Held-out rounds c and d 10 of 10 on one commit."
+CheckBox,Accelerator,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Application,"property, read-only",As Application,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 CheckBox,Border,"property, read-only",As Border,,PARTIAL,tests/test_excel_wave6.py,Registered on CheckBox; reports itself as unimplemented.
-CheckBox,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Caption,property,As String,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-CheckBox,Characters,"property, read-only",As Characters,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Caption,property,As String,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+CheckBox,Characters,"property, read-only",As Characters,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 CheckBox,CheckSpelling,method,"CheckSpelling([CustomDictionary As Variant], [IgnoreUppercase As Variant], [AlwaysSuggest As Variant], [SpellLang As Variant]) As Variant",,EXCLUDED,,Out of headless scope: it shows the spelling dialog; excluded with William's approval on 2026-11-25
 CheckBox,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 CheckBox,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
-CheckBox,Creator,"property, read-only",As XlCreator,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 CheckBox,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
-CheckBox,Delete,method,Delete() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Delete,method,Delete() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 CheckBox,Display3DShading,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what the control's part holds, off on a new control. Set on a new control, it is written as Excel writes it, and Excel reads the model's file as its own (tests/fixtures/new_control_edits.json)."
 CheckBox,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Enabled,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Height,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Index,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Enabled,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Height,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Index,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 CheckBox,Interior,"property, read-only",As Interior,,PARTIAL,tests/test_excel_wave6.py,Registered on CheckBox; reports itself as unimplemented.
-CheckBox,Left,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,LinkedCell,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Locked,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-CheckBox,LockedText,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Name,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,OnAction,not in the type library,,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Parent,"property, read-only",As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Left,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,LinkedCell,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Locked,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+CheckBox,LockedText,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Name,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,OnAction,not in the type library,,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Parent,"property, read-only",As Object,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 CheckBox,PhoneticAccelerator,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads an empty string; a control loaded from a file or a new one takes one and goes on reading none, writing nothing, as Excel does (tests/fixtures/button_text.json, new_control_edits.json)."
-CheckBox,Placement,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-CheckBox,PrintObject,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Text,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Top,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Value,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,Visible,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-CheckBox,Width,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-CheckBox,ZOrder,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Placement,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+CheckBox,PrintObject,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Text,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Top,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Value,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,Visible,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+CheckBox,Width,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+CheckBox,ZOrder,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 CheckBoxes,_Default,property,As Long,,PARTIAL,tests/fixtures/old_collection_defaults.json; tests/test_excel_old_collection_defaults.py,"Typed, the items' Value: reads 1004 as Value over them does, even where they agree, and a set reaches every item's Value. Read where a value is wanted the collection is 1004, typed and late. Late bound, Excel answers 438 for [_Default], as for every hidden member; the model follows the typed answers."
 CheckBoxes,_NewEnum,method,_NewEnum() As IUnknown,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,For Each walks the collection. Reading _NewEnum itself is not measured on this collection.
 CheckBoxes,Accelerator,property,As Variant,,PARTIAL,tests/fixtures/old_collection_reads.json; tests/test_excel_old_collection_reads.py; tests/fixtures/old_collection_lets.json; tests/test_excel_old_collection_lets.py,"Read on the collection as Excel answers it, typed and late, on a saved and a made workbook, as each is, with every item alike and with one different. Set on the collection as Excel answers it, typed and late, in the session and after a save and a reopen (tests/fixtures/old_collection_lets.json)."
@@ -1560,49 +1560,49 @@ DrawingObjects,Visible,property,As Boolean,no setter,PARTIAL,tests/fixtures/old_
 DrawingObjects,Width,property,As Double,no setter,PARTIAL,tests/fixtures/old_collection_geometry.json; tests/fixtures/old_collection_top_split.json; tests/test_excel_old_collection_geometry.py,"Reads 1004 over two or more items, typed and late, even where they agree. Setting it is measured, an arc taking half, and not registered here. Measured at StandardHeight 14.5 (144 DPI); the model emulates 96 DPI, so a position read from the file or a size off the pixels differs there, and only the member set on values on both displays' pixels is replayed."
 DrawingObjects,ZOrder,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_collection_reads.json; tests/test_excel_old_collection_reads.py,"Read on the collection as Excel answers it, typed and late, on a saved and a made workbook, as each is, with every item alike and with one different. Setting it on the collection is measured in tests/fixtures/old_collection_lets.json, not yet replayed."
 DropDown,_Default,property,As Long,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,"Aliases Value as Long, matching CheckBox and OptionButton _Default."
-DropDown,AddItem,method,"AddItem(Text As Variant, [Index As Variant]) As Variant",,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Application,"property, read-only",As Application,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Caption,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Characters,"property, read-only",As Characters,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,AddItem,method,"AddItem(Text As Variant, [Index As Variant]) As Variant",,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Application,"property, read-only",As Application,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Caption,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Characters,"property, read-only",As Characters,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 DropDown,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 DropDown,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
-DropDown,Creator,"property, read-only",As XlCreator,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 DropDown,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
-DropDown,Delete,method,Delete() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Delete,method,Delete() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 DropDown,Display3DShading,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what the control's part holds, off on a new control. Set on a new control, it is written as Excel writes it, and Excel reads the model's file as its own (tests/fixtures/new_control_edits.json)."
-DropDown,DropDownLines,property,As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,DropDownLines,property,As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 DropDown,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Enabled,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Height,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Index,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Left,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,LinkedCell,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Enabled,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Height,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Index,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Left,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,LinkedCell,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 DropDown,LinkedObject,"property, read-only",As Variant,,PARTIAL,tests/fixtures/old_collection_members.json; tests/test_excel_old_collection_members.py; tests/fixtures/old_collection_edits.json; tests/test_excel_old_collection_edits.py,Reads as measured with nothing linked; setting it is refused.
-DropDown,List,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,ListCount,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,ListFillRange,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,ListIndex,property,As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Locked,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-DropDown,Name,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,OnAction,not in the type library,,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Parent,"property, read-only",As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Placement,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-DropDown,PrintObject,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,RemoveAllItems,method,RemoveAllItems() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,RemoveItem,method,"RemoveItem(Index As Long, [Count As Variant]) As Variant",,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,List,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,ListCount,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,ListFillRange,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,ListIndex,property,As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Locked,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+DropDown,Name,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,OnAction,not in the type library,,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Parent,"property, read-only",As Object,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Placement,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+DropDown,PrintObject,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,RemoveAllItems,method,RemoveAllItems() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,RemoveItem,method,"RemoveItem(Index As Long, [Count As Variant]) As Variant",,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 DropDown,Selected,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Text,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Top,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Value,property,As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,Visible,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-DropDown,Width,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-DropDown,ZOrder,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Text,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Top,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Value,property,As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,Visible,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+DropDown,Width,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+DropDown,ZOrder,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 DropDowns,_Default,property,As Long,,PARTIAL,tests/fixtures/old_collection_defaults.json; tests/test_excel_old_collection_defaults.py,"Typed, the items' Value: reads 1004 as Value over them does, even where they agree, and a set reaches every item's Value. Read where a value is wanted the collection is 1004, typed and late. Late bound, Excel answers 438 for [_Default], as for every hidden member; the model follows the typed answers."
 DropDowns,_NewEnum,method,_NewEnum() As IUnknown,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,For Each walks the collection. Reading _NewEnum itself is not measured on this collection.
 DropDowns,Add,method,"Add(Left As Double, Top As Double, Width As Double, Height As Double, [Editable As Variant]) As DropDown",no Editable,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
@@ -2138,37 +2138,37 @@ LegendKey,Shadow,property,As Boolean,,VERIFIED,tests/test_excel_chart_members_mo
 LegendKey,Smooth,property,As Boolean,,PARTIAL,tests/fixtures/unassessed_charts.json; tests/test_excel_unassessed_charts.py,"Its series', read and set; text is 13"
 LegendKey,Top,"property, read-only",As Double,,PARTIAL,tests/test_excel_chart_wave4.py,Registered on LegendKey; reports itself as unimplemented because chart-element layout depends on native font rendering.
 LegendKey,Width,"property, read-only",As Double,,PARTIAL,tests/test_excel_chart_wave4.py,Registered on LegendKey; reports itself as unimplemented because chart-element layout depends on native font rendering.
-Line,Application,"property, read-only",As Application,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Application,"property, read-only",As Application,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Line,ArrowHeadLength,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/line_arrowheads.json; tests/test_excel_line_arrowheads.py,"Sets both ends' length through the shape's LineFormat, new or loaded, and reads the end's."
 Line,ArrowHeadStyle,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/line_arrowheads.json; tests/test_excel_line_arrowheads.py,"Through the shape's LineFormat, new or loaded: Open and Closed set the end the line was drawn to, DoubleOpen and DoubleClosed both ends, None clears both, and only what was set is written. Reads the style its ends make; other ends, and values outside the five, report themselves."
 Line,ArrowHeadWidth,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/line_arrowheads.json; tests/test_excel_line_arrowheads.py,"Sets both ends' width through the shape's LineFormat, new or loaded, and reads the end's."
-Line,Border,"property, read-only",As Border,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
-Line,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Border,"property, read-only",As Border,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
+Line,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Line,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 Line,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
 Line,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Line,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
-Line,Delete,method,Delete() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Delete,method,Delete() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Line,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,A line's and an arc's report themselves.
-Line,Enabled,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Height,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Index,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Left,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Locked,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Name,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,OnAction,not in the type library,,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Parent,"property, read-only",As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Placement,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,PrintObject,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Top,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Visible,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,Width,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Line,ZOrder,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Enabled,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Height,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Index,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Left,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Locked,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Name,property,As String,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,OnAction,not in the type library,,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Parent,"property, read-only",As Object,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Placement,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,PrintObject,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Top,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Visible,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,Width,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Line,ZOrder,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 LineFormat,Application,"property, read-only",As Object,,VERIFIED,tests/fixtures/object_trio.json; tests/test_excel_object_trio.py; tests/fixtures/shape_fill_line.json; tests/test_excel_shape_fill_line.py,Application itself on each way measured; assigning to it is error 450.
 LineFormat,BackColor,property,As ColorFormat,no setter,PARTIAL,tests/fixtures/shape_line_ends.json; tests/test_excel_shape_line_ends.py,A pattern takes it; with no pattern it leaves an empty solidFill. ShapeRange refused.
 LineFormat,BeginArrowheadLength,property,As MsoArrowheadLength,,PARTIAL,tests/fixtures/shape_line_ends.json; tests/test_excel_shape_line_ends.py,An open line only; else -2147024809. Written as set; a size is refused once the line is written out with its ends; ShapeRange refused.
@@ -2224,48 +2224,48 @@ Lines,Visible,property,As Boolean,,PARTIAL,tests/fixtures/old_collection_reads.j
 Lines,Width,property,As Double,,PARTIAL,tests/fixtures/old_collection_geometry.json; tests/fixtures/old_collection_top_split.json; tests/test_excel_old_collection_geometry.py,"Reads 1004 over two or more items, typed and late, even where they agree. A set gives each item the value, an arc half. Measured at StandardHeight 14.5 (144 DPI); the model emulates 96 DPI, so a position read from the file or a size off the pixels differs there, and only the member set on values on both displays' pixels is replayed."
 Lines,ZOrder,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_collection_reads.json; tests/test_excel_old_collection_reads.py,"Read on the collection as Excel answers it, typed and late, on a saved and a made workbook, as each is, with every item alike and with one different. Setting it on the collection is measured in tests/fixtures/old_collection_lets.json, not yet replayed."
 ListBox,_Default,property,As Long,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,"Aliases Value as Long, matching CheckBox and OptionButton _Default."
-ListBox,AddItem,method,"AddItem(Text As Variant, [Index As Variant]) As Variant",,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Application,"property, read-only",As Application,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Caption,not in the type library,,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,AddItem,method,"AddItem(Text As Variant, [Index As Variant]) As Variant",,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Application,"property, read-only",As Application,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Caption,not in the type library,,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 ListBox,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 ListBox,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
-ListBox,Creator,"property, read-only",As XlCreator,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 ListBox,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
-ListBox,Delete,method,Delete() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Delete,method,Delete() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 ListBox,Display3DShading,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what the control's part holds, off on a new control. Set on a new control, it is written as Excel writes it, and Excel reads the model's file as its own (tests/fixtures/new_control_edits.json)."
 ListBox,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Enabled,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Enabled,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 ListBox,Height,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Index,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Left,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,LinkedCell,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Index,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Left,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,LinkedCell,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 ListBox,LinkedObject,"property, read-only",As Variant,,PARTIAL,tests/fixtures/old_collection_members.json; tests/test_excel_old_collection_members.py; tests/fixtures/old_collection_edits.json; tests/test_excel_old_collection_edits.py,Reads as measured with nothing linked; setting it is refused.
-ListBox,List,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,ListCount,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,ListFillRange,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,ListIndex,property,As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Locked,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-ListBox,MultiSelect,property,As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Name,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,OnAction,not in the type library,,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Parent,"property, read-only",As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Placement,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-ListBox,PrintObject,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,RemoveAllItems,method,RemoveAllItems() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,RemoveItem,method,"RemoveItem(Index As Long, [Count As Variant]) As Variant",,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,List,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,ListCount,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,ListFillRange,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,ListIndex,property,As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Locked,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+ListBox,MultiSelect,property,As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Name,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,OnAction,not in the type library,,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Parent,"property, read-only",As Object,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Placement,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+ListBox,PrintObject,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,RemoveAllItems,method,RemoveAllItems() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,RemoveItem,method,"RemoveItem(Index As Long, [Count As Variant]) As Variant",,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 ListBox,Selected,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Text,not in the type library,,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Top,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Value,property,As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,Visible,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-ListBox,Width,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-ListBox,ZOrder,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Text,not in the type library,,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Top,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Value,property,As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,Visible,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+ListBox,Width,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+ListBox,ZOrder,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 ListBoxes,_Default,property,As Long,,PARTIAL,tests/fixtures/old_collection_defaults.json; tests/test_excel_old_collection_defaults.py,"Typed, the items' Value: reads 1004 as Value over them does, even where they agree, and a set reaches every item's Value. Read where a value is wanted the collection is 1004, typed and late. Late bound, Excel answers 438 for [_Default], as for every hidden member; the model follows the typed answers."
 ListBoxes,_NewEnum,method,_NewEnum() As IUnknown,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,For Each walks the collection. Reading _NewEnum itself is not measured on this collection.
 ListBoxes,Add,method,"Add(Left As Double, Top As Double, Width As Double, Height As Double) As ListBox",,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
@@ -2515,47 +2515,47 @@ OfficeTheme,Parent,"property, read-only",As Object,,PARTIAL,tests/fixtures/workb
 OfficeTheme,ThemeColorScheme,"property, read-only",As ThemeColorScheme,,PARTIAL,tests/fixtures/workbook_members.json; tests/test_excel_workbook_members.py,"Answers as Excel does over the measured cases, on a workbook with nothing of the kind."
 OfficeTheme,ThemeEffectScheme,"property, read-only",As ThemeEffectScheme,,PARTIAL,tests/fixtures/workbook_members.json; tests/test_excel_workbook_members.py,"Answers as Excel does over the measured cases, on a workbook with nothing of the kind."
 OfficeTheme,ThemeFontScheme,"property, read-only",As ThemeFontScheme,,PARTIAL,tests/fixtures/workbook_members.json; tests/test_excel_workbook_members.py,"Answers as Excel does over the measured cases, on a workbook with nothing of the kind."
-OptionButton,_Default,property,As Long,,PARTIAL,tests/fixtures/old_collection_rest.json; tests/fixtures/old_collection_rest_a.json; tests/fixtures/old_collection_rest_b.json; tests/fixtures/old_collection_rest_c.json; tests/fixtures/old_collection_rest_d.json; tests/test_excel_old_collection_rest.py,"Typed, Value as a Long (1 or xlOff), on the file's option button and a new one; a set, and a Let to the control, sets Value, 0 turning it off. Read where a value is wanted the control is Value, a Double or xlOff. Late bound Excel answers 438 for it, as for every hidden member; the model follows the typed answers. Held-out rounds c and d 10 of 10 on one commit."
-OptionButton,Accelerator,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Application,"property, read-only",As Application,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,_Default,property,As Long,,VERIFIED,tests/fixtures/old_collection_rest.json; tests/fixtures/old_collection_rest_a.json; tests/fixtures/old_collection_rest_b.json; tests/fixtures/old_collection_rest_c.json; tests/fixtures/old_collection_rest_d.json; tests/test_excel_old_collection_rest.py,"Typed, Value as a Long (1 or xlOff), on the file's option button and a new one; a set, and a Let to the control, sets Value, 0 turning it off. Read where a value is wanted the control is Value, a Double or xlOff. Late bound Excel answers 438 for it, as for every hidden member; the model follows the typed answers. Held-out rounds c and d 10 of 10 on one commit."
+OptionButton,Accelerator,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Application,"property, read-only",As Application,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 OptionButton,Border,"property, read-only",As Border,,PARTIAL,tests/test_excel_wave6.py,Registered on OptionButton; reports itself as unimplemented.
-OptionButton,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Caption,property,As String,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-OptionButton,Characters,"property, read-only",As Characters,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Caption,property,As String,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+OptionButton,Characters,"property, read-only",As Characters,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 OptionButton,CheckSpelling,method,"CheckSpelling([CustomDictionary As Variant], [IgnoreUppercase As Variant], [AlwaysSuggest As Variant], [SpellLang As Variant]) As Variant",,EXCLUDED,,Out of headless scope: it shows the spelling dialog; excluded with William's approval on 2026-11-25
 OptionButton,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 OptionButton,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
-OptionButton,Creator,"property, read-only",As XlCreator,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 OptionButton,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
-OptionButton,Delete,method,Delete() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Delete,method,Delete() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 OptionButton,Display3DShading,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads what the control's part holds, off on a new control. Set on a new control, it is written as Excel writes it, and Excel reads the model's file as its own (tests/fixtures/new_control_edits.json)."
 OptionButton,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Enabled,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Enabled,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 OptionButton,GroupBox,"property, read-only",As GroupBox,,PARTIAL,tests/fixtures/old_collection_members.json; tests/test_excel_old_collection_members.py; tests/fixtures/old_collection_edits.json; tests/test_excel_old_collection_edits.py,Nothing on a sheet with no group box; a sheet with group boxes reports itself.
-OptionButton,Height,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Index,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Height,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Index,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 OptionButton,Interior,"property, read-only",As Interior,,PARTIAL,tests/test_excel_wave6.py,Registered on OptionButton; reports itself as unimplemented.
-OptionButton,Left,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,LinkedCell,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Locked,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-OptionButton,LockedText,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Name,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,OnAction,not in the type library,,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Parent,"property, read-only",As Object,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Left,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,LinkedCell,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Locked,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+OptionButton,LockedText,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Name,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,OnAction,not in the type library,,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Parent,"property, read-only",As Object,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 OptionButton,PhoneticAccelerator,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py; tests/fixtures/new_control_edits.json; tests/test_excel_new_control_edits.py,"Reads an empty string; a control loaded from a file or a new one takes one and goes on reading none, writing nothing, as Excel does (tests/fixtures/button_text.json, new_control_edits.json)."
-OptionButton,Placement,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-OptionButton,PrintObject,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Text,property,As String,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Top,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Value,property,As Variant,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,Visible,property,As Boolean,,PARTIAL,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
-OptionButton,Width,property,As Double,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
-OptionButton,ZOrder,"property, read-only",As Long,,PARTIAL,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Placement,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+OptionButton,PrintObject,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Text,property,As String,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Top,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Value,property,As Variant,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,Visible,property,As Boolean,,VERIFIED,tests/test_excel_old_controls.py; tests/test_excel_loaded_control_edits.py,"As live Excel, on a control made here. Set on a control loaded from a file, written where Excel writes it (tests/fixtures/loaded_control_edits.json)."
+OptionButton,Width,property,As Double,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
+OptionButton,ZOrder,"property, read-only",As Long,,VERIFIED,tests/test_excel_old_controls.py,"As live Excel, on a control made here."
 OptionButtons,_Default,property,As Long,,PARTIAL,tests/fixtures/old_collection_defaults.json; tests/test_excel_old_collection_defaults.py,"Typed, the items' Value: reads 1004 as Value over them does, even where they agree, and a set reaches every item's Value. Read where a value is wanted the collection is 1004, typed and late. Late bound, Excel answers 438 for [_Default], as for every hidden member; the model follows the typed answers."
 OptionButtons,_NewEnum,method,_NewEnum() As IUnknown,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,For Each walks the collection. Reading _NewEnum itself is not measured on this collection.
 OptionButtons,Accelerator,property,As Variant,,PARTIAL,tests/fixtures/old_collection_reads.json; tests/test_excel_old_collection_reads.py; tests/fixtures/old_collection_lets.json; tests/test_excel_old_collection_lets.py,"Read on the collection as Excel answers it, typed and late, on a saved and a made workbook, as each is, with every item alike and with one different. Set on the collection as Excel answers it, typed and late, in the session and after a save and a reopen (tests/fixtures/old_collection_lets.json)."
@@ -2604,50 +2604,50 @@ Outline,Parent,"property, read-only",As Object,,VERIFIED,tests/fixtures/object_t
 Outline,ShowLevels,method,"ShowLevels([RowLevels As Variant], [ColumnLevels As Variant]) As Variant",,PARTIAL,tests/test_excel_outlines.py,"Measured ordinary whole-row/column outlines and persisted metadata; 12 generated-output controls passed native Excel readback; two additional exact coercion matrices cover fractional levels and separate summary-side Variant behavior; original raw summary-sides proof separately covers integer SummaryColumn=3 selecting Right; bounded work, automatic styles, heterogeneous reads and affected structural/range-copy operations remain limited; unparsed qualified axis-copy metadata is refused before destination creation; loaded and actual axis outline metadata must agree in both directions."
 Outline,SummaryColumn,property,As XlSummaryColumn,,PARTIAL,tests/test_excel_outlines.py,"Measured ordinary whole-row/column outlines and persisted metadata; 12 generated-output controls passed native Excel readback; two additional exact coercion matrices cover fractional levels and separate summary-side Variant behavior; original raw summary-sides proof separately covers integer SummaryColumn=3 selecting Right; bounded work, automatic styles, heterogeneous reads and affected structural/range-copy operations remain limited; unparsed qualified axis-copy metadata is refused before destination creation; loaded and actual axis outline metadata must agree in both directions."
 Outline,SummaryRow,property,As XlSummaryRow,,PARTIAL,tests/test_excel_outlines.py,"Measured ordinary whole-row/column outlines and persisted metadata; 12 generated-output controls passed native Excel readback; two additional exact coercion matrices cover fractional levels and separate summary-side Variant behavior; original raw summary-sides proof separately covers integer SummaryColumn=3 selecting Right; bounded work, automatic styles, heterogeneous reads and affected structural/range-copy operations remain limited; unparsed qualified axis-copy metadata is refused before destination creation; loaded and actual axis outline metadata must agree in both directions."
-Oval,AddIndent,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads False. Set on a drawing loaded from a file, it is taken and kept nowhere, reading False and writing nothing, as Excel does (tests/fixtures/loaded_drawing_edits.json)."
-Oval,Application,"property, read-only",As Application,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,AutoScaleFont,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Taken, reads False and writes nothing, on a new or loaded drawing."
+Oval,AddIndent,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads False. Set on a drawing loaded from a file, it is taken and kept nowhere, reading False and writing nothing, as Excel does (tests/fixtures/loaded_drawing_edits.json)."
+Oval,Application,"property, read-only",As Application,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,AutoScaleFont,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Taken, reads False and writes nothing, on a new or loaded drawing."
 Oval,AutoSize,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,Reads False. Fitting a text box reports itself.
-Oval,Border,"property, read-only",As Border,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
-Oval,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,Border,"property, read-only",As Border,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
+Oval,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Oval,Caption,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Oval,Characters,"property, read-only",As Characters,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,Characters,"property, read-only",As Characters,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Oval,CheckSpelling,method,"CheckSpelling([CustomDictionary As Variant], [IgnoreUppercase As Variant], [AlwaysSuggest As Variant], [SpellLang As Variant]) As Variant",,PARTIAL,tests/test_excel_wave6.py,Registered on Oval; reports itself as unimplemented.
 Oval,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 Oval,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
 Oval,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Oval,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
-Oval,Delete,method,Delete() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,Delete,method,Delete() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Oval,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,A line's and an arc's report themselves.
-Oval,Enabled,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Oval,Enabled,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
 Oval,Font,"property, read-only",As Font,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Oval,Formula,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Links the text to one cell on the sheet, new or loaded: textlink and a TxLink field in the cell's font showing its text, which follows the cell. Reads the link with a space after it. Formula = """" keeps the text in a plain run. Ranges, other sheets, a cell in italic, underline, strikethrough or another size, a drawing with more than one run, relinking a link from a file, and the Font of a linked drawing report themselves."
-Oval,Height,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,HorizontalAlignment,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Oval,Index,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,Interior,"property, read-only",As Interior,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex and Pattern over the shape's fill. A picture's, and a text box's or arc's colour, report themselves."
-Oval,Left,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,Locked,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Oval,Height,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,HorizontalAlignment,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Oval,Index,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,Interior,"property, read-only",As Interior,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex and Pattern over the shape's fill. A picture's, and a text box's or arc's colour, report themselves."
+Oval,Left,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,Locked,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
 Oval,LockedText,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Turned off on a new or loaded drawing, the file says fLocksText=""0"". Turning a file's back on reports itself."
-Oval,Name,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,OnAction,not in the type library,,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,Name,property,As String,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,OnAction,not in the type library,,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Oval,Orientation,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads its text frame's orientation as Excel names it: xlHorizontal, xlUpward, xlDownward or xlVertical. Set on a drawing loaded from a file to xlUpward, xlDownward or xlVertical, it is written as Excel writes it (tests/fixtures/loaded_drawing_edits.json); xlHorizontal on text already horizontal writes nothing, where Excel writes vert=""horz"", and is not replayed."
-Oval,Parent,"property, read-only",As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,Placement,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Oval,PrintObject,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Oval,ReadingOrder,property,As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"As the shape's TextFrame: rtl on each paragraph, xlContext 1004, on a new or loaded drawing. A loaded drawing whose text is linked to a cell takes it too."
-Oval,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,Parent,"property, read-only",As Object,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,Placement,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Oval,PrintObject,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Oval,ReadingOrder,property,As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"As the shape's TextFrame: rtl on each paragraph, xlContext 1004, on a new or loaded drawing. A loaded drawing whose text is linked to a cell takes it too."
+Oval,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Oval,Shadow,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Shadow = True writes the effectLst a new drawing gets, on a loaded one too. Taking it off, and a loaded drawing whose file gives it effects or theme effects, report themselves. A picture's only reads."
-Oval,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Oval,Text,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,Top,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,VerticalAlignment,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Oval,Visible,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Oval,Width,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Oval,ZOrder,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,Top,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,VerticalAlignment,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Oval,Visible,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Oval,Width,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Oval,ZOrder,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Ovals,_NewEnum,method,_NewEnum() As IUnknown,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,For Each walks the collection. Reading _NewEnum itself is not measured on this collection.
 Ovals,Add,method,"Add(Left As Double, Top As Double, Width As Double, Height As Double) As Oval",,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Ovals,AddIndent,property,As Boolean,,PARTIAL,tests/fixtures/old_collection_reads.json; tests/test_excel_old_collection_reads.py; tests/fixtures/old_collection_lets.json; tests/test_excel_old_collection_lets.py,"Read on the collection as Excel answers it, typed and late, on a saved and a made workbook, as each is, with every item alike and with one different. Set on the collection as Excel answers it, typed and late, in the session and after a save and a reopen (tests/fixtures/old_collection_lets.json)."
@@ -3594,51 +3594,51 @@ Range,Width,"property, read-only",As Variant,,VERIFIED,tests/fixtures/dimensions
 Range,Worksheet,"property, read-only",As Worksheet,,VERIFIED,tests/fixtures/excel_model/probes.txt,
 Range,WrapText,property,As Variant,,PARTIAL,tests/fixtures/given_value_rounds.json; tests/test_excel_given_values.py; tests/fixtures/range_held_kinds.json; tests/fixtures/format_properties.json; tests/test_excel_format_properties.py; tests/fixtures/range_format.json; tests/fixtures/format/formats_answers.json; tests/test_live_excel_model_gate.py; tests/fixtures/rows_side.json; tests/test_excel_rows_side.py; tests/fixtures/rows_side_round_66111.json; tests/fixtures/rows_side_round_66112.json,"Each kind of value, Currency, Date, Single, Decimal and ranges among them, typed and late bound, on two rounds of new values with the model's answers written down first and no difference. Every kind of value on fresh and changed objects, both bindings, a save and reopen, and a save live Excel reads back. Late and early binding answer alike. Back to PARTIAL: a held-out test found it wrong. A Currency or Date given as the value is converted by Excel at the property (text like $1.50 for a String, 1004 for a Boolean), which the model does not do. A format set on more than half the rows down to the last row, short of row 1, follows Excel: the whole columns take it and the rows above get theirs back, as row formats or as cells (tests/fixtures/rows_side*.json). Verified clean over held-out rounds 66111 and 66112 (tests/fixtures/rows_side_round_66111.json, tests/fixtures/rows_side_round_66112.json). On more than half the columns to the last column, short of whole columns, it is refused until the columns side is built (tests/fixtures/used_range.json)."
 Range,XPath,"property, read-only",As XPath,,PARTIAL,tests/test_excel_xml_maps.py; tests/fixtures/xml_maps.json; tests/fixtures/xml_maps,"Maps from a flat schema (leaves, or one repeating element of leaves and attributes), measured live with held-out rounds: Add, mapping cells and table columns, import, export, the saved parts read and written, and Excel opening the model's file. Nested repeats, validation shown, a map imported from a file being saved, and import without a map report themselves."
-Rectangle,AddIndent,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads False. Set on a drawing loaded from a file, it is taken and kept nowhere, reading False and writing nothing, as Excel does (tests/fixtures/loaded_drawing_edits.json)."
-Rectangle,Application,"property, read-only",As Application,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,AutoScaleFont,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Taken, reads False and writes nothing, on a new or loaded drawing."
+Rectangle,AddIndent,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads False. Set on a drawing loaded from a file, it is taken and kept nowhere, reading False and writing nothing, as Excel does (tests/fixtures/loaded_drawing_edits.json)."
+Rectangle,Application,"property, read-only",As Application,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,AutoScaleFont,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Taken, reads False and writes nothing, on a new or loaded drawing."
 Rectangle,AutoSize,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,Reads False. Fitting a text box reports itself.
-Rectangle,Border,"property, read-only",As Border,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
-Rectangle,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,Border,"property, read-only",As Border,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
+Rectangle,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangle,Caption,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Rectangle,Characters,"property, read-only",As Characters,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,Characters,"property, read-only",As Characters,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangle,CheckSpelling,method,"CheckSpelling([CustomDictionary As Variant], [IgnoreUppercase As Variant], [AlwaysSuggest As Variant], [SpellLang As Variant]) As Variant",,PARTIAL,tests/test_excel_wave6.py,Registered on Rectangle; reports itself as unimplemented.
 Rectangle,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 Rectangle,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
 Rectangle,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangle,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
-Rectangle,Delete,method,Delete() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,Delete,method,Delete() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangle,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,A line's and an arc's report themselves.
-Rectangle,Enabled,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Rectangle,Enabled,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
 Rectangle,Font,"property, read-only",As Font,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangle,Formula,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Links the text to one cell on the sheet, new or loaded: textlink and a TxLink field in the cell's font showing its text, which follows the cell. Reads the link with a space after it. Formula = """" keeps the text in a plain run. Ranges, other sheets, a cell in italic, underline, strikethrough or another size, a drawing with more than one run, relinking a link from a file, and the Font of a linked drawing report themselves."
-Rectangle,Height,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,HorizontalAlignment,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Rectangle,Index,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,Interior,"property, read-only",As Interior,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex and Pattern over the shape's fill. A picture's, and a text box's or arc's colour, report themselves."
-Rectangle,Left,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,Locked,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Rectangle,Height,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,HorizontalAlignment,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Rectangle,Index,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,Interior,"property, read-only",As Interior,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex and Pattern over the shape's fill. A picture's, and a text box's or arc's colour, report themselves."
+Rectangle,Left,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,Locked,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
 Rectangle,LockedText,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Turned off on a new or loaded drawing, the file says fLocksText=""0"". Turning a file's back on reports itself."
-Rectangle,Name,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,OnAction,not in the type library,,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,Name,property,As String,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,OnAction,not in the type library,,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangle,Orientation,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads its text frame's orientation as Excel names it: xlHorizontal, xlUpward, xlDownward or xlVertical. Set on a drawing loaded from a file to xlUpward, xlDownward or xlVertical, it is written as Excel writes it (tests/fixtures/loaded_drawing_edits.json); xlHorizontal on text already horizontal writes nothing, where Excel writes vert=""horz"", and is not replayed."
-Rectangle,Parent,"property, read-only",As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,Placement,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Rectangle,PrintObject,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Rectangle,ReadingOrder,property,As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"As the shape's TextFrame: rtl on each paragraph, xlContext 1004, on a new or loaded drawing. A loaded drawing whose text is linked to a cell takes it too."
+Rectangle,Parent,"property, read-only",As Object,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,Placement,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Rectangle,PrintObject,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Rectangle,ReadingOrder,property,As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"As the shape's TextFrame: rtl on each paragraph, xlContext 1004, on a new or loaded drawing. A loaded drawing whose text is linked to a cell takes it too."
 Rectangle,RoundedCorners,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Turned on, new or loaded, the preset becomes roundRect, and a rectangle with Excel's own name reads as ""Rounded Rectangle"" and is saved as ""Rectangle: Rounded Corners""; a text box keeps its name. Turning it off reports itself."
-Rectangle,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangle,Shadow,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Shadow = True writes the effectLst a new drawing gets, on a loaded one too. Taking it off, and a loaded drawing whose file gives it effects or theme effects, report themselves. A picture's only reads."
-Rectangle,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangle,Text,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,Top,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,VerticalAlignment,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Rectangle,Visible,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-Rectangle,Width,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-Rectangle,ZOrder,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,Top,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,VerticalAlignment,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Rectangle,Visible,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+Rectangle,Width,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+Rectangle,ZOrder,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangles,_NewEnum,method,_NewEnum() As IUnknown,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,For Each walks the collection. Reading _NewEnum itself is not measured on this collection.
 Rectangles,Add,method,"Add(Left As Double, Top As Double, Width As Double, Height As Double) As Rectangle",,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 Rectangles,AddIndent,property,As Boolean,,PARTIAL,tests/fixtures/old_collection_reads.json; tests/test_excel_old_collection_reads.py; tests/fixtures/old_collection_lets.json; tests/test_excel_old_collection_lets.py,"Read on the collection as Excel answers it, typed and late, on a saved and a made workbook, as each is, with every item alike and with one different. Set on the collection as Excel answers it, typed and late, in the session and after a save and a reopen (tests/fixtures/old_collection_lets.json)."
@@ -4271,51 +4271,51 @@ TableStyles,Count,"property, read-only",As Long,,PARTIAL,tests/fixtures/collecti
 TableStyles,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/fixtures/object_trio.json; tests/test_excel_object_trio.py; tests/fixtures/table_styles.json; tests/test_excel_table_styles.py,"xlCreatorCode, 1480803660, a Long, on each way measured; assigning to it is error 450."
 TableStyles,Item,method,Item(Index As Variant) As TableStyle,,PARTIAL,tests/fixtures/collection_items.json; tests/test_excel_collection_items.py; tests/fixtures/table_styles.json; tests/test_excel_table_styles.py; tests/fixtures/table_style_custom/; tests/test_excel_table_style_custom.py,"Built-in styles are measured, and a workbook's own styles after them, found by name in any case before a built-in one. A workbook with slicer or timeline styles of its own reports a gap."
 TableStyles,Parent,"property, read-only",As Object,,VERIFIED,tests/fixtures/object_trio.json; tests/test_excel_object_trio.py; tests/fixtures/table_styles.json; tests/test_excel_table_styles.py,"Workbook, by the way it is reached; Set o.Parent is the error set_parent_error gives."
-TextBox,AddIndent,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads False. Set on a drawing loaded from a file, it is taken and kept nowhere, reading False and writing nothing, as Excel does (tests/fixtures/loaded_drawing_edits.json)."
-TextBox,Application,"property, read-only",As Application,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,AutoScaleFont,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Taken, reads False and writes nothing, on a new or loaded drawing."
+TextBox,AddIndent,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads False. Set on a drawing loaded from a file, it is taken and kept nowhere, reading False and writing nothing, as Excel does (tests/fixtures/loaded_drawing_edits.json)."
+TextBox,Application,"property, read-only",As Application,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,AutoScaleFont,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py,"Taken, reads False and writes nothing, on a new or loaded drawing."
 TextBox,AutoSize,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,Reads False. Fitting a text box reports itself.
-TextBox,Border,"property, read-only",As Border,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
-TextBox,BottomRightCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,BringToFront,method,BringToFront() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,Border,"property, read-only",As Border,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex, LineStyle and Weight xlThick over the shape's line. A picture's and a text box's colour report themselves."
+TextBox,BottomRightCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,BringToFront,method,BringToFront() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBox,Caption,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-TextBox,Characters,"property, read-only",As Characters,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,Characters,"property, read-only",As Characters,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBox,CheckSpelling,method,"CheckSpelling([CustomDictionary As Variant], [IgnoreUppercase As Variant], [AlwaysSuggest As Variant], [SpellLang As Variant]) As Variant",,EXCLUDED,,Out of headless scope: it shows the spelling dialog; excluded with William's approval on 2026-11-25
 TextBox,Copy,method,Copy() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Copy; reports itself as unimplemented until shape clipboard/rendering is built.
 TextBox,CopyPicture,method,"CopyPicture([Appearance As XlPictureAppearance], [Format As XlCopyPictureFormat]) As Variant",,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.CopyPicture; reports itself as unimplemented until shape clipboard/rendering is built.
 TextBox,Creator,"property, read-only",As XlCreator,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBox,Cut,method,Cut() As Variant,,PARTIAL,tests/test_excel_legacy_drawings_wave2.py,Delegates to Shape.Cut; reports itself as unimplemented until shape clipboard/rendering is built.
-TextBox,Delete,method,Delete() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,Delete,method,Delete() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBox,Duplicate,method,Duplicate() As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,A line's and an arc's report themselves.
-TextBox,Enabled,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+TextBox,Enabled,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
 TextBox,Font,"property, read-only",As Font,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBox,Formula,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py; tests/fixtures/drawing_text_links.json; tests/test_excel_drawing_text_links.py; tests/fixtures/old_collection_rest.json; tests/test_excel_old_collection_rest.py,"Links the text to one cell on the sheet, new or loaded: textlink and a TxLink field in the cell's font showing its text, which follows the cell. Reads the link with a space after it. Formula = """" keeps the text in a plain run. A link from the file moves to another cell with a new field id, and taken off leaves textlink empty and the field a plain run in its lang and size (held-out rounds c and d 10 of 10). Ranges, other sheets, a cell in italic, underline, strikethrough or another size, a drawing with more than one run, and the Font of a linked drawing report themselves."
-TextBox,Height,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,HorizontalAlignment,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-TextBox,Index,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,Interior,"property, read-only",As Interior,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex and Pattern over the shape's fill. A picture's, and a text box's or arc's colour, report themselves."
-TextBox,Left,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,Locked,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+TextBox,Height,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,HorizontalAlignment,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+TextBox,Index,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,Interior,"property, read-only",As Interior,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,"Color, ColorIndex and Pattern over the shape's fill. A picture's, and a text box's or arc's colour, report themselves."
+TextBox,Left,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,Locked,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
 TextBox,LockedText,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Turned off on a new or loaded drawing, the file says fLocksText=""0"". Turning a file's back on reports itself."
-TextBox,Name,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,OnAction,not in the type library,,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,Name,property,As String,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,OnAction,not in the type library,,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBox,Orientation,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Reads its text frame's orientation as Excel names it: xlHorizontal, xlUpward, xlDownward or xlVertical. Set on a drawing loaded from a file to xlUpward, xlDownward or xlVertical, it is written as Excel writes it (tests/fixtures/loaded_drawing_edits.json); xlHorizontal on text already horizontal writes nothing, where Excel writes vert=""horz"", and is not replayed."
-TextBox,Parent,"property, read-only",As Object,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,Placement,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-TextBox,PrintObject,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-TextBox,ReadingOrder,property,As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"As the shape's TextFrame: rtl on each paragraph, xlContext 1004, on a new or loaded drawing. A loaded drawing whose text is linked to a cell takes it too."
+TextBox,Parent,"property, read-only",As Object,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,Placement,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+TextBox,PrintObject,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+TextBox,ReadingOrder,property,As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"As the shape's TextFrame: rtl on each paragraph, xlContext 1004, on a new or loaded drawing. A loaded drawing whose text is linked to a cell takes it too."
 TextBox,RoundedCorners,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Turned on, new or loaded, the preset becomes roundRect, and a rectangle with Excel's own name reads as ""Rounded Rectangle"" and is saved as ""Rectangle: Rounded Corners""; a text box keeps its name. Turning it off reports itself."
-TextBox,Select,method,Select([Replace As Variant]) As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,SendToBack,method,SendToBack() As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,Select,method,Select([Replace As Variant]) As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,SendToBack,method,SendToBack() As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBox,Shadow,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,"Shadow = True writes the effectLst a new drawing gets, on a loaded one too. Taking it off, and a loaded drawing whose file gives it effects or theme effects, report themselves. A picture's only reads."
-TextBox,ShapeRange,"property, read-only",As ShapeRange,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,ShapeRange,"property, read-only",As ShapeRange,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBox,Text,property,As String,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,Top,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,TopLeftCell,"property, read-only",As Range,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,VerticalAlignment,property,As Variant,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-TextBox,Visible,property,As Boolean,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
-TextBox,Width,property,As Double,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
-TextBox,ZOrder,"property, read-only",As Long,,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,Top,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,TopLeftCell,"property, read-only",As Range,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,VerticalAlignment,property,As Variant,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+TextBox,Visible,property,As Boolean,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py; tests/fixtures/loaded_drawing_edits.json; tests/test_excel_loaded_drawing_edits.py,
+TextBox,Width,property,As Double,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
+TextBox,ZOrder,"property, read-only",As Long,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBoxes,_NewEnum,method,_NewEnum() As IUnknown,,VERIFIED,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,For Each walks the collection. Reading _NewEnum itself is not measured on this collection.
 TextBoxes,Add,method,"Add(Left As Double, Top As Double, Width As Double, Height As Double) As TextBox",,PARTIAL,tests/fixtures/old_drawings.json; tests/test_excel_old_drawings.py,
 TextBoxes,AddIndent,property,As Boolean,,PARTIAL,tests/fixtures/old_collection_reads.json; tests/test_excel_old_collection_reads.py; tests/fixtures/old_collection_lets.json; tests/test_excel_old_collection_lets.py,"Read on the collection as Excel answers it, typed and late, on a saved and a made workbook, as each is, with every item alike and with one different. Set on the collection as Excel answers it, typed and late, in the session and after a save and a reopen (tests/fixtures/old_collection_lets.json)."

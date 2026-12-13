@@ -193,8 +193,8 @@ def _decompress(
                         break
 
                     if (flag_byte >> bit) & 1:
-                        # Copy token — back-reference into already-decompressed output.
-                        if pos + 2 > n:
+                        # Copy token -- back-reference into already-decompressed output.
+                        if pos + 2 > chunk_end or pos + 2 > n:
                             raise _err("Truncated copy token.", pos)
                         token = data[pos] | data[pos + 1] << 8
                         pos += 2
@@ -206,6 +206,11 @@ def _decompress(
                             next_threshold = (1 << bit_count) + 1
                         length = (token & length_mask) + 3
                         offset = ((token & offset_mask) >> (16 - bit_count)) + 1
+                        if len(out) - decompressed_chunk_start + length > 4096:
+                            raise _err(
+                                "Decompressed chunk exceeds 4096 bytes.",
+                                pos - 2,
+                            )
 
                         copy_src = len(out) - offset
                         if copy_src < 0:
@@ -240,6 +245,11 @@ def _decompress(
                                and pos < n):
                             pos += 1
                             bit += 1
+                        if len(out) - decompressed_chunk_start + (pos - run_start) > 4096:
+                            raise _err(
+                                "Decompressed chunk exceeds 4096 bytes.",
+                                run_start,
+                            )
                         out += data[run_start:pos]
 
     return bytes(out), True

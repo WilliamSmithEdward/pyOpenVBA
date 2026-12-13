@@ -509,22 +509,29 @@ class VBAArray:
         VBA's Preserve keeps elements by subscript, and only the last
         dimension may change size; anything else is error 9.
         """
+        if preserve and self.bounds:
+            if len(bounds) != len(self.bounds):
+                raise error(ERR_SUBSCRIPT_OUT_OF_RANGE)
+            if any(old != new for old, new in zip(self.bounds[:-1], bounds[:-1])):
+                raise error(ERR_SUBSCRIPT_OUT_OF_RANGE)
+            if bounds[-1][0] != self.bounds[-1][0]:
+                # Only the last dimension's upper bound may move: (1 To 3) to (0 To 3) is error 9 (native probe).
+                raise error(ERR_SUBSCRIPT_OUT_OF_RANGE)
         fresh = VBAArray(bounds, element_type=self.element_type, element_factory=self.element_factory)
         fresh.auto_new = self.auto_new
         if not preserve or not self.bounds:
             # Preserving an unallocated array keeps nothing (native probe).
             return fresh
-        if len(bounds) != len(self.bounds):
-            raise error(ERR_SUBSCRIPT_OUT_OF_RANGE)
-        if any(old != new for old, new in zip(self.bounds[:-1], bounds[:-1])):
-            raise error(ERR_SUBSCRIPT_OUT_OF_RANGE)
-        if bounds[-1][0] != self.bounds[-1][0]:
-            # Only the last dimension's upper bound may move: (1 To 3) to (0 To 3) is error 9 (native probe).
-            raise error(ERR_SUBSCRIPT_OUT_OF_RANGE)
-        for flat in range(self.size):
-            subscripts = self._subscripts(flat)
-            if all(lower <= value <= upper for value, (lower, upper) in zip(subscripts, bounds)):
-                fresh.items[fresh.offset(subscripts)] = self.items[flat]
+        # Column-major layout with identical leading dimensions and last lower bound
+        # guarantees preserved elements occupy the contiguous prefix.
+        count = min(self.size, fresh.size)
+        if count:
+            preserved = self.items[:count]
+            fresh.items[:count] = preserved
+            for item in preserved:
+                binder = getattr(item, "vba_bind_array", None)
+                if callable(binder):
+                    binder(fresh)
         return fresh
 
     def _subscripts(self, flat: int) -> list[int]:

@@ -204,11 +204,21 @@ class RangeRef:
 
         ``C3:A1`` and ``A1:C3`` denote one block; Excel writes the second.
         """
-        top, bottom = sorted((self.start.row, self.end.row))
-        left, right = sorted((self.start.column, self.end.column))
+        if self.start.row <= self.end.row:
+            top, bottom = self.start.row, self.end.row
+            abs_top, abs_bottom = self.start.absolute_row, self.end.absolute_row
+        else:
+            top, bottom = self.end.row, self.start.row
+            abs_top, abs_bottom = self.end.absolute_row, self.start.absolute_row
+        if self.start.column <= self.end.column:
+            left, right = self.start.column, self.end.column
+            abs_left, abs_right = self.start.absolute_column, self.end.absolute_column
+        else:
+            left, right = self.end.column, self.start.column
+            abs_left, abs_right = self.end.absolute_column, self.start.absolute_column
         return RangeRef(
-            CellRef(top, left, self.start.absolute_row, self.start.absolute_column),
-            CellRef(bottom, right, self.end.absolute_row, self.end.absolute_column),
+            CellRef(top, left, abs_top, abs_left),
+            CellRef(bottom, right, abs_bottom, abs_right),
         )
 
     @property

@@ -611,7 +611,7 @@ def _cell_value(cell_xml: str, kind: str, strings: list[str]) -> object:
     if kind == "str":
         return _cell_text(raw.group(1) or "")
     if kind == "b":
-        return text.strip() not in ("0", "")
+        return text.strip().lower() not in ("0", "false", "")
     if kind == "e":
         from pyopenvba.formula._values import ERRORS, ExcelError
 

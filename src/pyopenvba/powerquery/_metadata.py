@@ -135,7 +135,9 @@ def unescape_path_part(part: str) -> str:
     at = 0
     while at < len(part):
         char = part[at]
-        if char == "%" and at + 2 < len(part) + 1:
+        if char == "%":
+            if at + 2 >= len(part):
+                raise PowerQueryError(f"{part!r} has a broken percent escape")
             try:
                 out.append(int(part[at + 1 : at + 3], 16))
             except ValueError:
@@ -184,7 +186,14 @@ class Entry:
         if kind == KIND_GUID:
             return uuid.UUID(body)
         if kind == KIND_TIME:
-            return _dt.datetime.strptime(body[:27] + "Z", "%Y-%m-%dT%H:%M:%S.%f0Z").replace(
+            stamp = body.rstrip("Z")
+            if "." in stamp:
+                head, frac = stamp.split(".", 1)
+                frac = frac[:6].ljust(6, "0")
+                return _dt.datetime.strptime(f"{head}.{frac}Z", "%Y-%m-%dT%H:%M:%S.%fZ").replace(
+                    tzinfo=_dt.timezone.utc
+                )
+            return _dt.datetime.strptime(f"{stamp}Z", "%Y-%m-%dT%H:%M:%SZ").replace(
                 tzinfo=_dt.timezone.utc
             )
         return self.raw

@@ -1007,6 +1007,32 @@ class ChartObjects(VBACollection, ItemDefault, Created):
     def ProtectChartObject(self) -> object:
         return False
 
+    @method
+    def Copy(self) -> object:
+        items = self.vba_items()
+        if len(items) == 1 and isinstance(items[0], ChartObject):
+            return items[0].Copy()
+        raise VBAUnsupportedError('ChartObjects.Copy is not implemented')
+
+    @method
+    def Cut(self) -> object:
+        items = self.vba_items()
+        if len(items) == 1 and isinstance(items[0], ChartObject):
+            return items[0].Cut()
+        raise VBAUnsupportedError('ChartObjects.Cut is not implemented')
+
+    @method
+    def CopyPicture(self, Appearance: object = MISSING, Format: object = MISSING) -> object:  # noqa: N803
+        from pyopenvba.apps.excel._output import copy_picture, given_arguments
+
+        return copy_picture(
+            self,
+            'ChartObjects',
+            self.sheet.book,
+            given_arguments(Appearance=Appearance, Format=Format),
+            shown=bool(self.vba_items()),
+        )
+
     # -- every chart at once (tests/fixtures/chart_object_more.json)
 
     def _shared(self, name: str) -> object:

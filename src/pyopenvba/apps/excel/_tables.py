@@ -1399,7 +1399,7 @@ class ListObject(HeldPart, ExcelObject):
         self._changed()
 
 
-class TableSlicers(VBACollection, ExcelObject):
+class TableSlicers(VBACollection, ItemDefault, ExcelObject):
     """ListObject.Slicers and PivotTable.Slicers: the model's tables have none."""
 
     vba_type_name = "Slicers"
@@ -1417,6 +1417,21 @@ class TableSlicers(VBACollection, ExcelObject):
     @member
     def Application(self) -> object:
         return self.owner.sheet.book.application
+
+    @method
+    def Add(
+        self,
+        SlicerDestination: object = MISSING,  # noqa: N803 - native named argument
+        Level: object = MISSING,  # noqa: N803 - native named argument
+        Name: object = MISSING,  # noqa: N803 - native named argument
+        Caption: object = MISSING,  # noqa: N803 - native named argument
+        Top: object = MISSING,  # noqa: N803 - native named argument
+        Left: object = MISSING,  # noqa: N803 - native named argument
+        Width: object = MISSING,  # noqa: N803 - native named argument
+        Height: object = MISSING,  # noqa: N803 - native named argument
+    ) -> object:
+        del SlicerDestination, Level, Name, Caption, Top, Left, Width, Height
+        raise error(5, "Invalid procedure call or argument")
 
 
 def _table_position(value: object) -> int:

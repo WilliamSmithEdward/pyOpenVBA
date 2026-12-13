@@ -29,7 +29,7 @@ import re
 from collections.abc import Callable
 from itertools import count
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 from pyopenvba._a1 import Area, column_letter, parse_area, quote_sheet, split_sheet
 from pyopenvba._xml import escape
@@ -239,6 +239,7 @@ def refresh_all(book: Workbook) -> None:
 
 class QueryTable(Created):
     vba_type_name = 'QueryTable'
+    raised_events: ClassVar[frozenset[str]] = frozenset({'BeforeRefresh', 'AfterRefresh'})
 
     def __init__(self, sheet: Worksheet, source: str, destination: Range, name: str, connection: str | None = None) -> None:
         self.sheet, self.source, self.destination, self.name = sheet, source, destination, name
@@ -369,7 +370,7 @@ class QueryTable(Created):
         return cast(list[int], found) if isinstance(found, list) else []
 
     def refresh(self) -> object:
-        from pyopenvba.apps.excel import _text_columns as columns
+        from pyopenvba.apps.excel import _events, _text_columns as columns
         from pyopenvba.apps.excel._protection import enforced
 
         if enforced(self.sheet) is not None:
@@ -380,10 +381,13 @@ class QueryTable(Created):
             raise VBAUnsupportedError('Refreshing a query table the file lost when a same-named one was deleted is not implemented')
         if self.setting('TextFileHeaderRow', False):
             raise VBAUnsupportedError('Refreshing a query table with TextFileHeaderRow set through its TextConnection is not implemented')
+        if _events.query_table_before_refresh(self):
+            return False
         rows = self._rows()
         origin = self.destination.areas[0]
         if not rows and self.setting('TextFileStartRow', 1) == 1:
             self.refreshed, self.emptied = True, True
+            _events.query_table_after_refresh(self, True)
             return True
         height, width = max(1, len(rows)), max([len(row) for row in rows] or [1])
         old = self.result_area()
@@ -401,6 +405,7 @@ class QueryTable(Created):
             self._fill_down(old, start.top + height - 1)
         self._named(Area(start.top, start.left, start.top + height - 1, start.left + width - 1, self.sheet.name))
         self.sheet.book.saved = False
+        _events.query_table_after_refresh(self, True)
         return True
 
     def _range(self, area: Area) -> Range:

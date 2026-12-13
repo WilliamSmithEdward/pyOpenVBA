@@ -1057,7 +1057,7 @@ class OldControls(VBACollection, Created):
 class Buttons(OldControls):
     vba_type_name = 'Buttons'
     kind = 'Button'
-    spread_reads = frozenset({'Accelerator', 'AddIndent', 'AutoScaleFont', 'CancelButton', 'Caption', 'Characters', 'DefaultButton', 'DismissButton', 'Enabled', 'Font', 'Formula', 'Height', 'HelpButton', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'PhoneticAccelerator', 'Placement', 'PrintObject', 'ReadingOrder', 'ShapeRange', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
+    spread_reads = frozenset({'Accelerator', 'AddIndent', 'AutoScaleFont', 'AutoSize', 'CancelButton', 'Caption', 'Characters', 'DefaultButton', 'DismissButton', 'Enabled', 'Font', 'Formula', 'Height', 'HelpButton', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'PhoneticAccelerator', 'Placement', 'PrintObject', 'ReadingOrder', 'ShapeRange', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width', 'ZOrder'})
     spread_sets = frozenset({'Accelerator', 'AddIndent', 'AutoScaleFont', 'CancelButton', 'Caption', 'DefaultButton', 'DismissButton', 'Enabled', 'Formula', 'Height', 'HelpButton', 'HorizontalAlignment', 'Left', 'Locked', 'LockedText', 'Orientation', 'PhoneticAccelerator', 'Placement', 'PrintObject', 'ReadingOrder', 'Text', 'Top', 'VerticalAlignment', 'Visible', 'Width'})
     parts = frozenset({'Characters', 'Font'})
     several = {'visible': True, 'autoscalefont': False, 'readingorder': VBAInt(27, 'Long')}

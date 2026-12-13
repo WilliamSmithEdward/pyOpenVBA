@@ -5,6 +5,7 @@ import struct
 
 import pytest
 
+from pyopenvba._a1 import parse_area, parse_reference
 from pyopenvba.apps.excel import _io as excel_io
 from pyopenvba.apps.excel._window_geometry import DISPLAYS, Grid, Layout, paged
 from pyopenvba.cfb import CFB, DirEntry
@@ -12,6 +13,7 @@ from pyopenvba.exceptions import PowerQueryError, VBAError, VBAProjectError
 from pyopenvba.formula._calc.reference import CellRef, RangeRef
 from pyopenvba.interpreter._values import VBAArray
 from pyopenvba.powerquery._metadata import KIND_TIME, Entry, unescape_path_part
+from pyopenvba.powerquery._section import Section
 from pyopenvba.vba import decompress
 
 
@@ -142,3 +144,39 @@ def test_window_geometry_beyond_and_paged_match_far_scroll() -> None:
     up_row, up_col = paged(back_grid, -2, -1)
     assert up_row <= 50000
     assert up_col <= 100
+
+
+def test_section_set_description_preserves_other_attributes() -> None:
+    src = (
+        "section Section1;\n"
+        '[ Description = "old", Documentation.Name = "Query1" ]\n'
+        "shared Query1 = 1;\n"
+    )
+    section = Section(src)
+    section.set_description("Query1", "updated")
+    assert section.description("Query1") == "updated"
+    assert 'Documentation.Name = "Query1"' in section.text
+
+    section.set_description("Query1", None)
+    assert section.description("Query1") is None
+    assert 'Documentation.Name = "Query1"' in section.text
+    assert "Description" not in section.text
+
+
+def test_a1_parse_area_rejects_mixed_corners_and_parse_reference_keeps_outer_parens() -> None:
+    with pytest.raises(ValueError):
+        parse_area("A:1")
+    with pytest.raises(ValueError):
+        parse_area("A1:B")
+    with pytest.raises(ValueError):
+        parse_area("1:A1")
+
+    # Wrapping parens around a whole union still strip cleanly.
+    areas = parse_reference("(A1:B2,C3:D4)")
+    assert len(areas) == 2
+    assert (areas[0].top, areas[0].left, areas[0].bottom, areas[0].right) == (1, 1, 2, 2)
+    assert (areas[1].top, areas[1].left, areas[1].bottom, areas[1].right) == (3, 3, 4, 4)
+
+    # Separate parenthesized pieces must not have their outer parens stripped across the comma.
+    with pytest.raises(ValueError):
+        parse_reference("(A1:B2),(C3:D4)")

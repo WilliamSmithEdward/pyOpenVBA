@@ -1,0 +1,912 @@
+{
+  "measured_at": "2026-12-14T20:44:24.356101+00:00",
+  "sources": {
+    "WSF_Part1": "Option Explicit\n\nPrivate Function M_0_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Aggregate(9, 4, ws.Range(\"A1:A5\")))\n    M_0_1_E = ans\n    Exit Function\nFailed:\n    M_0_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Aggregate(1, 4, ws.Range(\"A1:A5\")))\n    M_0_2_E = ans\n    Exit Function\nFailed:\n    M_0_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Aggregate(9, 4, ws.Range(\"A1:A5\")))\n    M_0_1_L = ans\n    Exit Function\nFailed:\n    M_0_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Aggregate(1, 4, ws.Range(\"A1:A5\")))\n    M_0_2_L = ans\n    Exit Function\nFailed:\n    M_0_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.AverageIf(ws.Range(\"B1:B5\"), \"a\", ws.Range(\"A1:A5\")))\n    M_1_1_E = ans\n    Exit Function\nFailed:\n    M_1_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.AverageIf(ws.Range(\"A1:A5\"), \">20\"))\n    M_1_2_E = ans\n    Exit Function\nFailed:\n    M_1_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.AverageIf(ws.Range(\"B1:B5\"), \"a\", ws.Range(\"A1:A5\")))\n    M_1_1_L = ans\n    Exit Function\nFailed:\n    M_1_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.AverageIf(ws.Range(\"A1:A5\"), \">20\"))\n    M_1_2_L = ans\n    Exit Function\nFailed:\n    M_1_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselI(1.5, 1), 8))\n    M_2_1_E = ans\n    Exit Function\nFailed:\n    M_2_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselI(2, 0), 8))\n    M_2_2_E = ans\n    Exit Function\nFailed:\n    M_2_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselI(1.5, 1), 8))\n    M_2_1_L = ans\n    Exit Function\nFailed:\n    M_2_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselI(2, 0), 8))\n    M_2_2_L = ans\n    Exit Function\nFailed:\n    M_2_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselJ(1.9, 2), 8))\n    M_3_1_E = ans\n    Exit Function\nFailed:\n    M_3_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselJ(1, 0), 8))\n    M_3_2_E = ans\n    Exit Function\nFailed:\n    M_3_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselJ(1.9, 2), 8))\n    M_3_1_L = ans\n    Exit Function\nFailed:\n    M_3_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselJ(1, 0), 8))\n    M_3_2_L = ans\n    Exit Function\nFailed:\n    M_3_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselK(1.5, 1), 8))\n    M_4_1_E = ans\n    Exit Function\nFailed:\n    M_4_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselK(2, 0), 8))\n    M_4_2_E = ans\n    Exit Function\nFailed:\n    M_4_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselK(1.5, 1), 8))\n    M_4_1_L = ans\n    Exit Function\nFailed:\n    M_4_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselK(2, 0), 8))\n    M_4_2_L = ans\n    Exit Function\nFailed:\n    M_4_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselY(2.5, 1), 8))\n    M_5_1_E = ans\n    Exit Function\nFailed:\n    M_5_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselY(2, 0), 8))\n    M_5_2_E = ans\n    Exit Function\nFailed:\n    M_5_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselY(2.5, 1), 8))\n    M_5_1_L = ans\n    Exit Function\nFailed:\n    M_5_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BesselY(2, 0), 8))\n    M_5_2_L = ans\n    Exit Function\nFailed:\n    M_5_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Beta_Dist(2, 8, 10, True, 1, 3), 8))\n    M_6_1_E = ans\n    Exit Function\nFailed:\n    M_6_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Beta_Dist(2, 8, 10, False, 1, 3), 8))\n    M_6_2_E = ans\n    Exit Function\nFailed:\n    M_6_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Beta_Dist(2, 8, 10, True, 1, 3), 8))\n    M_6_1_L = ans\n    Exit Function\nFailed:\n    M_6_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Beta_Dist(2, 8, 10, False, 1, 3), 8))\n    M_6_2_L = ans\n    Exit Function\nFailed:\n    M_6_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_7_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BetaDist(2, 8, 10, 1, 3), 8))\n    M_7_1_E = ans\n    Exit Function\nFailed:\n    M_7_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_7_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BetaDist(0.5, 2, 3), 8))\n    M_7_2_E = ans\n    Exit Function\nFailed:\n    M_7_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_7_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BetaDist(2, 8, 10, 1, 3), 8))\n    M_7_1_L = ans\n    Exit Function\nFailed:\n    M_7_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_7_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BetaDist(0.5, 2, 3), 8))\n    M_7_2_L = ans\n    Exit Function\nFailed:\n    M_7_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_8_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Bin2Hex(\"11111011\", 4)\n    M_8_1_E = ans\n    Exit Function\nFailed:\n    M_8_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_8_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Bin2Hex(\"1110\")\n    M_8_2_E = ans\n    Exit Function\nFailed:\n    M_8_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_8_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Bin2Hex(\"11111011\", 4)\n    M_8_1_L = ans\n    Exit Function\nFailed:\n    M_8_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_8_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Bin2Hex(\"1110\")\n    M_8_2_L = ans\n    Exit Function\nFailed:\n    M_8_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_9_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Binom_Dist(6, 10, 0.5, False), 8))\n    M_9_1_E = ans\n    Exit Function\nFailed:\n    M_9_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_9_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Binom_Dist(6, 10, 0.5, True), 8))\n    M_9_2_E = ans\n    Exit Function\nFailed:\n    M_9_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_9_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Binom_Dist(6, 10, 0.5, False), 8))\n    M_9_1_L = ans\n    Exit Function\nFailed:\n    M_9_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_9_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Binom_Dist(6, 10, 0.5, True), 8))\n    M_9_2_L = ans\n    Exit Function\nFailed:\n    M_9_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_10_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BinomDist(6, 10, 0.5, False), 8))\n    M_10_1_E = ans\n    Exit Function\nFailed:\n    M_10_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_10_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BinomDist(6, 10, 0.5, True), 8))\n    M_10_2_E = ans\n    Exit Function\nFailed:\n    M_10_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_10_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BinomDist(6, 10, 0.5, False), 8))\n    M_10_1_L = ans\n    Exit Function\nFailed:\n    M_10_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_10_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.BinomDist(6, 10, 0.5, True), 8))\n    M_10_2_L = ans\n    Exit Function\nFailed:\n    M_10_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_11_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiDist(18.307, 10), 8))\n    M_11_1_E = ans\n    Exit Function\nFailed:\n    M_11_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_11_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiDist(5, 3), 8))\n    M_11_2_E = ans\n    Exit Function\nFailed:\n    M_11_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_11_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiDist(18.307, 10), 8))\n    M_11_1_L = ans\n    Exit Function\nFailed:\n    M_11_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_11_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiDist(5, 3), 8))\n    M_11_2_L = ans\n    Exit Function\nFailed:\n    M_11_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_12_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiInv(0.05, 10), 6))\n    M_12_1_E = ans\n    Exit Function\nFailed:\n    M_12_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_12_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiInv(0.1, 5), 6))\n    M_12_2_E = ans\n    Exit Function\nFailed:\n    M_12_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_12_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiInv(0.05, 10), 6))\n    M_12_1_L = ans\n    Exit Function\nFailed:\n    M_12_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_12_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiInv(0.1, 5), 6))\n    M_12_2_L = ans\n    Exit Function\nFailed:\n    M_12_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_13_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Dist(0.5, 1, True), 8))\n    M_13_1_E = ans\n    Exit Function\nFailed:\n    M_13_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_13_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Dist(2, 3, False), 8))\n    M_13_2_E = ans\n    Exit Function\nFailed:\n    M_13_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_13_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Dist(0.5, 1, True), 8))\n    M_13_1_L = ans\n    Exit Function\nFailed:\n    M_13_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_13_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Dist(2, 3, False), 8))\n    M_13_2_L = ans\n    Exit Function\nFailed:\n    M_13_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_14_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Dist_RT(18.307, 10), 8))\n    M_14_1_E = ans\n    Exit Function\nFailed:\n    M_14_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_14_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Dist_RT(5, 3), 8))\n    M_14_2_E = ans\n    Exit Function\nFailed:\n    M_14_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_14_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Dist_RT(18.307, 10), 8))\n    M_14_1_L = ans\n    Exit Function\nFailed:\n    M_14_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_14_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Dist_RT(5, 3), 8))\n    M_14_2_L = ans\n    Exit Function\nFailed:\n    M_14_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_15_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Inv(0.93, 1), 6))\n    M_15_1_E = ans\n    Exit Function\nFailed:\n    M_15_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_15_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Inv(0.5, 4), 6))\n    M_15_2_E = ans\n    Exit Function\nFailed:\n    M_15_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_15_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Inv(0.93, 1), 6))\n    M_15_1_L = ans\n    Exit Function\nFailed:\n    M_15_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_15_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ChiSq_Inv(0.5, 4), 6))\n    M_15_2_L = ans\n    Exit Function\nFailed:\n    M_15_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_16_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Choose(2, \"a\", \"b\", \"c\"))\n    M_16_1_E = ans\n    Exit Function\nFailed:\n    M_16_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_16_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Choose(3, 10, 20, 30))\n    M_16_2_E = ans\n    Exit Function\nFailed:\n    M_16_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_16_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Choose(2, \"a\", \"b\", \"c\"))\n    M_16_1_L = ans\n    Exit Function\nFailed:\n    M_16_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_16_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Choose(3, 10, 20, 30))\n    M_16_2_L = ans\n    Exit Function\nFailed:\n    M_16_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_17_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Complex(3, 4)\n    M_17_1_E = ans\n    Exit Function\nFailed:\n    M_17_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_17_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Complex(3, -4, \"j\")\n    M_17_2_E = ans\n    Exit Function\nFailed:\n    M_17_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_17_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Complex(3, 4)\n    M_17_1_L = ans\n    Exit Function\nFailed:\n    M_17_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_17_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Complex(3, -4, \"j\")\n    M_17_2_L = ans\n    Exit Function\nFailed:\n    M_17_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_18_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence(0.05, 2.5, 50), 8))\n    M_18_1_E = ans\n    Exit Function\nFailed:\n    M_18_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_18_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence(0.01, 1.2, 25), 8))\n    M_18_2_E = ans\n    Exit Function\nFailed:\n    M_18_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_18_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence(0.05, 2.5, 50), 8))\n    M_18_1_L = ans\n    Exit Function\nFailed:\n    M_18_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_18_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence(0.01, 1.2, 25), 8))\n    M_18_2_L = ans\n    Exit Function\nFailed:\n    M_18_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_19_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence_Norm(0.05, 2.5, 50), 8))\n    M_19_1_E = ans\n    Exit Function\nFailed:\n    M_19_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_19_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence_Norm(0.01, 1.2, 25), 8))\n    M_19_2_E = ans\n    Exit Function\nFailed:\n    M_19_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_19_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence_Norm(0.05, 2.5, 50), 8))\n    M_19_1_L = ans\n    Exit Function\nFailed:\n    M_19_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_19_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence_Norm(0.01, 1.2, 25), 8))\n    M_19_2_L = ans\n    Exit Function\nFailed:\n    M_19_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_20_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence_T(0.05, 1, 50), 8))\n    M_20_1_E = ans\n    Exit Function\nFailed:\n    M_20_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_20_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence_T(0.1, 2, 10), 8))\n    M_20_2_E = ans\n    Exit Function\nFailed:\n    M_20_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_20_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence_T(0.05, 1, 50), 8))\n    M_20_1_L = ans\n    Exit Function\nFailed:\n    M_20_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_20_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Confidence_T(0.1, 2, 10), 8))\n    M_20_2_L = ans\n    Exit Function\nFailed:\n    M_20_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_21_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.CountIf(ws.Range(\"B1:B5\"), \"a\"))\n    M_21_1_E = ans\n    Exit Function\nFailed:\n    M_21_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_21_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.CountIf(ws.Range(\"A1:A5\"), \">=30\"))\n    M_21_2_E = ans\n    Exit Function\nFailed:\n    M_21_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_21_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.CountIf(ws.Range(\"B1:B5\"), \"a\"))\n    M_21_1_L = ans\n    Exit Function\nFailed:\n    M_21_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_21_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.CountIf(ws.Range(\"A1:A5\"), \">=30\"))\n    M_21_2_L = ans\n    Exit Function\nFailed:\n    M_21_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_22_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Dec2Bin(9, 4)\n    M_22_1_E = ans\n    Exit Function\nFailed:\n    M_22_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_22_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Dec2Bin(15)\n    M_22_2_E = ans\n    Exit Function\nFailed:\n    M_22_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_22_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Dec2Bin(9, 4)\n    M_22_1_L = ans\n    Exit Function\nFailed:\n    M_22_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_22_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Dec2Bin(15)\n    M_22_2_L = ans\n    Exit Function\nFailed:\n    M_22_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_23_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Dec2Hex(100, 4)\n    M_23_1_E = ans\n    Exit Function\nFailed:\n    M_23_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_23_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Dec2Hex(255)\n    M_23_2_E = ans\n    Exit Function\nFailed:\n    M_23_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_23_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Dec2Hex(100, 4)\n    M_23_1_L = ans\n    Exit Function\nFailed:\n    M_23_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_23_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Dec2Hex(255)\n    M_23_2_L = ans\n    Exit Function\nFailed:\n    M_23_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_24_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Disc(DateSerial(2024, 1, 25), DateSerial(2024, 6, 15), 97.975, 100, 2), 8))\n    M_24_1_E = ans\n    Exit Function\nFailed:\n    M_24_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_24_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Disc(DateSerial(2024, 1, 1), DateSerial(2024, 7, 1), 95, 100, 0), 8))\n    M_24_2_E = ans\n    Exit Function\nFailed:\n    M_24_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_24_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Disc(DateSerial(2024, 1, 25), DateSerial(2024, 6, 15), 97.975, 100, 2), 8))\n    M_24_1_L = ans\n    Exit Function\nFailed:\n    M_24_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_24_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Disc(DateSerial(2024, 1, 1), DateSerial(2024, 7, 1), 95, 100, 0), 8))\n    M_24_2_L = ans\n    Exit Function\nFailed:\n    M_24_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_25_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ErfC(1), 8))\n    M_25_1_E = ans\n    Exit Function\nFailed:\n    M_25_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_25_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ErfC(0.5), 8))\n    M_25_2_E = ans\n    Exit Function\nFailed:\n    M_25_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_25_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ErfC(1), 8))\n    M_25_1_L = ans\n    Exit Function\nFailed:\n    M_25_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_25_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ErfC(0.5), 8))\n    M_25_2_L = ans\n    Exit Function\nFailed:\n    M_25_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_26_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ErfC_Precise(1), 8))\n    M_26_1_E = ans\n    Exit Function\nFailed:\n    M_26_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_26_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ErfC_Precise(0.5), 8))\n    M_26_2_E = ans\n    Exit Function\nFailed:\n    M_26_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_26_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ErfC_Precise(1), 8))\n    M_26_1_L = ans\n    Exit Function\nFailed:\n    M_26_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_26_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ErfC_Precise(0.5), 8))\n    M_26_2_L = ans\n    Exit Function\nFailed:\n    M_26_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_27_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.F_Dist_RT(15.20686486, 6, 4), 8))\n    M_27_1_E = ans\n    Exit Function\nFailed:\n    M_27_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_27_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.F_Dist_RT(3, 5, 10), 8))\n    M_27_2_E = ans\n    Exit Function\nFailed:\n    M_27_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_27_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.F_Dist_RT(15.20686486, 6, 4), 8))\n    M_27_1_L = ans\n    Exit Function\nFailed:\n    M_27_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_27_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.F_Dist_RT(3, 5, 10), 8))\n    M_27_2_L = ans\n    Exit Function\nFailed:\n    M_27_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_28_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.F_Inv(0.99, 6, 4), 6))\n    M_28_1_E = ans\n    Exit Function\nFailed:\n    M_28_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_28_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.F_Inv(0.5, 5, 10), 6))\n    M_28_2_E = ans\n    Exit Function\nFailed:\n    M_28_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_28_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.F_Inv(0.99, 6, 4), 6))\n    M_28_1_L = ans\n    Exit Function\nFailed:\n    M_28_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_28_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.F_Inv(0.5, 5, 10), 6))\n    M_28_2_L = ans\n    Exit Function\nFailed:\n    M_28_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_29_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.FDist(15.20686486, 6, 4), 8))\n    M_29_1_E = ans\n    Exit Function\nFailed:\n    M_29_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_29_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.FDist(3, 5, 10), 8))\n    M_29_2_E = ans\n    Exit Function\nFailed:\n    M_29_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_29_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.FDist(15.20686486, 6, 4), 8))\n    M_29_1_L = ans\n    Exit Function\nFailed:\n    M_29_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_29_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.FDist(3, 5, 10), 8))\n    M_29_2_L = ans\n    Exit Function\nFailed:\n    M_29_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_30_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_Linear(6, ws.Range(\"D1:D5\"), ws.Range(\"C1:C5\")), 8))\n    M_30_1_E = ans\n    Exit Function\nFailed:\n    M_30_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_30_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_Linear(0, ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")), 8))\n    M_30_2_E = ans\n    Exit Function\nFailed:\n    M_30_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_30_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_Linear(6, ws.Range(\"D1:D5\"), ws.Range(\"C1:C5\")), 8))\n    M_30_1_L = ans\n    Exit Function\nFailed:\n    M_30_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_30_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_Linear(0, ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")), 8))\n    M_30_2_L = ans\n    Exit Function\nFailed:\n    M_30_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_31_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS(DateSerial(2024, 6, 1), ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\")), 4))\n    M_31_1_E = ans\n    Exit Function\nFailed:\n    M_31_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_31_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS(DateSerial(2024, 7, 1), ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\")), 4))\n    M_31_2_E = ans\n    Exit Function\nFailed:\n    M_31_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_31_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS(DateSerial(2024, 6, 1), ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\")), 4))\n    M_31_1_L = ans\n    Exit Function\nFailed:\n    M_31_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_31_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS(DateSerial(2024, 7, 1), ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\")), 4))\n    M_31_2_L = ans\n    Exit Function\nFailed:\n    M_31_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_32_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS_ConfInt(DateSerial(2024, 6, 1), ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\")), 4))\n    M_32_1_E = ans\n    Exit Function\nFailed:\n    M_32_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_32_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS_ConfInt(DateSerial(2024, 7, 1), ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\"), 0.9), 4))\n    M_32_2_E = ans\n    Exit Function\nFailed:\n    M_32_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_32_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS_ConfInt(DateSerial(2024, 6, 1), ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\")), 4))\n    M_32_1_L = ans\n    Exit Function\nFailed:\n    M_32_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_32_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS_ConfInt(DateSerial(2024, 7, 1), ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\"), 0.9), 4))\n    M_32_2_L = ans\n    Exit Function\nFailed:\n    M_32_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_33_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Forecast_ETS_Seasonality(ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\")))\n    M_33_1_E = ans\n    Exit Function\nFailed:\n    M_33_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_33_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Forecast_ETS_Seasonality(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")))\n    M_33_2_E = ans\n    Exit Function\nFailed:\n    M_33_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_33_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Forecast_ETS_Seasonality(ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\")))\n    M_33_1_L = ans\n    Exit Function\nFailed:\n    M_33_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_33_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Forecast_ETS_Seasonality(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")))\n    M_33_2_L = ans\n    Exit Function\nFailed:\n    M_33_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_34_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS_STAT(ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\"), 1), 4))\n    M_34_1_E = ans\n    Exit Function\nFailed:\n    M_34_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_34_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS_STAT(ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\"), 8), 4))\n    M_34_2_E = ans\n    Exit Function\nFailed:\n    M_34_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_34_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS_STAT(ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\"), 1), 4))\n    M_34_1_L = ans\n    Exit Function\nFailed:\n    M_34_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_34_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Forecast_ETS_STAT(ws.Range(\"F1:F5\"), ws.Range(\"E1:E5\"), 8), 4))\n    M_34_2_L = ans\n    Exit Function\nFailed:\n    M_34_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_35_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Gamma_Dist(10, 9, 2, False), 8))\n    M_35_1_E = ans\n    Exit Function\nFailed:\n    M_35_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_35_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Gamma_Dist(10, 9, 2, True), 8))\n    M_35_2_E = ans\n    Exit Function\nFailed:\n    M_35_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_35_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Gamma_Dist(10, 9, 2, False), 8))\n    M_35_1_L = ans\n    Exit Function\nFailed:\n    M_35_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_35_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Gamma_Dist(10, 9, 2, True), 8))\n    M_35_2_L = ans\n    Exit Function\nFailed:\n    M_35_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_36_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Gcd(24, 36))\n    M_36_1_E = ans\n    Exit Function\nFailed:\n    M_36_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_36_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Gcd(7, 1))\n    M_36_2_E = ans\n    Exit Function\nFailed:\n    M_36_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_36_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Gcd(24, 36))\n    M_36_1_L = ans\n    Exit Function\nFailed:\n    M_36_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_36_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Gcd(7, 1))\n    M_36_2_L = ans\n    Exit Function\nFailed:\n    M_36_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_37_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.HLookup(2, ws.Range(\"I1:K2\"), 2, False))\n    M_37_1_E = ans\n    Exit Function\nFailed:\n    M_37_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_37_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.HLookup(3, ws.Range(\"I1:K2\"), 2, False))\n    M_37_2_E = ans\n    Exit Function\nFailed:\n    M_37_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_37_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.HLookup(2, ws.Range(\"I1:K2\"), 2, False))\n    M_37_1_L = ans\n    Exit Function\nFailed:\n    M_37_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_37_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.HLookup(3, ws.Range(\"I1:K2\"), 2, False))\n    M_37_2_L = ans\n    Exit Function\nFailed:\n    M_37_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_38_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.ImPower(\"2+3i\", 2)\n    M_38_1_E = ans\n    Exit Function\nFailed:\n    M_38_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_38_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.ImPower(\"1+i\", 3)\n    M_38_2_E = ans\n    Exit Function\nFailed:\n    M_38_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_38_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.ImPower(\"2+3i\", 2)\n    M_38_1_L = ans\n    Exit Function\nFailed:\n    M_38_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_38_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.ImPower(\"1+i\", 3)\n    M_38_2_L = ans\n    Exit Function\nFailed:\n    M_38_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_39_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = Left(x.ImSec(\"4+3i\"), 8)\n    M_39_1_E = ans\n    Exit Function\nFailed:\n    M_39_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_39_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = Left(x.ImSec(\"1\"), 8)\n    M_39_2_E = ans\n    Exit Function\nFailed:\n    M_39_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_39_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = Left(x.ImSec(\"4+3i\"), 8)\n    M_39_1_L = ans\n    Exit Function\nFailed:\n    M_39_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_39_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = Left(x.ImSec(\"1\"), 8)\n    M_39_2_L = ans\n    Exit Function\nFailed:\n    M_39_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_40_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.ImSub(\"13+4i\", \"5+3i\")\n    M_40_1_E = ans\n    Exit Function\nFailed:\n    M_40_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_40_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.ImSub(\"3+2i\", \"1-i\")\n    M_40_2_E = ans\n    Exit Function\nFailed:\n    M_40_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_40_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.ImSub(\"13+4i\", \"5+3i\")\n    M_40_1_L = ans\n    Exit Function\nFailed:\n    M_40_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_40_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.ImSub(\"3+2i\", \"1-i\")\n    M_40_2_L = ans\n    Exit Function\nFailed:\n    M_40_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_41_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Index(ws.Range(\"A1:A5\"), 3))\n    M_41_1_E = ans\n    Exit Function\nFailed:\n    M_41_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_41_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Index(ws.Range(\"G1:H3\"), 2, 2))\n    M_41_2_E = ans\n    Exit Function\nFailed:\n    M_41_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_41_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Index(ws.Range(\"A1:A5\"), 3))\n    M_41_1_L = ans\n    Exit Function\nFailed:\n    M_41_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_41_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Index(ws.Range(\"G1:H3\"), 2, 2))\n    M_41_2_L = ans\n    Exit Function\nFailed:\n    M_41_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPublic Function RunEarly(ByVal rnd As Long) As String\n    Dim wb As Workbook: Set wb = Application.Workbooks.Add\n    Dim ws As Worksheet: Set ws = wb.Worksheets(1)\n    ws.Range(\"A1:A5\").Value = Application.Transpose(Array(10, 20, 30, 40, 50))\n    ws.Range(\"B1:B5\").Value = Application.Transpose(Array(\"a\", \"b\", \"a\", \"c\", \"b\"))\n    ws.Range(\"C1:C5\").Value = Application.Transpose(Array(1, 2, 3, 4, 5))\n    ws.Range(\"D1:D5\").Value = Application.Transpose(Array(2, 4, 5, 4, 5))\n    ws.Range(\"E1\").Value = DateSerial(2024, 1, 1): ws.Range(\"E2\").Value = DateSerial(2024, 2, 1)\n    ws.Range(\"E3\").Value = DateSerial(2024, 3, 1): ws.Range(\"E4\").Value = DateSerial(2024, 4, 1)\n    ws.Range(\"E5\").Value = DateSerial(2024, 5, 1)\n    ws.Range(\"F1:F5\").Value = Application.Transpose(Array(100, 110, 120, 130, 140))\n    ws.Range(\"G1\").Value = 1: ws.Range(\"H1\").Value = \"one\"\n    ws.Range(\"G2\").Value = 2: ws.Range(\"H2\").Value = \"two\"\n    ws.Range(\"G3\").Value = 3: ws.Range(\"H3\").Value = \"three\"\n    ws.Range(\"I1:K2\").Value = Array(Array(1, 2, 3), Array(\"x\", \"y\", \"z\"))\n    Dim out As String: out = \"\"\n    If rnd = 1 Then out = out & \"Aggregate=\" & M_0_1_E(ws) & vbLf Else out = out & \"Aggregate=\" & M_0_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"AverageIf=\" & M_1_1_E(ws) & vbLf Else out = out & \"AverageIf=\" & M_1_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"BesselI=\" & M_2_1_E(ws) & vbLf Else out = out & \"BesselI=\" & M_2_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"BesselJ=\" & M_3_1_E(ws) & vbLf Else out = out & \"BesselJ=\" & M_3_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"BesselK=\" & M_4_1_E(ws) & vbLf Else out = out & \"BesselK=\" & M_4_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"BesselY=\" & M_5_1_E(ws) & vbLf Else out = out & \"BesselY=\" & M_5_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Beta_Dist=\" & M_6_1_E(ws) & vbLf Else out = out & \"Beta_Dist=\" & M_6_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"BetaDist=\" & M_7_1_E(ws) & vbLf Else out = out & \"BetaDist=\" & M_7_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Bin2Hex=\" & M_8_1_E(ws) & vbLf Else out = out & \"Bin2Hex=\" & M_8_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Binom_Dist=\" & M_9_1_E(ws) & vbLf Else out = out & \"Binom_Dist=\" & M_9_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"BinomDist=\" & M_10_1_E(ws) & vbLf Else out = out & \"BinomDist=\" & M_10_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiDist=\" & M_11_1_E(ws) & vbLf Else out = out & \"ChiDist=\" & M_11_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiInv=\" & M_12_1_E(ws) & vbLf Else out = out & \"ChiInv=\" & M_12_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiSq_Dist=\" & M_13_1_E(ws) & vbLf Else out = out & \"ChiSq_Dist=\" & M_13_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiSq_Dist_RT=\" & M_14_1_E(ws) & vbLf Else out = out & \"ChiSq_Dist_RT=\" & M_14_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiSq_Inv=\" & M_15_1_E(ws) & vbLf Else out = out & \"ChiSq_Inv=\" & M_15_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Choose=\" & M_16_1_E(ws) & vbLf Else out = out & \"Choose=\" & M_16_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Complex=\" & M_17_1_E(ws) & vbLf Else out = out & \"Complex=\" & M_17_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Confidence=\" & M_18_1_E(ws) & vbLf Else out = out & \"Confidence=\" & M_18_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Confidence_Norm=\" & M_19_1_E(ws) & vbLf Else out = out & \"Confidence_Norm=\" & M_19_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Confidence_T=\" & M_20_1_E(ws) & vbLf Else out = out & \"Confidence_T=\" & M_20_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"CountIf=\" & M_21_1_E(ws) & vbLf Else out = out & \"CountIf=\" & M_21_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Dec2Bin=\" & M_22_1_E(ws) & vbLf Else out = out & \"Dec2Bin=\" & M_22_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Dec2Hex=\" & M_23_1_E(ws) & vbLf Else out = out & \"Dec2Hex=\" & M_23_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Disc=\" & M_24_1_E(ws) & vbLf Else out = out & \"Disc=\" & M_24_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ErfC=\" & M_25_1_E(ws) & vbLf Else out = out & \"ErfC=\" & M_25_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ErfC_Precise=\" & M_26_1_E(ws) & vbLf Else out = out & \"ErfC_Precise=\" & M_26_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"F_Dist_RT=\" & M_27_1_E(ws) & vbLf Else out = out & \"F_Dist_RT=\" & M_27_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"F_Inv=\" & M_28_1_E(ws) & vbLf Else out = out & \"F_Inv=\" & M_28_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"FDist=\" & M_29_1_E(ws) & vbLf Else out = out & \"FDist=\" & M_29_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_Linear=\" & M_30_1_E(ws) & vbLf Else out = out & \"Forecast_Linear=\" & M_30_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_ETS=\" & M_31_1_E(ws) & vbLf Else out = out & \"Forecast_ETS=\" & M_31_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_ETS_ConfInt=\" & M_32_1_E(ws) & vbLf Else out = out & \"Forecast_ETS_ConfInt=\" & M_32_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_ETS_Seasonality=\" & M_33_1_E(ws) & vbLf Else out = out & \"Forecast_ETS_Seasonality=\" & M_33_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_ETS_STAT=\" & M_34_1_E(ws) & vbLf Else out = out & \"Forecast_ETS_STAT=\" & M_34_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Gamma_Dist=\" & M_35_1_E(ws) & vbLf Else out = out & \"Gamma_Dist=\" & M_35_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Gcd=\" & M_36_1_E(ws) & vbLf Else out = out & \"Gcd=\" & M_36_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"HLookup=\" & M_37_1_E(ws) & vbLf Else out = out & \"HLookup=\" & M_37_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ImPower=\" & M_38_1_E(ws) & vbLf Else out = out & \"ImPower=\" & M_38_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ImSec=\" & M_39_1_E(ws) & vbLf Else out = out & \"ImSec=\" & M_39_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ImSub=\" & M_40_1_E(ws) & vbLf Else out = out & \"ImSub=\" & M_40_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Index=\" & M_41_1_E(ws) & vbLf Else out = out & \"Index=\" & M_41_2_E(ws) & vbLf\n    wb.Close SaveChanges:=False\n    RunEarly = out\nEnd Function\n\nPublic Function RunLate(ByVal rnd As Long) As String\n    Dim wb As Workbook: Set wb = Application.Workbooks.Add\n    Dim ws As Worksheet: Set ws = wb.Worksheets(1)\n    ws.Range(\"A1:A5\").Value = Application.Transpose(Array(10, 20, 30, 40, 50))\n    ws.Range(\"B1:B5\").Value = Application.Transpose(Array(\"a\", \"b\", \"a\", \"c\", \"b\"))\n    ws.Range(\"C1:C5\").Value = Application.Transpose(Array(1, 2, 3, 4, 5))\n    ws.Range(\"D1:D5\").Value = Application.Transpose(Array(2, 4, 5, 4, 5))\n    ws.Range(\"E1\").Value = DateSerial(2024, 1, 1): ws.Range(\"E2\").Value = DateSerial(2024, 2, 1)\n    ws.Range(\"E3\").Value = DateSerial(2024, 3, 1): ws.Range(\"E4\").Value = DateSerial(2024, 4, 1)\n    ws.Range(\"E5\").Value = DateSerial(2024, 5, 1)\n    ws.Range(\"F1:F5\").Value = Application.Transpose(Array(100, 110, 120, 130, 140))\n    ws.Range(\"G1\").Value = 1: ws.Range(\"H1\").Value = \"one\"\n    ws.Range(\"G2\").Value = 2: ws.Range(\"H2\").Value = \"two\"\n    ws.Range(\"G3\").Value = 3: ws.Range(\"H3\").Value = \"three\"\n    ws.Range(\"I1:K2\").Value = Array(Array(1, 2, 3), Array(\"x\", \"y\", \"z\"))\n    Dim out As String: out = \"\"\n    If rnd = 1 Then out = out & \"Aggregate=\" & M_0_1_L(ws) & vbLf Else out = out & \"Aggregate=\" & M_0_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"AverageIf=\" & M_1_1_L(ws) & vbLf Else out = out & \"AverageIf=\" & M_1_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"BesselI=\" & M_2_1_L(ws) & vbLf Else out = out & \"BesselI=\" & M_2_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"BesselJ=\" & M_3_1_L(ws) & vbLf Else out = out & \"BesselJ=\" & M_3_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"BesselK=\" & M_4_1_L(ws) & vbLf Else out = out & \"BesselK=\" & M_4_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"BesselY=\" & M_5_1_L(ws) & vbLf Else out = out & \"BesselY=\" & M_5_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Beta_Dist=\" & M_6_1_L(ws) & vbLf Else out = out & \"Beta_Dist=\" & M_6_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"BetaDist=\" & M_7_1_L(ws) & vbLf Else out = out & \"BetaDist=\" & M_7_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Bin2Hex=\" & M_8_1_L(ws) & vbLf Else out = out & \"Bin2Hex=\" & M_8_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Binom_Dist=\" & M_9_1_L(ws) & vbLf Else out = out & \"Binom_Dist=\" & M_9_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"BinomDist=\" & M_10_1_L(ws) & vbLf Else out = out & \"BinomDist=\" & M_10_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiDist=\" & M_11_1_L(ws) & vbLf Else out = out & \"ChiDist=\" & M_11_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiInv=\" & M_12_1_L(ws) & vbLf Else out = out & \"ChiInv=\" & M_12_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiSq_Dist=\" & M_13_1_L(ws) & vbLf Else out = out & \"ChiSq_Dist=\" & M_13_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiSq_Dist_RT=\" & M_14_1_L(ws) & vbLf Else out = out & \"ChiSq_Dist_RT=\" & M_14_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ChiSq_Inv=\" & M_15_1_L(ws) & vbLf Else out = out & \"ChiSq_Inv=\" & M_15_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Choose=\" & M_16_1_L(ws) & vbLf Else out = out & \"Choose=\" & M_16_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Complex=\" & M_17_1_L(ws) & vbLf Else out = out & \"Complex=\" & M_17_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Confidence=\" & M_18_1_L(ws) & vbLf Else out = out & \"Confidence=\" & M_18_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Confidence_Norm=\" & M_19_1_L(ws) & vbLf Else out = out & \"Confidence_Norm=\" & M_19_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Confidence_T=\" & M_20_1_L(ws) & vbLf Else out = out & \"Confidence_T=\" & M_20_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"CountIf=\" & M_21_1_L(ws) & vbLf Else out = out & \"CountIf=\" & M_21_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Dec2Bin=\" & M_22_1_L(ws) & vbLf Else out = out & \"Dec2Bin=\" & M_22_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Dec2Hex=\" & M_23_1_L(ws) & vbLf Else out = out & \"Dec2Hex=\" & M_23_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Disc=\" & M_24_1_L(ws) & vbLf Else out = out & \"Disc=\" & M_24_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ErfC=\" & M_25_1_L(ws) & vbLf Else out = out & \"ErfC=\" & M_25_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ErfC_Precise=\" & M_26_1_L(ws) & vbLf Else out = out & \"ErfC_Precise=\" & M_26_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"F_Dist_RT=\" & M_27_1_L(ws) & vbLf Else out = out & \"F_Dist_RT=\" & M_27_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"F_Inv=\" & M_28_1_L(ws) & vbLf Else out = out & \"F_Inv=\" & M_28_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"FDist=\" & M_29_1_L(ws) & vbLf Else out = out & \"FDist=\" & M_29_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_Linear=\" & M_30_1_L(ws) & vbLf Else out = out & \"Forecast_Linear=\" & M_30_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_ETS=\" & M_31_1_L(ws) & vbLf Else out = out & \"Forecast_ETS=\" & M_31_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_ETS_ConfInt=\" & M_32_1_L(ws) & vbLf Else out = out & \"Forecast_ETS_ConfInt=\" & M_32_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_ETS_Seasonality=\" & M_33_1_L(ws) & vbLf Else out = out & \"Forecast_ETS_Seasonality=\" & M_33_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Forecast_ETS_STAT=\" & M_34_1_L(ws) & vbLf Else out = out & \"Forecast_ETS_STAT=\" & M_34_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Gamma_Dist=\" & M_35_1_L(ws) & vbLf Else out = out & \"Gamma_Dist=\" & M_35_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Gcd=\" & M_36_1_L(ws) & vbLf Else out = out & \"Gcd=\" & M_36_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"HLookup=\" & M_37_1_L(ws) & vbLf Else out = out & \"HLookup=\" & M_37_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ImPower=\" & M_38_1_L(ws) & vbLf Else out = out & \"ImPower=\" & M_38_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ImSec=\" & M_39_1_L(ws) & vbLf Else out = out & \"ImSec=\" & M_39_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ImSub=\" & M_40_1_L(ws) & vbLf Else out = out & \"ImSub=\" & M_40_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Index=\" & M_41_1_L(ws) & vbLf Else out = out & \"Index=\" & M_41_2_L(ws) & vbLf\n    wb.Close SaveChanges:=False\n    RunLate = out\nEnd Function\n",
+    "WSF_Part2": "Option Explicit\n\nPrivate Function M_0_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Lcm(5, 2))\n    M_0_1_E = ans\n    Exit Function\nFailed:\n    M_0_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Lcm(24, 36))\n    M_0_2_E = ans\n    Exit Function\nFailed:\n    M_0_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Lcm(5, 2))\n    M_0_1_L = ans\n    Exit Function\nFailed:\n    M_0_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_0_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Lcm(24, 36))\n    M_0_2_L = ans\n    Exit Function\nFailed:\n    M_0_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Lookup(2, ws.Range(\"G1:G3\"), ws.Range(\"H1:H3\")))\n    M_1_1_E = ans\n    Exit Function\nFailed:\n    M_1_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Lookup(3, ws.Range(\"G1:H3\")))\n    M_1_2_E = ans\n    Exit Function\nFailed:\n    M_1_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Lookup(2, ws.Range(\"G1:G3\"), ws.Range(\"H1:H3\")))\n    M_1_1_L = ans\n    Exit Function\nFailed:\n    M_1_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_1_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Lookup(3, ws.Range(\"G1:H3\")))\n    M_1_2_L = ans\n    Exit Function\nFailed:\n    M_1_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Match(30, ws.Range(\"A1:A5\"), 0))\n    M_2_1_E = ans\n    Exit Function\nFailed:\n    M_2_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Match(\"b\", ws.Range(\"B1:B5\"), 0))\n    M_2_2_E = ans\n    Exit Function\nFailed:\n    M_2_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Match(30, ws.Range(\"A1:A5\"), 0))\n    M_2_1_L = ans\n    Exit Function\nFailed:\n    M_2_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_2_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Match(\"b\", ws.Range(\"B1:B5\"), 0))\n    M_2_2_L = ans\n    Exit Function\nFailed:\n    M_2_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.MaxIfs(ws.Range(\"A1:A5\"), ws.Range(\"B1:B5\"), \"b\"))\n    M_3_1_E = ans\n    Exit Function\nFailed:\n    M_3_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.MaxIfs(ws.Range(\"A1:A5\"), ws.Range(\"B1:B5\"), \"a\"))\n    M_3_2_E = ans\n    Exit Function\nFailed:\n    M_3_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.MaxIfs(ws.Range(\"A1:A5\"), ws.Range(\"B1:B5\"), \"b\"))\n    M_3_1_L = ans\n    Exit Function\nFailed:\n    M_3_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_3_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.MaxIfs(ws.Range(\"A1:A5\"), ws.Range(\"B1:B5\"), \"a\"))\n    M_3_2_L = ans\n    Exit Function\nFailed:\n    M_3_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.MinIfs(ws.Range(\"A1:A5\"), ws.Range(\"B1:B5\"), \"b\"))\n    M_4_1_E = ans\n    Exit Function\nFailed:\n    M_4_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.MinIfs(ws.Range(\"A1:A5\"), ws.Range(\"B1:B5\"), \"a\"))\n    M_4_2_E = ans\n    Exit Function\nFailed:\n    M_4_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.MinIfs(ws.Range(\"A1:A5\"), ws.Range(\"B1:B5\"), \"b\"))\n    M_4_1_L = ans\n    Exit Function\nFailed:\n    M_4_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_4_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.MinIfs(ws.Range(\"A1:A5\"), ws.Range(\"B1:B5\"), \"a\"))\n    M_4_2_L = ans\n    Exit Function\nFailed:\n    M_4_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.MultiNomial(2, 3, 4))\n    M_5_1_E = ans\n    Exit Function\nFailed:\n    M_5_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.MultiNomial(1, 2, 3))\n    M_5_2_E = ans\n    Exit Function\nFailed:\n    M_5_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.MultiNomial(2, 3, 4))\n    M_5_1_L = ans\n    Exit Function\nFailed:\n    M_5_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_5_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.MultiNomial(1, 2, 3))\n    M_5_2_L = ans\n    Exit Function\nFailed:\n    M_5_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Oct2Bin(\"3\", 3)\n    M_6_1_E = ans\n    Exit Function\nFailed:\n    M_6_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Oct2Bin(\"7\")\n    M_6_2_E = ans\n    Exit Function\nFailed:\n    M_6_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Oct2Bin(\"3\", 3)\n    M_6_1_L = ans\n    Exit Function\nFailed:\n    M_6_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_6_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Oct2Bin(\"7\")\n    M_6_2_L = ans\n    Exit Function\nFailed:\n    M_6_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_7_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Oct2Hex(\"100\", 4)\n    M_7_1_E = ans\n    Exit Function\nFailed:\n    M_7_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_7_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = x.Oct2Hex(\"77\")\n    M_7_2_E = ans\n    Exit Function\nFailed:\n    M_7_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_7_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Oct2Hex(\"100\", 4)\n    M_7_1_L = ans\n    Exit Function\nFailed:\n    M_7_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_7_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = x.Oct2Hex(\"77\")\n    M_7_2_L = ans\n    Exit Function\nFailed:\n    M_7_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_8_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.PercentRank_Exc(ws.Range(\"A1:A5\"), 30), 6))\n    M_8_1_E = ans\n    Exit Function\nFailed:\n    M_8_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_8_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.PercentRank_Exc(ws.Range(\"A1:A5\"), 20), 6))\n    M_8_2_E = ans\n    Exit Function\nFailed:\n    M_8_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_8_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.PercentRank_Exc(ws.Range(\"A1:A5\"), 30), 6))\n    M_8_1_L = ans\n    Exit Function\nFailed:\n    M_8_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_8_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.PercentRank_Exc(ws.Range(\"A1:A5\"), 20), 6))\n    M_8_2_L = ans\n    Exit Function\nFailed:\n    M_8_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_9_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Permutationa(3, 2))\n    M_9_1_E = ans\n    Exit Function\nFailed:\n    M_9_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_9_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Permutationa(4, 3))\n    M_9_2_E = ans\n    Exit Function\nFailed:\n    M_9_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_9_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Permutationa(3, 2))\n    M_9_1_L = ans\n    Exit Function\nFailed:\n    M_9_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_9_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Permutationa(4, 3))\n    M_9_2_L = ans\n    Exit Function\nFailed:\n    M_9_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_10_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Pi, 10))\n    M_10_1_E = ans\n    Exit Function\nFailed:\n    M_10_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_10_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = TypeName(x.Pi)\n    M_10_2_E = ans\n    Exit Function\nFailed:\n    M_10_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_10_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Pi, 10))\n    M_10_1_L = ans\n    Exit Function\nFailed:\n    M_10_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_10_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = TypeName(x.Pi)\n    M_10_2_L = ans\n    Exit Function\nFailed:\n    M_10_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_11_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ws.Range(\"L1:L3\").Value = Application.Transpose(Array(0.2, 0.3, 0.5)): ans = CStr(Round(x.Prob(ws.Range(\"G1:G3\"), ws.Range(\"L1:L3\"), 1, 2), 8))\n    M_11_1_E = ans\n    Exit Function\nFailed:\n    M_11_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_11_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ws.Range(\"L1:L3\").Value = Application.Transpose(Array(0.2, 0.3, 0.5)): ans = CStr(Round(x.Prob(ws.Range(\"G1:G3\"), ws.Range(\"L1:L3\"), 2), 8))\n    M_11_2_E = ans\n    Exit Function\nFailed:\n    M_11_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_11_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ws.Range(\"L1:L3\").Value = Application.Transpose(Array(0.2, 0.3, 0.5)): ans = CStr(Round(x.Prob(ws.Range(\"G1:G3\"), ws.Range(\"L1:L3\"), 1, 2), 8))\n    M_11_1_L = ans\n    Exit Function\nFailed:\n    M_11_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_11_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ws.Range(\"L1:L3\").Value = Application.Transpose(Array(0.2, 0.3, 0.5)): ans = CStr(Round(x.Prob(ws.Range(\"G1:G3\"), ws.Range(\"L1:L3\"), 2), 8))\n    M_11_2_L = ans\n    Exit Function\nFailed:\n    M_11_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_12_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.RandBetween(7, 7))\n    M_12_1_E = ans\n    Exit Function\nFailed:\n    M_12_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_12_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.RandBetween(-3, -3))\n    M_12_2_E = ans\n    Exit Function\nFailed:\n    M_12_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_12_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.RandBetween(7, 7))\n    M_12_1_L = ans\n    Exit Function\nFailed:\n    M_12_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_12_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.RandBetween(-3, -3))\n    M_12_2_L = ans\n    Exit Function\nFailed:\n    M_12_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_13_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Rank_Avg(30, ws.Range(\"A1:A5\")))\n    M_13_1_E = ans\n    Exit Function\nFailed:\n    M_13_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_13_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Rank_Avg(4, ws.Range(\"D1:D5\"), 1))\n    M_13_2_E = ans\n    Exit Function\nFailed:\n    M_13_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_13_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Rank_Avg(30, ws.Range(\"A1:A5\")))\n    M_13_1_L = ans\n    Exit Function\nFailed:\n    M_13_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_13_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Rank_Avg(4, ws.Range(\"D1:D5\"), 1))\n    M_13_2_L = ans\n    Exit Function\nFailed:\n    M_13_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_14_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Rank_Eq(30, ws.Range(\"A1:A5\")))\n    M_14_1_E = ans\n    Exit Function\nFailed:\n    M_14_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_14_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Rank_Eq(4, ws.Range(\"D1:D5\"), 1))\n    M_14_2_E = ans\n    Exit Function\nFailed:\n    M_14_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_14_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Rank_Eq(30, ws.Range(\"A1:A5\")))\n    M_14_1_L = ans\n    Exit Function\nFailed:\n    M_14_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_14_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Rank_Eq(4, ws.Range(\"D1:D5\"), 1))\n    M_14_2_L = ans\n    Exit Function\nFailed:\n    M_14_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_15_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Rate(48, -200, 8000), 8))\n    M_15_1_E = ans\n    Exit Function\nFailed:\n    M_15_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_15_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Rate(12, -100, 1000), 8))\n    M_15_2_E = ans\n    Exit Function\nFailed:\n    M_15_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_15_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Rate(48, -200, 8000), 8))\n    M_15_1_L = ans\n    Exit Function\nFailed:\n    M_15_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_15_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Rate(12, -100, 1000), 8))\n    M_15_2_L = ans\n    Exit Function\nFailed:\n    M_15_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_16_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Rri(96, 10000, 11000), 8))\n    M_16_1_E = ans\n    Exit Function\nFailed:\n    M_16_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_16_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Rri(10, 100, 200), 8))\n    M_16_2_E = ans\n    Exit Function\nFailed:\n    M_16_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_16_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Rri(96, 10000, 11000), 8))\n    M_16_1_L = ans\n    Exit Function\nFailed:\n    M_16_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_16_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Rri(10, 100, 200), 8))\n    M_16_2_L = ans\n    Exit Function\nFailed:\n    M_16_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_17_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Sequence(2, 3, 1, 2): ans = CStr(a(1, 1)) & \",\" & CStr(a(2, 3))\n    M_17_1_E = ans\n    Exit Function\nFailed:\n    M_17_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_17_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Sequence(3): ans = CStr(UBound(a, 1))\n    M_17_2_E = ans\n    Exit Function\nFailed:\n    M_17_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_17_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Sequence(2, 3, 1, 2): ans = CStr(a(1, 1)) & \",\" & CStr(a(2, 3))\n    M_17_1_L = ans\n    Exit Function\nFailed:\n    M_17_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_17_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Sequence(3): ans = CStr(UBound(a, 1))\n    M_17_2_L = ans\n    Exit Function\nFailed:\n    M_17_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_18_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.SeriesSum(2, 0, 1, Array(1, 2, 3)), 8))\n    M_18_1_E = ans\n    Exit Function\nFailed:\n    M_18_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_18_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.SeriesSum(3, 1, 2, Array(1, 1)), 8))\n    M_18_2_E = ans\n    Exit Function\nFailed:\n    M_18_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_18_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.SeriesSum(2, 0, 1, Array(1, 2, 3)), 8))\n    M_18_1_L = ans\n    Exit Function\nFailed:\n    M_18_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_18_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.SeriesSum(3, 1, 2, Array(1, 1)), 8))\n    M_18_2_L = ans\n    Exit Function\nFailed:\n    M_18_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_19_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Subtotal(9, ws.Range(\"A1:A5\")))\n    M_19_1_E = ans\n    Exit Function\nFailed:\n    M_19_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_19_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.Subtotal(1, ws.Range(\"A1:A5\")))\n    M_19_2_E = ans\n    Exit Function\nFailed:\n    M_19_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_19_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Subtotal(9, ws.Range(\"A1:A5\")))\n    M_19_1_L = ans\n    Exit Function\nFailed:\n    M_19_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_19_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.Subtotal(1, ws.Range(\"A1:A5\")))\n    M_19_2_L = ans\n    Exit Function\nFailed:\n    M_19_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_20_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.SumIf(ws.Range(\"B1:B5\"), \"a\", ws.Range(\"A1:A5\")))\n    M_20_1_E = ans\n    Exit Function\nFailed:\n    M_20_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_20_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.SumIf(ws.Range(\"A1:A5\"), \">20\"))\n    M_20_2_E = ans\n    Exit Function\nFailed:\n    M_20_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_20_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.SumIf(ws.Range(\"B1:B5\"), \"a\", ws.Range(\"A1:A5\")))\n    M_20_1_L = ans\n    Exit Function\nFailed:\n    M_20_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_20_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.SumIf(ws.Range(\"A1:A5\"), \">20\"))\n    M_20_2_L = ans\n    Exit Function\nFailed:\n    M_20_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_21_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Dist_2T(1.959999998, 60), 8))\n    M_21_1_E = ans\n    Exit Function\nFailed:\n    M_21_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_21_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Dist_2T(2, 10), 8))\n    M_21_2_E = ans\n    Exit Function\nFailed:\n    M_21_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_21_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Dist_2T(1.959999998, 60), 8))\n    M_21_1_L = ans\n    Exit Function\nFailed:\n    M_21_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_21_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Dist_2T(2, 10), 8))\n    M_21_2_L = ans\n    Exit Function\nFailed:\n    M_21_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_22_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Dist_RT(1.959999998, 60), 8))\n    M_22_1_E = ans\n    Exit Function\nFailed:\n    M_22_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_22_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Dist_RT(2, 10), 8))\n    M_22_2_E = ans\n    Exit Function\nFailed:\n    M_22_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_22_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Dist_RT(1.959999998, 60), 8))\n    M_22_1_L = ans\n    Exit Function\nFailed:\n    M_22_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_22_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Dist_RT(2, 10), 8))\n    M_22_2_L = ans\n    Exit Function\nFailed:\n    M_22_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_23_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Inv(0.75, 2), 6))\n    M_23_1_E = ans\n    Exit Function\nFailed:\n    M_23_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_23_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Inv(0.95, 10), 6))\n    M_23_2_E = ans\n    Exit Function\nFailed:\n    M_23_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_23_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Inv(0.75, 2), 6))\n    M_23_1_L = ans\n    Exit Function\nFailed:\n    M_23_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_23_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Inv(0.95, 10), 6))\n    M_23_2_L = ans\n    Exit Function\nFailed:\n    M_23_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_24_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Inv_2T(0.546449, 60), 6))\n    M_24_1_E = ans\n    Exit Function\nFailed:\n    M_24_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_24_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Inv_2T(0.05, 10), 6))\n    M_24_2_E = ans\n    Exit Function\nFailed:\n    M_24_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_24_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Inv_2T(0.546449, 60), 6))\n    M_24_1_L = ans\n    Exit Function\nFailed:\n    M_24_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_24_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Inv_2T(0.05, 10), 6))\n    M_24_2_L = ans\n    Exit Function\nFailed:\n    M_24_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_25_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Test(ws.Range(\"C1:C5\"), ws.Range(\"D1:D5\"), 2, 1), 8))\n    M_25_1_E = ans\n    Exit Function\nFailed:\n    M_25_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_25_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Test(ws.Range(\"C1:C5\"), ws.Range(\"D1:D5\"), 1, 2), 8))\n    M_25_2_E = ans\n    Exit Function\nFailed:\n    M_25_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_25_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Test(ws.Range(\"C1:C5\"), ws.Range(\"D1:D5\"), 2, 1), 8))\n    M_25_1_L = ans\n    Exit Function\nFailed:\n    M_25_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_25_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.T_Test(ws.Range(\"C1:C5\"), ws.Range(\"D1:D5\"), 1, 2), 8))\n    M_25_2_L = ans\n    Exit Function\nFailed:\n    M_25_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_26_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.TDist(1.959999998, 60, 2), 8))\n    M_26_1_E = ans\n    Exit Function\nFailed:\n    M_26_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_26_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.TDist(2, 10, 1), 8))\n    M_26_2_E = ans\n    Exit Function\nFailed:\n    M_26_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_26_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.TDist(1.959999998, 60, 2), 8))\n    M_26_1_L = ans\n    Exit Function\nFailed:\n    M_26_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_26_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.TDist(2, 10, 1), 8))\n    M_26_2_L = ans\n    Exit Function\nFailed:\n    M_26_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_27_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.TInv(0.546449, 60), 6))\n    M_27_1_E = ans\n    Exit Function\nFailed:\n    M_27_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_27_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.TInv(0.05, 10), 6))\n    M_27_2_E = ans\n    Exit Function\nFailed:\n    M_27_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_27_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.TInv(0.546449, 60), 6))\n    M_27_1_L = ans\n    Exit Function\nFailed:\n    M_27_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_27_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.TInv(0.05, 10), 6))\n    M_27_2_L = ans\n    Exit Function\nFailed:\n    M_27_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_28_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.VLookup(2, ws.Range(\"G1:H3\"), 2, False))\n    M_28_1_E = ans\n    Exit Function\nFailed:\n    M_28_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_28_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.VLookup(3, ws.Range(\"G1:H3\"), 2, False))\n    M_28_2_E = ans\n    Exit Function\nFailed:\n    M_28_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_28_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.VLookup(2, ws.Range(\"G1:H3\"), 2, False))\n    M_28_1_L = ans\n    Exit Function\nFailed:\n    M_28_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_28_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.VLookup(3, ws.Range(\"G1:H3\"), 2, False))\n    M_28_2_L = ans\n    Exit Function\nFailed:\n    M_28_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_29_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.WeekNum(DateSerial(2024, 3, 9)))\n    M_29_1_E = ans\n    Exit Function\nFailed:\n    M_29_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_29_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.WeekNum(DateSerial(2024, 3, 9), 2))\n    M_29_2_E = ans\n    Exit Function\nFailed:\n    M_29_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_29_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.WeekNum(DateSerial(2024, 3, 9)))\n    M_29_1_L = ans\n    Exit Function\nFailed:\n    M_29_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_29_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.WeekNum(DateSerial(2024, 3, 9), 2))\n    M_29_2_L = ans\n    Exit Function\nFailed:\n    M_29_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_30_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.XLookup(2, ws.Range(\"G1:G3\"), ws.Range(\"H1:H3\")))\n    M_30_1_E = ans\n    Exit Function\nFailed:\n    M_30_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_30_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(x.XLookup(99, ws.Range(\"G1:G3\"), ws.Range(\"H1:H3\"), \"NF\"))\n    M_30_2_E = ans\n    Exit Function\nFailed:\n    M_30_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_30_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.XLookup(2, ws.Range(\"G1:G3\"), ws.Range(\"H1:H3\")))\n    M_30_1_L = ans\n    Exit Function\nFailed:\n    M_30_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_30_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(x.XLookup(99, ws.Range(\"G1:G3\"), ws.Range(\"H1:H3\"), \"NF\"))\n    M_30_2_L = ans\n    Exit Function\nFailed:\n    M_30_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_31_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Z_Test(ws.Range(\"A1:A5\"), 25), 8))\n    M_31_1_E = ans\n    Exit Function\nFailed:\n    M_31_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_31_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Z_Test(ws.Range(\"A1:A5\"), 25, 10), 8))\n    M_31_2_E = ans\n    Exit Function\nFailed:\n    M_31_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_31_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Z_Test(ws.Range(\"A1:A5\"), 25), 8))\n    M_31_1_L = ans\n    Exit Function\nFailed:\n    M_31_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_31_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.Z_Test(ws.Range(\"A1:A5\"), 25, 10), 8))\n    M_31_2_L = ans\n    Exit Function\nFailed:\n    M_31_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_32_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ZTest(ws.Range(\"A1:A5\"), 25), 8))\n    M_32_1_E = ans\n    Exit Function\nFailed:\n    M_32_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_32_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ZTest(ws.Range(\"A1:A5\"), 25, 10), 8))\n    M_32_2_E = ans\n    Exit Function\nFailed:\n    M_32_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_32_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ZTest(ws.Range(\"A1:A5\"), 25), 8))\n    M_32_1_L = ans\n    Exit Function\nFailed:\n    M_32_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_32_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    ans = CStr(Round(x.ZTest(ws.Range(\"A1:A5\"), 25, 10), 8))\n    M_32_2_L = ans\n    Exit Function\nFailed:\n    M_32_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_33_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Unique(ws.Range(\"B1:B5\")): ans = CStr(UBound(a, 1))\n    M_33_1_E = ans\n    Exit Function\nFailed:\n    M_33_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_33_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Unique(ws.Range(\"B1:B5\")): ans = CStr(a(1, 1))\n    M_33_2_E = ans\n    Exit Function\nFailed:\n    M_33_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_33_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Unique(ws.Range(\"B1:B5\")): ans = CStr(UBound(a, 1))\n    M_33_1_L = ans\n    Exit Function\nFailed:\n    M_33_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_33_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Unique(ws.Range(\"B1:B5\")): ans = CStr(a(1, 1))\n    M_33_2_L = ans\n    Exit Function\nFailed:\n    M_33_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_34_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Filter(ws.Range(\"A1:A5\"), Array(True, False, True, False, False)): ans = CStr(UBound(a, 1))\n    M_34_1_E = ans\n    Exit Function\nFailed:\n    M_34_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_34_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Filter(ws.Range(\"A1:A5\"), Array(False, False, False, False, False), \"none\"): ans = CStr(a)\n    M_34_2_E = ans\n    Exit Function\nFailed:\n    M_34_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_34_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Filter(ws.Range(\"A1:A5\"), Array(True, False, True, False, False)): ans = CStr(UBound(a, 1))\n    M_34_1_L = ans\n    Exit Function\nFailed:\n    M_34_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_34_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Filter(ws.Range(\"A1:A5\"), Array(False, False, False, False, False), \"none\"): ans = CStr(a)\n    M_34_2_L = ans\n    Exit Function\nFailed:\n    M_34_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_35_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.SortBy(ws.Range(\"B1:B5\"), ws.Range(\"A1:A5\"), -1): ans = CStr(a(1, 1))\n    M_35_1_E = ans\n    Exit Function\nFailed:\n    M_35_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_35_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.SortBy(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), -1): ans = CStr(a(1, 1))\n    M_35_2_E = ans\n    Exit Function\nFailed:\n    M_35_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_35_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.SortBy(ws.Range(\"B1:B5\"), ws.Range(\"A1:A5\"), -1): ans = CStr(a(1, 1))\n    M_35_1_L = ans\n    Exit Function\nFailed:\n    M_35_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_35_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.SortBy(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), -1): ans = CStr(a(1, 1))\n    M_35_2_L = ans\n    Exit Function\nFailed:\n    M_35_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_36_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.LinEst(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")): ans = CStr(Round(a(1), 6))\n    M_36_1_E = ans\n    Exit Function\nFailed:\n    M_36_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_36_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.LinEst(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")): ans = CStr(Round(a(2), 6))\n    M_36_2_E = ans\n    Exit Function\nFailed:\n    M_36_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_36_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.LinEst(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")): ans = CStr(Round(a(1), 6))\n    M_36_1_L = ans\n    Exit Function\nFailed:\n    M_36_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_36_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.LinEst(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")): ans = CStr(Round(a(2), 6))\n    M_36_2_L = ans\n    Exit Function\nFailed:\n    M_36_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_37_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.LogEst(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")): ans = CStr(Round(a(1), 6))\n    M_37_1_E = ans\n    Exit Function\nFailed:\n    M_37_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_37_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.LogEst(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")): ans = CStr(Round(a(2), 6))\n    M_37_2_E = ans\n    Exit Function\nFailed:\n    M_37_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_37_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.LogEst(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")): ans = CStr(Round(a(1), 6))\n    M_37_1_L = ans\n    Exit Function\nFailed:\n    M_37_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_37_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.LogEst(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\")): ans = CStr(Round(a(2), 6))\n    M_37_2_L = ans\n    Exit Function\nFailed:\n    M_37_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_38_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Trend(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), Array(6)): ans = CStr(Round(a(1), 6))\n    M_38_1_E = ans\n    Exit Function\nFailed:\n    M_38_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_38_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Trend(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), Array(0)): ans = CStr(Round(a(1), 6))\n    M_38_2_E = ans\n    Exit Function\nFailed:\n    M_38_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_38_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Trend(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), Array(6)): ans = CStr(Round(a(1), 6))\n    M_38_1_L = ans\n    Exit Function\nFailed:\n    M_38_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_38_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Trend(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), Array(0)): ans = CStr(Round(a(1), 6))\n    M_38_2_L = ans\n    Exit Function\nFailed:\n    M_38_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_39_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Growth(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), Array(6)): ans = CStr(Round(a(1), 4))\n    M_39_1_E = ans\n    Exit Function\nFailed:\n    M_39_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_39_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Growth(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), Array(1)): ans = CStr(Round(a(1), 4))\n    M_39_2_E = ans\n    Exit Function\nFailed:\n    M_39_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_39_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Growth(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), Array(6)): ans = CStr(Round(a(1), 4))\n    M_39_1_L = ans\n    Exit Function\nFailed:\n    M_39_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_39_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.Growth(ws.Range(\"A1:A5\"), ws.Range(\"C1:C5\"), Array(1)): ans = CStr(Round(a(1), 4))\n    M_39_2_L = ans\n    Exit Function\nFailed:\n    M_39_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_40_1_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.RandArray(2, 3): ans = CStr(UBound(a, 1)) & \",\" & CStr(UBound(a, 2))\n    M_40_1_E = ans\n    Exit Function\nFailed:\n    M_40_1_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_40_2_E(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As WorksheetFunction: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.RandArray(2, 2, 5, 5, True): ans = CStr(a(1, 1))\n    M_40_2_E = ans\n    Exit Function\nFailed:\n    M_40_2_E = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_40_1_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.RandArray(2, 3): ans = CStr(UBound(a, 1)) & \",\" & CStr(UBound(a, 2))\n    M_40_1_L = ans\n    Exit Function\nFailed:\n    M_40_1_L = \"ERR \" & Err.Number\nEnd Function\n\nPrivate Function M_40_2_L(ByVal ws As Worksheet) As String\n    Dim ans As String\n    On Error GoTo Failed\n    Dim x As Object: Set x = Application.WorksheetFunction\n    Dim a As Variant: a = x.RandArray(2, 2, 5, 5, True): ans = CStr(a(1, 1))\n    M_40_2_L = ans\n    Exit Function\nFailed:\n    M_40_2_L = \"ERR \" & Err.Number\nEnd Function\n\nPublic Function RunEarly(ByVal rnd As Long) As String\n    Dim wb As Workbook: Set wb = Application.Workbooks.Add\n    Dim ws As Worksheet: Set ws = wb.Worksheets(1)\n    ws.Range(\"A1:A5\").Value = Application.Transpose(Array(10, 20, 30, 40, 50))\n    ws.Range(\"B1:B5\").Value = Application.Transpose(Array(\"a\", \"b\", \"a\", \"c\", \"b\"))\n    ws.Range(\"C1:C5\").Value = Application.Transpose(Array(1, 2, 3, 4, 5))\n    ws.Range(\"D1:D5\").Value = Application.Transpose(Array(2, 4, 5, 4, 5))\n    ws.Range(\"E1\").Value = DateSerial(2024, 1, 1): ws.Range(\"E2\").Value = DateSerial(2024, 2, 1)\n    ws.Range(\"E3\").Value = DateSerial(2024, 3, 1): ws.Range(\"E4\").Value = DateSerial(2024, 4, 1)\n    ws.Range(\"E5\").Value = DateSerial(2024, 5, 1)\n    ws.Range(\"F1:F5\").Value = Application.Transpose(Array(100, 110, 120, 130, 140))\n    ws.Range(\"G1\").Value = 1: ws.Range(\"H1\").Value = \"one\"\n    ws.Range(\"G2\").Value = 2: ws.Range(\"H2\").Value = \"two\"\n    ws.Range(\"G3\").Value = 3: ws.Range(\"H3\").Value = \"three\"\n    ws.Range(\"I1:K2\").Value = Array(Array(1, 2, 3), Array(\"x\", \"y\", \"z\"))\n    Dim out As String: out = \"\"\n    If rnd = 1 Then out = out & \"Lcm=\" & M_0_1_E(ws) & vbLf Else out = out & \"Lcm=\" & M_0_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Lookup=\" & M_1_1_E(ws) & vbLf Else out = out & \"Lookup=\" & M_1_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Match=\" & M_2_1_E(ws) & vbLf Else out = out & \"Match=\" & M_2_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"MaxIfs=\" & M_3_1_E(ws) & vbLf Else out = out & \"MaxIfs=\" & M_3_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"MinIfs=\" & M_4_1_E(ws) & vbLf Else out = out & \"MinIfs=\" & M_4_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"MultiNomial=\" & M_5_1_E(ws) & vbLf Else out = out & \"MultiNomial=\" & M_5_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Oct2Bin=\" & M_6_1_E(ws) & vbLf Else out = out & \"Oct2Bin=\" & M_6_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Oct2Hex=\" & M_7_1_E(ws) & vbLf Else out = out & \"Oct2Hex=\" & M_7_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"PercentRank_Exc=\" & M_8_1_E(ws) & vbLf Else out = out & \"PercentRank_Exc=\" & M_8_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Permutationa=\" & M_9_1_E(ws) & vbLf Else out = out & \"Permutationa=\" & M_9_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Pi=\" & M_10_1_E(ws) & vbLf Else out = out & \"Pi=\" & M_10_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Prob=\" & M_11_1_E(ws) & vbLf Else out = out & \"Prob=\" & M_11_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"RandBetween=\" & M_12_1_E(ws) & vbLf Else out = out & \"RandBetween=\" & M_12_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Rank_Avg=\" & M_13_1_E(ws) & vbLf Else out = out & \"Rank_Avg=\" & M_13_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Rank_Eq=\" & M_14_1_E(ws) & vbLf Else out = out & \"Rank_Eq=\" & M_14_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Rate=\" & M_15_1_E(ws) & vbLf Else out = out & \"Rate=\" & M_15_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Rri=\" & M_16_1_E(ws) & vbLf Else out = out & \"Rri=\" & M_16_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Sequence=\" & M_17_1_E(ws) & vbLf Else out = out & \"Sequence=\" & M_17_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"SeriesSum=\" & M_18_1_E(ws) & vbLf Else out = out & \"SeriesSum=\" & M_18_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Subtotal=\" & M_19_1_E(ws) & vbLf Else out = out & \"Subtotal=\" & M_19_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"SumIf=\" & M_20_1_E(ws) & vbLf Else out = out & \"SumIf=\" & M_20_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Dist_2T=\" & M_21_1_E(ws) & vbLf Else out = out & \"T_Dist_2T=\" & M_21_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Dist_RT=\" & M_22_1_E(ws) & vbLf Else out = out & \"T_Dist_RT=\" & M_22_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Inv=\" & M_23_1_E(ws) & vbLf Else out = out & \"T_Inv=\" & M_23_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Inv_2T=\" & M_24_1_E(ws) & vbLf Else out = out & \"T_Inv_2T=\" & M_24_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Test=\" & M_25_1_E(ws) & vbLf Else out = out & \"T_Test=\" & M_25_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"TDist=\" & M_26_1_E(ws) & vbLf Else out = out & \"TDist=\" & M_26_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"TInv=\" & M_27_1_E(ws) & vbLf Else out = out & \"TInv=\" & M_27_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"VLookup=\" & M_28_1_E(ws) & vbLf Else out = out & \"VLookup=\" & M_28_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"WeekNum=\" & M_29_1_E(ws) & vbLf Else out = out & \"WeekNum=\" & M_29_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"XLookup=\" & M_30_1_E(ws) & vbLf Else out = out & \"XLookup=\" & M_30_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Z_Test=\" & M_31_1_E(ws) & vbLf Else out = out & \"Z_Test=\" & M_31_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"ZTest=\" & M_32_1_E(ws) & vbLf Else out = out & \"ZTest=\" & M_32_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Unique=\" & M_33_1_E(ws) & vbLf Else out = out & \"Unique=\" & M_33_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Filter=\" & M_34_1_E(ws) & vbLf Else out = out & \"Filter=\" & M_34_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"SortBy=\" & M_35_1_E(ws) & vbLf Else out = out & \"SortBy=\" & M_35_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"LinEst=\" & M_36_1_E(ws) & vbLf Else out = out & \"LinEst=\" & M_36_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"LogEst=\" & M_37_1_E(ws) & vbLf Else out = out & \"LogEst=\" & M_37_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Trend=\" & M_38_1_E(ws) & vbLf Else out = out & \"Trend=\" & M_38_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"Growth=\" & M_39_1_E(ws) & vbLf Else out = out & \"Growth=\" & M_39_2_E(ws) & vbLf\n    If rnd = 1 Then out = out & \"RandArray=\" & M_40_1_E(ws) & vbLf Else out = out & \"RandArray=\" & M_40_2_E(ws) & vbLf\n    wb.Close SaveChanges:=False\n    RunEarly = out\nEnd Function\n\nPublic Function RunLate(ByVal rnd As Long) As String\n    Dim wb As Workbook: Set wb = Application.Workbooks.Add\n    Dim ws As Worksheet: Set ws = wb.Worksheets(1)\n    ws.Range(\"A1:A5\").Value = Application.Transpose(Array(10, 20, 30, 40, 50))\n    ws.Range(\"B1:B5\").Value = Application.Transpose(Array(\"a\", \"b\", \"a\", \"c\", \"b\"))\n    ws.Range(\"C1:C5\").Value = Application.Transpose(Array(1, 2, 3, 4, 5))\n    ws.Range(\"D1:D5\").Value = Application.Transpose(Array(2, 4, 5, 4, 5))\n    ws.Range(\"E1\").Value = DateSerial(2024, 1, 1): ws.Range(\"E2\").Value = DateSerial(2024, 2, 1)\n    ws.Range(\"E3\").Value = DateSerial(2024, 3, 1): ws.Range(\"E4\").Value = DateSerial(2024, 4, 1)\n    ws.Range(\"E5\").Value = DateSerial(2024, 5, 1)\n    ws.Range(\"F1:F5\").Value = Application.Transpose(Array(100, 110, 120, 130, 140))\n    ws.Range(\"G1\").Value = 1: ws.Range(\"H1\").Value = \"one\"\n    ws.Range(\"G2\").Value = 2: ws.Range(\"H2\").Value = \"two\"\n    ws.Range(\"G3\").Value = 3: ws.Range(\"H3\").Value = \"three\"\n    ws.Range(\"I1:K2\").Value = Array(Array(1, 2, 3), Array(\"x\", \"y\", \"z\"))\n    Dim out As String: out = \"\"\n    If rnd = 1 Then out = out & \"Lcm=\" & M_0_1_L(ws) & vbLf Else out = out & \"Lcm=\" & M_0_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Lookup=\" & M_1_1_L(ws) & vbLf Else out = out & \"Lookup=\" & M_1_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Match=\" & M_2_1_L(ws) & vbLf Else out = out & \"Match=\" & M_2_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"MaxIfs=\" & M_3_1_L(ws) & vbLf Else out = out & \"MaxIfs=\" & M_3_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"MinIfs=\" & M_4_1_L(ws) & vbLf Else out = out & \"MinIfs=\" & M_4_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"MultiNomial=\" & M_5_1_L(ws) & vbLf Else out = out & \"MultiNomial=\" & M_5_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Oct2Bin=\" & M_6_1_L(ws) & vbLf Else out = out & \"Oct2Bin=\" & M_6_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Oct2Hex=\" & M_7_1_L(ws) & vbLf Else out = out & \"Oct2Hex=\" & M_7_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"PercentRank_Exc=\" & M_8_1_L(ws) & vbLf Else out = out & \"PercentRank_Exc=\" & M_8_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Permutationa=\" & M_9_1_L(ws) & vbLf Else out = out & \"Permutationa=\" & M_9_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Pi=\" & M_10_1_L(ws) & vbLf Else out = out & \"Pi=\" & M_10_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Prob=\" & M_11_1_L(ws) & vbLf Else out = out & \"Prob=\" & M_11_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"RandBetween=\" & M_12_1_L(ws) & vbLf Else out = out & \"RandBetween=\" & M_12_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Rank_Avg=\" & M_13_1_L(ws) & vbLf Else out = out & \"Rank_Avg=\" & M_13_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Rank_Eq=\" & M_14_1_L(ws) & vbLf Else out = out & \"Rank_Eq=\" & M_14_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Rate=\" & M_15_1_L(ws) & vbLf Else out = out & \"Rate=\" & M_15_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Rri=\" & M_16_1_L(ws) & vbLf Else out = out & \"Rri=\" & M_16_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Sequence=\" & M_17_1_L(ws) & vbLf Else out = out & \"Sequence=\" & M_17_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"SeriesSum=\" & M_18_1_L(ws) & vbLf Else out = out & \"SeriesSum=\" & M_18_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Subtotal=\" & M_19_1_L(ws) & vbLf Else out = out & \"Subtotal=\" & M_19_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"SumIf=\" & M_20_1_L(ws) & vbLf Else out = out & \"SumIf=\" & M_20_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Dist_2T=\" & M_21_1_L(ws) & vbLf Else out = out & \"T_Dist_2T=\" & M_21_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Dist_RT=\" & M_22_1_L(ws) & vbLf Else out = out & \"T_Dist_RT=\" & M_22_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Inv=\" & M_23_1_L(ws) & vbLf Else out = out & \"T_Inv=\" & M_23_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Inv_2T=\" & M_24_1_L(ws) & vbLf Else out = out & \"T_Inv_2T=\" & M_24_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"T_Test=\" & M_25_1_L(ws) & vbLf Else out = out & \"T_Test=\" & M_25_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"TDist=\" & M_26_1_L(ws) & vbLf Else out = out & \"TDist=\" & M_26_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"TInv=\" & M_27_1_L(ws) & vbLf Else out = out & \"TInv=\" & M_27_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"VLookup=\" & M_28_1_L(ws) & vbLf Else out = out & \"VLookup=\" & M_28_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"WeekNum=\" & M_29_1_L(ws) & vbLf Else out = out & \"WeekNum=\" & M_29_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"XLookup=\" & M_30_1_L(ws) & vbLf Else out = out & \"XLookup=\" & M_30_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Z_Test=\" & M_31_1_L(ws) & vbLf Else out = out & \"Z_Test=\" & M_31_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"ZTest=\" & M_32_1_L(ws) & vbLf Else out = out & \"ZTest=\" & M_32_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Unique=\" & M_33_1_L(ws) & vbLf Else out = out & \"Unique=\" & M_33_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Filter=\" & M_34_1_L(ws) & vbLf Else out = out & \"Filter=\" & M_34_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"SortBy=\" & M_35_1_L(ws) & vbLf Else out = out & \"SortBy=\" & M_35_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"LinEst=\" & M_36_1_L(ws) & vbLf Else out = out & \"LinEst=\" & M_36_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"LogEst=\" & M_37_1_L(ws) & vbLf Else out = out & \"LogEst=\" & M_37_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Trend=\" & M_38_1_L(ws) & vbLf Else out = out & \"Trend=\" & M_38_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"Growth=\" & M_39_1_L(ws) & vbLf Else out = out & \"Growth=\" & M_39_2_L(ws) & vbLf\n    If rnd = 1 Then out = out & \"RandArray=\" & M_40_1_L(ws) & vbLf Else out = out & \"RandArray=\" & M_40_2_L(ws) & vbLf\n    wb.Close SaveChanges:=False\n    RunLate = out\nEnd Function\n"
+  },
+  "matches": [
+    [
+      "WorksheetFunction",
+      "Aggregate"
+    ],
+    [
+      "WorksheetFunction",
+      "AverageIf"
+    ],
+    [
+      "WorksheetFunction",
+      "BesselI"
+    ],
+    [
+      "WorksheetFunction",
+      "BesselJ"
+    ],
+    [
+      "WorksheetFunction",
+      "BesselK"
+    ],
+    [
+      "WorksheetFunction",
+      "BesselY"
+    ],
+    [
+      "WorksheetFunction",
+      "Beta_Dist"
+    ],
+    [
+      "WorksheetFunction",
+      "BetaDist"
+    ],
+    [
+      "WorksheetFunction",
+      "Bin2Hex"
+    ],
+    [
+      "WorksheetFunction",
+      "Binom_Dist"
+    ],
+    [
+      "WorksheetFunction",
+      "BinomDist"
+    ],
+    [
+      "WorksheetFunction",
+      "ChiDist"
+    ],
+    [
+      "WorksheetFunction",
+      "ChiInv"
+    ],
+    [
+      "WorksheetFunction",
+      "ChiSq_Dist"
+    ],
+    [
+      "WorksheetFunction",
+      "ChiSq_Dist_RT"
+    ],
+    [
+      "WorksheetFunction",
+      "ChiSq_Inv"
+    ],
+    [
+      "WorksheetFunction",
+      "Choose"
+    ],
+    [
+      "WorksheetFunction",
+      "Complex"
+    ],
+    [
+      "WorksheetFunction",
+      "Confidence"
+    ],
+    [
+      "WorksheetFunction",
+      "Confidence_Norm"
+    ],
+    [
+      "WorksheetFunction",
+      "Confidence_T"
+    ],
+    [
+      "WorksheetFunction",
+      "CountIf"
+    ],
+    [
+      "WorksheetFunction",
+      "Dec2Bin"
+    ],
+    [
+      "WorksheetFunction",
+      "Dec2Hex"
+    ],
+    [
+      "WorksheetFunction",
+      "Disc"
+    ],
+    [
+      "WorksheetFunction",
+      "ErfC"
+    ],
+    [
+      "WorksheetFunction",
+      "ErfC_Precise"
+    ],
+    [
+      "WorksheetFunction",
+      "F_Dist_RT"
+    ],
+    [
+      "WorksheetFunction",
+      "F_Inv"
+    ],
+    [
+      "WorksheetFunction",
+      "FDist"
+    ],
+    [
+      "WorksheetFunction",
+      "Forecast_Linear"
+    ],
+    [
+      "WorksheetFunction",
+      "Gamma_Dist"
+    ],
+    [
+      "WorksheetFunction",
+      "Gcd"
+    ],
+    [
+      "WorksheetFunction",
+      "HLookup"
+    ],
+    [
+      "WorksheetFunction",
+      "ImPower"
+    ],
+    [
+      "WorksheetFunction",
+      "ImSec"
+    ],
+    [
+      "WorksheetFunction",
+      "ImSub"
+    ],
+    [
+      "WorksheetFunction",
+      "Index"
+    ],
+    [
+      "WorksheetFunction",
+      "Lcm"
+    ],
+    [
+      "WorksheetFunction",
+      "Lookup"
+    ],
+    [
+      "WorksheetFunction",
+      "Match"
+    ],
+    [
+      "WorksheetFunction",
+      "MaxIfs"
+    ],
+    [
+      "WorksheetFunction",
+      "MinIfs"
+    ],
+    [
+      "WorksheetFunction",
+      "Oct2Bin"
+    ],
+    [
+      "WorksheetFunction",
+      "Oct2Hex"
+    ],
+    [
+      "WorksheetFunction",
+      "PercentRank_Exc"
+    ],
+    [
+      "WorksheetFunction",
+      "Permutationa"
+    ],
+    [
+      "WorksheetFunction",
+      "Pi"
+    ],
+    [
+      "WorksheetFunction",
+      "Prob"
+    ],
+    [
+      "WorksheetFunction",
+      "RandBetween"
+    ],
+    [
+      "WorksheetFunction",
+      "Rank_Avg"
+    ],
+    [
+      "WorksheetFunction",
+      "Rank_Eq"
+    ],
+    [
+      "WorksheetFunction",
+      "Rate"
+    ],
+    [
+      "WorksheetFunction",
+      "Rri"
+    ],
+    [
+      "WorksheetFunction",
+      "Sequence"
+    ],
+    [
+      "WorksheetFunction",
+      "SeriesSum"
+    ],
+    [
+      "WorksheetFunction",
+      "Subtotal"
+    ],
+    [
+      "WorksheetFunction",
+      "SumIf"
+    ],
+    [
+      "WorksheetFunction",
+      "T_Dist_2T"
+    ],
+    [
+      "WorksheetFunction",
+      "T_Dist_RT"
+    ],
+    [
+      "WorksheetFunction",
+      "T_Inv"
+    ],
+    [
+      "WorksheetFunction",
+      "T_Inv_2T"
+    ],
+    [
+      "WorksheetFunction",
+      "T_Test"
+    ],
+    [
+      "WorksheetFunction",
+      "TDist"
+    ],
+    [
+      "WorksheetFunction",
+      "TInv"
+    ],
+    [
+      "WorksheetFunction",
+      "VLookup"
+    ],
+    [
+      "WorksheetFunction",
+      "WeekNum"
+    ],
+    [
+      "WorksheetFunction",
+      "XLookup"
+    ],
+    [
+      "WorksheetFunction",
+      "Z_Test"
+    ],
+    [
+      "WorksheetFunction",
+      "ZTest"
+    ],
+    [
+      "WorksheetFunction",
+      "Unique"
+    ],
+    [
+      "WorksheetFunction",
+      "Filter"
+    ],
+    [
+      "WorksheetFunction",
+      "SortBy"
+    ],
+    [
+      "WorksheetFunction",
+      "LinEst"
+    ],
+    [
+      "WorksheetFunction",
+      "LogEst"
+    ],
+    [
+      "WorksheetFunction",
+      "Trend"
+    ],
+    [
+      "WorksheetFunction",
+      "Growth"
+    ],
+    [
+      "WorksheetFunction",
+      "RandArray"
+    ]
+  ],
+  "mismatches": [
+    {
+      "group": "WSF_Part1",
+      "object": "WorksheetFunction",
+      "member": "Forecast_ETS",
+      "predicted": {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      },
+      "excel": {
+        "r1_early": "150",
+        "r1_late": "150",
+        "r2_early": "160",
+        "r2_late": "160"
+      }
+    },
+    {
+      "group": "WSF_Part1",
+      "object": "WorksheetFunction",
+      "member": "Forecast_ETS_ConfInt",
+      "predicted": {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      },
+      "excel": {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    },
+    {
+      "group": "WSF_Part1",
+      "object": "WorksheetFunction",
+      "member": "Forecast_ETS_Seasonality",
+      "predicted": {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "0",
+        "r2_late": "0"
+      },
+      "excel": {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "0",
+        "r2_late": "0"
+      }
+    },
+    {
+      "group": "WSF_Part1",
+      "object": "WorksheetFunction",
+      "member": "Forecast_ETS_STAT",
+      "predicted": {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      },
+      "excel": {
+        "r1_early": "0.9",
+        "r1_late": "0.9",
+        "r2_early": "31",
+        "r2_late": "31"
+      }
+    },
+    {
+      "group": "WSF_Part2",
+      "object": "WorksheetFunction",
+      "member": "MultiNomial",
+      "predicted": {
+        "r1_early": "1260",
+        "r1_late": "1260",
+        "r2_early": "60",
+        "r2_late": "60"
+      },
+      "excel": {
+        "r1_early": "1260",
+        "r1_late": "1260",
+        "r2_early": "59.9999999999999",
+        "r2_late": "59.9999999999999"
+      }
+    }
+  ],
+  "measured": {
+    "WSF_Part1": {
+      "Aggregate": {
+        "r1_early": "150",
+        "r1_late": "150",
+        "r2_early": "30",
+        "r2_late": "30"
+      },
+      "AverageIf": {
+        "r1_early": "20",
+        "r1_late": "20",
+        "r2_early": "40",
+        "r2_late": "40"
+      },
+      "BesselI": {
+        "r1_early": "0.98166643",
+        "r1_late": "0.98166643",
+        "r2_early": "2.27958531",
+        "r2_late": "2.27958531"
+      },
+      "BesselJ": {
+        "r1_early": "0.32992583",
+        "r1_late": "0.32992583",
+        "r2_early": "0.76519768",
+        "r2_late": "0.76519768"
+      },
+      "BesselK": {
+        "r1_early": "0.2773878",
+        "r1_late": "0.2773878",
+        "r2_early": "0.11389388",
+        "r2_late": "0.11389388"
+      },
+      "BesselY": {
+        "r1_early": "0.14591814",
+        "r1_late": "0.14591814",
+        "r2_early": "0.51037567",
+        "r2_late": "0.51037567"
+      },
+      "Beta_Dist": {
+        "r1_early": "0.68547058",
+        "r1_late": "0.68547058",
+        "r2_early": "1.48376465",
+        "r2_late": "1.48376465"
+      },
+      "BetaDist": {
+        "r1_early": "0.68547058",
+        "r1_late": "0.68547058",
+        "r2_early": "0.6875",
+        "r2_late": "0.6875"
+      },
+      "Bin2Hex": {
+        "r1_early": "00FB",
+        "r1_late": "00FB",
+        "r2_early": "E",
+        "r2_late": "E"
+      },
+      "Binom_Dist": {
+        "r1_early": "0.20507813",
+        "r1_late": "0.20507813",
+        "r2_early": "0.828125",
+        "r2_late": "0.828125"
+      },
+      "BinomDist": {
+        "r1_early": "0.20507813",
+        "r1_late": "0.20507813",
+        "r2_early": "0.828125",
+        "r2_late": "0.828125"
+      },
+      "ChiDist": {
+        "r1_early": "0.05000059",
+        "r1_late": "0.05000059",
+        "r2_early": "0.17179714",
+        "r2_late": "0.17179714"
+      },
+      "ChiInv": {
+        "r1_early": "18.307038",
+        "r1_late": "18.307038",
+        "r2_early": "9.236357",
+        "r2_late": "9.236357"
+      },
+      "ChiSq_Dist": {
+        "r1_early": "0.52049988",
+        "r1_late": "0.52049988",
+        "r2_early": "0.20755375",
+        "r2_late": "0.20755375"
+      },
+      "ChiSq_Dist_RT": {
+        "r1_early": "0.05000059",
+        "r1_late": "0.05000059",
+        "r2_early": "0.17179714",
+        "r2_late": "0.17179714"
+      },
+      "ChiSq_Inv": {
+        "r1_early": "3.28302",
+        "r1_late": "3.28302",
+        "r2_early": "3.356694",
+        "r2_late": "3.356694"
+      },
+      "Choose": {
+        "r1_early": "b",
+        "r1_late": "b",
+        "r2_early": "30",
+        "r2_late": "30"
+      },
+      "Complex": {
+        "r1_early": "3+4i",
+        "r1_late": "3+4i",
+        "r2_early": "3-4j",
+        "r2_late": "3-4j"
+      },
+      "Confidence": {
+        "r1_early": "0.69295191",
+        "r1_late": "0.69295191",
+        "r2_early": "0.61819903",
+        "r2_late": "0.61819903"
+      },
+      "Confidence_Norm": {
+        "r1_early": "0.69295191",
+        "r1_late": "0.69295191",
+        "r2_early": "0.61819903",
+        "r2_late": "0.61819903"
+      },
+      "Confidence_T": {
+        "r1_early": "0.28419686",
+        "r1_late": "0.28419686",
+        "r2_early": "1.15936242",
+        "r2_late": "1.15936242"
+      },
+      "CountIf": {
+        "r1_early": "2",
+        "r1_late": "2",
+        "r2_early": "3",
+        "r2_late": "3"
+      },
+      "Dec2Bin": {
+        "r1_early": "1001",
+        "r1_late": "1001",
+        "r2_early": "1111",
+        "r2_late": "1111"
+      },
+      "Dec2Hex": {
+        "r1_early": "0064",
+        "r1_late": "0064",
+        "r2_early": "FF",
+        "r2_late": "FF"
+      },
+      "Disc": {
+        "r1_early": "0.05133803",
+        "r1_late": "0.05133803",
+        "r2_early": "0.1",
+        "r2_late": "0.1"
+      },
+      "ErfC": {
+        "r1_early": "0.15729921",
+        "r1_late": "0.15729921",
+        "r2_early": "0.47950012",
+        "r2_late": "0.47950012"
+      },
+      "ErfC_Precise": {
+        "r1_early": "0.15729921",
+        "r1_late": "0.15729921",
+        "r2_early": "0.47950012",
+        "r2_late": "0.47950012"
+      },
+      "F_Dist_RT": {
+        "r1_early": "0.01",
+        "r1_late": "0.01",
+        "r2_early": "0.06555756",
+        "r2_late": "0.06555756"
+      },
+      "F_Inv": {
+        "r1_early": "15.206865",
+        "r1_late": "15.206865",
+        "r2_early": "0.931933",
+        "r2_late": "0.931933"
+      },
+      "FDist": {
+        "r1_early": "0.01",
+        "r1_late": "0.01",
+        "r2_early": "0.06555756",
+        "r2_late": "0.06555756"
+      },
+      "Forecast_Linear": {
+        "r1_early": "5.8",
+        "r1_late": "5.8",
+        "r2_early": "0",
+        "r2_late": "0"
+      },
+      "Forecast_ETS": {
+        "r1_early": "150",
+        "r1_late": "150",
+        "r2_early": "160",
+        "r2_late": "160"
+      },
+      "Forecast_ETS_ConfInt": {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "0",
+        "r2_late": "0"
+      },
+      "Forecast_ETS_Seasonality": {
+        "r1_early": "0",
+        "r1_late": "0",
+        "r2_early": "0",
+        "r2_late": "0"
+      },
+      "Forecast_ETS_STAT": {
+        "r1_early": "0.9",
+        "r1_late": "0.9",
+        "r2_early": "31",
+        "r2_late": "31"
+      },
+      "Gamma_Dist": {
+        "r1_early": "0.03263902",
+        "r1_late": "0.03263902",
+        "r2_early": "0.06809363",
+        "r2_late": "0.06809363"
+      },
+      "Gcd": {
+        "r1_early": "12",
+        "r1_late": "12",
+        "r2_early": "1",
+        "r2_late": "1"
+      },
+      "HLookup": {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      },
+      "ImPower": {
+        "r1_early": "-5+12i",
+        "r1_late": "-5+12i",
+        "r2_early": "-2+2i",
+        "r2_late": "-2+2i"
+      },
+      "ImSec": {
+        "r1_early": "-0.06529",
+        "r1_late": "-0.06529",
+        "r2_early": "1.850815",
+        "r2_late": "1.850815"
+      },
+      "ImSub": {
+        "r1_early": "8+i",
+        "r1_late": "8+i",
+        "r2_early": "2+3i",
+        "r2_late": "2+3i"
+      },
+      "Index": {
+        "r1_early": "30",
+        "r1_late": "30",
+        "r2_early": "two",
+        "r2_late": "two"
+      }
+    },
+    "WSF_Part2": {
+      "Lcm": {
+        "r1_early": "10",
+        "r1_late": "10",
+        "r2_early": "72",
+        "r2_late": "72"
+      },
+      "Lookup": {
+        "r1_early": "two",
+        "r1_late": "two",
+        "r2_early": "three",
+        "r2_late": "three"
+      },
+      "Match": {
+        "r1_early": "3",
+        "r1_late": "3",
+        "r2_early": "2",
+        "r2_late": "2"
+      },
+      "MaxIfs": {
+        "r1_early": "50",
+        "r1_late": "50",
+        "r2_early": "30",
+        "r2_late": "30"
+      },
+      "MinIfs": {
+        "r1_early": "20",
+        "r1_late": "20",
+        "r2_early": "10",
+        "r2_late": "10"
+      },
+      "MultiNomial": {
+        "r1_early": "1260",
+        "r1_late": "1260",
+        "r2_early": "59.9999999999999",
+        "r2_late": "59.9999999999999"
+      },
+      "Oct2Bin": {
+        "r1_early": "011",
+        "r1_late": "011",
+        "r2_early": "111",
+        "r2_late": "111"
+      },
+      "Oct2Hex": {
+        "r1_early": "0040",
+        "r1_late": "0040",
+        "r2_early": "3F",
+        "r2_late": "3F"
+      },
+      "PercentRank_Exc": {
+        "r1_early": "0.5",
+        "r1_late": "0.5",
+        "r2_early": "0.333",
+        "r2_late": "0.333"
+      },
+      "Permutationa": {
+        "r1_early": "9",
+        "r1_late": "9",
+        "r2_early": "64",
+        "r2_late": "64"
+      },
+      "Pi": {
+        "r1_early": "3.1415926536",
+        "r1_late": "3.1415926536",
+        "r2_early": "Double",
+        "r2_late": "Double"
+      },
+      "Prob": {
+        "r1_early": "0.5",
+        "r1_late": "0.5",
+        "r2_early": "0.3",
+        "r2_late": "0.3"
+      },
+      "RandBetween": {
+        "r1_early": "7",
+        "r1_late": "7",
+        "r2_early": "-3",
+        "r2_late": "-3"
+      },
+      "Rank_Avg": {
+        "r1_early": "3",
+        "r1_late": "3",
+        "r2_early": "2.5",
+        "r2_late": "2.5"
+      },
+      "Rank_Eq": {
+        "r1_early": "3",
+        "r1_late": "3",
+        "r2_early": "2",
+        "r2_late": "2"
+      },
+      "Rate": {
+        "r1_early": "0.00770147",
+        "r1_late": "0.00770147",
+        "r2_early": "0.02922854",
+        "r2_late": "0.02922854"
+      },
+      "Rri": {
+        "r1_early": "0.00099331",
+        "r1_late": "0.00099331",
+        "r2_early": "0.07177346",
+        "r2_late": "0.07177346"
+      },
+      "Sequence": {
+        "r1_early": "1,11",
+        "r1_late": "1,11",
+        "r2_early": "3",
+        "r2_late": "3"
+      },
+      "SeriesSum": {
+        "r1_early": "17",
+        "r1_late": "17",
+        "r2_early": "30",
+        "r2_late": "30"
+      },
+      "Subtotal": {
+        "r1_early": "150",
+        "r1_late": "150",
+        "r2_early": "30",
+        "r2_late": "30"
+      },
+      "SumIf": {
+        "r1_early": "40",
+        "r1_late": "40",
+        "r2_early": "120",
+        "r2_late": "120"
+      },
+      "T_Dist_2T": {
+        "r1_early": "0.05464493",
+        "r1_late": "0.05464493",
+        "r2_early": "0.07338803",
+        "r2_late": "0.07338803"
+      },
+      "T_Dist_RT": {
+        "r1_early": "0.02732246",
+        "r1_late": "0.02732246",
+        "r2_early": "0.03669402",
+        "r2_late": "0.03669402"
+      },
+      "T_Inv": {
+        "r1_early": "0.816497",
+        "r1_late": "0.816497",
+        "r2_early": "1.812461",
+        "r2_late": "1.812461"
+      },
+      "T_Inv_2T": {
+        "r1_early": "0.606533",
+        "r1_late": "0.606533",
+        "r2_early": "2.228139",
+        "r2_late": "2.228139"
+      },
+      "T_Test": {
+        "r1_early": "0.08900934",
+        "r1_late": "0.08900934",
+        "r2_early": "0.14799965",
+        "r2_late": "0.14799965"
+      },
+      "TDist": {
+        "r1_early": "0.05464493",
+        "r1_late": "0.05464493",
+        "r2_early": "0.03669402",
+        "r2_late": "0.03669402"
+      },
+      "TInv": {
+        "r1_early": "0.606533",
+        "r1_late": "0.606533",
+        "r2_early": "2.228139",
+        "r2_late": "2.228139"
+      },
+      "VLookup": {
+        "r1_early": "two",
+        "r1_late": "two",
+        "r2_early": "three",
+        "r2_late": "three"
+      },
+      "WeekNum": {
+        "r1_early": "10",
+        "r1_late": "10",
+        "r2_early": "10",
+        "r2_late": "10"
+      },
+      "XLookup": {
+        "r1_early": "two",
+        "r1_late": "two",
+        "r2_early": "NF",
+        "r2_late": "NF"
+      },
+      "Z_Test": {
+        "r1_early": "0.23975006",
+        "r1_late": "0.23975006",
+        "r2_early": "0.13177624",
+        "r2_late": "0.13177624"
+      },
+      "ZTest": {
+        "r1_early": "0.23975006",
+        "r1_late": "0.23975006",
+        "r2_early": "0.13177624",
+        "r2_late": "0.13177624"
+      },
+      "Unique": {
+        "r1_early": "3",
+        "r1_late": "3",
+        "r2_early": "a",
+        "r2_late": "a"
+      },
+      "Filter": {
+        "r1_early": "ERR 1004",
+        "r1_late": "ERR 1004",
+        "r2_early": "ERR 1004",
+        "r2_late": "ERR 1004"
+      },
+      "SortBy": {
+        "r1_early": "b",
+        "r1_late": "b",
+        "r2_early": "50",
+        "r2_late": "50"
+      },
+      "LinEst": {
+        "r1_early": "10",
+        "r1_late": "10",
+        "r2_early": "0",
+        "r2_late": "0"
+      },
+      "LogEst": {
+        "r1_early": "1.478758",
+        "r1_late": "1.478758",
+        "r2_early": "8.056478",
+        "r2_late": "8.056478"
+      },
+      "Trend": {
+        "r1_early": "60",
+        "r1_late": "60",
+        "r2_early": "0",
+        "r2_late": "0"
+      },
+      "Growth": {
+        "r1_early": "84.2417",
+        "r1_late": "84.2417",
+        "r2_early": "11.9136",
+        "r2_late": "11.9136"
+      },
+      "RandArray": {
+        "r1_early": "2,3",
+        "r1_late": "2,3",
+        "r2_early": "5",
+        "r2_late": "5"
+      }
+    }
+  }
+}

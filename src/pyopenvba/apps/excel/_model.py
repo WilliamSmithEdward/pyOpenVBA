@@ -1974,18 +1974,47 @@ class Workbooks(VBACollection, ItemDefault, ExcelObject):
             self.application.active_book = behind[0] if behind else None
 
 
-def _session_property(name: str) -> tuple[Callable[..., object], Callable[..., None]]:
-    """The getter and setter of one Workbook property kept for the session (see _workbook_settings.SESSION)."""
+def _session_readonly(name: str) -> Callable[..., object]:
+    """Read-only Workbook property kept for the session (see _workbook_settings.SESSION)."""
 
     def read(self: Workbook) -> object:
         from pyopenvba.apps.excel._workbook_settings import session_value
 
         return session_value(self, name)
 
-    def write(self: Workbook, value: object) -> None:
-        from pyopenvba.apps.excel._workbook_settings import set_session_value
+    read.__name__ = name
+    return member(read)
 
-        set_session_value(self, name, value)
+
+def _session_property(name: str) -> tuple[Callable[..., object], Callable[..., None]]:
+    """The getter and setter of one Workbook property kept for the session (see _workbook_settings.SESSION)."""
+    from pyopenvba.apps.excel._workbook_settings import IGNORED_SET, REFUSED_SET, SETTABLE
+
+    def read(self: Workbook) -> object:
+        from pyopenvba.apps.excel._workbook_settings import session_value
+
+        return session_value(self, name)
+
+    if name in REFUSED_SET:
+        def write(self: Workbook, value: object) -> None:
+            from pyopenvba.apps.excel._workbook_settings import set_refused_session_value
+
+            set_refused_session_value(name, value)
+    elif name in IGNORED_SET:
+        def write(self: Workbook, value: object) -> None:
+            from pyopenvba.apps.excel._workbook_settings import set_ignored_session_value
+
+            set_ignored_session_value(value)
+    elif name in SETTABLE:
+        def write(self: Workbook, value: object) -> None:
+            from pyopenvba.apps.excel._workbook_settings import set_settable_session_value
+
+            set_settable_session_value(self, name, value)
+    else:
+        def write(self: Workbook, value: object) -> None:
+            from pyopenvba.apps.excel._workbook_settings import set_unmeasured_session_value
+
+            set_unmeasured_session_value(name)
 
     read.__name__ = name
     return member(read), setter(name)(write)
@@ -2408,11 +2437,11 @@ class Workbook(ExcelObject):
     ChangeHistoryDuration, _set_change_history_duration = _session_property("ChangeHistoryDuration")
     CompatibilityVersion, _set_compatibility_version = _session_property("CompatibilityVersion")
     ConflictResolution, _set_conflict_resolution = _session_property("ConflictResolution")
-    ConnectionsDisabled, _set_connections_disabled = _session_property("ConnectionsDisabled")
+    ConnectionsDisabled = _session_readonly("ConnectionsDisabled")
     DoNotPromptForConvert, _set_do_not_prompt_for_convert = _session_property("DoNotPromptForConvert")
     EncryptionProvider, _set_encryption_provider = _session_property("EncryptionProvider")
     EnvelopeVisible, _set_envelope_visible = _session_property("EnvelopeVisible")
-    Excel8CompatibilityMode, _set_excel8_compatibility_mode = _session_property("Excel8CompatibilityMode")
+    Excel8CompatibilityMode = _session_readonly("Excel8CompatibilityMode")
     HighlightChangesOnScreen, _set_highlight_changes_on_screen = _session_property("HighlightChangesOnScreen")
 
     @property
@@ -2429,10 +2458,10 @@ class Workbook(ExcelObject):
         over; turned back it is active, at the end of Workbooks (tests/fixtures/parts_loss/parts_loss.json, sequences;
         tests/fixtures/workbooks_close.json)."""
         from pyopenvba.apps.excel._windows import front_to_back
-        from pyopenvba.apps.excel._workbook_settings import set_session_value
+        from pyopenvba.apps.excel._workbook_settings import set_settable_session_value
 
         was = self.is_addin
-        set_session_value(self, "IsAddin", value)
+        set_settable_session_value(self, "IsAddin", value)
         if self.is_addin == was:
             return
         if not self.is_addin:
@@ -2446,17 +2475,17 @@ class Workbook(ExcelObject):
             if others:
                 self.application.activate_book(others[0], events=False)
 
-    IsInplace, _set_is_inplace = _session_property("IsInplace")
+    IsInplace = _session_readonly("IsInplace")
     KeepChangeHistory, _set_keep_change_history = _session_property("KeepChangeHistory")
     ListChangesOnNewSheet, _set_list_changes_on_new_sheet = _session_property("ListChangesOnNewSheet")
-    MultiUserEditing, _set_multi_user_editing = _session_property("MultiUserEditing")
+    MultiUserEditing = _session_readonly("MultiUserEditing")
     PersonalViewListSettings, _set_personal_view_list_settings = _session_property("PersonalViewListSettings")
     PersonalViewPrintSettings, _set_personal_view_print_settings = _session_property("PersonalViewPrintSettings")
-    RevisionNumber, _set_revision_number = _session_property("RevisionNumber")
+    RevisionNumber = _session_readonly("RevisionNumber")
     ShowConflictHistory, _set_show_conflict_history = _session_property("ShowConflictHistory")
     TemplateRemoveExtData, _set_template_remove_ext_data = _session_property("TemplateRemoveExtData")
-    VBASigned, _set_vba_signed = _session_property("VBASigned")
-    WriteReserved, _set_write_reserved = _session_property("WriteReserved")
+    VBASigned = _session_readonly("VBASigned")
+    WriteReserved = _session_readonly("WriteReserved")
 
     @member
     def AutoUpdateSaveChanges(self) -> object:

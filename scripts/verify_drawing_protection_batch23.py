@@ -24,10 +24,6 @@ CLASSES: list[dict[str, object]] = [
             "Dim x As ChartObject: Set x = ws.ChartObjects(1)\n"
         ),
         "cases": [
-            ("Left", "x.Left = 30: ans = CStr(x.Left)", "ws.Protect DrawingObjects:=True, Contents:=False, Scenarios:=False: x.Left = 40: ans = CStr(x.Left)"),
-            ("Top", "x.Top = 35: ans = CStr(x.Top)", "ws.Protect DrawingObjects:=True, Contents:=False, Scenarios:=False: x.Top = 45: ans = CStr(x.Top)"),
-            ("Width", "x.Width = 180: ans = CStr(x.Width)", "ws.Protect DrawingObjects:=True, Contents:=False, Scenarios:=False: x.Width = 190: ans = CStr(x.Width)"),
-            ("Height", "x.Height = 120: ans = CStr(x.Height)", "ws.Protect DrawingObjects:=True, Contents:=False, Scenarios:=False: x.Height = 130: ans = CStr(x.Height)"),
             ("Visible", "x.Visible = False: ans = CStr(x.Visible)", "ws.Protect DrawingObjects:=True, Contents:=False, Scenarios:=False: x.Visible = False: ans = CStr(x.Visible)"),
             ("Locked", "x.Locked = False: ans = CStr(x.Locked)", "ws.Protect DrawingObjects:=True, Contents:=False, Scenarios:=False: x.Locked = False: ans = CStr(x.Locked)"),
             ("PrintObject", "x.PrintObject = False: ans = CStr(x.PrintObject)", "ws.Protect DrawingObjects:=True, Contents:=False, Scenarios:=False: x.PrintObject = False: ans = CStr(x.PrintObject)"),

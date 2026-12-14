@@ -2046,10 +2046,9 @@ class ChartObject(HeldPart):
         self._dimension('height', value)
 
     def _dimension(self, name: str, value: object) -> None:
-        from pyopenvba.apps.excel._protection import drawing_enforced
+        from pyopenvba.apps.excel._protection import guard_drawing
 
-        if drawing_enforced(self.sheet) and self.shape.locked:
-            raise error(-2147024809, 'The specified value is out of range.')
+        guard_drawing(self.sheet, f'ChartObject.{name}')
         number = float(to_number(value))
         if not math.isfinite(number):
             raise error(1004, 'Invalid chart geometry')

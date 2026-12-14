@@ -697,7 +697,7 @@ class XmlDataBinding(ExcelObject):
     def __init__(self, map_object: XmlMap) -> None:
         self.map_object = map_object
 
-    @member(name="_Default")
+    @member(name="_Default", default=True)
     def hidden_default(self) -> object:
         """The hidden _Default, which is SourceUrl."""
         return self.SourceUrl()
@@ -735,6 +735,7 @@ class XmlMap(ExcelObject):
     def __init__(self, book: Workbook, state: MapState) -> None:
         self.book, self.state = book, state
 
+    @property
     def vba_identity(self) -> object:
         return self.state
 

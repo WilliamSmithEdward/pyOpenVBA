@@ -2204,6 +2204,10 @@ class Chart(ElementProperties, HeldPart):
         self.sheet, self.shape = sheet, shape
         self.state = state(sheet, shape)
 
+    @property
+    def vba_identity(self) -> object:
+        return self.state
+
     def held_gone(self) -> bool:
         return not shape_here(self.sheet, self.shape)
 

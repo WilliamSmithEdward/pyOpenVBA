@@ -183,6 +183,13 @@ class PivotCaches(_Collection, ItemDefault):
 class PivotTables(_Collection):
     vba_type_name = 'PivotTables'
 
+    def vba_items(self) -> list[object]:
+        tables = getattr(self.parent, 'pivot_tables', None)
+        if tables is not None:
+            return [PivotTable(self.parent, table.cache, table.root, report_owner=table)  # type: ignore[arg-type]
+                    for table in tables]
+        return self.items
+
     @method
     def Add(self, PivotCache: object = MISSING, TableDestination: object = MISSING, TableName: object = MISSING,
             ReadData: object = MISSING, DefaultVersion: object = MISSING) -> object:

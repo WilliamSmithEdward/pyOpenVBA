@@ -110,18 +110,6 @@ def _style(name: str, other: str) -> MemberSpec:
     return MemberSpec(name=name, kind="property", getter=get, setter=spec.setter)
 
 
-def _unmeasured(name: str) -> MemberSpec:
-    """A property that reads Null, whose finding is not measured."""
-
-    def put(part: _Part, value: object) -> None:
-        raise VBAUnsupportedError(f"setting CellFormat {name} is not implemented")
-
-    def get(part: _Part) -> object:
-        return NULL
-
-    return MemberSpec(name=name, kind="property", getter=get, setter=put)
-
-
 def _colors(unset: object) -> list[MemberSpec]:
     """Color and ColorIndex, one setting read either way."""
 
@@ -201,14 +189,14 @@ class CellFormat(_Part):
 
 
 for _spec in (_style("Bold", "Italic"), _style("Italic", "Bold"), _setting("Name", to_text),
-              _setting("Size", _double), _setting("Underline", _long), *_colors(NULL), _unmeasured("Strikethrough")):
+              _setting("Size", _double), _setting("Underline", _long), *_colors(NULL), _setting("Strikethrough", to_bool)):
     CellFormatFont.vba_add_member(_spec)
 for _spec in (*_colors(0.0), _setting("Pattern", _long)):
     CellFormatInterior.vba_add_member(_spec)
 for _spec in (_setting("NumberFormat", to_text), _setting("Locked", to_bool), _setting("FormulaHidden", to_bool),
               _setting("HorizontalAlignment", _long), _setting("WrapText", to_bool), _setting("IndentLevel", _long),
-              *(_unmeasured(name) for name in ("VerticalAlignment", "Orientation", "ShrinkToFit", "MergeCells",
-                                              "AddIndent"))):
+              _setting("VerticalAlignment", _long), _setting("Orientation", _long), _setting("ShrinkToFit", to_bool),
+              _setting("MergeCells", to_bool), _setting("AddIndent", to_bool)):
     CellFormat.vba_add_member(_spec)
 
 

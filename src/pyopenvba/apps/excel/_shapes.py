@@ -787,14 +787,19 @@ class ShapeRange(VBACollection, HeldPart):
         return VBAInt(next(iter(kinds)) if len(kinds) == 1 else -2, 'Long')
 
     def shared(self, name: str) -> object:
-        """What every shape in the range reads for ``name``: the one value they share, or for a measurement they
-        do not share Excel's mixed value, -2147483648 (tests/fixtures/shape_range_properties.json)."""
+        """What every shape in the range reads for ``name``: the one value they share, or for differing shapes
+        Excel's mixed value (-2147483648 for Single measurements, -2 for MsoTriState/Long enums, and error
+        -2147024891 / -2147467259 for AlternativeText / Title)."""
         values = [shape.vba_get(name) for shape in self.shapes]
         if all(value == values[0] for value in values[1:]):
             return values[0]
         if isinstance(values[0], VBASingle):
             return VBASingle(-2147483648.0)
-        raise VBAUnsupportedError(f"A ShapeRange whose shapes differ in {name} is not implemented")
+        if name == "AlternativeText":
+            raise error(-2147024891, "Access denied")
+        if name == "Title":
+            raise error(-2147467259, "Unspecified error")
+        return VBAInt(-2, "Long")
 
     def spread(self, name: str, value: object) -> None:
         """A setting given to every shape in the range."""

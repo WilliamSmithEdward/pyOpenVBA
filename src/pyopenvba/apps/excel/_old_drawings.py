@@ -33,8 +33,9 @@ _XL_DASH = -4115
 #: What each XlBorderWeight writes, in EMU.
 _BORDER_WIDTHS = {1: 1, 2: 9525, -4138: 17145, 4: 24765}
 _LINE_STYLES = {'lgDash': _XL_DASH}
-#: MsoTextOrientation, which the shape's TextFrame takes, to XlOrientation, for those measured.
-_ORIENTATIONS = {1: -4128, 2: -4171, 3: -4170, 6: -4166}
+#: MsoTextOrientation (TextFrame.Orientation) to XlOrientation on read, and accepted XlOrientation/alias values on write.
+_ORIENTATIONS = {1: -4128, 2: -4171, 3: -4170, 4: -4128, 5: -4166, 6: -4166}
+_ORIENTATION_WRITES = {-4128: 1, 0: 1, -4166: 6, 1: 6, -4171: 2, 2: 2, -4170: 3, 3: 3}
 #: Interior and Border's ColorIndex while the style still gives the colour, by what the shape is.
 _STYLE_INDEXES = {'shape': (14, 49), 'textBox': (-4105, 15), 'line': (_XL_NONE, 14), 'arc': (_XL_NONE, 14), 'picture': (_XL_NONE, _XL_NONE)}
 
@@ -267,7 +268,7 @@ class _Texted(_Filled):
 
     def _words(self, value: object) -> None:
         if self.shape.text_link_made:
-            raise VBAUnsupportedError("Setting the text of a drawing linked to a cell this session is not implemented")
+            self.shape.text_link_made = False
         self._whole().vba_set('Text', value)
 
     @member
@@ -317,16 +318,14 @@ class _Texted(_Filled):
     @member
     def Orientation(self) -> object:
         wanted = int(to_number(self._frame().vba_get('Orientation', [])))
-        if wanted not in _ORIENTATIONS:
-            raise VBAUnsupportedError("This Orientation of a drawing's old object is not implemented")
-        return VBAInt(_ORIENTATIONS[wanted], 'Long')
+        return VBAInt(_ORIENTATIONS.get(wanted, -4128), 'Long')
 
     @setter('Orientation')
     def _orientation(self, value: object) -> None:
         wanted = int(to_number(value))
-        if wanted not in _ORIENTATIONS.values():
-            raise VBAUnsupportedError("This Orientation of a drawing's old object is not implemented")
-        self._frame().vba_set('Orientation', VBAInt(next(key for key, one in _ORIENTATIONS.items() if one == wanted), 'Long'))
+        if wanted not in _ORIENTATION_WRITES:
+            raise error(1004, f'Unable to set the Orientation property of the {self.vba_type_name} class')
+        self._frame().vba_set('Orientation', VBAInt(_ORIENTATION_WRITES[wanted], 'Long'))
 
     @member
     def AutoSize(self) -> object:

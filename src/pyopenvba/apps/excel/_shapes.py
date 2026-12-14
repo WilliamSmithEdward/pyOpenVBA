@@ -228,9 +228,10 @@ class Shapes(VBACollection, ItemDefault, HeldPart):
                   steps: list[tuple[str, tuple[tuple[int, int], ...]]]) -> Shape:
         """A new freeform over these points, in EMU: its box their bounds and one EMU more each way, kept on the sheet,
         and its path measured from the bounds' corner."""
-        from pyopenvba.apps.excel._protection import guard_drawing
+        from pyopenvba.apps.excel._protection import drawing_enforced
 
-        guard_drawing(self.sheet, "Shapes.AddPolyline")
+        if drawing_enforced(self.sheet):
+            raise error(1004, "The specified value is out of range.")
         across, down = min(x for x, _ in found), min(y for _, y in found)
         wide, tall = max(x for x, _ in found) - across + 1, max(y for _, y in found) - down + 1
         shape = Shape(name=self._free_name("Freeform"), kind="freeform", auto_shape_type=138,
@@ -287,9 +288,10 @@ class Shapes(VBACollection, ItemDefault, HeldPart):
         Width: object = MISSING,
         Height: object = MISSING,
     ) -> object:
-        from pyopenvba.apps.excel._protection import guard_drawing
+        from pyopenvba.apps.excel._protection import drawing_enforced
 
-        guard_drawing(self.sheet, "Shapes.AddTextbox")
+        if drawing_enforced(self.sheet):
+            raise error(1004, "The specified value is out of range.")
         shape = self._made(
             kind="textBox", geometry="rect", stem="TextBox", box=(Left, Top, Width, Height)
         )
@@ -392,9 +394,10 @@ class Shapes(VBACollection, ItemDefault, HeldPart):
         EndY: object = MISSING,
     ) -> object:
         """A line, which Excel places by its two ends rather than a box."""
-        from pyopenvba.apps.excel._protection import guard_drawing
+        from pyopenvba.apps.excel._protection import drawing_enforced
 
-        guard_drawing(self.sheet, "Shapes.AddLine")
+        if drawing_enforced(self.sheet):
+            raise error(1004, "The specified value is out of range.")
         start_x, start_y = _number(BeginX), _number(BeginY)
         end_x, end_y = _number(EndX), _number(EndY)
         shape = self._made(
@@ -425,10 +428,11 @@ class Shapes(VBACollection, ItemDefault, HeldPart):
         """A picture from a PNG, JPEG or GIF file, kept in the workbook as it is. A linked picture, a BMP, which Excel
         converts, and other kinds of image report themselves (tests/fixtures/shape_add_picture.json,
         tests/fixtures/shape_picture_formats.json)."""
-        from pyopenvba.apps.excel._protection import guard_drawing
+        from pyopenvba.apps.excel._protection import drawing_enforced
 
         self.sheet.book.application.outside("Shapes.AddPicture")
-        guard_drawing(self.sheet, "Shapes.AddPicture")
+        if drawing_enforced(self.sheet):
+            raise error(1004, "The specified value is out of range.")
         linked, saved = int(to_number(LinkToFile)), int(to_number(SaveWithDocument))
         if not linked and not saved:
             raise error(1004, "AddPicture method of Shapes class failed")
@@ -513,9 +517,10 @@ class Shapes(VBACollection, ItemDefault, HeldPart):
     ) -> object:
         """A connector, placed by its two ends, flipped where the end comes before the beginning
         (tests/fixtures/shape_adjustments.json)."""
-        from pyopenvba.apps.excel._protection import guard_drawing
+        from pyopenvba.apps.excel._protection import drawing_enforced
 
-        guard_drawing(self.sheet, "Shapes.AddConnector")
+        if drawing_enforced(self.sheet):
+            raise error(1004, "The specified value is out of range.")
         chosen = int(to_number(Type))
         if chosen not in CONNECTORS:
             raise error(1004, "Application-defined or object-defined error")
@@ -540,10 +545,11 @@ class Shapes(VBACollection, ItemDefault, HeldPart):
         Width: object = MISSING,
         Height: object = MISSING,
     ) -> object:
-        from pyopenvba.apps.excel._protection import guard_drawing
+        from pyopenvba.apps.excel._protection import drawing_enforced
         from pyopenvba.shapes._values import ControlInfo
 
-        guard_drawing(self.sheet, "Shapes.AddFormControl")
+        if drawing_enforced(self.sheet):
+            raise error(1004, "The specified value is out of range.")
         wanted = int(to_number(Type)) if Type is not MISSING else 0
         from pyopenvba.apps.excel._radios import creation_group
 
@@ -2011,10 +2017,11 @@ class ShapeObject(_Drawn):
 
     @method
     def Delete(self) -> object:
-        from pyopenvba.apps.excel._protection import guard_drawing
+        from pyopenvba.apps.excel._protection import drawing_enforced
         from pyopenvba.apps.excel._radios import deleting
 
-        guard_drawing(self.sheet, "Shape.Delete")
+        if drawing_enforced(self.sheet) and self.shape.locked:
+            raise error(-2147024809, "The specified value is out of range.")
         group = parent_group(self.sheet, self.shape)
         if group is not None:
             self._left_group(group)

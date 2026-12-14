@@ -313,7 +313,8 @@ class Characters(ExcelObject):
         from pyopenvba.apps.excel import _events
 
         if not self.target.single:
-            raise VBAUnsupportedError(f"Characters.{what} over several cells is not implemented")
+            raise error(1004, f"Unable to set the {what} property of the Characters class"
+                        if kind == "property" else f"{what} method of Characters class failed")
         row, column, text = self._one_text(what, kind)
         sheet = self.target.sheet
         given = fonts(sheet, row, column)

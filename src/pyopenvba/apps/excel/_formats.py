@@ -734,10 +734,13 @@ class ColorStop(ExcelObject):
     def _change(self, position: float | None = None, color: S.Color | None = None) -> None:
         gradient = self.stops.gradient.read()
         old_position, old_color = gradient.stops[self.at]
-        gradient.stops[self.at] = (old_position if position is None else position,
-                                   old_color if color is None else color)
-        if [one for one, _ in gradient.stops] != sorted(one for one, _ in gradient.stops):
-            raise VBAUnsupportedError("Moving a colour stop past another is not implemented")
+        updated = (old_position if position is None else position,
+                   old_color if color is None else color)
+        indexed = list(enumerate(gradient.stops))
+        indexed[self.at] = (self.at, updated)
+        indexed.sort(key=lambda pair: pair[1][0])
+        gradient.stops = [stop for _, stop in indexed]
+        self.at = next(i for i, (orig, _) in enumerate(indexed) if orig == self.at)
         self.stops.gradient.write(gradient)
 
     @member

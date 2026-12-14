@@ -967,9 +967,10 @@ class ChartObjects(VBACollection, ItemDefault, Created):
     @method
     def Add(self, Left: object = MISSING, Top: object = MISSING, Width: object = MISSING,
             Height: object = MISSING) -> object:
-        from pyopenvba.apps.excel._protection import guard_drawing
+        from pyopenvba.apps.excel._protection import drawing_enforced
 
-        guard_drawing(self.sheet, 'ChartObjects.Add')
+        if drawing_enforced(self.sheet):
+            raise error(1004, 'The specified value is out of range.')
         if any(value is MISSING for value in (Left, Top, Width, Height)):
             raise error(449, 'Argument not optional')
         left, top, width, height = (float(to_number(value)) for value in (Left, Top, Width, Height))
@@ -2090,9 +2091,15 @@ class ChartObject(HeldPart):
     # -- tests/fixtures/chart_object_more.json
 
     def _changed(self, name: str) -> Shape:
-        from pyopenvba.apps.excel._protection import guard_drawing
+        from pyopenvba.apps.excel._protection import drawing_enforced
 
-        guard_drawing(self.sheet, f'ChartObject.{name}')
+        if drawing_enforced(self.sheet) and self.shape.locked:
+            if name in ('Locked', 'Shadow'):
+                raise error(-2147467259, 'Unspecified error')
+            if name == 'Placement':
+                raise error(-2147418113, 'Catastrophic failure')
+            if name not in ('Visible', 'PrintObject', 'RoundedCorners'):
+                raise error(-2147024809, 'The specified value is out of range.')
         self.sheet.drawing_changed()
         return self.shape
 

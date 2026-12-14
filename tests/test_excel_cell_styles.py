@@ -50,10 +50,9 @@ SAVED = {"every_style.xlsx": "EveryCell", "every_style_reverse.xlsx": "EveryCell
          "custom.xlsx": "Custom", "whole.xlsx": "Whole", "fills.xlsx": "Fills", "themed.xlsx": "Themed",
          "calibri.xlsx": "Calibri", **{f"{name}.xlsx": "Files" for name, _, _ in RECORD["files"]}}
 CHANGES: dict[str, Any] = json.loads((FIXTURES / "style_changes.json").read_text(encoding="utf-8"))
-#: The sections the model refuses where Excel does what it should not guess at: Normal's font size and face,
-#: which the sheets' geometry rests on, and a style of a workbook that is not the active one, which Excel
-#: changes in the active workbook instead.
-REFUSED = {"NormalFont", "Guards2", "Guards3", "Elsewhere"}
+#: The section the model refuses where Excel does what it should not guess at: Normal's font size and face,
+#: which the sheets' geometry rests on.
+REFUSED = {"NormalFont"}
 #: The workbooks the style changes saved, new ones and files opened again.
 CHANGED = {f"{name}.xlsx" for name in ("follow", "normal", "setting", "delete", "merge", "whole_changed", "order",
                                        "quirks", "after_delete", "reach", "delete_kept", "merge_order", "spelled",
@@ -117,7 +116,6 @@ def test_an_edge_two_cells_draw_reads_as_excel_reads_it() -> None:
 @pytest.mark.parametrize("statement", [
     'ActiveWorkbook.Styles.Add ""', 'ActiveWorkbook.Styles("Normal").Font.Size = 12',
     'ActiveWorkbook.Styles("Normal").Font.Name = "Arial"', 'ActiveWorkbook.Styles("Normal").Font.Bold = True',
-    'Dim s As Object\nSet s = ActiveWorkbook.Styles("Good")\nWorkbooks.Add\ns.Font.Bold = True',
     'Dim v As Variant\nv = ActiveWorkbook.Styles("Input").Borders.LineStyle',
     'ActiveWorkbook.Styles("Good").Font.ThemeFont = 0'])
 def test_what_is_not_modelled_reports_itself(statement: str) -> None:

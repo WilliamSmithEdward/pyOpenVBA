@@ -513,38 +513,57 @@ def _place(stylesheet: S.Stylesheet, entry: S.CellStyle) -> int:
     return next(index for index, one in enumerate(stylesheet.cell_styles) if one is entry)
 
 
-def _guard(book: Workbook) -> None:
-    """Excel changes and deletes a style only through the active workbook, and not while one of its sheets is
-    protected, whatever the protection allows (tests/fixtures/cell_styles/style_changes.json, Guards)."""
+def _guard_protected(book: Workbook) -> None:
+    """A cell style cannot change or delete while any sheet of the target workbook is protected."""
     from pyopenvba.apps.excel._protection import enforced
 
+    if any(enforced(sheet) is not None for sheet in book.sheets_):
+        raise error(1004, "A cell style cannot change while a sheet of the workbook is protected")
+
+
+def _guard(book: Workbook) -> None:
+    """Excel merges styles only on the active workbook, and not while one of its sheets is protected."""
     if book.application.active_book is not book:
         raise VBAUnsupportedError("changing a cell style of a workbook that is not the active one is not "
                                   "implemented: Excel changes the active workbook's style of that name")
-    if any(enforced(sheet) is not None for sheet in book.sheets_):
-        raise error(1004, "A cell style cannot change while a sheet of the workbook is protected")
+    _guard_protected(book)
+
+
+def _target_for_change(owner: StyleObject) -> tuple[Workbook, int, S.CellStyle]:
+    """Excel applies a style property change to the active workbook's style of that name, adding one if the active
+    workbook does not yet have it (tests/fixtures/cell_styles/style_changes.json, Guards2/Guards3/Elsewhere)."""
+    book = owner.book
+    active = book.application.active_book
+    target = active if active is not None else book
+    _guard_protected(target)
+    entry = owner.cell_style
+    if target is book:
+        return book, _place(book.stylesheet, entry), entry
+    place = find(target, entry.name)
+    if place is None:
+        copied = S.CellStyle(replace(entry.format, applied=frozenset()), entry.includes, name=entry.name)
+        target.stylesheet.add_cell_style(copied)
+        place = _place(target.stylesheet, copied)
+        return target, place, copied
+    return target, place, target.stylesheet.cell_styles[place]
 
 
 def _change(owner: StyleObject, change: Callable[[S.Style], S.Style]) -> None:
     """A macro sets a property of a cell style: the style changes, and so does each format that took the
     changed part from it, while the style includes the part."""
-    book = owner.book
-    _guard(book)
-    entry = owner.cell_style
+    target, place, entry = _target_for_change(owner)
     old, new = entry.format, change(entry.format)
     moved = frozenset(part for part in S.PARTS if getattr(old, part) != getattr(new, part))
-    _redefine(book, _place(book.stylesheet, entry), entry, new, entry.includes, moved & entry.includes)
+    _redefine(target, place, entry, new, entry.includes, moved & entry.includes)
 
 
 def _include(owner: StyleObject, part: str, value: object) -> None:
     """IncludeNumber and the rest: a part the style includes again reaches the formats that took it from the
     style; one it leaves out stays with them as it is."""
-    book = owner.book
-    _guard(book)
-    entry = owner.cell_style
+    target, place, entry = _target_for_change(owner)
     on = to_bool(value)
     includes = entry.includes | {part} if on else entry.includes - {part}
-    _redefine(book, _place(book.stylesheet, entry), entry, entry.format, includes,
+    _redefine(target, place, entry, entry.format, includes,
               frozenset({part}) if on else frozenset())
 
 
@@ -634,7 +653,7 @@ def _delete(owner: StyleObject) -> None:
     """Style.Delete: the formats of its cells go to Normal, each part they did not set themselves following
     Normal from then on; a built-in style stays in the file, hidden, and Normal cannot go."""
     book = owner.book
-    _guard(book)
+    _guard_protected(book)
     entry = owner.cell_style
     stylesheet = book.stylesheet
     place, normal = _place(stylesheet, entry), _normal_place(stylesheet)

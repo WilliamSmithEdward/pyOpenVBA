@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import re
 import uuid
+from collections.abc import Iterator
 from itertools import pairwise
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
@@ -608,7 +609,7 @@ class SparklineGroup(ExcelObject):
     def vba_items(self) -> list[object]:
         return [SparklineObject(self, one) for one in self.group.sparklines]
 
-    def vba_iterate(self) -> Any:
+    def vba_iterate(self) -> Iterator[object]:
         return iter(self.vba_items())
 
     @member(default=True)

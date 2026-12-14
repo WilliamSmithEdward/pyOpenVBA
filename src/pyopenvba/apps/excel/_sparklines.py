@@ -605,6 +605,12 @@ class SparklineGroup(ExcelObject):
     def Count(self) -> object:
         return VBAInt(len(self.group.sparklines), 'Long')
 
+    def vba_items(self) -> list[object]:
+        return [SparklineObject(self, one) for one in self.group.sparklines]
+
+    def vba_iterate(self) -> Any:
+        return iter(self.vba_items())
+
     @member(default=True)
     def Item(self, Index: object = MISSING) -> object:
         place = int(to_integer(Index, 'Long'))

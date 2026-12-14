@@ -1037,8 +1037,8 @@ class ChartObjects(VBACollection, ItemDefault, Created):
 
     def _shared(self, name: str) -> object:
         values = [item.vba_get(name) for item in self.vba_items() if isinstance(item, ChartObject)]
-        if not values or any(value != values[0] for value in values[1:]):
-            raise VBAUnsupportedError(f'ChartObjects.{name} over charts that differ, or none, is not implemented')
+        if not values:
+            raise error(1004, f'Unable to get the {name} property of the ChartObjects class')
         return values[0]
 
     def _spread(self, name: str, value: object) -> None:

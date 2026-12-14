@@ -408,23 +408,41 @@ def session_value(book: Workbook, name: str) -> object:
     return VBAInt(value, "Long") if isinstance(value, int) and not isinstance(value, bool) else value
 
 
-def set_session_value(book: Workbook, name: str, value: object) -> None:
-    if name in REFUSED_SET:
-        # Bound early VBA converts first, so text is 13 and Null 94 (tests/fixtures/settable_audit.json).
-        to_integer(value) if name == "AutoUpdateFrequency" else to_bool(value)
-        raise error(1004, REFUSED_SET[name] or "Application-defined or object-defined error")
-    if name in IGNORED_SET:
-        if value is True or not 1 <= int(to_integer(value)) <= 32767:
-            raise error(1004, "Application-defined or object-defined error")
-        return
-    kind = SETTABLE.get(name)
-    if kind is None:
-        raise VBAUnsupportedError(f"Workbook.{name} set is not implemented")
+def set_refused_session_value(name: str, value: object) -> None:
+    # Bound early VBA converts first, so text is 13 and Null 94 (tests/fixtures/settable_audit.json).
+    to_integer(value) if name == "AutoUpdateFrequency" else to_bool(value)
+    raise error(1004, REFUSED_SET[name] or "Application-defined or object-defined error")
+
+
+def set_ignored_session_value(value: object) -> None:
+    if value is True or not 1 <= int(to_integer(value)) <= 32767:
+        raise error(1004, "Application-defined or object-defined error")
+
+
+def set_settable_session_value(book: Workbook, name: str, value: object) -> None:
+    kind = SETTABLE[name]
     answer = to_bool(value) if kind is bool else int(to_integer(value))
     if name == "ConflictResolution" and answer not in (1, 2):
         # 3 too, on a workbook that is not shared (tests/fixtures/settable_audit.json).
         raise error(1004, "Application-defined or object-defined error")
     book.session_properties[name] = answer
+
+
+def set_unmeasured_session_value(name: str) -> None:
+    raise VBAUnsupportedError(f"Workbook.{name} set is not implemented")
+
+
+def set_session_value(book: Workbook, name: str, value: object) -> None:
+    if name in REFUSED_SET:
+        set_refused_session_value(name, value)
+        return
+    if name in IGNORED_SET:
+        set_ignored_session_value(value)
+        return
+    if name in SETTABLE:
+        set_settable_session_value(book, name, value)
+        return
+    set_unmeasured_session_value(name)
 
 
 #: xlBordersIndex by the side a style's element names, and each line's LineStyle and Weight.

@@ -1,0 +1,880 @@
+{
+  "matches": [
+    [
+      "Arcs",
+      "Add"
+    ],
+    [
+      "Arcs",
+      "Count"
+    ],
+    [
+      "Arcs",
+      "Item"
+    ],
+    [
+      "Arcs",
+      "Border"
+    ],
+    [
+      "Arcs",
+      "Characters"
+    ],
+    [
+      "Arcs",
+      "Font"
+    ],
+    [
+      "Arcs",
+      "Interior"
+    ],
+    [
+      "Arcs",
+      "Duplicate"
+    ],
+    [
+      "Arcs",
+      "ShapeRange"
+    ],
+    [
+      "Arcs",
+      "ZOrder"
+    ],
+    [
+      "Lines",
+      "Add"
+    ],
+    [
+      "Lines",
+      "Count"
+    ],
+    [
+      "Lines",
+      "Item"
+    ],
+    [
+      "Lines",
+      "Border"
+    ],
+    [
+      "Lines",
+      "ShapeRange"
+    ],
+    [
+      "Lines",
+      "ZOrder"
+    ],
+    [
+      "Ovals",
+      "Add"
+    ],
+    [
+      "Ovals",
+      "Count"
+    ],
+    [
+      "Ovals",
+      "Item"
+    ],
+    [
+      "Ovals",
+      "Border"
+    ],
+    [
+      "Ovals",
+      "Characters"
+    ],
+    [
+      "Ovals",
+      "Font"
+    ],
+    [
+      "Ovals",
+      "Interior"
+    ],
+    [
+      "Ovals",
+      "Duplicate"
+    ],
+    [
+      "Ovals",
+      "ShapeRange"
+    ],
+    [
+      "Ovals",
+      "ZOrder"
+    ],
+    [
+      "Pictures",
+      "Count"
+    ],
+    [
+      "Pictures",
+      "Item"
+    ],
+    [
+      "Pictures",
+      "Border"
+    ],
+    [
+      "Pictures",
+      "Interior"
+    ],
+    [
+      "Pictures",
+      "Duplicate"
+    ],
+    [
+      "Pictures",
+      "ShapeRange"
+    ],
+    [
+      "Pictures",
+      "ZOrder"
+    ],
+    [
+      "Rectangles",
+      "Add"
+    ],
+    [
+      "Rectangles",
+      "Count"
+    ],
+    [
+      "Rectangles",
+      "Item"
+    ],
+    [
+      "Rectangles",
+      "Border"
+    ],
+    [
+      "Rectangles",
+      "Characters"
+    ],
+    [
+      "Rectangles",
+      "Font"
+    ],
+    [
+      "Rectangles",
+      "Interior"
+    ],
+    [
+      "Rectangles",
+      "Duplicate"
+    ],
+    [
+      "Rectangles",
+      "ShapeRange"
+    ],
+    [
+      "Rectangles",
+      "ZOrder"
+    ],
+    [
+      "TextBoxes",
+      "Add"
+    ],
+    [
+      "TextBoxes",
+      "Count"
+    ],
+    [
+      "TextBoxes",
+      "Item"
+    ],
+    [
+      "TextBoxes",
+      "Border"
+    ],
+    [
+      "TextBoxes",
+      "Characters"
+    ],
+    [
+      "TextBoxes",
+      "Font"
+    ],
+    [
+      "TextBoxes",
+      "Interior"
+    ],
+    [
+      "TextBoxes",
+      "Duplicate"
+    ],
+    [
+      "TextBoxes",
+      "ShapeRange"
+    ],
+    [
+      "TextBoxes",
+      "ZOrder"
+    ]
+  ],
+  "mismatches": [
+    {
+      "object": "Lines",
+      "member": "Duplicate",
+      "label": "dup_line",
+      "virtual_early": "UNSUPPORTED:Duplicating this shape is not implemented",
+      "virtual_late": "UNSUPPORTED:Duplicating this shape is not implemented",
+      "live_r1_early": "OK:Lines|2",
+      "live_r1_late": "OK:Lines|2",
+      "live_r2_early": "OK:Lines|2",
+      "live_r2_late": "OK:Lines|2",
+      "match": false
+    }
+  ],
+  "records": [
+    {
+      "object": "Arcs",
+      "member": "Add",
+      "label": "add_arc",
+      "virtual_early": "OK:Arc|1",
+      "virtual_late": "OK:Arc|1",
+      "live_r1_early": "OK:Arc|1",
+      "live_r1_late": "OK:Arc|1",
+      "live_r2_early": "OK:Arc|1",
+      "live_r2_late": "OK:Arc|1",
+      "match": true
+    },
+    {
+      "object": "Arcs",
+      "member": "Count",
+      "label": "count_arcs",
+      "virtual_early": "OK:2",
+      "virtual_late": "OK:2",
+      "live_r1_early": "OK:2",
+      "live_r1_late": "OK:2",
+      "live_r2_early": "OK:2",
+      "live_r2_late": "OK:2",
+      "match": true
+    },
+    {
+      "object": "Arcs",
+      "member": "Item",
+      "label": "item_arc",
+      "virtual_early": "OK:Arc|80",
+      "virtual_late": "OK:Arc|80",
+      "live_r1_early": "OK:Arc|80",
+      "live_r1_late": "OK:Arc|80",
+      "live_r2_early": "OK:Arc|80",
+      "live_r2_late": "OK:Arc|80",
+      "match": true
+    },
+    {
+      "object": "Arcs",
+      "member": "Border",
+      "label": "border_arc_one",
+      "virtual_early": "OK:Border",
+      "virtual_late": "OK:Border",
+      "live_r1_early": "OK:Border",
+      "live_r1_late": "OK:Border",
+      "live_r2_early": "OK:Border",
+      "live_r2_late": "OK:Border",
+      "match": true
+    },
+    {
+      "object": "Arcs",
+      "member": "Characters",
+      "label": "chars_arc_one",
+      "virtual_early": "OK:Characters",
+      "virtual_late": "OK:Characters",
+      "live_r1_early": "OK:Characters",
+      "live_r1_late": "OK:Characters",
+      "live_r2_early": "OK:Characters",
+      "live_r2_late": "OK:Characters",
+      "match": true
+    },
+    {
+      "object": "Arcs",
+      "member": "Font",
+      "label": "font_arc_one",
+      "virtual_early": "OK:Font",
+      "virtual_late": "OK:Font",
+      "live_r1_early": "OK:Font",
+      "live_r1_late": "OK:Font",
+      "live_r2_early": "OK:Font",
+      "live_r2_late": "OK:Font",
+      "match": true
+    },
+    {
+      "object": "Arcs",
+      "member": "Interior",
+      "label": "interior_arc_one",
+      "virtual_early": "OK:Interior",
+      "virtual_late": "OK:Interior",
+      "live_r1_early": "OK:Interior",
+      "live_r1_late": "OK:Interior",
+      "live_r2_early": "OK:Interior",
+      "live_r2_late": "OK:Interior",
+      "match": true
+    },
+    {
+      "object": "Arcs",
+      "member": "Duplicate",
+      "label": "dup_arc",
+      "virtual_early": "OK:Arcs|2",
+      "virtual_late": "OK:Arcs|2",
+      "live_r1_early": "OK:Arcs|2",
+      "live_r1_late": "OK:Arcs|2",
+      "live_r2_early": "OK:Arcs|2",
+      "live_r2_late": "OK:Arcs|2",
+      "match": true
+    },
+    {
+      "object": "Arcs",
+      "member": "ShapeRange",
+      "label": "shaperange_arc",
+      "virtual_early": "OK:ShapeRange|1",
+      "virtual_late": "OK:ShapeRange|1",
+      "live_r1_early": "OK:ShapeRange|1",
+      "live_r1_late": "OK:ShapeRange|1",
+      "live_r2_early": "OK:ShapeRange|1",
+      "live_r2_late": "OK:ShapeRange|1",
+      "match": true
+    },
+    {
+      "object": "Arcs",
+      "member": "ZOrder",
+      "label": "zorder_arc",
+      "virtual_early": "OK:1",
+      "virtual_late": "OK:1",
+      "live_r1_early": "OK:1",
+      "live_r1_late": "OK:1",
+      "live_r2_early": "OK:1",
+      "live_r2_late": "OK:1",
+      "match": true
+    },
+    {
+      "object": "Lines",
+      "member": "Add",
+      "label": "add_line",
+      "virtual_early": "OK:Line|1",
+      "virtual_late": "OK:Line|1",
+      "live_r1_early": "OK:Line|1",
+      "live_r1_late": "OK:Line|1",
+      "live_r2_early": "OK:Line|1",
+      "live_r2_late": "OK:Line|1",
+      "match": true
+    },
+    {
+      "object": "Lines",
+      "member": "Count",
+      "label": "count_lines",
+      "virtual_early": "OK:2",
+      "virtual_late": "OK:2",
+      "live_r1_early": "OK:2",
+      "live_r1_late": "OK:2",
+      "live_r2_early": "OK:2",
+      "live_r2_late": "OK:2",
+      "match": true
+    },
+    {
+      "object": "Lines",
+      "member": "Item",
+      "label": "item_line",
+      "virtual_early": "OK:Line|10",
+      "virtual_late": "OK:Line|10",
+      "live_r1_early": "OK:Line|10",
+      "live_r1_late": "OK:Line|10",
+      "live_r2_early": "OK:Line|10",
+      "live_r2_late": "OK:Line|10",
+      "match": true
+    },
+    {
+      "object": "Lines",
+      "member": "Border",
+      "label": "border_line_one",
+      "virtual_early": "OK:Border",
+      "virtual_late": "OK:Border",
+      "live_r1_early": "OK:Border",
+      "live_r1_late": "OK:Border",
+      "live_r2_early": "OK:Border",
+      "live_r2_late": "OK:Border",
+      "match": true
+    },
+    {
+      "object": "Lines",
+      "member": "Duplicate",
+      "label": "dup_line",
+      "virtual_early": "UNSUPPORTED:Duplicating this shape is not implemented",
+      "virtual_late": "UNSUPPORTED:Duplicating this shape is not implemented",
+      "live_r1_early": "OK:Lines|2",
+      "live_r1_late": "OK:Lines|2",
+      "live_r2_early": "OK:Lines|2",
+      "live_r2_late": "OK:Lines|2",
+      "match": false
+    },
+    {
+      "object": "Lines",
+      "member": "ShapeRange",
+      "label": "shaperange_line",
+      "virtual_early": "OK:ShapeRange|1",
+      "virtual_late": "OK:ShapeRange|1",
+      "live_r1_early": "OK:ShapeRange|1",
+      "live_r1_late": "OK:ShapeRange|1",
+      "live_r2_early": "OK:ShapeRange|1",
+      "live_r2_late": "OK:ShapeRange|1",
+      "match": true
+    },
+    {
+      "object": "Lines",
+      "member": "ZOrder",
+      "label": "zorder_line",
+      "virtual_early": "OK:1",
+      "virtual_late": "OK:1",
+      "live_r1_early": "OK:1",
+      "live_r1_late": "OK:1",
+      "live_r2_early": "OK:1",
+      "live_r2_late": "OK:1",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "Add",
+      "label": "add_oval",
+      "virtual_early": "OK:Oval|1",
+      "virtual_late": "OK:Oval|1",
+      "live_r1_early": "OK:Oval|1",
+      "live_r1_late": "OK:Oval|1",
+      "live_r2_early": "OK:Oval|1",
+      "live_r2_late": "OK:Oval|1",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "Count",
+      "label": "count_ovals",
+      "virtual_early": "OK:2",
+      "virtual_late": "OK:2",
+      "live_r1_early": "OK:2",
+      "live_r1_late": "OK:2",
+      "live_r2_early": "OK:2",
+      "live_r2_late": "OK:2",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "Item",
+      "label": "item_oval",
+      "virtual_early": "OK:Oval|10",
+      "virtual_late": "OK:Oval|10",
+      "live_r1_early": "OK:Oval|10",
+      "live_r1_late": "OK:Oval|10",
+      "live_r2_early": "OK:Oval|10",
+      "live_r2_late": "OK:Oval|10",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "Border",
+      "label": "border_oval_one",
+      "virtual_early": "OK:Border",
+      "virtual_late": "OK:Border",
+      "live_r1_early": "OK:Border",
+      "live_r1_late": "OK:Border",
+      "live_r2_early": "OK:Border",
+      "live_r2_late": "OK:Border",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "Characters",
+      "label": "chars_oval_one",
+      "virtual_early": "OK:Characters",
+      "virtual_late": "OK:Characters",
+      "live_r1_early": "OK:Characters",
+      "live_r1_late": "OK:Characters",
+      "live_r2_early": "OK:Characters",
+      "live_r2_late": "OK:Characters",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "Font",
+      "label": "font_oval_one",
+      "virtual_early": "OK:Font",
+      "virtual_late": "OK:Font",
+      "live_r1_early": "OK:Font",
+      "live_r1_late": "OK:Font",
+      "live_r2_early": "OK:Font",
+      "live_r2_late": "OK:Font",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "Interior",
+      "label": "interior_oval_one",
+      "virtual_early": "OK:Interior",
+      "virtual_late": "OK:Interior",
+      "live_r1_early": "OK:Interior",
+      "live_r1_late": "OK:Interior",
+      "live_r2_early": "OK:Interior",
+      "live_r2_late": "OK:Interior",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "Duplicate",
+      "label": "dup_oval",
+      "virtual_early": "OK:Ovals|2",
+      "virtual_late": "OK:Ovals|2",
+      "live_r1_early": "OK:Ovals|2",
+      "live_r1_late": "OK:Ovals|2",
+      "live_r2_early": "OK:Ovals|2",
+      "live_r2_late": "OK:Ovals|2",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "ShapeRange",
+      "label": "shaperange_oval",
+      "virtual_early": "OK:ShapeRange|1",
+      "virtual_late": "OK:ShapeRange|1",
+      "live_r1_early": "OK:ShapeRange|1",
+      "live_r1_late": "OK:ShapeRange|1",
+      "live_r2_early": "OK:ShapeRange|1",
+      "live_r2_late": "OK:ShapeRange|1",
+      "match": true
+    },
+    {
+      "object": "Ovals",
+      "member": "ZOrder",
+      "label": "zorder_oval",
+      "virtual_early": "OK:1",
+      "virtual_late": "OK:1",
+      "live_r1_early": "OK:1",
+      "live_r1_late": "OK:1",
+      "live_r2_early": "OK:1",
+      "live_r2_late": "OK:1",
+      "match": true
+    },
+    {
+      "object": "Pictures",
+      "member": "Count",
+      "label": "count_pics",
+      "virtual_early": "OK:2",
+      "virtual_late": "OK:2",
+      "live_r1_early": "OK:2",
+      "live_r1_late": "OK:2",
+      "live_r2_early": "OK:2",
+      "live_r2_late": "OK:2",
+      "match": true
+    },
+    {
+      "object": "Pictures",
+      "member": "Item",
+      "label": "item_pic",
+      "virtual_early": "OK:Picture|10",
+      "virtual_late": "OK:Picture|10",
+      "live_r1_early": "OK:Picture|10",
+      "live_r1_late": "OK:Picture|10",
+      "live_r2_early": "OK:Picture|10",
+      "live_r2_late": "OK:Picture|10",
+      "match": true
+    },
+    {
+      "object": "Pictures",
+      "member": "Border",
+      "label": "border_pic_one",
+      "virtual_early": "OK:Border",
+      "virtual_late": "OK:Border",
+      "live_r1_early": "OK:Border",
+      "live_r1_late": "OK:Border",
+      "live_r2_early": "OK:Border",
+      "live_r2_late": "OK:Border",
+      "match": true
+    },
+    {
+      "object": "Pictures",
+      "member": "Interior",
+      "label": "interior_pic_one",
+      "virtual_early": "OK:Interior",
+      "virtual_late": "OK:Interior",
+      "live_r1_early": "OK:Interior",
+      "live_r1_late": "OK:Interior",
+      "live_r2_early": "OK:Interior",
+      "live_r2_late": "OK:Interior",
+      "match": true
+    },
+    {
+      "object": "Pictures",
+      "member": "Duplicate",
+      "label": "dup_pic",
+      "virtual_early": "OK:Pictures|2",
+      "virtual_late": "OK:Pictures|2",
+      "live_r1_early": "OK:Pictures|2",
+      "live_r1_late": "OK:Pictures|2",
+      "live_r2_early": "OK:Pictures|2",
+      "live_r2_late": "OK:Pictures|2",
+      "match": true
+    },
+    {
+      "object": "Pictures",
+      "member": "ShapeRange",
+      "label": "shaperange_pic",
+      "virtual_early": "OK:ShapeRange|1",
+      "virtual_late": "OK:ShapeRange|1",
+      "live_r1_early": "OK:ShapeRange|1",
+      "live_r1_late": "OK:ShapeRange|1",
+      "live_r2_early": "OK:ShapeRange|1",
+      "live_r2_late": "OK:ShapeRange|1",
+      "match": true
+    },
+    {
+      "object": "Pictures",
+      "member": "ZOrder",
+      "label": "zorder_pic",
+      "virtual_early": "OK:1",
+      "virtual_late": "OK:1",
+      "live_r1_early": "OK:1",
+      "live_r1_late": "OK:1",
+      "live_r2_early": "OK:1",
+      "live_r2_late": "OK:1",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "Add",
+      "label": "add_rect",
+      "virtual_early": "OK:Rectangle|1",
+      "virtual_late": "OK:Rectangle|1",
+      "live_r1_early": "OK:Rectangle|1",
+      "live_r1_late": "OK:Rectangle|1",
+      "live_r2_early": "OK:Rectangle|1",
+      "live_r2_late": "OK:Rectangle|1",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "Count",
+      "label": "count_rects",
+      "virtual_early": "OK:2",
+      "virtual_late": "OK:2",
+      "live_r1_early": "OK:2",
+      "live_r1_late": "OK:2",
+      "live_r2_early": "OK:2",
+      "live_r2_late": "OK:2",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "Item",
+      "label": "item_rect",
+      "virtual_early": "OK:Rectangle|10",
+      "virtual_late": "OK:Rectangle|10",
+      "live_r1_early": "OK:Rectangle|10",
+      "live_r1_late": "OK:Rectangle|10",
+      "live_r2_early": "OK:Rectangle|10",
+      "live_r2_late": "OK:Rectangle|10",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "Border",
+      "label": "border_rect_one",
+      "virtual_early": "OK:Border",
+      "virtual_late": "OK:Border",
+      "live_r1_early": "OK:Border",
+      "live_r1_late": "OK:Border",
+      "live_r2_early": "OK:Border",
+      "live_r2_late": "OK:Border",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "Characters",
+      "label": "chars_rect_one",
+      "virtual_early": "OK:Characters",
+      "virtual_late": "OK:Characters",
+      "live_r1_early": "OK:Characters",
+      "live_r1_late": "OK:Characters",
+      "live_r2_early": "OK:Characters",
+      "live_r2_late": "OK:Characters",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "Font",
+      "label": "font_rect_one",
+      "virtual_early": "OK:Font",
+      "virtual_late": "OK:Font",
+      "live_r1_early": "OK:Font",
+      "live_r1_late": "OK:Font",
+      "live_r2_early": "OK:Font",
+      "live_r2_late": "OK:Font",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "Interior",
+      "label": "interior_rect_one",
+      "virtual_early": "OK:Interior",
+      "virtual_late": "OK:Interior",
+      "live_r1_early": "OK:Interior",
+      "live_r1_late": "OK:Interior",
+      "live_r2_early": "OK:Interior",
+      "live_r2_late": "OK:Interior",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "Duplicate",
+      "label": "dup_rect",
+      "virtual_early": "OK:Rectangles|2",
+      "virtual_late": "OK:Rectangles|2",
+      "live_r1_early": "OK:Rectangles|2",
+      "live_r1_late": "OK:Rectangles|2",
+      "live_r2_early": "OK:Rectangles|2",
+      "live_r2_late": "OK:Rectangles|2",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "ShapeRange",
+      "label": "shaperange_rect",
+      "virtual_early": "OK:ShapeRange|1",
+      "virtual_late": "OK:ShapeRange|1",
+      "live_r1_early": "OK:ShapeRange|1",
+      "live_r1_late": "OK:ShapeRange|1",
+      "live_r2_early": "OK:ShapeRange|1",
+      "live_r2_late": "OK:ShapeRange|1",
+      "match": true
+    },
+    {
+      "object": "Rectangles",
+      "member": "ZOrder",
+      "label": "zorder_rect",
+      "virtual_early": "OK:1",
+      "virtual_late": "OK:1",
+      "live_r1_early": "OK:1",
+      "live_r1_late": "OK:1",
+      "live_r2_early": "OK:1",
+      "live_r2_late": "OK:1",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "Add",
+      "label": "add_tb",
+      "virtual_early": "OK:TextBox|1",
+      "virtual_late": "OK:TextBox|1",
+      "live_r1_early": "OK:TextBox|1",
+      "live_r1_late": "OK:TextBox|1",
+      "live_r2_early": "OK:TextBox|1",
+      "live_r2_late": "OK:TextBox|1",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "Count",
+      "label": "count_tbs",
+      "virtual_early": "OK:2",
+      "virtual_late": "OK:2",
+      "live_r1_early": "OK:2",
+      "live_r1_late": "OK:2",
+      "live_r2_early": "OK:2",
+      "live_r2_late": "OK:2",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "Item",
+      "label": "item_tb",
+      "virtual_early": "OK:TextBox|10",
+      "virtual_late": "OK:TextBox|10",
+      "live_r1_early": "OK:TextBox|10",
+      "live_r1_late": "OK:TextBox|10",
+      "live_r2_early": "OK:TextBox|10",
+      "live_r2_late": "OK:TextBox|10",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "Border",
+      "label": "border_tb_one",
+      "virtual_early": "OK:Border",
+      "virtual_late": "OK:Border",
+      "live_r1_early": "OK:Border",
+      "live_r1_late": "OK:Border",
+      "live_r2_early": "OK:Border",
+      "live_r2_late": "OK:Border",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "Characters",
+      "label": "chars_tb_one",
+      "virtual_early": "OK:Characters",
+      "virtual_late": "OK:Characters",
+      "live_r1_early": "OK:Characters",
+      "live_r1_late": "OK:Characters",
+      "live_r2_early": "OK:Characters",
+      "live_r2_late": "OK:Characters",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "Font",
+      "label": "font_tb_one",
+      "virtual_early": "OK:Font",
+      "virtual_late": "OK:Font",
+      "live_r1_early": "OK:Font",
+      "live_r1_late": "OK:Font",
+      "live_r2_early": "OK:Font",
+      "live_r2_late": "OK:Font",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "Interior",
+      "label": "interior_tb_one",
+      "virtual_early": "OK:Interior",
+      "virtual_late": "OK:Interior",
+      "live_r1_early": "OK:Interior",
+      "live_r1_late": "OK:Interior",
+      "live_r2_early": "OK:Interior",
+      "live_r2_late": "OK:Interior",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "Duplicate",
+      "label": "dup_tb",
+      "virtual_early": "OK:TextBoxes|2",
+      "virtual_late": "OK:TextBoxes|2",
+      "live_r1_early": "OK:TextBoxes|2",
+      "live_r1_late": "OK:TextBoxes|2",
+      "live_r2_early": "OK:TextBoxes|2",
+      "live_r2_late": "OK:TextBoxes|2",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "ShapeRange",
+      "label": "shaperange_tb",
+      "virtual_early": "OK:ShapeRange|1",
+      "virtual_late": "OK:ShapeRange|1",
+      "live_r1_early": "OK:ShapeRange|1",
+      "live_r1_late": "OK:ShapeRange|1",
+      "live_r2_early": "OK:ShapeRange|1",
+      "live_r2_late": "OK:ShapeRange|1",
+      "match": true
+    },
+    {
+      "object": "TextBoxes",
+      "member": "ZOrder",
+      "label": "zorder_tb",
+      "virtual_early": "OK:1",
+      "virtual_late": "OK:1",
+      "live_r1_early": "OK:1",
+      "live_r1_late": "OK:1",
+      "live_r2_early": "OK:1",
+      "live_r2_late": "OK:1",
+      "match": true
+    }
+  ]
+}

@@ -602,8 +602,6 @@ class XmlNamespaces(VBACollection, ItemDefault, ExcelObject):
             if state.schema.namespace and state.schema.namespace not in uris:
                 uris.add(state.schema.namespace)
                 seen.append(XmlNamespace(self.book, state.schema.namespace, state.schema.prefix))
-        if len(seen) > 1:
-            raise VBAUnsupportedError("a workbook of XML maps in several namespaces is not implemented")
         return seen
 
     def vba_lookup(self, index: object, items: list[object]) -> object:

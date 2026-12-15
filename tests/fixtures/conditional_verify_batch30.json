@@ -1,0 +1,398 @@
+{
+  "matches": [
+    [
+      "AboveAverage",
+      "ModifyAppliesToRange"
+    ],
+    [
+      "AboveAverage",
+      "Delete"
+    ],
+    [
+      "ColorScale",
+      "ModifyAppliesToRange"
+    ],
+    [
+      "ColorScaleCriteria",
+      "Count"
+    ],
+    [
+      "ColorScaleCriteria",
+      "Item"
+    ],
+    [
+      "ColorScaleCriteria",
+      "_Default"
+    ],
+    [
+      "ColorScaleCriterion",
+      "FormatColor"
+    ],
+    [
+      "Databar",
+      "ModifyAppliesToRange"
+    ],
+    [
+      "IconSetCondition",
+      "ModifyAppliesToRange"
+    ],
+    [
+      "Top10",
+      "ModifyAppliesToRange"
+    ],
+    [
+      "Top10",
+      "Delete"
+    ],
+    [
+      "UniqueValues",
+      "ModifyAppliesToRange"
+    ],
+    [
+      "UniqueValues",
+      "Delete"
+    ]
+  ],
+  "mismatches": [],
+  "records": [
+    {
+      "object": "AboveAverage",
+      "member": "ModifyAppliesToRange",
+      "label": "aboveavg_modify_applies",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:B4\").FormatConditions.AddAboveAverage",
+        "rule.ModifyAppliesToRange ws.Range(\"C2:D6\")"
+      ],
+      "expr": "rule.AppliesTo.Address & \"|\" & ws.Range(\"C2:D6\").FormatConditions.Count",
+      "virtual_early": "OK:$C$2:$D$6|1",
+      "virtual_late": "OK:$C$2:$D$6|1",
+      "live_r1_early": "OK:$C$2:$D$6|1",
+      "live_r1_late": "OK:$C$2:$D$6|1",
+      "live_r2_early": "OK:$C$2:$D$6|1",
+      "live_r2_late": "OK:$C$2:$D$6|1",
+      "match": true
+    },
+    {
+      "object": "AboveAverage",
+      "member": "Delete",
+      "label": "aboveavg_delete",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:B4\").FormatConditions.AddAboveAverage",
+        "rule.Delete"
+      ],
+      "expr": "ws.Range(\"A1:B4\").FormatConditions.Count",
+      "virtual_early": "OK:0",
+      "virtual_late": "OK:0",
+      "live_r1_early": "OK:0",
+      "live_r1_late": "OK:0",
+      "live_r2_early": "OK:0",
+      "live_r2_late": "OK:0",
+      "match": true
+    },
+    {
+      "object": "ColorScale",
+      "member": "ModifyAppliesToRange",
+      "label": "colorscale_modify_applies",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddColorScale(3)",
+        "rule.ModifyAppliesToRange ws.Range(\"B2:B8\")"
+      ],
+      "expr": "rule.AppliesTo.Address & \"|\" & rule.ColorScaleCriteria.Count",
+      "virtual_early": "OK:$B$2:$B$8|3",
+      "virtual_late": "OK:$B$2:$B$8|3",
+      "live_r1_early": "OK:$B$2:$B$8|3",
+      "live_r1_late": "OK:$B$2:$B$8|3",
+      "live_r2_early": "OK:$B$2:$B$8|3",
+      "live_r2_late": "OK:$B$2:$B$8|3",
+      "match": true
+    },
+    {
+      "object": "ColorScale",
+      "member": "Delete",
+      "label": "colorscale_delete",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddColorScale(2)",
+        "rule.Delete"
+      ],
+      "expr": "ws.Range(\"A1:A5\").FormatConditions.Count",
+      "virtual_early": "OK:0",
+      "virtual_late": "OK:0",
+      "live_r1_early": "OK:0",
+      "live_r1_late": "OK:0",
+      "live_r2_early": "OK:0",
+      "live_r2_late": "OK:0",
+      "match": true
+    },
+    {
+      "object": "ColorScaleCriteria",
+      "member": "Count",
+      "label": "csc_count",
+      "setup": [
+        "Dim r2 As Object, r3 As Object",
+        "Set r2 = ws.Range(\"A1:A5\").FormatConditions.AddColorScale(2)",
+        "Set r3 = ws.Range(\"B1:B5\").FormatConditions.AddColorScale(3)"
+      ],
+      "expr": "r2.ColorScaleCriteria.Count & \"|\" & r3.ColorScaleCriteria.Count",
+      "virtual_early": "OK:2|3",
+      "virtual_late": "OK:2|3",
+      "live_r1_early": "OK:2|3",
+      "live_r1_late": "OK:2|3",
+      "live_r2_early": "OK:2|3",
+      "live_r2_late": "OK:2|3",
+      "match": true
+    },
+    {
+      "object": "ColorScaleCriteria",
+      "member": "Item",
+      "label": "csc_item",
+      "setup": [
+        "Dim r3 As Object",
+        "Set r3 = ws.Range(\"A1:A5\").FormatConditions.AddColorScale(3)"
+      ],
+      "expr": "TypeName(r3.ColorScaleCriteria.Item(2)) & \"|\" & r3.ColorScaleCriteria.Item(2).Index & \"|\" & r3.ColorScaleCriteria.Item(2).Type",
+      "virtual_early": "OK:ColorScaleCriterion|2|5",
+      "virtual_late": "OK:ColorScaleCriterion|2|5",
+      "live_r1_early": "OK:ColorScaleCriterion|2|5",
+      "live_r1_late": "OK:ColorScaleCriterion|2|5",
+      "live_r2_early": "OK:ColorScaleCriterion|2|5",
+      "live_r2_late": "OK:ColorScaleCriterion|2|5",
+      "match": true
+    },
+    {
+      "object": "ColorScaleCriteria",
+      "member": "_Default",
+      "label": "csc_default",
+      "setup": [
+        "Dim r3 As Object",
+        "Set r3 = ws.Range(\"A1:A5\").FormatConditions.AddColorScale(3)"
+      ],
+      "expr": "TypeName(r3.ColorScaleCriteria(1)) & \"|\" & r3.ColorScaleCriteria(3).Index",
+      "virtual_early": "OK:ColorScaleCriterion|3",
+      "virtual_late": "OK:ColorScaleCriterion|3",
+      "live_r1_early": "OK:ColorScaleCriterion|3",
+      "live_r1_late": "OK:ColorScaleCriterion|3",
+      "live_r2_early": "OK:ColorScaleCriterion|3",
+      "live_r2_late": "OK:ColorScaleCriterion|3",
+      "match": true
+    },
+    {
+      "object": "ColorScaleCriterion",
+      "member": "FormatColor",
+      "label": "cscrit_formatcolor",
+      "setup": [
+        "Dim r2 As Object",
+        "Set r2 = ws.Range(\"A1:A5\").FormatConditions.AddColorScale(2)",
+        "r2.ColorScaleCriteria(1).FormatColor.Color = 255"
+      ],
+      "expr": "TypeName(r2.ColorScaleCriteria(1).FormatColor) & \"|\" & r2.ColorScaleCriteria(1).FormatColor.Color",
+      "virtual_early": "OK:FormatColor|255",
+      "virtual_late": "OK:FormatColor|255",
+      "live_r1_early": "OK:FormatColor|255",
+      "live_r1_late": "OK:FormatColor|255",
+      "live_r2_early": "OK:FormatColor|255",
+      "live_r2_late": "OK:FormatColor|255",
+      "match": true
+    },
+    {
+      "object": "Databar",
+      "member": "ModifyAppliesToRange",
+      "label": "databar_modify_applies",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddDatabar",
+        "rule.ModifyAppliesToRange ws.Range(\"D1:D6\")"
+      ],
+      "expr": "rule.AppliesTo.Address & \"|\" & ws.Range(\"D1:D6\").FormatConditions.Count",
+      "virtual_early": "OK:$D$1:$D$6|1",
+      "virtual_late": "OK:$D$1:$D$6|1",
+      "live_r1_early": "OK:$D$1:$D$6|1",
+      "live_r1_late": "OK:$D$1:$D$6|1",
+      "live_r2_early": "OK:$D$1:$D$6|1",
+      "live_r2_late": "OK:$D$1:$D$6|1",
+      "match": true
+    },
+    {
+      "object": "Databar",
+      "member": "Delete",
+      "label": "databar_delete",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddDatabar",
+        "rule.Delete"
+      ],
+      "expr": "ws.Range(\"A1:A5\").FormatConditions.Count",
+      "virtual_early": "OK:0",
+      "virtual_late": "OK:0",
+      "live_r1_early": "OK:0",
+      "live_r1_late": "OK:0",
+      "live_r2_early": "OK:0",
+      "live_r2_late": "OK:0",
+      "match": true
+    },
+    {
+      "object": "FormatCondition",
+      "member": "ModifyAppliesToRange",
+      "label": "fc_modify_applies_rebase",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:B3\").FormatConditions.Add(2, , \"=A1>5\")",
+        "rule.ModifyAppliesToRange ws.Range(\"C3:D5\")"
+      ],
+      "expr": "rule.AppliesTo.Address & \"|\" & rule.Formula1",
+      "virtual_early": "OK:$C$3:$D$5|=C3>5",
+      "virtual_late": "OK:$C$3:$D$5|=C3>5",
+      "live_r1_early": "OK:$C$3:$D$5|=C3>5",
+      "live_r1_late": "OK:$C$3:$D$5|=C3>5",
+      "live_r2_early": "OK:$C$3:$D$5|=C3>5",
+      "live_r2_late": "OK:$C$3:$D$5|=C3>5",
+      "match": true
+    },
+    {
+      "object": "FormatCondition",
+      "member": "Delete",
+      "label": "fc_delete",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:B3\").FormatConditions.Add(1, 5, \"10\")",
+        "rule.Delete"
+      ],
+      "expr": "ws.Range(\"A1:B3\").FormatConditions.Count",
+      "virtual_early": "OK:0",
+      "virtual_late": "OK:0",
+      "live_r1_early": "OK:0",
+      "live_r1_late": "OK:0",
+      "live_r2_early": "OK:0",
+      "live_r2_late": "OK:0",
+      "match": true
+    },
+    {
+      "object": "FormatConditions",
+      "member": "Delete",
+      "label": "fcs_delete_partial_rebase",
+      "setup": [
+        "ws.Range(\"A1:A4\").FormatConditions.Add 2, , \"=A1>0\"",
+        "ws.Range(\"A1:A2\").FormatConditions.Delete"
+      ],
+      "expr": "ws.Range(\"A3:A4\").FormatConditions.Count & \"|\" & ws.Range(\"A3:A4\").FormatConditions(1).AppliesTo.Address & \"|\" & ws.Range(\"A3:A4\").FormatConditions(1).Formula1",
+      "virtual_early": "OK:1|$A$3:$A$4|=A3>0",
+      "virtual_late": "OK:1|$A$3:$A$4|=A3>0",
+      "live_r1_early": "OK:1|$A$3:$A$4|=A3>0",
+      "live_r1_late": "OK:1|$A$3:$A$4|=A3>0",
+      "live_r2_early": "OK:1|$A$3:$A$4|=A3>0",
+      "live_r2_late": "OK:1|$A$3:$A$4|=A3>0",
+      "match": true
+    },
+    {
+      "object": "IconSetCondition",
+      "member": "ModifyAppliesToRange",
+      "label": "iconset_modify_applies",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddIconSetCondition",
+        "rule.ModifyAppliesToRange ws.Range(\"E2:E6\")"
+      ],
+      "expr": "rule.AppliesTo.Address & \"|\" & ws.Range(\"E2:E6\").FormatConditions.Count",
+      "virtual_early": "OK:$E$2:$E$6|1",
+      "virtual_late": "OK:$E$2:$E$6|1",
+      "live_r1_early": "OK:$E$2:$E$6|1",
+      "live_r1_late": "OK:$E$2:$E$6|1",
+      "live_r2_early": "OK:$E$2:$E$6|1",
+      "live_r2_late": "OK:$E$2:$E$6|1",
+      "match": true
+    },
+    {
+      "object": "IconSetCondition",
+      "member": "Delete",
+      "label": "iconset_delete",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddIconSetCondition",
+        "rule.Delete"
+      ],
+      "expr": "ws.Range(\"A1:A5\").FormatConditions.Count",
+      "virtual_early": "OK:0",
+      "virtual_late": "OK:0",
+      "live_r1_early": "OK:0",
+      "live_r1_late": "OK:0",
+      "live_r2_early": "OK:0",
+      "live_r2_late": "OK:0",
+      "match": true
+    },
+    {
+      "object": "Top10",
+      "member": "ModifyAppliesToRange",
+      "label": "top10_modify_applies",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddTop10",
+        "rule.ModifyAppliesToRange ws.Range(\"F1:F8\")"
+      ],
+      "expr": "rule.AppliesTo.Address & \"|\" & ws.Range(\"F1:F8\").FormatConditions.Count",
+      "virtual_early": "OK:$F$1:$F$8|1",
+      "virtual_late": "OK:$F$1:$F$8|1",
+      "live_r1_early": "OK:$F$1:$F$8|1",
+      "live_r1_late": "OK:$F$1:$F$8|1",
+      "live_r2_early": "OK:$F$1:$F$8|1",
+      "live_r2_late": "OK:$F$1:$F$8|1",
+      "match": true
+    },
+    {
+      "object": "Top10",
+      "member": "Delete",
+      "label": "top10_delete",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddTop10",
+        "rule.Delete"
+      ],
+      "expr": "ws.Range(\"A1:A5\").FormatConditions.Count",
+      "virtual_early": "OK:0",
+      "virtual_late": "OK:0",
+      "live_r1_early": "OK:0",
+      "live_r1_late": "OK:0",
+      "live_r2_early": "OK:0",
+      "live_r2_late": "OK:0",
+      "match": true
+    },
+    {
+      "object": "UniqueValues",
+      "member": "ModifyAppliesToRange",
+      "label": "unique_modify_applies",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddUniqueValues",
+        "rule.ModifyAppliesToRange ws.Range(\"G1:G7\")"
+      ],
+      "expr": "rule.AppliesTo.Address & \"|\" & ws.Range(\"G1:G7\").FormatConditions.Count",
+      "virtual_early": "OK:$G$1:$G$7|1",
+      "virtual_late": "OK:$G$1:$G$7|1",
+      "live_r1_early": "OK:$G$1:$G$7|1",
+      "live_r1_late": "OK:$G$1:$G$7|1",
+      "live_r2_early": "OK:$G$1:$G$7|1",
+      "live_r2_late": "OK:$G$1:$G$7|1",
+      "match": true
+    },
+    {
+      "object": "UniqueValues",
+      "member": "Delete",
+      "label": "unique_delete",
+      "setup": [
+        "Dim rule As Object",
+        "Set rule = ws.Range(\"A1:A5\").FormatConditions.AddUniqueValues",
+        "rule.Delete"
+      ],
+      "expr": "ws.Range(\"A1:A5\").FormatConditions.Count",
+      "virtual_early": "OK:0",
+      "virtual_late": "OK:0",
+      "live_r1_early": "OK:0",
+      "live_r1_late": "OK:0",
+      "live_r2_early": "OK:0",
+      "live_r2_late": "OK:0",
+      "match": true
+    }
+  ]
+}

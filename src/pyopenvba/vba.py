@@ -469,6 +469,27 @@ def _prefer_unicode(ansi: str, unicode_value: str) -> str:
     return ansi
 
 
+def reference_project_payload_size(raw: bytes, payload_start: int) -> int | None:
+    """Return the exact byte length of a REFERENCEPROJECT (0x000E) payload.
+
+    Per [MS-OVBA] 2.3.4.2.2.6, the outer Size field MUST be ignored on read
+    (Excel writes a character count rather than an MBCS byte count for
+    non-ASCII paths).  Returns ``4 + SizeOfLibidAbsolute + 4 +
+    SizeOfLibidRelative + 4 + 2``, or ``None`` if the record is truncated.
+    """
+    if payload_start + 4 > len(raw):
+        return None
+    abs_size = int(struct.unpack_from("<I", raw, payload_start)[0])
+    rel_off = payload_start + 4 + abs_size
+    if rel_off + 4 > len(raw):
+        return None
+    rel_size = int(struct.unpack_from("<I", raw, rel_off)[0])
+    total = 4 + abs_size + 4 + rel_size + 4 + 2
+    if payload_start + total > len(raw):
+        return None
+    return total
+
+
 def _parse_dir_stream(raw: bytes) -> tuple[_DirInfo, list[_ModuleInfo]]:
     """
     Parse a decompressed dir stream.
@@ -476,11 +497,13 @@ def _parse_dir_stream(raw: bytes) -> tuple[_DirInfo, list[_ModuleInfo]]:
     Returns (_DirInfo, list[_ModuleInfo]).
 
     Decoding strategy: sequentially read records as (Id:u16, Size:u32, Data).
-    PROJECTVERSION (0x0009) is the only record that lacks a real Size field
-    (its Size slot is a Reserved=0x0004 marker and the payload is fixed at
-    10 bytes including Reserved), so it is special-cased.  MODULENAME
-    (0x0019) acts as a delimiter that starts a new _ModuleInfo entry once
-    the parser has crossed into PROJECTMODULES.
+    PROJECTVERSION (0x0009) lacks a real Size field (its Size slot is a
+    Reserved=0x0004 marker and the payload is fixed at 10 bytes including
+    Reserved), and REFERENCEPROJECT (0x000E) has an outer Size field that
+    MUST be ignored on read per [MS-OVBA] 2.3.4.2.2.6 (its payload length is
+    computed from SizeOfLibidAbsolute and SizeOfLibidRelative), so both are
+    special-cased.  MODULENAME (0x0019) acts as a delimiter that starts a new
+    _ModuleInfo entry once the parser has crossed into PROJECTMODULES.
     """
     pos = 0
 
@@ -547,6 +570,32 @@ def _parse_dir_stream(raw: bytes) -> tuple[_DirInfo, list[_ModuleInfo]]:
             _ = _read_u32()                 # Reserved=0x0004
             info.version_major = _read_u32()
             info.version_minor = _read_u16()
+            continue
+
+        # REFERENCEPROJECT (0x000E) — per [MS-OVBA] 2.3.4.2.2.6, outer Size
+        # MUST be ignored on read; compute byte length from inner fields.
+        if record_id == 0x000E:
+            if pos + 4 > len(raw):
+                break
+            _ = _read_u32()                 # Size (ignored per MS-OVBA)
+            payload_size = reference_project_payload_size(raw, pos)
+            if payload_size is None:
+                break
+            data = _read(payload_size)
+            if pending_ref is None:
+                pending_ref = VBAReference()
+            pending_ref.kind = "project"
+            enc = _enc()
+            abs_size = int(struct.unpack_from("<I", data, 0)[0])
+            pending_ref.libid = bytes(
+                data[4: 4 + abs_size]
+            ).decode(enc, errors="replace")
+            rel_off = 4 + abs_size
+            rel_size = int(struct.unpack_from("<I", data, rel_off)[0])
+            pending_ref.libid_secondary = bytes(
+                data[rel_off + 4: rel_off + 4 + rel_size]
+            ).decode(enc, errors="replace")
+            _commit_ref()
             continue
 
         # MODULENAME — starts a new module record.
@@ -633,22 +682,6 @@ def _parse_dir_stream(raw: bytes) -> tuple[_DirInfo, list[_ModuleInfo]]:
                 pending_ref.libid = bytes(
                     data[4: 4 + lib_size]
                 ).decode("latin-1", errors="replace")
-            _commit_ref()
-        elif record_id == 0x000E: # REFERENCEPROJECT
-            if pending_ref is None:
-                pending_ref = VBAReference()
-            pending_ref.kind = "project"
-            if len(data) >= 4:
-                abs_size = int(struct.unpack_from("<I", data, 0)[0])
-                pending_ref.libid = bytes(
-                    data[4: 4 + abs_size]
-                ).decode("latin-1", errors="replace")
-                rel_off = 4 + abs_size
-                if len(data) >= rel_off + 4:
-                    rel_size = int(struct.unpack_from("<I", data, rel_off)[0])
-                    pending_ref.libid_secondary = bytes(
-                        data[rel_off + 4: rel_off + 4 + rel_size]
-                    ).decode("latin-1", errors="replace")
             _commit_ref()
         elif record_id == 0x002F: # REFERENCECONTROL (twiddled libid)
             if pending_ref is None:

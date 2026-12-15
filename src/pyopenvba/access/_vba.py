@@ -65,8 +65,11 @@ __all__ = [
 
 
 # --- the dir stream ----------------------------------------------------------
-#: The one record whose size field is not a size.
+#: Records whose outer Size field is not a byte length (PROJECTVERSION has
+#: a fixed layout; REFERENCEPROJECT's Size MUST be ignored on read per
+#: [MS-OVBA] 2.3.4.2.2.6).
 PROJECTVERSION = 0x0009
+REFERENCEPROJECT = 0x000E
 PROJECTCODEPAGE = 0x0003
 PROJECTNAME = 0x0004
 PROJECTCOOKIE = 0x0013
@@ -196,6 +199,15 @@ def records(stream: bytes) -> Iterator[tuple[int, int, int, bytes]]:
         if ident == PROJECTVERSION:
             yield at, ident, 6, stream[at + 2 : at + 12]
             at += 12
+            continue
+        if ident == REFERENCEPROJECT:
+            from pyopenvba.vba import reference_project_payload_size
+
+            payload_size = reference_project_payload_size(stream, at + 6)
+            if payload_size is None:
+                return
+            yield at, ident, payload_size, stream[at + 6 : at + 6 + payload_size]
+            at += 6 + payload_size
             continue
         if at + 6 + size > len(stream):
             return

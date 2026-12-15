@@ -143,3 +143,143 @@ def test_reference_only_edits_honor_project_protection(tmp_path: Path) -> None:
         with pytest.raises(VBAProjectError, match="password-protected"):
             file.save(tmp_path / "protected.xlsm")
         assert file.vba_project().dir_references_dirty
+
+
+def _japanese_reference_project_block(code_page: int = 932) -> tuple[bytes, str, str]:
+    """Build a REFERENCENAME + REFERENCEPROJECT (0x000E) block where Excel writes
+    the outer Size field as a character count (shorter than the MBCS byte length),
+    reproducing issue #716."""
+    import struct
+
+    enc = f"cp{code_page}"
+    name = "TestAddinJ"
+    libid_abs = "*\\CC:\\test\\日本語フォルダ\\TestAddinJ.xlam"
+    libid_rel = "*\\C..\\日本語フォルダ\\TestAddinJ.xlam"
+    abs_bytes = libid_abs.encode(enc)
+    rel_bytes = libid_rel.encode(enc)
+    # Excel writes outer Size using character counts instead of MBCS byte counts
+    # (14 bytes short here: 7 Japanese chars * 2 bytes each in both paths).
+    char_count_size = 4 + len(libid_abs) + 4 + len(libid_rel) + 4 + 2
+    payload = (
+        struct.pack("<I", len(abs_bytes))
+        + abs_bytes
+        + struct.pack("<I", len(rel_bytes))
+        + rel_bytes
+        + struct.pack("<IH", 0, 0)
+    )
+    assert char_count_size < len(payload)
+    name_bytes = name.encode(enc)
+    name_u16 = name.encode("utf-16-le")
+    block = (
+        struct.pack("<HI", 0x0016, len(name_bytes))
+        + name_bytes
+        + struct.pack("<HI", 0x003E, len(name_u16))
+        + name_u16
+        + struct.pack("<HI", 0x000E, char_count_size)
+        + payload
+    )
+    return block, libid_abs, libid_rel
+
+
+def test_reference_project_non_ascii_outer_size_ignored(tmp_path: Path) -> None:
+    """Issue #716: REFERENCEPROJECT (0x000E) outer Size MUST be ignored on read."""
+    import struct
+
+    from pyopenvba._references import module_offset
+    from pyopenvba.access._vba import PROJECTMODULES, REFERENCEPROJECT, records as access_records
+    from pyopenvba.vba import parse_dir_stream
+
+    block, libid_abs, libid_rel = _japanese_reference_project_block(932)
+
+    path = tmp_path / "jp_ref.xlsm"
+    file = ExcelFile.create_new(path)
+    file.vba_project().add_module("ModMain", "Public Function Ping() As Long\nPing = 7\nEnd Function")
+    file.save(path)
+
+    # Inject code page 932 and the Japanese REFERENCEPROJECT block into dir_raw.
+    with ExcelFile(path) as loaded:
+        project = loaded.vba_project()
+        raw = project.dir_raw
+        # Replace PROJECTCODEPAGE (0x0003, size=2) payload with 932 (cp932).
+        cp_marker = struct.pack("<HI", 0x0003, 2)
+        cp_pos = raw.index(cp_marker)
+        raw = raw[: cp_pos + 6] + struct.pack("<H", 932) + raw[cp_pos + 8 :]
+        at = project.dir_modules_offset
+        patched_dir = raw[:at] + block + raw[at:]
+
+        # 1. parse_dir_stream reaches PROJECTMODULES, decodes cp932 libids, and keeps all modules.
+        dir_info, mod_infos = parse_dir_stream(patched_dir)
+        assert dir_info.code_page == 932
+        assert dir_info.modules_section_offset == at + len(block)
+        assert any(m.name == "ModMain" for m in mod_infos)
+        proj_ref = next(r for r in dir_info.references if r.kind == "project")
+        assert proj_ref.name == "TestAddinJ"
+        assert proj_ref.libid == libid_abs
+        assert proj_ref.libid_secondary == libid_rel
+
+        # 2. reference_spans and module_offset align cleanly across 0x000E.
+        spans = reference_spans(patched_dir)
+        jp_span = next(s for s in spans if s.reference.kind == "project")
+        assert jp_span.reference.name == "TestAddinJ"
+        assert jp_span.reference.libid == libid_abs
+        assert jp_span.reference.libid_secondary == libid_rel
+        assert jp_span.end - jp_span.start == len(block)
+        assert module_offset(patched_dir) == at + len(block)
+
+        # 3. access._vba.records walks past 0x000E and reaches PROJECTMODULES.
+        seen_ids = [ident for _, ident, _, _ in access_records(patched_dir)]
+        assert REFERENCEPROJECT in seen_ids
+        assert PROJECTMODULES in seen_ids
+
+        # 4. End-to-end save/reopen and reference edit round-trip through ExcelFile.
+        project.dir_raw = patched_dir
+        project.dir_modules_offset = at + len(block)
+        project.dir_references_dirty = True
+        loaded.save(path)
+
+    with ExcelFile(path) as reopened:
+        refs = reopened.references()
+        jp_ref = next(r for r in refs if r.kind == "project")
+        assert jp_ref.name == "TestAddinJ"
+        assert jp_ref.libid == libid_abs
+        assert jp_ref.libid_secondary == libid_rel
+        assert "ModMain" in reopened.module_names()
+        assert "Ping = 7" in reopened.get_module("ModMain")
+
+        # Removing the Japanese project reference preserves modules cleanly.
+        assert reopened.remove_reference("TestAddinJ")
+        reopened.save(path)
+
+    with ExcelFile(path) as cleaned:
+        assert all(r.name != "TestAddinJ" for r in cleaned.references())
+        assert "ModMain" in cleaned.module_names()
+
+
+def test_reference_project_truncated_raises_project_error() -> None:
+    """Truncated REFERENCEPROJECT (0x000E) payloads raise VBAProjectError."""
+    import struct
+
+    from pyopenvba.vba import parse_dir_stream
+
+    # Outer Size claims 0, but inner SizeOfLibidAbsolute claims 100 bytes.
+    header = struct.pack("<HI", 0x0003, 2) + struct.pack("<H", 932)
+    truncated_abs = header + struct.pack("<HI", 0x000E, 0) + struct.pack("<I", 100) + b"short"
+    with pytest.raises(VBAProjectError, match="truncated reference section"):
+        reference_spans(truncated_abs)
+    # _parse_dir_stream stops cleanly without crashing.
+    dir_info, mod_infos = parse_dir_stream(truncated_abs)
+    assert mod_infos == []
+    assert dir_info.references == []
+
+    # Truncated before trailing MajorVersion(4) + MinorVersion(2).
+    truncated_ver = (
+        header
+        + struct.pack("<HI", 0x000E, 0)
+        + struct.pack("<I", 3)
+        + b"abc"
+        + struct.pack("<I", 2)
+        + b"de"
+        + b"\x00\x00"  # only 2 of 6 version bytes
+    )
+    with pytest.raises(VBAProjectError, match="truncated reference section"):
+        reference_spans(truncated_ver)

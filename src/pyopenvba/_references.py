@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from pyopenvba.exceptions import VBAProjectError
-from pyopenvba.vba import VBAReference, encoding_for_codepage
+from pyopenvba.vba import VBAReference, encoding_for_codepage, reference_project_payload_size
 
 MSFORMS_GUID = "{0D452EE1-E08F-101A-852E-02608C4D0BB4}"
 #: The Microsoft Forms library as the editor's reference names it, path included, whatever FM20.DLL's real
@@ -48,6 +48,21 @@ class ReferenceSpan:
     end: int
 
 
+def _record_end(raw: bytes, pos: int, rid: int, size: int) -> int:
+    if rid == 0x0009:
+        end = pos + 12
+    elif rid == 0x000E:
+        payload_size = reference_project_payload_size(raw, pos + 6)
+        if payload_size is None:
+            raise VBAProjectError("truncated reference section")
+        end = pos + 6 + payload_size
+    else:
+        end = pos + 6 + size
+    if end > len(raw):
+        raise VBAProjectError("truncated reference section")
+    return end
+
+
 def reference_spans(raw: bytes) -> list[ReferenceSpan]:
     """Group name/body/extended records, retaining untouched byte spans."""
     result: list[ReferenceSpan] = []
@@ -59,9 +74,7 @@ def reference_spans(raw: bytes) -> list[ReferenceSpan]:
         rid, size = struct.unpack_from("<HI", raw, pos)
         if rid == 0x000F:
             return result
-        end = pos + (12 if rid == 0x0009 else 6 + size)
-        if end > len(raw):
-            raise VBAProjectError("truncated reference section")
+        end = _record_end(raw, pos, rid, size)
         data = raw[pos + 6:end]
         encoding = encoding_for_codepage(code_page)
         if rid == 3 and len(data) >= 2:
@@ -105,7 +118,7 @@ def module_offset(raw: bytes) -> int:
         rid, size = struct.unpack_from("<HI", raw, pos)
         if rid == 0xF:
             return pos
-        pos += 12 if rid == 9 else 6 + size
+        pos = _record_end(raw, pos, rid, size)
     raise VBAProjectError("the dir stream has no PROJECTMODULES record")
 
 

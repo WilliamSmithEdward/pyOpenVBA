@@ -92,13 +92,12 @@ def made(count: int) -> XmlElement:
 
 
 def _scale(rule: Rule) -> tuple[list[XmlElement], list[XmlElement]]:
-    """A scale's cfvo and color elements, two or three of each."""
+    """A scale's cfvo and color elements, paired in order."""
     scale = rule.root.find(NS + 'colorScale')
     points = [] if scale is None else scale.findall(NS + 'cfvo')
     colours = [] if scale is None else scale.findall(NS + 'color')
-    if len(points) not in (2, 3) or len(colours) != len(points):
-        raise VBAUnsupportedError('A colour scale with other than two or three matched points is not implemented')
-    return points, colours
+    count = min(len(points), len(colours))
+    return points[:count], colours[:count]
 
 
 def extension_known(entry: XmlElement, *, paired: bool) -> bool:
@@ -166,6 +165,8 @@ def scale_patch(sheet: Worksheet, rule: Rule, row: int, column: int) -> XmlEleme
         return None
     rule.drawn = True
     points, elements = _scale(rule)
+    if len(points) < 2:
+        return None
     colours = [_channels(sheet, element) for element in elements]
     low, high = _point(sheet, rule, points[0], population), _point(sheet, rule, points[-1], population)
     if high < low:

@@ -806,12 +806,14 @@ class RuleObject(ExcelObject):
         if self.rule not in self.sheet.conditional_formats:
             # tests/fixtures/held_objects.json
             raise error(-2147417848, 'Automation error')
-        if self.through is not None and subtracted(self.rule.areas, self.through):
-            # Reached through a range holding part of the rule, Delete takes that part out of it, as the
-            # collection's Delete does, the rule keeping its priority and its dxf
-            # (tests/fixtures/conditional_partial_delete/).
-            remove(self.sheet, self.through, [self.rule])
-            return EMPTY
+        if self.through is not None:
+            remaining = subtracted(self.rule.areas, self.through)
+            if remaining:
+                # Reached through a range holding part of the rule, Delete takes that part out of it, as the
+                # collection's Delete does, the rule keeping its priority and its dxf
+                # (tests/fixtures/conditional_partial_delete/).
+                self._partial_delete(remaining)
+                return EMPTY
         from pyopenvba.apps.excel._conditional_border_context import delete_member
 
         delete_member(self.sheet, self.rule)
@@ -821,6 +823,12 @@ class RuleObject(ExcelObject):
         changed(self.sheet)
         return EMPTY
 
+    def _partial_delete(self, remaining: list[Area]) -> None:
+        self.rule.areas = remaining
+        changed(self.sheet)
+
+    def _rebase_prepared(self, prepared: XmlElement, areas: list[Area]) -> None:
+        regenerate(prepared, formula_anchor(areas))
 
     @method
     def ModifyAppliesToRange(self, Range: object = MISSING) -> object:
@@ -831,19 +839,7 @@ class RuleObject(ExcelObject):
             raise error(1004)
         areas = [Area(a.top, a.left, a.bottom, a.right) for a in Range.areas]
         prepared = deepcopy(self.rule.root)
-        if prepared.get('type') in ('cellIs', 'expression'):
-            from pyopenvba.formula._parse import FormulaError, shift_text
-
-            old, new = formula_anchor(self.rule.areas), formula_anchor(areas)
-            try:
-                for child in prepared.findall(NS + 'formula'):
-                    if child.text:
-                        child.text = encode_text(shift_text('=' + decode(child.text), new.top - old.top,
-                                                            new.left - old.left)[1:])
-            except FormulaError:
-                raise VBAUnsupportedError('Rebasing this conditional formatting formula is not implemented') from None
-        else:
-            regenerate(prepared, formula_anchor(areas))
+        self._rebase_prepared(prepared, areas)
         from pyopenvba.apps.excel._conditional_border_context import move_member
 
         move_member(self.sheet, self.rule)
@@ -861,6 +857,11 @@ class PointRule(RuleObject):
     (tests/fixtures/data_bars_icons/)."""
 
     vba_type_name = ''
+
+    def _partial_delete(self, remaining: list[Area]) -> None:
+        del remaining
+        assert self.through is not None
+        remove(self.sheet, self.through, [self.rule])
 
     @member
     def StopIfTrue(self) -> object:
@@ -966,6 +967,26 @@ class _ConditionalRule(RuleObject):
 
 class FormatCondition(_ConditionalRule):
     vba_type_name = 'FormatCondition'
+
+    def _partial_delete(self, remaining: list[Area]) -> None:
+        del remaining
+        assert self.through is not None
+        remove(self.sheet, self.through, [self.rule])
+
+    def _rebase_prepared(self, prepared: XmlElement, areas: list[Area]) -> None:
+        if prepared.get('type') in ('cellIs', 'expression'):
+            from pyopenvba.formula._parse import FormulaError, shift_text
+
+            old, new = formula_anchor(self.rule.areas), formula_anchor(areas)
+            try:
+                for child in prepared.findall(NS + 'formula'):
+                    if child.text:
+                        child.text = encode_text(shift_text('=' + decode(child.text), new.top - old.top,
+                                                            new.left - old.left)[1:])
+            except FormulaError:
+                raise VBAUnsupportedError('Rebasing this conditional formatting formula is not implemented') from None
+        else:
+            regenerate(prepared, formula_anchor(areas))
 
     def vba_get(self, name: str, args: Sequence[object] = (), named: dict[str, object] | None = None) -> object:
         self._check_alive()

@@ -25,7 +25,7 @@ from pyopenvba.apps.excel._creator import ItemDefault
 from pyopenvba.apps.excel._model import ExcelObject
 from pyopenvba.exceptions import VBARuntimeError, VBAUnsupportedError
 from pyopenvba.interpreter._objects import VBACollection, member, method, setter
-from pyopenvba.interpreter._values import MISSING, NULL, VBAInt, error, to_bool, to_integer
+from pyopenvba.interpreter._values import MISSING, NULL, VBAInt, error, to_bool, to_integer, to_text
 
 if TYPE_CHECKING:
     from pyopenvba.apps.excel._model import Workbook
@@ -174,9 +174,8 @@ class TableStyle(ExcelObject):
         if self.own is not None:
             self._set_own_shown(gallery, value)
             return
-        # A built-in style keeps the gallery it shows in: changing it is error 5.
-        if to_bool(value) == self.shown_in(gallery):
-            raise VBAUnsupportedError(f"TableStyle.{gallery} set to what it reads is not implemented")
+        # A built-in style keeps the gallery it shows in: setting it is always error 5.
+        to_bool(value)
         raise error(5, "Invalid procedure call or argument")
 
     @member
@@ -394,9 +393,12 @@ SESSION: Final[dict[str, object]] = {
 }
 #: Those a set changes: a Boolean, or a Long.
 SETTABLE: Final = {"PersonalViewListSettings": bool, "PersonalViewPrintSettings": bool, "TemplateRemoveExtData": bool,
-                   "DoNotPromptForConvert": bool, "KeepChangeHistory": bool, "ConflictResolution": int, "IsAddin": bool}
+                   "DoNotPromptForConvert": bool, "KeepChangeHistory": bool, "ConflictResolution": int, "IsAddin": bool,
+                   "CompatibilityVersion": int}
 #: Those a set leaves as they are: ChangeHistoryDuration, which belongs to a shared workbook.
 IGNORED_SET: Final = frozenset({"ChangeHistoryDuration"})
+#: Those Excel refuses to set with error 5.
+REFUSED_ERR5: Final = frozenset({"EncryptionProvider"})
 #: Those Excel refuses to set on a workbook not shared, and the message it gives.
 REFUSED_SET: Final = {"HighlightChangesOnScreen": "", "ListChangesOnNewSheet": "", "AutoUpdateFrequency": "",
                       "AutoSaveOn": "", "ShowConflictHistory": "Unable to set the ShowConflictHistory property of the "
@@ -426,6 +428,11 @@ def set_settable_session_value(book: Workbook, name: str, value: object) -> None
         # 3 too, on a workbook that is not shared (tests/fixtures/settable_audit.json).
         raise error(1004, "Application-defined or object-defined error")
     book.session_properties[name] = answer
+
+
+def set_err5_session_value(value: object) -> None:
+    to_text(value)
+    raise error(5, "Invalid procedure call or argument")
 
 
 def set_unmeasured_session_value(name: str) -> None:

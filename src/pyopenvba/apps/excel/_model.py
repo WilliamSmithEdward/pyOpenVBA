@@ -1988,7 +1988,7 @@ def _session_readonly(name: str) -> Callable[..., object]:
 
 def _session_property(name: str) -> tuple[Callable[..., object], Callable[..., None]]:
     """The getter and setter of one Workbook property kept for the session (see _workbook_settings.SESSION)."""
-    from pyopenvba.apps.excel._workbook_settings import IGNORED_SET, REFUSED_SET, SETTABLE
+    from pyopenvba.apps.excel._workbook_settings import IGNORED_SET, REFUSED_ERR5, REFUSED_SET, SETTABLE
 
     def read(self: Workbook) -> object:
         from pyopenvba.apps.excel._workbook_settings import session_value
@@ -2000,6 +2000,11 @@ def _session_property(name: str) -> tuple[Callable[..., object], Callable[..., N
             from pyopenvba.apps.excel._workbook_settings import set_refused_session_value
 
             set_refused_session_value(name, value)
+    elif name in REFUSED_ERR5:
+        def write(self: Workbook, value: object) -> None:
+            from pyopenvba.apps.excel._workbook_settings import set_err5_session_value
+
+            set_err5_session_value(value)
     elif name in IGNORED_SET:
         def write(self: Workbook, value: object) -> None:
             from pyopenvba.apps.excel._workbook_settings import set_ignored_session_value

@@ -2,16 +2,16 @@
 
 ## Current totals
 
-Counted on **3 November 2026** by `scripts/audit_excel_coverage.py`, whose
+Counted on **14 December 2026** by `scripts/audit_excel_coverage.py`, whose
 `totals` give the first three lines, and from
 [the member checklist](../excel_checklist.csv) for the fourth:
 
 | Measure | Count |
 | --- | ---: |
-| Reference members with a registered entry point | 2,989 of 7,246 (41.3%) |
-| Reference types with a model class | 153 of 365 |
-| Formula functions registered | 501, with 24 reference names missing |
-| Checklist rows, 3,907 in all | PARTIAL 2,916, MISSING 769, VERIFIED 167, UNASSESSED 52, EXCLUDED 3 |
+| Reference members with a registered entry point | 4,920 of 7,246 (67.9%) |
+| Reference types with a model class | 212 of 365 |
+| Formula functions registered | 507, with 18 reference names missing |
+| Checklist rows, 5,680 in all | VERIFIED 3,199 (56.3%), PARTIAL 2,331 (41.0%), EXCLUDED 150 (2.6%), MISSING 0, UNASSESSED 0 |
 
 The reference counts are the `excel:` keys of the committed inventory
 (`src/pyopenvba/interpreter/_inventory_data.py`), each member counted once per

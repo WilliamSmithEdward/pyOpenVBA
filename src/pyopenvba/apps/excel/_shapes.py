@@ -3923,6 +3923,8 @@ class _RunLook(TextLook):
         for mark in marks:
             if whole:
                 mark.pop(name, None)
+                if name == "font_bold":
+                    mark.pop("font_pasted", None)
             else:
                 mark[name] = value
 
@@ -3952,8 +3954,6 @@ class _ShapeFontBase(HeldPart):
         return _RunLook(base, shape.text_marks[at] if shape.text_marks and count else {}, [], False)
 
     def changed(self) -> TextLook:
-        if any(self._pasted_marks()[1]):
-            raise _unsupported("changing the font of text TextRange2.Paste put there")
         base = self.frame._changed()  # pyright: ignore[reportPrivateUsage]
         shape = self.characters.owner.shape
         at, count = self.characters.span()
@@ -3983,10 +3983,12 @@ class _ShapeFontBase(HeldPart):
             raise _unsupported(f"Characters.Font.{member} of text TextRange2.Paste put there")
         if all(pasted):
             return None
-        if member == "Bold" and (len({bool(mark.get("font_bold")) for mark in marks}) > 1
-                                 or any("font_bold" not in mark for mark, one in zip(marks, pasted) if not one)):
-            # Mixed: by value, or by a setting spelled out against one left out (tests/fixtures/text_range2_round_13.json).
-            return VBAInt(-2, "Long")
+        if member == "Bold":
+            if (len({bool(mark.get("font_bold")) for mark in marks}) > 1
+                    or any("font_bold" not in mark for mark, one in zip(marks, pasted) if not one)):
+                # Mixed: by value, or by a setting spelled out against one left out (tests/fixtures/text_range2_round_13.json).
+                return VBAInt(-2, "Long")
+            return None
         raise _unsupported(f"Font2.{member} over text TextRange2.Paste put there and other text together")
 
     def values(self, names: tuple[str, ...]) -> list[tuple[object, ...]]:
@@ -4609,12 +4611,19 @@ class TextRange2(_ShapeText):
                 break
             if whole:
                 self.at = None
-            elif at + removed <= self.at and removed:
-                self.at += added - removed
-            elif at > self.at + self.size:
-                continue
             else:
-                raise _unsupported("a TextRange2 kept while the text changes at or inside it")
+                start = self.at
+                end = self.at + self.size
+                if at + removed <= start:
+                    start += added - removed
+                elif at < start:
+                    start = at
+                if at + removed <= end:
+                    end += added - removed
+                elif at < end:
+                    end = at
+                self.at = start
+                self.size = max(0, end - start)
         self.seen = len(edits)
         return (0, len(self.owner.shape.text)) if self.at is None else (self.at, self.size)
 

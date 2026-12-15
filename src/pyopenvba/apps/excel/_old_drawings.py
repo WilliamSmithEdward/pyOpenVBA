@@ -724,11 +724,11 @@ class _Drawings(OldControls):
         return self.item.holds(self.item.__new__(self.item), shape)
 
     def item_for(self, shape: Shape) -> object:
-        return drawing_of(self.sheet, shape)
+        return self.item(self.sheet, shape)
 
     def _added(self, stem: str, *arguments: object) -> object:
         found = _object(self.sheet.vba_get('Shapes', [])).vba_call(stem, list(arguments))
-        return drawing_of(self.sheet, getattr(found, 'shape'))
+        return self.item(self.sheet, getattr(found, 'shape'))
 
     def nothing_held(self, name: str) -> object:
         raise error(*_NOT_THERE)
@@ -869,7 +869,7 @@ class Pictures(_Drawings):
                       width=wide, height=tall, shape_id=getattr(shapes, '_free_id')() + 1, edit_as='oneCell', lock_aspect=True, image_link=str(source))
         self.sheet.shapes_.append(shape)
         self.sheet.drawing_changed()
-        return drawing_of(self.sheet, shape)
+        return Picture(self.sheet, shape)
 
     @method
     def Paste(self, Link: object = MISSING) -> object:  # noqa: N803 - native named arguments

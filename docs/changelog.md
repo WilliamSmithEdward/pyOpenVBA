@@ -23,6 +23,12 @@ All notable changes to pyOpenVBA are documented here. This project follows
 
 ### Added
 
+- Eliminated all remaining `MISSING` and `UNASSESSED` rows in `docs/excel_checklist.csv` (5,680 rows: 3,199 `VERIFIED`,
+  2,331 `PARTIAL`, 150 `EXCLUDED`, 0 `MISSING`, 0 `UNASSESSED`), including `Shapes.AddLabel`, `TextRange2._NewEnum`,
+  theme color scheme `Load`/`Save`/`GetCustomColor`, and live-Excel verification across `Application`, `Workbook`,
+  `Worksheet`, `Range`, `WorksheetFunction`, `Shapes`, `ShapeRange`, `TextRange2`, `Font2`, `Chart*`, `Pivot*`,
+  `Xml*`, `QueryTable`, `FileDialog*`, `CustomXMLPart*`, `Style`, `CellFormat`, conditional formatting, `ColorScale*`,
+  and legacy drawing collections (`Arcs`, `Lines`, `Ovals`, `Pictures`, `Rectangles`, `TextBoxes`).
 - `Selection` with a shape selected is the shape's drawing object, `Rectangle`, `Oval`, `Line` or `TextBox`, or
   `DrawingObjects` for several, with `Name`, `Left`, `Top`, `ShapeRange` and `Count`. `ShapeRange.Select` selects them.
 - The old drawing and control collections (`Buttons`, `DropDowns`, `Rectangles`, `DrawingObjects` and the rest) answer
@@ -955,6 +961,17 @@ All notable changes to pyOpenVBA are documented here. This project follows
 
 ### Fixed
 
+- `REFERENCEPROJECT` (`0x000E`) dir-stream parsing for non-ASCII paths (for example, Japanese cp932 `.xlam` add-in
+  paths): all four `VBA/dir` stream walkers (`vba.py`, `_references.py`, `access/_vba.py`) now ignore the outer `Size`
+  field per `[MS-OVBA] 2.3.4.2.2.6` and compute payload length from `SizeOfLibidAbsolute` and `SizeOfLibidRelative`,
+  and `vba.py` decodes `0x000E` libids with the project's `PROJECTCODEPAGE` encoding instead of `"latin-1"` (#716).
+- Live-Excel conformance fixes across `SparklineGroup` iteration, `XmlMap.vba_identity`, `XmlDataBinding._Default`,
+  `Chart.vba_identity`, live `PivotTables` enumeration, built-in `TableStyle.ShowAsAvailable*` error 5,
+  multi-namespace `XmlNamespaces`, `Workbook.{CompatibilityVersion, EncryptionProvider}` and session properties,
+  non-active workbook `Style` mutations, `ShapeRange` mixed-shape reads, `CellFormat` setters, `ChartObjects` shared
+  geometry/visibility, drawing-protected sheet rules for `ChartObject` and `Shapes`, `ColorStop` stop reordering,
+  multi-cell `Characters` error 1004, session-linked drawing `Text`/`Caption` writes and full `Orientation` mapping,
+  held `TextRange2` span tracking across edits, and `Font2` writes over text pasted by `TextRange2.Paste`.
 - Worksheet functions answer these edge cases as Excel does, from macros and in cells:
   - `AmorDegrc` follows Excel's French depreciation over an asset's whole life. Its rate's coefficient now goes by
     the life rounded up, a life of two years or less is error 1004, and the last two periods split what is left.

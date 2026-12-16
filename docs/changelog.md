@@ -3,6 +3,15 @@
 All notable changes to pyOpenVBA are documented here. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.6.2] - 2026-12-16
+
+### Fixed
+
+- `AccessReader.export_modules(..., include_attributes=True)` now prepends the `VERSION 1.0 CLASS` / `BEGIN` /
+  `MultiUse = -1  'True` / `END` preamble to standalone class modules (`.cls`, excluding `Form_*` and `Report_*`
+  document modules) when not already present, so exported Access `.cls` files import cleanly as class modules in the
+  Office VBE and external VBA tools (#750).
+
 ## [6.6.1] - 2026-12-14
 
 ### Changed

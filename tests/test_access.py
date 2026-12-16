@@ -374,6 +374,58 @@ def test_pull_writes_utf8_and_export_the_project_s_code_page(written: Path, tmp_
     assert (tmp_path / "exported" / "Short.bas").read_bytes() == f"' {SAMPLE}\r\n".encode("cp1252")
 
 
+def test_export_modules_prepends_version_preamble_for_standalone_class_modules(tmp_path: Path) -> None:
+    """Issue #750: standalone .cls exports with include_attributes=True include VERSION 1.0 CLASS."""
+    target = tmp_path / "classes.accdb"
+    shutil.copyfile(TEMPLATE, target)
+    db = AccessDatabase(target)
+    db.add_module("MyClass", "Option Explicit\r\nPublic Value As Long\r\n", kind="class")
+    db.add_module("Form_Orders", "Option Explicit\r\nPrivate Sub Form_Load()\r\nEnd Sub\r\n", kind="class")
+    db.add_module("Report_Summary", "Option Explicit\r\nPrivate Sub Report_Open(Cancel As Integer)\r\nEnd Sub\r\n", kind="class")
+    db.save()
+
+    reader = AccessReader(target)
+
+    # With include_attributes=True: standalone class gets VERSION 1.0 CLASS preamble;
+    # standard modules and Form_/Report_ document modules do not.
+    with_attrs = tmp_path / "with_attrs"
+    reader.export_modules(with_attrs, include_attributes=True)
+
+    cls_text = (with_attrs / "MyClass.cls").read_bytes().decode("cp1252")
+    assert cls_text.startswith("VERSION 1.0 CLASS\r\nBEGIN\r\n  MultiUse = -1  'True\r\nEND\r\nAttribute VB_Name = \"MyClass\"\r\n")
+    assert "Public Value As Long" in cls_text
+
+    bas_text = (with_attrs / "Module1.bas").read_bytes().decode("cp1252")
+    assert not bas_text.startswith("VERSION ")
+    assert bas_text.startswith('Attribute VB_Name = "Module1"\r\n')
+
+    form_text = (with_attrs / "Form_Orders.cls").read_bytes().decode("cp1252")
+    assert not form_text.startswith("VERSION ")
+    assert form_text.startswith('Attribute VB_Name = "Form_Orders"\r\n')
+
+    report_text = (with_attrs / "Report_Summary.cls").read_bytes().decode("cp1252")
+    assert not report_text.startswith("VERSION ")
+    assert report_text.startswith('Attribute VB_Name = "Report_Summary"\r\n')
+
+    # With include_attributes=False (default): no VERSION preamble and no Attribute lines.
+    without_attrs = tmp_path / "without_attrs"
+    reader.export_modules(without_attrs, include_attributes=False)
+    plain_cls = (without_attrs / "MyClass.cls").read_bytes().decode("cp1252")
+    assert not plain_cls.startswith("VERSION ")
+    assert not plain_cls.startswith("Attribute ")
+    assert "Public Value As Long" in plain_cls
+
+    # Round-trip: AccessDatabase.push_modules strips the VERSION preamble cleanly.
+    db2 = AccessDatabase(target)
+    (with_attrs / "MyClass.cls").write_bytes(
+        cls_text.replace("Public Value As Long", "Public Value As String").encode("utf-8")
+    )
+    db2.push_modules(with_attrs)
+    db2.save()
+    assert "Public Value As String" in AccessReader(target).read_vba_module("MyClass")
+    assert "VERSION 1.0 CLASS" not in AccessReader(target).read_vba_module("MyClass")
+
+
 def test_a_project_longer_than_one_long_value_row_reads(tmp_path: Path) -> None:
     """Forty modules take the dir stream past one long-value row; stored
     as a chain, it opens with a pointer, not the stream."""

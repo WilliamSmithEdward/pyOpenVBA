@@ -845,9 +845,12 @@ class AccessReader:
         Class modules are written as ``<name>.cls``; everything else as
         ``<name>.bas``. The leading ``Attribute VB_*`` preamble is omitted
         by default (this matches what the VBA editor shows on screen); set
-        ``include_attributes=True`` to round-trip the raw stream.  The
-        text is written in the project's code page, the bytes the stream
-        holds.
+        ``include_attributes=True`` to include the attribute header (with a
+        ``VERSION 1.0 CLASS`` / ``BEGIN`` / ``MultiUse = -1  'True`` / ``END``
+        preamble prepended to standalone class modules when not already
+        present, so exported ``.cls`` files import cleanly as classes in the
+        Office VBE and third-party tools).  The text is written in the
+        project's code page, the bytes the stream holds.
 
         Returns the list of files written. The destination directory is
         created if it does not exist.
@@ -855,6 +858,7 @@ class AccessReader:
         out_dir = Path(dest_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
         written: list[Path] = []
+        class_preamble = "VERSION 1.0 CLASS\r\nBEGIN\r\n  MultiUse = -1  'True\r\nEND\r\n"
         for stream, module in self._read_modules():
             ext = ".cls" if stream.kind == "class" else ".bas"
             target = out_dir / (module.name + ext)
@@ -862,6 +866,12 @@ class AccessReader:
                 attrs = module.attributes_text
                 if attrs and not attrs.endswith("\r\n"):
                     attrs += "\r\n"
+                if (
+                    stream.kind == "class"
+                    and not module.name.startswith(("Form_", "Report_"))
+                    and not attrs.lstrip().upper().startswith("VERSION ")
+                ):
+                    attrs = class_preamble + attrs
                 body = attrs + module.source
             else:
                 body = module.source

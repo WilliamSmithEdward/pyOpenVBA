@@ -3,6 +3,23 @@
 All notable changes to pyOpenVBA are documented here. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.6.3] - 2026-12-17
+
+### Fixed
+
+- `serialize_dir_modules_section` now emits the exact 6-byte `dir` terminator (`0x0010` + `u32(0)` per
+  `[MS-OVBA] 2.3.4.2.3.1`) instead of 10 bytes with 4 trailing zeros (#753).
+- `serialize_project_stream` now anchors newly added module declarations immediately after `ID=` when no existing
+  declarations are present (for example, empty PowerPoint VBA projects) (#753).
+- Synced `MODULEPRIVATE` (`0x0028`) with `Attribute VB_Exposed` across CFB (`add_module`, `set_module`) and Access
+  (`dir_block` defaults `private=True` for class modules), and healed polluted `VERSION 1.0 CLASS` headers on bare-body
+  `set_module` updates (#753).
+- Made Access VBA stream and `DirData` helpers (`remove_from_dir`, `rename_in_dir`, `rename_attribute`,
+  `remove_from_project_wm`, `rename_project_wm`, `remove_from_project`, `rename_project`, `remove_from_dir_data`,
+  `rename_dir_data`) match module names case-insensitively (#753).
+- `split_attribute_header` and `normalize_class_source` now skip optional `Object = ...` lines between `VERSION` and
+  `Begin`/`BEGIN` and handle nested `Begin`/`End` blocks case-insensitively (#753).
+
 ## [6.6.2] - 2026-12-16
 
 ### Fixed

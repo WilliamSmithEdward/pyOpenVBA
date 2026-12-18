@@ -1055,7 +1055,7 @@ class VBAProject:
                 "document or designer module headers."
             )
 
-        exposed = _vb_exposed_flag(header)
+        exposed = vb_exposed_flag(header)
         is_private = (exposed is False) if kind == VBAModuleKind.other else False
 
         module = VBAModule(
@@ -1352,7 +1352,7 @@ def encode_mbcs(text: str, encoding: str) -> bytes:
     return bytes(out)
 
 
-def _vb_exposed_flag(header: str) -> bool | None:
+def vb_exposed_flag(header: str) -> bool | None:
     """Return True/False from ``Attribute VB_Exposed = ...`` in ``header``, or None."""
     for line in header.splitlines():
         s = line.strip()

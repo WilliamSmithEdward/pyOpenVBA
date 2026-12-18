@@ -384,9 +384,9 @@ class VBAHostFile(ReferenceManager):
                     m.attribute_header = header
                     m.source = header + source
                 if m.kind == VBAModuleKind.other:
-                    from pyopenvba.vba import _vb_exposed_flag
+                    from pyopenvba.vba import vb_exposed_flag
 
-                    exposed = _vb_exposed_flag(m.attribute_header)
+                    exposed = vb_exposed_flag(m.attribute_header)
                     if exposed is not None:
                         want_private = not exposed
                         if m.is_private != want_private:

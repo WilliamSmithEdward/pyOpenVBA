@@ -379,8 +379,19 @@ class VBAHostFile(ReferenceManager):
                     m.attribute_header = supplied_header
                 else:
                     header = m.attribute_header or split_attribute_header(m.source)[0]
+                    if m.kind == VBAModuleKind.other and header:
+                        header = normalize_class_source(header, prior_header=header)
                     m.attribute_header = header
                     m.source = header + source
+                if m.kind == VBAModuleKind.other:
+                    from pyopenvba.vba import _vb_exposed_flag
+
+                    exposed = _vb_exposed_flag(m.attribute_header)
+                    if exposed is not None:
+                        want_private = not exposed
+                        if m.is_private != want_private:
+                            m.is_private = want_private
+                            project.dir_structure_dirty = True
                 m.dirty = True
                 return
         raise KeyError(f"Module not found: {name!r}")

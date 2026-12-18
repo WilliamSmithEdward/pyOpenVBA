@@ -81,6 +81,7 @@ MODULEDOCSTRING = 0x001C
 MODULEHELPCONTEXT = 0x001E
 MODULETYPE_PROCEDURAL = 0x0021
 MODULETYPE_CLASS = 0x0022
+MODULEPRIVATE = 0x0028
 MODULEEND = 0x002B
 MODULEEND2 = 0x002C
 MODULEOFFSET = 0x0031
@@ -286,28 +287,42 @@ def _record(ident: int, payload: bytes) -> bytes:
     return ident.to_bytes(2, "little") + len(payload).to_bytes(4, "little") + payload
 
 
-def dir_block(name: str, stream_name: str, cookie: bytes, kind: str, encoding: str) -> bytes:
-    """The eleven records a module contributes to the dir stream.
+def dir_block(
+    name: str,
+    stream_name: str,
+    cookie: bytes,
+    kind: str,
+    encoding: str,
+    *,
+    private: bool | None = None,
+) -> bytes:
+    """The records a module contributes to the dir stream.
 
     ``encoding`` is the project's, from :func:`encoding_of`.  A character
     the code page cannot hold folds to ``?`` in the ANSI record and stays
     exact in the Unicode one beside it, which is what the VBE writes.
+
+    ``private`` controls whether ``MODULEPRIVATE`` (``0x0028``) is emitted;
+    when omitted, class modules default to private (matching ``Attribute
+    VB_Exposed = False``).
     """
-    return b"".join(
-        (
-            _record(MODULENAME, encode_mbcs(name, encoding)),
-            _record(MODULENAMEUNICODE, name.encode("utf-16-le")),
-            _record(MODULESTREAMNAME, encode_mbcs(stream_name, encoding)),
-            _record(MODULESTREAMNAMEUNICODE, stream_name.encode("utf-16-le")),
-            _record(MODULEDOCSTRING, b""),
-            _record(MODULEDOCSTRINGUNICODE, b""),
-            _record(MODULEOFFSET, bytes(4)),
-            _record(MODULEHELPCONTEXT, bytes(4)),
-            _record(MODULEEND2, cookie),
-            _record(MODULETYPE[kind], b""),
-            _record(MODULEEND, b""),
-        )
-    )
+    is_private = (kind == "class") if private is None else private
+    parts = [
+        _record(MODULENAME, encode_mbcs(name, encoding)),
+        _record(MODULENAMEUNICODE, name.encode("utf-16-le")),
+        _record(MODULESTREAMNAME, encode_mbcs(stream_name, encoding)),
+        _record(MODULESTREAMNAMEUNICODE, stream_name.encode("utf-16-le")),
+        _record(MODULEDOCSTRING, b""),
+        _record(MODULEDOCSTRINGUNICODE, b""),
+        _record(MODULEOFFSET, bytes(4)),
+        _record(MODULEHELPCONTEXT, bytes(4)),
+        _record(MODULEEND2, cookie),
+        _record(MODULETYPE[kind], b""),
+    ]
+    if is_private:
+        parts.append(_record(MODULEPRIVATE, b""))
+    parts.append(_record(MODULEEND, b""))
+    return b"".join(parts)
 
 
 def _set_module_count(stream: bytes, delta: int) -> bytes:
@@ -333,11 +348,12 @@ def add_to_dir(stream: bytes, block: bytes) -> bytes:
 
 def remove_from_dir(stream: bytes, name: str) -> bytes:
     """Drop a module's block and take one off the module count."""
-    want = encode_mbcs(name, encoding_of(stream))
+    ansi = encoding_of(stream)
+    needle = name.casefold()
     start = end = None
     for at, ident, _size, payload in records(stream):
         if ident == MODULENAME:
-            if payload == want:
+            if payload.decode(ansi, errors="replace").casefold() == needle:
                 start = at
             elif start is not None and end is None:
                 end = at
@@ -349,18 +365,23 @@ def remove_from_dir(stream: bytes, name: str) -> bytes:
 
 
 def rename_in_dir(stream: bytes, old: str, new: str) -> bytes:
-    """Rewrite a module's two name records."""
+    """Rewrite a module's two name records (matched case-insensitively)."""
     out = bytearray(stream)
     ansi = encoding_of(stream)
-    for ident, want, text in (
-        (MODULENAME, encode_mbcs(old, ansi), encode_mbcs(new, ansi)),
-        (MODULENAMEUNICODE, old.encode("utf-16-le"), new.encode("utf-16-le")),
+    needle = old.casefold()
+    for ident, decode_enc, replacement in (
+        (MODULENAME, ansi, encode_mbcs(new, ansi)),
+        (MODULENAMEUNICODE, "utf-16-le", new.encode("utf-16-le")),
     ):
-        header = _record(ident, want)
-        at = out.find(header)
-        if at < 0:
+        found: tuple[int, int] | None = None
+        for at, rec_id, size, payload in records(bytes(out)):
+            if rec_id == ident and payload.decode(decode_enc, errors="replace").casefold() == needle:
+                found = (at, 6 + size)
+                break
+        if found is None:
             raise AccessError(f"the dir stream has no {ident:#06x} record for {old!r}")
-        out[at : at + len(header)] = _record(ident, text)
+        at, length = found
+        out[at : at + length] = _record(ident, replacement)
     return bytes(out)
 
 
@@ -496,10 +517,11 @@ def read_source(stream: bytes, offset: int, encoding: str) -> str:
 
 
 def rename_attribute(text: str, old: str, new: str) -> str:
-    want = "Attribute VB_Name = " + QUOTE + old + QUOTE
-    if want not in text:
+    pattern = re.compile(r'Attribute VB_Name = "' + re.escape(old) + r'"', re.IGNORECASE)
+    updated, count = pattern.subn("Attribute VB_Name = " + QUOTE + new + QUOTE, text, count=1)
+    if count == 0:
         raise AccessError(f"the module holds no VB_Name attribute for {old!r}")
-    return text.replace(want, "Attribute VB_Name = " + QUOTE + new + QUOTE)
+    return updated
 
 
 # --- PROJECTwm and PROJECT --------------------------------------------------
@@ -519,18 +541,43 @@ def add_to_project_wm(payload: bytes, name: str, encoding: str) -> bytes:
     return payload[:-2] + project_wm_entry(name, encoding) + bytes(2)
 
 
+def _find_project_wm_span(payload: bytes, name: str, encoding: str) -> tuple[int, int] | None:
+    """Return ``(start, end)`` of the PROJECTwm entry matching ``name`` case-insensitively."""
+    needle = name.casefold()
+    pos = 0
+    limit = len(payload)
+    while pos + 2 <= limit:
+        if payload[pos : pos + 2] == b"\x00\x00":
+            break
+        nul = payload.find(b"\x00", pos)
+        if nul < 0:
+            break
+        mbcs = payload[pos:nul]
+        u_start = nul + 1
+        u_pos = u_start
+        while u_pos + 2 <= limit and payload[u_pos : u_pos + 2] != b"\x00\x00":
+            u_pos += 2
+        if u_pos + 2 > limit:
+            break
+        end = u_pos + 2
+        if mbcs.decode(encoding, errors="replace").casefold() == needle:
+            return (pos, end)
+        pos = end
+    return None
+
+
 def remove_from_project_wm(payload: bytes, name: str, encoding: str) -> bytes:
-    want = project_wm_entry(name, encoding)
-    if want not in payload:
+    span = _find_project_wm_span(payload, name, encoding)
+    if span is None:
         raise AccessError(f"PROJECTwm holds no entry for {name!r}")
-    return payload.replace(want, b"")
+    return payload[: span[0]] + payload[span[1] :]
 
 
 def rename_project_wm(payload: bytes, old: str, new: str, encoding: str) -> bytes:
-    want = project_wm_entry(old, encoding)
-    if want not in payload:
+    span = _find_project_wm_span(payload, old, encoding)
+    if span is None:
         raise AccessError(f"PROJECTwm holds no entry for {old!r}")
-    return payload.replace(want, project_wm_entry(new, encoding))
+    return payload[: span[0]] + project_wm_entry(new, encoding) + payload[span[1] :]
 
 
 def add_to_project(text: str, name: str, kind: str) -> str:
@@ -581,12 +628,15 @@ def without_empty_workspace(text: str) -> str:
 def remove_from_project(text: str, name: str) -> str:
     """Every line naming a module: its ``Module=``, ``Class=`` or
     ``DocClass=`` line, and its ``[Workspace]`` rectangle."""
+    needle = name.casefold()
+    doc_prefix = f"{DOC_CLASS}={name}/".casefold()
+    ws_prefix = f"{name}=".casefold()
     lines = [
         line
         for line in text.split(CRLF)
-        if line not in (f"Module={name}", f"Class={name}")
-        and not line.startswith(f"{DOC_CLASS}={name}/")
-        and not re.match(re.escape(name) + "=", line)
+        if line.casefold() not in (f"module={needle}", f"class={needle}")
+        and not line.casefold().startswith(doc_prefix)
+        and not line.casefold().startswith(ws_prefix)
     ]
     return CRLF.join(lines)
 
@@ -605,10 +655,11 @@ def rename_project(text: str, old: str, new: str) -> str:
     """
     quoted = re.escape(old)
     tail = "(?=" + chr(92) + "r?$)"
+    flags = re.MULTILINE | re.IGNORECASE
     for keyword in ("Module", "Class"):
-        text = re.sub("(?m)^" + keyword + "=" + quoted + tail, keyword + "=" + new, text)
-    text = re.sub("(?m)^" + DOC_CLASS + "=" + quoted + "(?=/)", DOC_CLASS + "=" + new, text)
-    return re.sub("(?m)^" + quoted + "=", new + "=", text)
+        text = re.sub("^" + keyword + "=" + quoted + tail, keyword + "=" + new, text, flags=flags)
+    text = re.sub("^" + DOC_CLASS + "=" + quoted + "(?=/)", DOC_CLASS + "=" + new, text, flags=flags)
+    return re.sub("^" + quoted + "=", new + "=", text, flags=flags)
 
 
 # --- the folder list ---------------------------------------------------------

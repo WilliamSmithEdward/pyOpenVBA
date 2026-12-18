@@ -1055,12 +1055,16 @@ class VBAProject:
                 "document or designer module headers."
             )
 
+        exposed = vb_exposed_flag(header)
+        is_private = (exposed is False) if kind == VBAModuleKind.other else False
+
         module = VBAModule(
             name=name,
             stream_name=stream_name if stream_name is not None else name,
             source=full_source,
             kind=kind,
             text_offset=0,
+            is_private=is_private,
             name_unicode=name,
             stream_name_unicode=(stream_name if stream_name is not None else name),
             attribute_header=header,
@@ -1348,38 +1352,79 @@ def encode_mbcs(text: str, encoding: str) -> bytes:
     return bytes(out)
 
 
+def vb_exposed_flag(header: str) -> bool | None:
+    """Return True/False from ``Attribute VB_Exposed = ...`` in ``header``, or None."""
+    for line in header.splitlines():
+        s = line.strip()
+        if s.casefold().startswith("attribute vb_exposed"):
+            _, sep, val = s.partition("=")
+            if sep:
+                v = val.strip().casefold()
+                if v == "true":
+                    return True
+                if v == "false":
+                    return False
+    return None
+
+
+def _strip_version_preamble_end(source: str) -> int:
+    """If ``source`` begins with a ``VERSION ...`` / optional ``Object = ...`` /
+    ``BEGIN ... END`` preamble, return the index immediately after the matching
+    ``END`` line; otherwise return 0."""
+    if not source.startswith("VERSION "):
+        return 0
+    lines = source.splitlines(keepends=True)
+    if not lines:
+        return 0
+    pos = len(lines[0])
+    idx = 1
+    # Skip optional Object = ... lines between VERSION and BEGIN/Begin.
+    while idx < len(lines) and lines[idx].lstrip().casefold().startswith("object"):
+        _, sep, _ = lines[idx].partition("=")
+        if not sep:
+            break
+        pos += len(lines[idx])
+        idx += 1
+    if idx >= len(lines) or not lines[idx].lstrip().casefold().startswith("begin"):
+        return 0
+    depth = 0
+    while idx < len(lines):
+        token = lines[idx].strip().casefold()
+        pos += len(lines[idx])
+        idx += 1
+        if token == "begin" or token.startswith("begin "):
+            depth += 1
+        elif token == "end":
+            depth -= 1
+            if depth == 0:
+                return pos
+    return 0
+
+
 def split_attribute_header(source: str) -> tuple[str, str]:
     """
     Split a VBA module source into ``(attribute_header, body)``.
 
-    The header captures the optional class ``VERSION ... CLASS / BEGIN ... END``
-    block, followed by any contiguous run of leading ``Attribute VB_*`` lines,
-    and (if present) the single ``\\r\\n`` blank separator that VBE inserts
-    between the attributes and the executable body.  Everything after that
-    is the body.
+    The header captures the optional class/form ``VERSION ... / BEGIN ... END``
+    block (including optional ``Object = ...`` lines between ``VERSION`` and
+    ``BEGIN``), followed by any contiguous run of leading ``Attribute VB_*``
+    lines, and (if present) the single ``\\r\\n`` blank separator that VBE
+    inserts between the attributes and the executable body.  Everything after
+    that is the body.
 
-    Detection is deterministic — header lines must literally start with
-    ``Attribute `` or be part of the ``VERSION ... CLASS`` preamble.  No
-    pattern-matching against names or values is performed.
+    Detection is deterministic: header lines must literally start with
+    ``Attribute `` or be part of the ``VERSION ... / BEGIN ... END`` preamble.
+    No pattern-matching against names or values is performed.
 
     Always succeeds: when no header is present, returns ``("", source)``.
     """
     if not source:
         return "", ""
     # Normalize line ending lookup without mutating data.
-    pos = 0
     n = len(source)
 
-    # Optional VERSION ... CLASS block (class modules).
-    if source.startswith("VERSION ") and " CLASS" in source[:64]:
-        # Find the terminating "END\r\n" line.
-        end_idx = source.find("\r\nEND\r\n")
-        if end_idx != -1:
-            pos = end_idx + len("\r\nEND\r\n")
-        else:
-            end_idx = source.find("\nEND\n")
-            if end_idx != -1:
-                pos = end_idx + len("\nEND\n")
+    # Optional VERSION ... / BEGIN ... END block (class/form modules).
+    pos = _strip_version_preamble_end(source)
 
     # Run of "Attribute " lines.
     while pos < n and source.startswith("Attribute ", pos):
@@ -1470,15 +1515,8 @@ def normalize_class_source(source: str, *, prior_header: str = "") -> str:
     # Step 1: strip the export-only VERSION preamble.  Mirrors the
     # detection in split_attribute_header so the two functions always
     # agree on where a header begins.
-    stripped = source
-    if stripped.startswith("VERSION ") and " CLASS" in stripped[:64]:
-        end_idx = stripped.find("\r\nEND\r\n")
-        if end_idx != -1:
-            stripped = stripped[end_idx + len("\r\nEND\r\n"):]
-        else:
-            end_idx = stripped.find("\nEND\n")
-            if end_idx != -1:
-                stripped = stripped[end_idx + len("\nEND\n"):]
+    preamble_end = _strip_version_preamble_end(source)
+    stripped = source[preamble_end:] if preamble_end else source
 
     header, body = split_attribute_header(stripped)
     if not header:
@@ -1611,8 +1649,9 @@ def serialize_dir_modules_section(project: VBAProject) -> bytes:
         # Module terminator.
         out += _pack_record(0x002B, b"")
 
-    # dir-stream terminator: 0x0010 with size 0, followed by Reserved:u32 = 0.
-    out += _pack_record(0x0010, b"") + b"\x00\x00\x00\x00"
+    # dir-stream terminator: 0x0010 followed by Reserved:u32 = 0 (6 bytes total,
+    # per [MS-OVBA] 2.3.4.2.3.1).
+    out += _pack_record(0x0010, b"")
     return bytes(out)
 
 
@@ -1725,6 +1764,9 @@ def serialize_project_stream(
     # Track the last index where a module-declaration line was emitted, so
     # we can splice newly-added Module=/Class= lines right after them.
     last_decl_idx = -1
+    # Track ID= line so empty VBA projects (e.g. PowerPoint with no modules)
+    # anchor new module declarations immediately after ID=, as Office does.
+    id_idx = -1
     # Track where [Workspace] block sits so we can append new entries to it.
     workspace_idx = -1
     workspace_end_idx = -1
@@ -1792,20 +1834,27 @@ def serialize_project_stream(
             out_lines.append(line)
             last_decl_idx = len(out_lines) - 1
             continue
+        if key_s == "ID" and id_idx < 0:
+            id_idx = len(out_lines)
         out_lines.append(line)
 
     # Splice in any newly-added module declarations after the last existing
-    # one; if there were none, append at the project-section end (immediately
-    # before the first '[' header, or at the very end).  Skip any name that
-    # already has a declaration (defensive: caller may pass an add for a
-    # module whose declaration survived from a previous save).
+    # one; if there were none, immediately after ID= (as Office writes for
+    # empty projects), or at the project-section end if ID= is absent.  Skip
+    # any name that already has a declaration (defensive: caller may pass an
+    # add for a module whose declaration survived from a previous save).
     fresh_adds = [
         (name, decl_key)
         for name, decl_key in add_modules
         if name.casefold() not in seen_decls
     ]
     if fresh_adds:
-        insert_at = last_decl_idx + 1 if last_decl_idx >= 0 else _project_section_end(out_lines)
+        if last_decl_idx >= 0:
+            insert_at = last_decl_idx + 1
+        elif id_idx >= 0:
+            insert_at = id_idx + 1
+        else:
+            insert_at = _project_section_end(out_lines)
         new_decl_lines: list[str] = []
         for name, decl_key in fresh_adds:
             if decl_key == "BaseClass" and not has_forms_package:

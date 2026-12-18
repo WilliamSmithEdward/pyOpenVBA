@@ -210,19 +210,21 @@ def remove_from_dir_data(payload: bytes, name: str) -> bytes:
     """Drop an entry, the four bytes that belong to it included, leaving
     the rest in the order Access writes them after the erase."""
     names, entries, tail = _dir_data_parts(payload)
-    if name not in entries:
+    actual = name if name in entries else next((k for k in entries if k.casefold() == name.casefold()), None)
+    if actual is None:
         raise LookupError(f"DirData holds no entry for {name!r}")
-    return _dir_data_in(payload, access_order(names, remove=(name,)), entries, tail)
+    return _dir_data_in(payload, access_order(names, remove=(actual,)), entries, tail)
 
 
 def rename_dir_data(payload: bytes, old: str, new: str) -> bytes:
     """Rename an entry, keeping the folder it names.  Access erases the
     old name and inserts the new one, so the entry moves."""
     names, entries, tail = _dir_data_parts(payload)
-    if old not in entries:
+    actual = old if old in entries else next((k for k in entries if k.casefold() == old.casefold()), None)
+    if actual is None:
         raise LookupError(f"DirData holds no entry for {old!r}")
-    entries[new] = dir_data_prefix(new) + entries[old][-ENTRY_TRAILER:]
-    return _dir_data_in(payload, access_order(names, remove=(old,), add=(new,)), entries, tail)
+    entries[new] = dir_data_prefix(new) + entries[actual][-ENTRY_TRAILER:]
+    return _dir_data_in(payload, access_order(names, remove=(actual,), add=(new,)), entries, tail)
 
 
 def dir_data_entries(payload: bytes) -> list[tuple[str, str]]:

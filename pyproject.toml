@@ -101,7 +101,7 @@ testpaths = ["tests"]
 include = ["src", "tests"]
 # A fixture folder keeps the script that measured it byte for byte, as the record of how it was made.
 exclude = ["tests/fixtures", "**/__pycache__", "**/.*"]
-pythonVersion = "3.10"
+pythonVersion = "3.11"
 typeCheckingMode = "strict"
 
 [tool.ruff]

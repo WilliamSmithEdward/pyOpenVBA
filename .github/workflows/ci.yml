@@ -47,8 +47,8 @@ jobs:
           PYTEST_SHARD_COUNT: "16"
         run: pytest -p no:randomly -q -n auto --dist loadscope
 
-  # pyproject.toml pins pythonVersion to 3.10 in strict mode. Checking the
-  # Windows platform keeps the job fast while enforcing 3.10 compatibility.
+  # pyproject.toml pins pythonVersion to 3.11 in strict mode. Checking the
+  # Windows platform keeps the job fast while enforcing 3.11 compatibility.
   pyright:
     name: Pyright (strict)
     runs-on: ubuntu-24.04

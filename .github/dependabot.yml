@@ -16,6 +16,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 0
     cooldown:
       default-days: 7
     commit-message:
@@ -31,6 +32,7 @@ updates:
     directory: /.github/requirements
     schedule:
       interval: daily
+    open-pull-requests-limit: 0
     cooldown:
       default-days: 7
       exclude: [pyopenvba, pyofficeeditor, pyprettyvba, vba-reference, pyvbaanalysis, pyvbaharness, xlide-mcp]

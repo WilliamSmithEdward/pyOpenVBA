@@ -14,7 +14,7 @@
 in four hosts, and Power Query in Excel.**
 
 No dependencies beyond the standard library. No Office install needed.
-Works on Windows, macOS and Linux. Python 3.10 or newer.
+Works on Windows, macOS and Linux. Python 3.11 or newer.
 
 VBA, four hosts and one API:
 
@@ -83,7 +83,7 @@ That makes it a good fit for:
 pip install pyOpenVBA
 ```
 
-Requires Python 3.10 or newer. There are no other dependencies.
+Requires Python 3.11 or newer. There are no other dependencies.
 
 After installing, the CLI is available as a module or as a script:
 
